@@ -260,6 +260,10 @@ class InjectionContainer {
     _getIt.registerFactory<GetConcreteListUseCase>(
       () => GetConcreteListUseCase(listsRepository: _getIt<ListsRepository>()),
     );
+    _getIt.registerFactory<StartShoppingTripUseCase>(
+      () =>
+          StartShoppingTripUseCase(listsRepository: _getIt<ListsRepository>()),
+    );
 
     //! Items
     _getIt.registerFactory<GetItemUseCase>(

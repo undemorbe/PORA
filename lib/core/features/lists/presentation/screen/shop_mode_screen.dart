@@ -2,9 +2,11 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mobx/mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/lists/domain/added_items.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/domain/shop_queue.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
@@ -30,10 +32,36 @@ class ShopModePage extends StatefulWidget {
 class _ShopModePageState extends State<ShopModePage> {
   final _queue = ShopQueue();
   ProductEntity? _lastTaken;
+  late final AddedItems _added;
+  late final ReactionDisposer _addedReaction;
+
+  @override
+  void initState() {
+    super.initState();
+    _added = AddedItems(widget.store.items);
+    _addedReaction = reaction(
+      (_) => widget.store.items.toList(),
+      (items) => setState(() => _added.update(items)),
+    );
+  }
+
+  @override
+  void dispose() {
+    _addedReaction();
+    super.dispose();
+  }
+
+  void _postpone(ProductEntity p) => setState(() {
+    _added.clear();
+    _queue.postpone(p.id);
+  });
 
   Future<void> _take(ProductEntity p) async {
     HapticFeedback.mediumImpact();
-    setState(() => _lastTaken = p);
+    setState(() {
+      _lastTaken = p;
+      _added.clear();
+    });
     if (await widget.store.toggleItemBought(itemId: p.id) || !mounted) return;
     if (_lastTaken?.id == p.id) setState(() => _lastTaken = null);
     _showFailure();
@@ -89,6 +117,18 @@ class _ShopModePageState extends State<ShopModePage> {
                           ),
                         ],
                       ),
+                      if (_added.names.isNotEmpty)
+                        Semantics(
+                          liveRegion: true,
+                          child: Text(
+                            l.shopAdded(_added.names.join(', ')),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: PoraText.subtitle.copyWith(
+                              color: PoraShopColors.action,
+                            ),
+                          ),
+                        ),
                       Expanded(
                         child: current == null
                             ? _Done(title: l.allBought)
@@ -124,8 +164,7 @@ class _ShopModePageState extends State<ShopModePage> {
                           primary: false,
                           onPressed: current == null || next == null
                               ? null
-                              : () =>
-                                    setState(() => _queue.postpone(current.id)),
+                              : () => _postpone(current),
                         ),
                       ),
                     ],

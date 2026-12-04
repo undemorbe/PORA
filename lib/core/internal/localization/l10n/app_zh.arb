@@ -1025,6 +1025,19 @@
         }
     },
     "shopBack": "返回清单",
+    "callFamily": "问问家人",
+    "callFamilySent": "已通知家人",
+    "callFamilyNobody": "家人都没有开启通知",
+    "callFamilyRecent": "家人已经知道了",
+    "callFamilyFailed": "无法通知家人",
+    "shopAdded": "新增：{names}",
+    "@shopAdded": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
     "joinListTitle": "邀请码",
     "joinListHint": "邀请你的人可在清单菜单的“邀请”中找到。",
     "joinListFailed": "邀请码无效，请检查后重试。",

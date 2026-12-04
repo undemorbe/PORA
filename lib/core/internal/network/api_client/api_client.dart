@@ -138,6 +138,10 @@ abstract class ApiClient {
   @DELETE('/lists/{lid}')
   Future<void> deleteList({@Path('lid') required String listId});
 
+  /// Ответ: `{"notified": 2}`. `dynamic` — по той же причине, что у [createList].
+  @POST('/lists/{lid}/shopping-trip')
+  Future<dynamic> startShoppingTrip({@Path('lid') required String listId});
+
   //! Items
   @GET('/items/{iid}')
   Future<ProductModel> getItem({@Path('iid') required String itemId});

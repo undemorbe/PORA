@@ -46,10 +46,18 @@ class FakeShop implements ItemsRepository, ListsRepository {
   List<Map<String, dynamic>> items;
   final failing = <String>{};
   final updates = <String, Object?>{};
+  int loads = 0;
+  Either<Failure, int> tripResult = Right(1);
 
   @override
-  Future<Either<Failure, ListEntity>> getList({required String lid}) async =>
-      Right(ListModel.fromJson(listJson(items, id: lid)));
+  Future<Either<Failure, int>> startShoppingTrip({required String lid}) async =>
+      tripResult;
+
+  @override
+  Future<Either<Failure, ListEntity>> getList({required String lid}) async {
+    loads++;
+    return Right(ListModel.fromJson(listJson(items, id: lid)));
+  }
 
   @override
   Future<Either<Failure, ProductEntity>> getItem({

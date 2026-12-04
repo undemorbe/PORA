@@ -17,6 +17,7 @@ import 'package:pora/core/features/item_detail/domain/usecase/get_item.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/mark_item_bought.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/update_item.dart';
 import 'package:pora/core/features/lists/domain/usecase/get_list_data.dart';
+import 'package:pora/core/features/lists/domain/usecase/start_shopping_trip.dart';
 import 'package:pora/core/internal/localization/l10n/generated/app_localizations.dart';
 import 'package:pora/core/internal/cache/list_cache_patcher.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
@@ -26,6 +27,7 @@ import 'fake_repositories.dart';
 
 void registerShop(FakeShop shop, {bool cache = false}) => GetIt.I
   ..registerFactory(() => GetConcreteListUseCase(listsRepository: shop))
+  ..registerFactory(() => StartShoppingTripUseCase(listsRepository: shop))
   ..registerFactory(() => GetItemUseCase(repository: shop))
   ..registerFactory(() => AddItemUseCase(repository: shop))
   ..registerFactory(() => UpdateItemUseCase(repository: shop))
