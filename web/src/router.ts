@@ -1,0 +1,47 @@
+import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router';
+import { track } from './api/events';
+import { hasSession } from './api/client';
+
+/** Имена маршрутов — как у экранов приложения: по ним считается статистика. */
+export const router = createRouter({
+  history: createWebHistory(),
+  scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
+  routes: [
+    { path: '/login', name: 'AuthRoute', component: () => import('./pages/LoginPage.vue'), meta: { public: true, bare: true } },
+    { path: '/welcome', name: 'UserCreateProfileRoute', component: () => import('./pages/ProfilePage.vue'), meta: { bare: true } },
+    { path: '/', name: 'GroupsRoute', component: () => import('./pages/ListsPage.vue') },
+    { path: '/lists/:id', name: 'ListRoute', component: () => import('./pages/ListPage.vue'), props: true },
+    { path: '/lists/:id/shop', name: 'ShopModeRoute', component: () => import('./pages/ShopPage.vue'), props: true, meta: { bare: true } },
+    { path: '/lists/:id/members', name: 'MembersRoute', component: () => import('./pages/MembersPage.vue'), props: true },
+    { path: '/lists/:id/recipe', name: 'RecipeImportRoute', component: () => import('./pages/RecipePage.vue'), props: true },
+    { path: '/lists/:list/items/:id', name: 'ItemDetailRoute', component: () => import('./pages/ItemPage.vue'), props: true },
+    { path: '/join/:code?', name: 'InvitationConnectRoute', component: () => import('./pages/JoinPage.vue'), props: true },
+    { path: '/pora', name: 'PredictionsRoute', component: () => import('./pages/PoraPage.vue') },
+    { path: '/pora/chat', name: 'ChatRoute', component: () => import('./pages/ChatPage.vue') },
+    { path: '/insights', name: 'InsightsRoute', component: () => import('./pages/InsightsPage.vue') },
+    { path: '/notifications', name: 'NotificationsRoute', component: () => import('./pages/NotificationsPage.vue') },
+    { path: '/settings', name: 'SettingsRoute', component: () => import('./pages/SettingsPage.vue') },
+    { path: '/settings/profile', name: 'ProfileEditRoute', component: () => import('./pages/ProfilePage.vue'), props: { editing: true } },
+    { path: '/settings/assistant', name: 'AdvancedSettingsRoute', component: () => import('./pages/AssistantSettingsPage.vue') },
+    { path: '/premium', name: 'PremiumRoute', component: () => import('./pages/PremiumPage.vue') },
+    { path: '/:path(.*)*', name: 'NotFound', component: () => import('./pages/NotFoundPage.vue') },
+  ],
+});
+
+/** Куда вернуться после входа: только страница этого сайта. */
+export function nextPath(route: Pick<RouteLocationNormalized, 'query'>): string {
+  const next = route.query.next;
+  return typeof next === 'string' && /^\/(?![/\\])/.test(next) ? next : '/';
+}
+
+router.beforeEach((to) => {
+  if (!to.meta.public && !hasSession()) {
+    return { name: 'AuthRoute', query: to.fullPath === '/' ? {} : { next: to.fullPath } };
+  }
+  if (to.name === 'AuthRoute' && hasSession()) return nextPath(to);
+  return true;
+});
+
+router.afterEach((to, from, failure) => {
+  if (!failure && to.name !== from.name) track('screen_view', { screen: String(to.name) });
+});
