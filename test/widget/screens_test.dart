@@ -5,14 +5,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:hive/hive.dart';
 import 'package:pora/core/features/invitation/presentation/screen/connection_to_other/household_connection_screen.dart';
 import 'package:pora/core/features/user/presentation/screens/user_create_profile_screen.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_screen.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_otp_confirm.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
+import 'package:pora/core/features/predictions_ai/presentation/widgets/list_actions_card.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/soon_products.dart';
+import 'package:pora/core/features/week_menu/domain/generate_week_menu.dart';
+import 'package:pora/core/features/week_menu/domain/week_menu.dart';
+import 'package:pora/core/features/week_menu/presentation/screen/week_menu_screen.dart';
+import 'package:pora/core/features/week_menu/presentation/store/week_menu_store.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
+import 'package:pora/core/features/families/data/models/member_model.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/screen/groups_screen.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
@@ -32,6 +41,7 @@ import 'package:pora/core/features/subscription/presentation/store/subscription_
 import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
 import 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
 import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
+import 'package:pora/core/internal/errors/api_error_code.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/extensions/either.dart';
 import 'package:pora/core/internal/localization/store/localization_store.dart';
@@ -43,10 +53,18 @@ import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/recipe/presentation/screen/recipe_import_screen.dart';
 
+import '../helpers/fake_ai.dart';
 import '../helpers/fake_local_db.dart';
 import '../helpers/fake_repositories.dart';
 import '../helpers/fake_subscription.dart';
 import '../helpers/pora_harness.dart';
+
+MemberModel _member(String id) => MemberModel(
+  id: id,
+  name: id,
+  joinedAt: '2026-01-01',
+  colorCode: '0xFF64B5F6',
+);
 
 class _Groups extends GroupsStore {
   _Groups(List<GroupEntity> data) {
@@ -114,6 +132,7 @@ void main() {
     }) => GroupEntity(
       familyId: f,
       ownerId: 'u-1',
+      members: f == null ? const [] : [_member('u-1'), _member('u-2')],
       list: ListModel.fromJson(
         listJson(
           [for (final i in items) itemJson('$id-$i', i)],
@@ -146,7 +165,24 @@ void main() {
       ..registerSingleton<ThemeStore>(ThemeStore())
       ..registerSingleton<LocalizationStore>(LocalizationStore())
       ..registerSingleton(ItemDetailsPrefs(db: FakeLocalDB()))
-      ..registerFactory(() => GetUserUseCase(_Users()));
+      ..registerFactory(() => GetUserUseCase(_Users()))
+      ..registerFactory(
+        () =>
+            WeekMenuStore(
+                generateMenu: GenerateWeekMenuUseCase(
+                  repository: FakeAi([null]),
+                ),
+                loadLists: fakeLoadLists(shop),
+                getBrief: NoBrief(),
+              )
+              ..meals.addAll([
+                for (final slot in weekSlots)
+                  MenuMeal.parse(
+                    '${slot.day}|${slot.type.name}|Паста с курицей и томатным соусом'
+                    '|320|Куриное филе=120 g;Паста=80 g;Лук=0.25 pcs;Сыр=10 g',
+                  )!,
+              ]),
+      );
   });
 
   tearDown(() async {
@@ -173,6 +209,25 @@ void main() {
     ),
     'name': () => const UserCreateProfilePage(),
     'join': () => const InvitationConnectPage(linkCode: ''),
+    'week-menu': () => const WeekMenuPage(),
+    'list-actions': () => Scaffold(
+      body: ListView(
+        children: [
+          ListActionsCard(
+            actions: ListActionParser.parse(
+              '<actions>[{"do":"add","list":"L1","name":"Свёкла","quantity":500,"unit":"g"},'
+              '{"do":"update","item":"L1-1","quantity":3},'
+              '{"do":"bought","item":"L1-2","value":true},'
+              '{"do":"delete","item":"L1-3"},'
+              '{"do":"create","name":"Пикник","items":[{"name":"Уголь"}]}]</actions>',
+              UserLists([ListModel.fromJson(listJson(shop.items))]),
+            ).actions,
+            busy: false,
+            onApply: () {},
+          ),
+        ],
+      ),
+    ),
     'soon': () => Scaffold(
       body: SoonProducts(
         products: const [
@@ -220,6 +275,24 @@ void main() {
       });
     }
   }
+
+  testWidgets('week menu: servings change amounts, rows can be unticked', (
+    t,
+  ) async {
+    await pumpScreen(t, const WeekMenuPage(), size: const Size(390, 6000));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('5040 г · 21 блюдо'), findsOne);
+    await shot(t, 'week-menu-full');
+
+    await t.tap(find.byIcon(PhosphorIconsBold.plus));
+    await t.pump();
+    expect(find.text('7560 г · 21 блюдо'), findsOne);
+
+    expect(find.text('Добавить в список: 4'), findsOne);
+    await t.tap(find.text('7560 г · 21 блюдо'));
+    await t.pump();
+    expect(find.text('Добавить в список: 3'), findsOne);
+  });
 
   testWidgets('tile: tap buys, long press and dots open the card', (t) async {
     final calls = <String>[];
@@ -376,4 +449,64 @@ void main() {
       await t.pump(const Duration(seconds: 3));
     });
   }
+
+  testWidgets('call family: only in a list shared with someone', (t) async {
+    final groups = GetIt.I<GroupsStore>().groups;
+    final button = find.text('Позвать семью');
+
+    shop.items = [];
+    await pumpScreen(t, const ListPage(listId: 'l-1'));
+    expect(button, findsOne);
+
+    await pumpScreen(t, const ListPage(key: ValueKey(2), listId: 'l-2'));
+    expect(button, findsNothing);
+
+    groups[0] = GroupEntity(
+      list: groups[0].list,
+      familyId: 'f',
+      members: [_member('u-1')],
+    );
+    await pumpScreen(t, const ListPage(key: ValueKey(3), listId: 'l-1'));
+    expect(button, findsNothing);
+  });
+
+  for (final (result, message) in <(Either<Failure, int>, String)>[
+    (Right(2), 'Семья получила уведомление'),
+    (Right(0), 'Ни у кого в семье не включены уведомления'),
+    (Left(const RateLimitFailure(message: '')), 'Семья уже знает'),
+    (Left(const NetworkFailure()), 'Не удалось позвать семью'),
+    (
+      Left(const ApiFailure(code: ApiErrorCode.forbidden, message: '')),
+      'Не удалось позвать семью',
+    ),
+  ]) {
+    final outcome = result.fold<Object>((f) => f.runtimeType, (n) => n);
+    testWidgets('call family: $outcome → $message', (t) async {
+      shop.tripResult = result;
+      await pumpScreen(t, const ListPage(listId: 'l-1'));
+      await t.tap(find.text('Позвать семью'));
+      await t.pumpAndSettle();
+      expect(find.text(message), findsOne);
+    });
+  }
+
+  testWidgets('shop mode: shows what the family has just added', (t) async {
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (_) async => null,
+    );
+    final store = await loadedStore(t);
+    await pumpScreen(t, ShopModePage(store: store), textScale: 1.6);
+
+    shop.items = [...shop.items, itemJson('10', 'Сметана')];
+    await t.runAsync(() => store.getConcreteList(lid: 'l-1'));
+    await t.pump();
+    expect(find.text('Добавили: Сметана'), findsOne);
+    expect(t.takeException(), isNull);
+
+    await t.tap(find.text('Взято'));
+    await t.pump();
+    expect(find.textContaining('Добавили'), findsNothing);
+    await t.pump(const Duration(seconds: 3));
+  });
 }

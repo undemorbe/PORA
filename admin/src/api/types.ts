@@ -11,10 +11,17 @@ export interface NameCount {
   count: number;
 }
 
-export interface TokensResponse {
+/** Код из письма принят. secret и setup-url приходят, только пока 2FA не подключена. */
+export interface AdminChallenge {
+  challenge: string;
+  secret?: string;
+  'setup-url'?: string;
+}
+
+export interface AdminSession {
   'access-token': string;
   'refresh-token': string;
-  status?: string;
+  'recovery-codes'?: string[];
 }
 
 /**
@@ -145,4 +152,66 @@ export interface AdminSubscription {
 export interface AdminUserDetail {
   user: AdminUserRow;
   events: AdminEvent[];
+}
+
+export interface AdminSubscriptions {
+  buyers: number;
+  paying: number;
+  canceling: number;
+  granted: number;
+  new: number;
+  'new-prev': number;
+  days: DayCount[];
+  plans: NameCount[];
+  latest: {
+    'user-id': string | null;
+    email: string;
+    provider: string;
+    'plan-id': string;
+    state: string;
+    'auto-renewing': boolean;
+    'is-test': boolean;
+    'created-at': string;
+    'expires-at': string;
+  }[];
+}
+
+export interface AdminAiUsage {
+  requests: number;
+  failed: number;
+  tokens: number;
+  users: number;
+  'avg-ms': number;
+  days: DayCount[];
+  models: { model: string; requests: number; failed: number; tokens: number }[];
+  'top-users': { 'user-id': string; name: string; requests: number }[];
+}
+
+export interface AdminAiSettings {
+  'key-configured': boolean;
+  models: { alias: string; model: string; default: string }[];
+}
+
+/** Цены — доллары за токен строкой, как их отдаёт OpenRouter. */
+export interface AiCatalogModel {
+  id: string;
+  name: string;
+  'context-length': number;
+  'prompt-price': string;
+  'completion-price': string;
+}
+
+export interface AdminAiCatalog {
+  models: AiCatalogModel[];
+}
+
+export interface AdminAudit {
+  entries: {
+    email: string;
+    action: string;
+    details: string;
+    success: boolean;
+    ip: string;
+    'created-at': string;
+  }[];
 }

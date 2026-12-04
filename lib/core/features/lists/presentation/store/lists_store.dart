@@ -40,6 +40,14 @@ abstract class _ListStoreBase with Store {
   bool? isSelfUpdated;
 
   Timer? _selfUpdateTimer;
+  bool _refreshDeferred = false;
+
+  /// Список изменился на сервере. `true` — пользователь только что отмечал
+  /// товар, и список загрузится сам, когда закроется это окно.
+  bool deferRefresh() {
+    if (isSelfUpdated != true) return false;
+    return _refreshDeferred = true;
+  }
 
   /// True когда contract показывает данные из cache (offline read).
   @observable
@@ -55,13 +63,14 @@ abstract class _ListStoreBase with Store {
   @observable
   String query = '';
 
-  Iterable<ProductEntity> get _items =>
+  /// Все товары списка, включая купленные.
+  Iterable<ProductEntity> get items =>
       list?.sections.expand((s) => s.items) ?? const [];
 
   /// Что осталось купить, в порядке разделов магазина.
   @computed
   List<ProductEntity> get toBuy => [
-    for (final p in _items)
+    for (final p in items)
       if (!p.checked) p,
   ];
 
@@ -69,7 +78,7 @@ abstract class _ListStoreBase with Store {
   @computed
   List<ProductEntity> get tiles {
     final q = query.trim().toLowerCase();
-    final found = _items.where((p) => p.name.toLowerCase().contains(q));
+    final found = items.where((p) => p.name.toLowerCase().contains(q));
     return [
       ...found.where((p) => !p.checked),
       ...found.where((p) => p.checked),
@@ -152,12 +161,16 @@ abstract class _ListStoreBase with Store {
 
   @action
   Future<bool> toggleItemBought({required String itemId}) async {
-    // Окно, в котором WS-эхо собственного изменения не перезагружает список.
-    // Повторный тап продлевает окно, а не плодит параллельные таймеры.
+    // Окно, в котором WS-события не перезагружают список сразу: ответ мог бы
+    // откатить отметку. Повторный тап продлевает окно.
     isSelfUpdated = true;
     _selfUpdateTimer?.cancel();
     _selfUpdateTimer = Timer(const Duration(seconds: 2), () {
       isSelfUpdated = false;
+      final lid = list?.id;
+      if (!_refreshDeferred || lid == null) return;
+      _refreshDeferred = false;
+      unawaited(getConcreteList(lid: lid));
     });
     final cur = list;
     if (cur == null) return false;

@@ -1098,6 +1098,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shopBack => 'Zur Liste';
 
   @override
+  String get callFamily => 'Familie fragen';
+
+  @override
+  String get callFamilySent => 'Deine Familie wurde benachrichtigt';
+
+  @override
+  String get callFamilyNobody =>
+      'Niemand in der Familie hat Mitteilungen aktiviert';
+
+  @override
+  String get callFamilyRecent => 'Deine Familie weiß schon Bescheid';
+
+  @override
+  String get callFamilyFailed => 'Familie konnte nicht benachrichtigt werden';
+
+  @override
+  String shopAdded(String names) {
+    return 'Hinzugefügt: $names';
+  }
+
+  @override
   String get joinListTitle => 'Einladungscode';
 
   @override
@@ -1269,5 +1290,87 @@ class AppLocalizationsDe extends AppLocalizations {
       one: 'Jahr',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get weekMenuTitle => 'Wochenmenü';
+
+  @override
+  String get weekMenuCuisine => 'Küche';
+
+  @override
+  String get weekMenuCuisineHint => 'Beliebig';
+
+  @override
+  String get weekMenuWishes => 'Wünsche';
+
+  @override
+  String get weekMenuWishesHint => 'Zum Beispiel ohne Fisch, schnell';
+
+  @override
+  String get weekMenuPeople => 'Portionen';
+
+  @override
+  String get weekMenuGenerate => 'Menü erstellen';
+
+  @override
+  String get weekMenuContinue => 'Fortsetzen';
+
+  @override
+  String get weekMenuFailed =>
+      'Das Menü ist nicht vollständig. Versuchen Sie fortzufahren.';
+
+  @override
+  String weekMenuPortion(String size) {
+    return 'Portion $size';
+  }
+
+  @override
+  String get weekMenuToBuy => 'Einkaufen';
+
+  @override
+  String get weekMenuHave => 'Schon gekauft oder auf einer Liste';
+
+  @override
+  String weekMenuDishes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gerichte',
+      one: '1 Gericht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealBreakfast => 'Frühstück';
+
+  @override
+  String get mealLunch => 'Mittagessen';
+
+  @override
+  String get mealDinner => 'Abendessen';
+
+  @override
+  String get listActionsApply => 'Anwenden';
+
+  @override
+  String listActionsCreate(String name) {
+    return 'Neue Liste: $name';
+  }
+
+  @override
+  String listActionsBought(String name) {
+    return 'Gekauft: $name';
+  }
+
+  @override
+  String listActionsNotBought(String name) {
+    return 'Erneut kaufen: $name';
+  }
+
+  @override
+  String listActionsDelete(String name) {
+    return 'Löschen: $name';
   }
 }

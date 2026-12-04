@@ -1093,6 +1093,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopBack => 'К списку';
 
   @override
+  String get callFamily => 'Позвать семью';
+
+  @override
+  String get callFamilySent => 'Семья получила уведомление';
+
+  @override
+  String get callFamilyNobody => 'Ни у кого в семье не включены уведомления';
+
+  @override
+  String get callFamilyRecent => 'Семья уже знает';
+
+  @override
+  String get callFamilyFailed => 'Не удалось позвать семью';
+
+  @override
+  String shopAdded(String names) {
+    return 'Добавили: $names';
+  }
+
+  @override
   String get joinListTitle => 'Код приглашения';
 
   @override
@@ -1267,5 +1287,88 @@ class AppLocalizationsRu extends AppLocalizations {
       one: 'год',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get weekMenuTitle => 'Меню на неделю';
+
+  @override
+  String get weekMenuCuisine => 'Кухня';
+
+  @override
+  String get weekMenuCuisineHint => 'Любая';
+
+  @override
+  String get weekMenuWishes => 'Пожелания';
+
+  @override
+  String get weekMenuWishesHint => 'Например, без рыбы, быстро';
+
+  @override
+  String get weekMenuPeople => 'Порций';
+
+  @override
+  String get weekMenuGenerate => 'Составить меню';
+
+  @override
+  String get weekMenuContinue => 'Продолжить';
+
+  @override
+  String get weekMenuFailed =>
+      'Не удалось составить меню до конца. Попробуйте продолжить.';
+
+  @override
+  String weekMenuPortion(String size) {
+    return 'Порция $size';
+  }
+
+  @override
+  String get weekMenuToBuy => 'Купить';
+
+  @override
+  String get weekMenuHave => 'Уже куплено или в списке';
+
+  @override
+  String weekMenuDishes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count блюд',
+      few: '$count блюда',
+      one: '$count блюдо',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealBreakfast => 'Завтрак';
+
+  @override
+  String get mealLunch => 'Обед';
+
+  @override
+  String get mealDinner => 'Ужин';
+
+  @override
+  String get listActionsApply => 'Применить';
+
+  @override
+  String listActionsCreate(String name) {
+    return 'Новый список: $name';
+  }
+
+  @override
+  String listActionsBought(String name) {
+    return 'Куплено: $name';
+  }
+
+  @override
+  String listActionsNotBought(String name) {
+    return 'Снова купить: $name';
+  }
+
+  @override
+  String listActionsDelete(String name) {
+    return 'Удалить: $name';
   }
 }

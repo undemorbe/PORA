@@ -45,11 +45,20 @@ class FakeShop implements ItemsRepository, ListsRepository {
 
   List<Map<String, dynamic>> items;
   final failing = <String>{};
+  final created = <String>[];
   final updates = <String, Object?>{};
+  int loads = 0;
+  Either<Failure, int> tripResult = Right(1);
 
   @override
-  Future<Either<Failure, ListEntity>> getList({required String lid}) async =>
-      Right(ListModel.fromJson(listJson(items, id: lid)));
+  Future<Either<Failure, int>> startShoppingTrip({required String lid}) async =>
+      tripResult;
+
+  @override
+  Future<Either<Failure, ListEntity>> getList({required String lid}) async {
+    loads++;
+    return Right(ListModel.fromJson(listJson(items, id: lid)));
+  }
 
   @override
   Future<Either<Failure, ProductEntity>> getItem({
@@ -90,6 +99,23 @@ class FakeShop implements ItemsRepository, ListsRepository {
     required int? remindEveryDays,
   }) async {
     updates.addAll({'quantity': quantity, 'remind': remindEveryDays});
+    return Right(const ServerSuccess());
+  }
+
+  @override
+  Future<Either<Failure, String>> createList({
+    required String name,
+    String? fid,
+  }) async {
+    if (failing.contains(name)) return Left(const NetworkFailure());
+    created.add(name);
+    return Right('l-new');
+  }
+
+  @override
+  Future<Either<Failure, Success>> deleteItem({required String itemId}) async {
+    if (failing.contains(itemId)) return Left(const NetworkFailure());
+    items = items.where((i) => i['id'] != itemId).toList();
     return Right(const ServerSuccess());
   }
 

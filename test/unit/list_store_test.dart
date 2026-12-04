@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:pora/core/features/item_detail/domain/item_draft.dart';
 import 'package:pora/core/features/item_detail/presentation/store/item_details_store.dart';
+import 'package:pora/core/features/lists/domain/added_items.dart';
 import 'package:pora/core/features/lists/domain/shop_queue.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 
@@ -105,4 +106,40 @@ void main() {
       expect(shop.updates['remind'], isNull);
     },
   );
+
+  test('added items: only new ones that are still to buy', () async {
+    final added = AddedItems(store.items);
+    await store.toggleItemBought(itemId: 'bread');
+    added.update(store.items);
+    expect(added.names, isEmpty);
+
+    shop.items = [
+      ...shop.items,
+      itemJson('cheese', 'Сыр'),
+      itemJson('tea', 'Чай', checked: true),
+    ];
+    await store.getConcreteList(lid: 'l-1');
+    added.update(store.items);
+    expect(added.names, ['Сыр']);
+
+    added.clear();
+    added.update(store.items);
+    expect(added.names, isEmpty);
+  });
+
+  test('family changes right after a toggle load once, later', () async {
+    expect(store.deferRefresh(), isFalse);
+    await store.toggleItemBought(itemId: 'milk');
+    shop.items = [...shop.items, itemJson('cheese', 'Сыр')];
+    final before = shop.loads;
+
+    expect(store.deferRefresh(), isTrue);
+    expect(store.deferRefresh(), isTrue);
+    expect(shop.loads, before);
+
+    await Future<void>.delayed(const Duration(milliseconds: 2300));
+    expect(shop.loads, before + 1);
+    expect(ids(store.toBuy), ['eggs', 'cheese']);
+    expect(store.deferRefresh(), isFalse);
+  });
 }

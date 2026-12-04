@@ -126,6 +126,31 @@ class InjectionContainer {
     _getIt.registerFactory<ChatWithPoraUseCase>(
       () => ChatWithPoraUseCase(repository: _getIt<AiRepository>()),
     );
+    _getIt.registerFactory<LoadUserListsUseCase>(
+      () => LoadUserListsUseCase(
+        groups: _getIt<GetUserGroupsUseCase>(),
+        list: _getIt<GetConcreteListUseCase>(),
+      ),
+    );
+    _getIt.registerFactory<ApplyListActionsUseCase>(
+      () => ApplyListActionsUseCase(
+        createList: _getIt<CreateListUseCase>(),
+        addItem: _getIt<AddItemUseCase>(),
+        getItem: _getIt<GetItemUseCase>(),
+        updateItem: _getIt<UpdateItemUseCase>(),
+        markBought: _getIt<MarkItemBoughtUseCase>(),
+        deleteItem: _getIt<DeleteItemUseCase>(),
+      ),
+    );
+    _getIt.registerFactory<WeekMenuStore>(
+      () => WeekMenuStore(
+        generateMenu: GenerateWeekMenuUseCase(
+          repository: _getIt<AiRepository>(),
+        ),
+        loadLists: _getIt<LoadUserListsUseCase>(),
+        getBrief: _getIt<GetBriefUseCase>(),
+      ),
+    );
     _getIt.registerLazySingleton<TipTopicsPrefs>(
       () => TipTopicsPrefs(_getIt<ILocalDB<dynamic>>()),
     );
@@ -259,6 +284,10 @@ class InjectionContainer {
     );
     _getIt.registerFactory<GetConcreteListUseCase>(
       () => GetConcreteListUseCase(listsRepository: _getIt<ListsRepository>()),
+    );
+    _getIt.registerFactory<StartShoppingTripUseCase>(
+      () =>
+          StartShoppingTripUseCase(listsRepository: _getIt<ListsRepository>()),
     );
 
     //! Items

@@ -29,4 +29,8 @@ class ListsService implements ListsRepository {
   @override
   Future<Either<Failure, ListEntity>> getList({required String lid}) =>
       listsRemote.getList(lid: lid);
+
+  @override
+  Future<Either<Failure, int>> startShoppingTrip({required String lid}) =>
+      listsRemote.startShoppingTrip(lid: lid);
 }

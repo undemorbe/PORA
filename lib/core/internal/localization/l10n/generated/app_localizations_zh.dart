@@ -1037,6 +1037,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopBack => '返回清单';
 
   @override
+  String get callFamily => '问问家人';
+
+  @override
+  String get callFamilySent => '已通知家人';
+
+  @override
+  String get callFamilyNobody => '家人都没有开启通知';
+
+  @override
+  String get callFamilyRecent => '家人已经知道了';
+
+  @override
+  String get callFamilyFailed => '无法通知家人';
+
+  @override
+  String shopAdded(String names) {
+    return '新增：$names';
+  }
+
+  @override
   String get joinListTitle => '邀请码';
 
   @override
@@ -1195,5 +1215,85 @@ class AppLocalizationsZh extends AppLocalizations {
       one: '年',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get weekMenuTitle => '一周菜单';
+
+  @override
+  String get weekMenuCuisine => '菜系';
+
+  @override
+  String get weekMenuCuisineHint => '不限';
+
+  @override
+  String get weekMenuWishes => '偏好';
+
+  @override
+  String get weekMenuWishesHint => '例如：不要鱼，快手菜';
+
+  @override
+  String get weekMenuPeople => '份数';
+
+  @override
+  String get weekMenuGenerate => '生成菜单';
+
+  @override
+  String get weekMenuContinue => '继续';
+
+  @override
+  String get weekMenuFailed => '菜单未能全部生成，请尝试继续。';
+
+  @override
+  String weekMenuPortion(String size) {
+    return '每份 $size';
+  }
+
+  @override
+  String get weekMenuToBuy => '需购买';
+
+  @override
+  String get weekMenuHave => '已购买或已在清单中';
+
+  @override
+  String weekMenuDishes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 道菜',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealBreakfast => '早餐';
+
+  @override
+  String get mealLunch => '午餐';
+
+  @override
+  String get mealDinner => '晚餐';
+
+  @override
+  String get listActionsApply => '应用';
+
+  @override
+  String listActionsCreate(String name) {
+    return '新清单：$name';
+  }
+
+  @override
+  String listActionsBought(String name) {
+    return '已购买：$name';
+  }
+
+  @override
+  String listActionsNotBought(String name) {
+    return '重新购买：$name';
+  }
+
+  @override
+  String listActionsDelete(String name) {
+    return '删除：$name';
   }
 }

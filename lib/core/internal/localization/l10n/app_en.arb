@@ -1321,6 +1321,19 @@
         }
     },
     "shopBack": "Back to the list",
+    "callFamily": "Ask the family",
+    "callFamilySent": "Your family has been notified",
+    "callFamilyNobody": "No one in the family has notifications on",
+    "callFamilyRecent": "Your family already knows",
+    "callFamilyFailed": "Could not notify the family",
+    "shopAdded": "Added: {names}",
+    "@shopAdded": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
     "joinListTitle": "Invite code",
     "joinListHint": "The person inviting you finds it in the list menu under “Invite”.",
     "joinListFailed": "That code didn't work. Check it and try again.",
@@ -1432,6 +1445,69 @@
         "placeholders": {
             "count": {
                 "type": "int"
+            }
+        }
+    },
+    "weekMenuTitle": "Weekly menu",
+    "weekMenuCuisine": "Cuisine",
+    "weekMenuCuisineHint": "Any",
+    "weekMenuWishes": "Preferences",
+    "weekMenuWishesHint": "For example, no fish, quick",
+    "weekMenuPeople": "Servings",
+    "weekMenuGenerate": "Create menu",
+    "weekMenuContinue": "Continue",
+    "weekMenuFailed": "The menu is not complete. Try to continue.",
+    "weekMenuPortion": "Portion {size}",
+    "@weekMenuPortion": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "weekMenuToBuy": "To buy",
+    "weekMenuHave": "Already bought or on a list",
+    "weekMenuDishes": "{count, plural, =1{1 dish} other{{count} dishes}}",
+    "@weekMenuDishes": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "mealBreakfast": "Breakfast",
+    "mealLunch": "Lunch",
+    "mealDinner": "Dinner",
+    "listActionsApply": "Apply",
+    "listActionsCreate": "New list: {name}",
+    "@listActionsCreate": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsBought": "Bought: {name}",
+    "@listActionsBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsNotBought": "Buy again: {name}",
+    "@listActionsNotBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsDelete": "Delete: {name}",
+    "@listActionsDelete": {
+        "placeholders": {
+            "name": {
+                "type": "String"
             }
         }
     }
