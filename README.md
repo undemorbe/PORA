@@ -40,9 +40,8 @@ Mobile app:
 
 Admin analytics site (`admin/`):
 
-- React 18, TypeScript and Vite.
-- `react-router-dom`, `@tanstack/react-query` and Recharts.
-- Vitest and Testing Library for tests.
+- Vue 3, `vue-router`, TypeScript and Vite.
+- Vitest for tests.
 
 CI/CD: GitHub Actions and fastlane (Android releases).
 

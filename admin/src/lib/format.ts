@@ -1,3 +1,6 @@
+/** Таймзона браузера: в ней считаются дни и показывается время. */
+export const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+
 const numberFormat = new Intl.NumberFormat('ru-RU');
 
 export type Trend = 'up' | 'down' | 'flat';
@@ -33,7 +36,7 @@ export function formatDay(date: string): string {
   return `${day}.${month}`;
 }
 
-export function formatDateTime(iso: string, timeZone: string): string {
+export function formatDateTime(iso: string, timeZone = TZ): string {
   return new Intl.DateTimeFormat('ru-RU', {
     dateStyle: 'short',
     timeStyle: 'short',
