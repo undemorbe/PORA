@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/context_colors.dart';
 
-/// Заголовок-разделитель секции («МОЛОЧНОЕ», «РЕЗУЛЬТАТЫ» …).
+/// Заголовок-разделитель секции («Темы советов»).
 class SectionLabel extends StatelessWidget {
   const SectionLabel(this.text, {super.key});
 
@@ -16,10 +15,7 @@ class SectionLabel extends StatelessWidget {
         left: PoraSpacing.xs,
         bottom: PoraSpacing.sm,
       ),
-      child: Text(
-        text.toUpperCase(),
-        style: PoraText.overline.copyWith(color: context.colors.textSubtle),
-      ),
+      child: Text(text, style: PoraText.bodyLarge),
     );
   }
 }

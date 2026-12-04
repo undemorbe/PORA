@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/features/settings/presentation/store/settings_store.dart';
 import 'package:pora/core/features/settings/presentation/widgets/profile_photo_picker.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
@@ -10,21 +11,15 @@ import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 class ProfileCard extends StatelessWidget {
   const ProfileCard({
     super.key,
-    this.name = 'Борис',
+    this.name = '',
     this.email = '',
     this.onTap,
     required this.settingsStore,
-    this.ringColor,
-    this.colorOfAvatar,
-    this.imageUrl,
   });
 
   final String name;
   final String email;
-  final String? imageUrl;
-  final Color? colorOfAvatar;
   final VoidCallback? onTap;
-  final Color? ringColor;
   final SettingsStore settingsStore;
 
   @override
@@ -57,11 +52,16 @@ class ProfileCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                Text(email, style: PoraText.caption),
+                Text(
+                  email,
+                  style: PoraText.caption.copyWith(
+                    color: context.colors.textMuted,
+                  ),
+                ),
               ],
             ),
           ),
-          PoraSettingRow.chevron,
+          const PoraChevron(),
         ],
       ),
     );

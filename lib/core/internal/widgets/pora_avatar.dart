@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 class PoraAvatar extends StatefulWidget {
   const PoraAvatar({
@@ -61,7 +61,7 @@ class _PoraAvatarState extends State<PoraAvatar> {
       height: widget.size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: widget.color ?? PoraColors.primary,
+        color: widget.color ?? context.colors.primary,
         shape: BoxShape.circle,
       ),
       child: Text(
@@ -70,7 +70,7 @@ class _PoraAvatarState extends State<PoraAvatar> {
           fontFamily: kPoraFontFamily,
           fontWeight: FontWeight.w700,
           fontSize: widget.size * 0.42,
-          color: PoraColors.inkInverse,
+          color: context.colors.onPrimary,
         ),
       ),
     );

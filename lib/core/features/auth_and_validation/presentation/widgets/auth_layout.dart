@@ -1,0 +1,86 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/internal/theme/constant/additional_constants.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
+import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+
+/// Шаг входа: вопрос, поле, кнопка. Кнопка идёт сразу за полем — её видно
+/// и над клавиатурой.
+class AuthLayout extends StatelessWidget {
+  const AuthLayout({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.children,
+    required this.action,
+    this.footer,
+  });
+
+  final String title;
+  final String subtitle;
+  final List<Widget> children;
+  final Widget action;
+  final Widget? footer;
+
+  @override
+  Widget build(BuildContext context) {
+    final canPop = context.router.canPop();
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(
+                PoraSpacing.screen,
+                PoraSpacing.sm,
+                PoraSpacing.screen,
+                PoraSpacing.xxl,
+              ),
+              children: [
+                SizedBox(
+                  height: 48,
+                  child: canPop
+                      ? Align(
+                          alignment: Alignment.centerLeft,
+                          child: IconButton(
+                            padding: EdgeInsets.zero,
+                            alignment: Alignment.centerLeft,
+                            onPressed: () => context.router.maybePop(),
+                            tooltip: MaterialLocalizations.of(
+                              context,
+                            ).backButtonTooltip,
+                            icon: const Icon(
+                              PhosphorIconsRegular.caretLeft,
+                              size: 26,
+                            ),
+                          ),
+                        )
+                      : null,
+                ),
+                const SizedBox(height: PoraSpacing.lg),
+                Text(title, style: PoraText.display),
+                const SizedBox(height: PoraSpacing.sm),
+                Text(
+                  subtitle,
+                  style: PoraText.subtitle.copyWith(
+                    color: context.colors.textMuted,
+                  ),
+                ),
+                const SizedBox(height: PoraSpacing.xxl),
+                ...children,
+                const SizedBox(height: PoraSpacing.xxl),
+                action,
+                if (footer != null) ...[
+                  const SizedBox(height: PoraSpacing.md),
+                  footer!,
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

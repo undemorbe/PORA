@@ -23,7 +23,7 @@ import 'package:pora/core/internal/network/single_flight.dart';
 part 'groups_store.g.dart';
 
 /// Ключ снапшота групп в HiveJsonCache.
-const _kGroupsCacheKey = 'groups-snapshot-v1';
+const _kGroupsCacheKey = 'groups-snapshot-v2';
 
 class GroupsStore = _GroupsStoreBase with _$GroupsStore;
 
@@ -173,11 +173,12 @@ abstract class _GroupsStoreBase with Store {
   }
 
   Map<String, dynamic> _serializeGroup(GroupEntity g) {
-    // ListEntity → сериализуем минимум (id/name/пустые sections).
-    // Секции не тянем в snapshot: groups-экран их не показывает,
-    // а offline-детали конкретного списка требуют сети (guard закрывает).
+    // Товары нужны и офлайн: по ним плитка рисует картинки и «осталось N».
+    final list = g.list;
     return {
-      'list': {'id': g.list.id, 'name': g.list.name, 'sections': const []},
+      'list': list is ListModel
+          ? list.toJson()
+          : {'id': list.id, 'name': list.name, 'sections': const []},
       'members': g.members
           .map(
             (m) => {

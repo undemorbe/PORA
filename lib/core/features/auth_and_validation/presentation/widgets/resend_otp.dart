@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 class ResendOtp extends StatefulWidget {
   const ResendOtp({super.key, required this.onTap});
@@ -58,11 +58,11 @@ class _ResendOtpState extends State<ResendOtp> {
     if (_isTapped) {
       return Text(
         '${context.l10n.sendAgainAfter} $_secondsRemain',
-        style: PoraText.body.copyWith(color: PoraColors.primaryDark),
+        style: PoraText.body.copyWith(color: context.colors.primaryDark),
       );
     } else {}
     return InkWell(
-      hoverColor: PoraColors.primary,
+      hoverColor: context.colors.primary,
       onTap: () {
         // Сразу блокируем повтор: двойной тап не шлёт второй запрос
         setState(() => _isTapped = true);
@@ -72,7 +72,7 @@ class _ResendOtpState extends State<ResendOtp> {
       child: Text(
         context.l10n.otpResend,
         style: PoraText.subtitle.copyWith(
-          color: PoraColors.primary,
+          color: context.colors.primary,
           fontSize: 18,
         ),
       ),

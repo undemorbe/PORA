@@ -4,7 +4,6 @@ import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 /// Поле ссылки на рецепт + кнопка «Разобрать».
 class RecipeLinkField extends StatelessWidget {
@@ -43,7 +42,7 @@ class RecipeLinkField extends StatelessWidget {
               textInputAction: TextInputAction.go,
               autocorrect: false,
               onSubmitted: (_) => onParse(),
-              style: PoraText.body.copyWith(color: PoraColors.textSecondary),
+              style: PoraText.body.copyWith(color: context.colors.textMuted),
               decoration: const InputDecoration(
                 hintText: 'https://…',
                 isCollapsed: true,
@@ -59,23 +58,23 @@ class RecipeLinkField extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
-                color: busy ? context.colors.textMuted : PoraColors.primary,
+                color: busy ? context.colors.textMuted : context.colors.primary,
                 borderRadius: PoraRadii.md,
               ),
               child: busy
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 14,
                       height: 14,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: PoraColors.inkInverse,
+                        color: context.colors.onPrimary,
                       ),
                     )
                   : Text(
                       context.l10n.recipeParseButton,
                       style: PoraText.micro.copyWith(
                         fontSize: 13,
-                        color: PoraColors.inkInverse,
+                        color: context.colors.onPrimary,
                       ),
                     ),
             ),

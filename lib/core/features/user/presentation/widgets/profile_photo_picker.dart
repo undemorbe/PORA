@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/user/presentation/store/user_profile_store.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 class ProfilePhotoPickerUserCreation extends StatelessWidget {
   const ProfilePhotoPickerUserCreation({
@@ -49,17 +49,17 @@ class ProfilePhotoPickerUserCreation extends StatelessWidget {
               height: 120,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: PoraColors.sandSoft,
+                color: context.colors.surface,
                 shape: BoxShape.circle,
                 image: imageProvider != null
                     ? DecorationImage(image: imageProvider, fit: BoxFit.cover)
                     : null,
               ),
               child: imageProvider == null
-                  ? const PhosphorIcon(
+                  ? PhosphorIcon(
                       PhosphorIconsRegular.user,
                       size: 46,
-                      color: PoraColors.primary,
+                      color: context.colors.primary,
                     )
                   : null,
             ),
@@ -71,17 +71,17 @@ class ProfilePhotoPickerUserCreation extends StatelessWidget {
                 height: 32,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: PoraColors.primary,
+                  color: context.colors.primary,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: Theme.of(context).colorScheme.surface,
                     width: 3,
                   ),
                 ),
-                child: const PhosphorIcon(
+                child: PhosphorIcon(
                   PhosphorIconsFill.camera,
                   size: 17,
-                  color: PoraColors.inkInverse,
+                  color: context.colors.onPrimary,
                 ),
               ),
             ),

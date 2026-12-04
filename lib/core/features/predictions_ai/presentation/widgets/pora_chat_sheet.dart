@@ -16,13 +16,11 @@ import 'package:pora/core/features/settings/domain/usecase/send_support_msg.dart
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/chat_message_bubble.dart';
-import 'package:pora/core/features/predictions_ai/presentation/widgets/pora_hero_tags.dart';
 import 'package:pora/core/features/insights/presentation/store/statistics_store.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/pora_chat_widgets.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 
@@ -32,11 +30,7 @@ import 'package:pora/core/internal/analytics/analytics_service.dart';
 /// Открывать через `showModalBottomSheet(isScrollControlled: true, ...)` —
 /// see `openPoraChatSheet(context)`.
 class PoraChatSheet extends StatefulWidget {
-  const PoraChatSheet({super.key, required this.heroTag});
-
-  /// Тег Hero-морфа. Приходит от entry-point (CTA/FAB) чтобы избежать
-  /// коллизии «Multiple Hero» — оба источника живут в IndexedStack одновременно.
-  final Object heroTag;
+  const PoraChatSheet({super.key});
 
   @override
   State<PoraChatSheet> createState() => _PoraChatSheetState();
@@ -78,7 +72,7 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
             l.chatSample14,
           ]
           ..shuffle(math.Random())
-          ..removeRange(4, 10);
+          ..length = 4;
     _statistics.loadAll();
     _loadBrief();
   }
@@ -143,10 +137,7 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
   Future<void> _importRecipe(RecipeEntity recipe) async {
     if (!await ConnectivityGuard.checkWrite(context)) return;
     if (!mounted) return;
-    final choice = await showRecipeTargetSheet(
-      context,
-      recipeTitle: recipe.title,
-    );
+    final choice = await showRecipeTargetSheet(context);
     if (choice == null || !mounted) return;
     String? outcome;
     switch (choice.kind) {
@@ -214,18 +205,12 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
       maxChildSize: 0.95,
       expand: false,
       builder: (context, scrollController) {
-        return Container(
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(24),
-              topRight: Radius.circular(24),
-            ),
-          ),
+        return Material(
+          color: c.bg,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           child: Column(
             children: [
-              ChatSheetGrabber(),
-              ChatSheetHeader(heroTag: widget.heroTag),
+              const ChatSheetHeader(),
               Expanded(
                 child: Observer(
                   builder: (_) => _store.isEmpty
@@ -278,7 +263,7 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
                             Text(
                               _store.errorMessage!,
                               style: PoraText.small.copyWith(
-                                color: PoraColors.danger,
+                                color: context.colors.danger,
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -318,18 +303,14 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
   }
 }
 
-/// Открывает модалку с чатом. [heroTag] — тег для Hero-морфа
-/// (по умолчанию FAB-тег; для CTA передавайте `PoraHeroTags.poraAvatarCta`).
-Future<void> openPoraChatSheet(
-  BuildContext context, {
-  Object heroTag = PoraHeroTags.poraAvatarFab,
-}) {
+/// Открывает модалку с чатом.
+Future<void> openPoraChatSheet(BuildContext context) {
   AnalyticsService.instance.logAiChatOpened();
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => PoraChatSheet(heroTag: heroTag),
+    builder: (_) => const PoraChatSheet(),
   );
 }

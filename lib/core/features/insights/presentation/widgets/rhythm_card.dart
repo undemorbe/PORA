@@ -110,13 +110,13 @@ class _PartColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final color = highlighted ? PoraColors.primary : PoraColors.sand;
+    final color = highlighted ? context.colors.primary : PoraColors.sand;
     return Column(
       children: [
         Text(
           '${(share * 100).round()}%',
           style: PoraText.micro.copyWith(
-            color: highlighted ? PoraColors.primaryDark : c.textSubtle,
+            color: highlighted ? context.colors.primaryDark : c.textSubtle,
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -144,7 +144,7 @@ class _PartColumn extends StatelessWidget {
         Icon(
           icon,
           size: 16,
-          color: highlighted ? PoraColors.primary : c.textMuted,
+          color: highlighted ? context.colors.primary : c.textMuted,
         ),
         const SizedBox(height: 2),
         Text(

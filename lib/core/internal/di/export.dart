@@ -12,11 +12,6 @@ export 'package:pora/core/features/auth_and_validation/domain/repository/auth_re
 export 'package:pora/core/features/auth_and_validation/domain/usecase/save_tokens.dart';
 export 'package:pora/core/features/auth_and_validation/domain/usecase/send_otp.dart';
 export 'package:pora/core/features/auth_and_validation/domain/usecase/verify_otp.dart';
-export 'package:pora/core/features/onboarding/data/datasources/onboarding_local.dart';
-export 'package:pora/core/features/onboarding/data/services/onboarding_service.dart';
-export 'package:pora/core/features/onboarding/domain/repositories/onboarding_repository.dart';
-export 'package:pora/core/features/onboarding/domain/usecase/sawed_onboarding.dart';
-export 'package:pora/core/features/onboarding/domain/usecase/update_sawed_onboarding.dart';
 export 'package:pora/core/features/user/data/datasource/remote.dart';
 export 'package:pora/core/features/user/data/services/user/user_service.dart';
 export 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
@@ -42,7 +37,6 @@ export 'package:pora/core/features/families/data/datasource/remote/family_remote
 export 'package:pora/core/features/families/data/service/family_service.dart';
 export 'package:pora/core/features/families/domain/repository/family_repository.dart';
 export 'package:pora/core/features/families/domain/usecase/create_family.dart';
-export 'package:pora/core/features/families/presentation/store/selected_family_store.dart';
 export 'package:pora/core/internal/network/connectivity/connectivity_store.dart';
 export 'package:pora/core/features/families/domain/usecase/delete_family.dart';
 export 'package:pora/core/features/families/domain/usecase/leave_family.dart';
@@ -55,7 +49,6 @@ export 'package:pora/core/features/lists/domain/usecase/delete_list.dart';
 export 'package:pora/core/features/lists/domain/usecase/get_families_lists.dart';
 export 'package:pora/core/features/item_detail/data/datasource/items_remote.dart';
 export 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
-export 'package:pora/core/features/tutorial/data/tutorial_prefs.dart';
 export 'package:pora/core/features/item_detail/data/service/items_service.dart';
 export 'package:pora/core/features/item_detail/domain/repository/items_repository.dart';
 export 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';

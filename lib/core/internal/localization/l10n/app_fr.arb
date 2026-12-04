@@ -3,10 +3,6 @@
     "@language": {
         "description": "language"
     },
-    "onlyYou": "Vous seulement",
-    "@onlyYou": {
-        "description": "onlyYou"
-    },
     "sendAgainAfter": "Renvoyer dans...",
     "@sendAgainAfter": {
         "description": "The sign in with other methods title"
@@ -15,19 +11,15 @@
     "@authPrivatePolicy": {
         "description": "The private policy link text"
     },
-    "authTitle": "Presque terminé",
+    "authTitle": "Connexion",
     "@authTitle": {
         "description": "authTitle"
     },
-    "authSubtitle": "Saisissez votre numéro de téléphone ou votre e-mail — nous vous enverrons un code de connexion.",
+    "authSubtitle": "Saisissez votre téléphone ou e-mail, nous enverrons un code.",
     "@authSubtitle": {
         "description": "authSubtitle"
     },
-    "authSubtitle2": "Commencez à taper — nous détecterons s’il s’agit d’un numéro de téléphone ou d’un e-mail.",
-    "@authSubtitle2": {
-        "description": "authSubtitle2"
-    },
-    "authJoinButton": "Rejoindre",
+    "authJoinButton": "Recevoir un code",
     "@authJoinButton": {
         "description": "authJoinButton"
     },
@@ -43,7 +35,7 @@
     "@authErrorInvalidPhone": {
         "description": "Invalid phone on auth screen"
     },
-    "authPhoneSendOtp": "Nous enverrons le code {isPhone, select, true{sur Telegram !} false{par e-mail !} other{à l’adresse indiquée}}",
+    "authPhoneSendOtp": "Le code arrive {isPhone, select, true{sur Telegram} false{par e-mail} other{à cette adresse}}",
     "@authPhoneSendOtp": {
         "description": "Invalid phone on auth screen",
         "placeholders": {
@@ -54,24 +46,19 @@
         }
     },
     "listsEmptyTitle": "Vous n’avez encore aucune liste",
-    "listsEmptySubtitle": "Vous devriez peut-être en créer une nouvelle ?",
-    "otpTitle": "Presque terminé !",
+    "otpTitle": "Saisissez le code",
     "@otpTitle": {
         "description": "otpTitle"
     },
-    "otpEnterCodeSentTo": "Saisissez le code envoyé à ",
+    "otpEnterCodeSentTo": "Envoyé à",
     "@otpEnterCodeSentTo": {
         "description": "otpEnterCodeSentTo"
-    },
-    "otpResendQuestion": "Vous n’avez pas reçu le code ?",
-    "@otpResendQuestion": {
-        "description": "otpResendQuestion"
     },
     "otpResend": "Renvoyer",
     "@otpResend": {
         "description": "otpResend"
     },
-    "otpVerifyButton": "Vérifier le code",
+    "otpVerifyButton": "Se connecter",
     "@otpVerifyButton": {
         "description": "otpVerifyButton"
     },
@@ -91,93 +78,6 @@
     "@authSwitchToPhone": {
         "description": "authSwitchToPhone"
     },
-    "onboardingStep": "Étape {step} sur {total}",
-    "@onboardingStep": {
-        "placeholders": {
-            "step": {
-                "type": "int"
-            },
-            "total": {
-                "type": "int"
-            }
-        }
-    },
-    "onboardingSlide1Title": "Recette → liste\nen quelques secondes",
-    "@onboardingSlide1Title": {
-        "description": "onboardingSlide1Title"
-    },
-    "onboardingSlide1Body": "Déposez le lien d’une recette — Pora rassemble les ingrédients et retire ce que vous avez déjà.",
-    "@onboardingSlide1Body": {
-        "description": "onboardingSlide1Body"
-    },
-    "onboardingSlide2Title": "Une liste\npour deux",
-    "@onboardingSlide2Title": {
-        "description": "onboardingSlide2Title"
-    },
-    "onboardingSlide2Body": "Ajoutez des articles ensemble — vous voyez qui a ajouté quoi. Votre partenaire peut acheter ce qu’il vous faut en rentrant.",
-    "@onboardingSlide2Body": {
-        "description": "onboardingSlide2Body"
-    },
-    "onboardingSlide3Title": "Pora sait\nquand c’est le moment",
-    "@onboardingSlide3Title": {
-        "description": "onboardingSlide3Title"
-    },
-    "onboardingSlide3Body": "D’après vos achats, Pora prévoit ce qui va bientôt manquer et vous rappelle de l’ajouter à votre liste.",
-    "@onboardingSlide3Body": {
-        "description": "onboardingSlide3Body"
-    },
-    "onboardingSkip": "Ignorer",
-    "@onboardingSkip": {
-        "description": "onboardingSkip"
-    },
-    "onboardingStart": "Commencer",
-    "@onboardingStart": {
-        "description": "onboardingStart"
-    },
-    "onboardingNext": "Suivant",
-    "@onboardingNext": {
-        "description": "onboardingNext"
-    },
-    "splashTagline": "La liste qui se souvient pour vous",
-    "@splashTagline": {
-        "description": "splashTagline"
-    },
-    "briefTitle": "Qu’est-ce qui vous manque souvent ?",
-    "@briefTitle": {
-        "description": "briefTitle"
-    },
-    "briefDeletionTitle": "Voulez-vous vraiment supprimer ce produit ?",
-    "@briefDeletionTitle": {
-        "description": "briefDeletionTitle"
-    },
-    "briefAddYourOwn": "Ajouter",
-    "@briefAddYourOwn": {
-        "description": "briefAddYourOwn"
-    },
-    "briefInputProduct": "Saisissez un produit ou une catégorie",
-    "@briefInputProduct": {
-        "description": "briefInputProduct"
-    },
-    "briefInputEmoji": "Saisissez un emoji ou une icône pour le produit",
-    "@briefInputEmoji": {
-        "description": "briefInputEmoji"
-    },
-    "briefAlreadyContains": "Ce produit est déjà sélectionné",
-    "@briefAlreadyContains": {
-        "description": "briefAlreadyContains"
-    },
-    "briefSubtitle": "Sélectionnez des produits — Pora vous les rappellera au bon moment. Vous pouvez passer cette étape.",
-    "@briefSubtitle": {
-        "description": "briefSubtitle"
-    },
-    "briefSkip": "Ignorer",
-    "@briefSkip": {
-        "description": "briefSkip"
-    },
-    "briefNext": "Suivant",
-    "@briefNext": {
-        "description": "briefNext"
-    },
     "listUrgent": "Urgent",
     "@listUrgent": {
         "description": "listUrgent"
@@ -194,22 +94,6 @@
     "@predictionsDismiss": {
         "description": "predictionsDismiss"
     },
-    "itemDetailAddedBy": "Ajouté par",
-    "@itemDetailAddedBy": {
-        "description": "itemDetailAddedBy"
-    },
-    "itemDetailQuantity": "Quantité",
-    "@itemDetailQuantity": {
-        "description": "itemDetailQuantity"
-    },
-    "itemDetailUrgent": "Urgent",
-    "@itemDetailUrgent": {
-        "description": "itemDetailUrgent"
-    },
-    "itemDetailRemind": "Me rappeler",
-    "@itemDetailRemind": {
-        "description": "itemDetailRemind"
-    },
     "itemDetailMarkBought": "Marquer comme acheté",
     "@itemDetailMarkBought": {
         "description": "itemDetailMarkBought"
@@ -217,18 +101,6 @@
     "itemDetailDelete": "Retirer de la liste",
     "@itemDetailDelete": {
         "description": "itemDetailDelete"
-    },
-    "addItemQuantity": "Quantité",
-    "@addItemQuantity": {
-        "description": "addItemQuantity"
-    },
-    "settingsTitle": "Paramètres",
-    "@settingsTitle": {
-        "description": "settingsTitle"
-    },
-    "settingsAppSection": "Application",
-    "@settingsAppSection": {
-        "description": "settingsAppSection"
     },
     "settingsNotifications": "Notifications",
     "@settingsNotifications": {
@@ -250,41 +122,17 @@
     "@settingsInvitePill": {
         "description": "settingsInvitePill"
     },
-    "householdInviteTitle": "Invitez votre partenaire",
+    "householdInviteTitle": "Inviter à la liste",
     "@householdInviteTitle": {
         "description": "householdInviteTitle"
     },
-    "householdCookTogether": "Cuisiner ensemble",
-    "@householdCookTogether": {
-        "description": "householdCookTogether"
-    },
-    "householdInviteDescription": "Pora fonctionne mieux à deux. Invitez votre partenaire — votre liste et vos rappels seront partagés.",
+    "householdInviteDescription": "Envoyez le lien. Toute personne qui l’ouvre peut ajouter et cocher des articles.",
     "@householdInviteDescription": {
         "description": "householdInviteDescription"
     },
     "householdShareLink": "Partager le lien",
     "@householdShareLink": {
         "description": "householdShareLink"
-    },
-    "householdShowQr": "Afficher le code QR",
-    "@householdShowQr": {
-        "description": "householdShowQr"
-    },
-    "householdConnectToFamily": "Rejoindre une famille",
-    "@householdConnectToFamily": {
-        "description": "householdConnectToFamily"
-    },
-    "householdInviteDescriptionWhenConnecting": "Nous avons détecté un code d’invitation, mais vous pouvez le saisir vous-même si nous nous sommes trompés",
-    "@householdInviteDescriptionWhenConnecting": {
-        "description": "householdInviteDescriptionWhenConnecting"
-    },
-    "householdGotInvited": "Vous avez été invité à rejoindre une famille",
-    "@householdGotInvited": {
-        "description": "householdGotInvited"
-    },
-    "householdDoLater": "Je le ferai plus tard",
-    "@householdDoLater": {
-        "description": "householdDoLater"
     },
     "householdCopyCode": "Copié dans le presse-papiers !",
     "@householdCopyCode": {
@@ -306,15 +154,11 @@
     "@notificationsReadAll": {
         "description": "notificationsReadAll"
     },
-    "notificationsAddToListPill": "＋ Ajouter à la liste",
-    "@notificationsAddToListPill": {
-        "description": "notificationsAddToListPill"
-    },
     "userCreateProfileTitle": "Comment vous appelez-vous ?",
     "@userCreateProfileTitle": {
         "description": "userCreateProfileTitle"
     },
-    "userCreateProfileSubtitle": "Ajoutez un nom et une photo — votre partenaire les verra dans la liste partagée.",
+    "userCreateProfileSubtitle": "Visible par les personnes avec qui vous partagez des listes.",
     "@userCreateProfileSubtitle": {
         "description": "userCreateProfileSubtitle"
     },
@@ -326,7 +170,7 @@
     "@userCreateProfileSkip": {
         "description": "userCreateProfileSkip"
     },
-    "userCreateProfileNext": "Suivant",
+    "userCreateProfileNext": "Terminé",
     "@userCreateProfileNext": {
         "description": "userCreateProfileNext"
     },
@@ -364,7 +208,7 @@
     "@recipeParseButton": {
         "description": "recipeParseButton"
     },
-    "navList": "Liste",
+    "navList": "Listes",
     "@navList": {
         "description": "navList"
     },
@@ -375,26 +219,6 @@
     "navProfile": "Profil",
     "@navProfile": {
         "description": "navProfile"
-    },
-    "familiesTitle": "Familles",
-    "@familiesTitle": {
-        "description": "familiesTitle"
-    },
-    "familiesSubtitle": "Choisissez une famille pour ouvrir sa liste",
-    "@familiesSubtitle": {
-        "description": "familiesSubtitle"
-    },
-    "familiesCreateDialog": "Comment appeler la famille ?",
-    "@familiesCreateDialog": {
-        "description": "familiesCreateDialog"
-    },
-    "tryToUpdate": "Réessayer",
-    "@tryToUpdate": {
-        "description": "tryToUpdate"
-    },
-    "listsYour": "Votre liste personnelle",
-    "@listsYour": {
-        "description": "listsYour"
     },
     "peopleCount": "{count, plural, one{{count} personne} other{{count} personnes}}",
     "@peopleCount": {
@@ -435,21 +259,9 @@
     "@familiesNoUrgent": {
         "description": "familiesNoUrgent"
     },
-    "welcomeBackTitle": "Bon retour !",
-    "@welcomeBackTitle": {
-        "description": "welcomeBackTitle"
-    },
-    "welcomeBackSubtitle": "Un instant, ouverture de votre liste…",
-    "@welcomeBackSubtitle": {
-        "description": "welcomeBackSubtitle"
-    },
     "errorDuringLoading": "Erreur lors du chargement",
     "@errorDuringLoading": {
         "description": "errorDuringLoading"
-    },
-    "familyName": "Nom de la famille",
-    "@familyName": {
-        "description": "nameOfFamily"
     },
     "familiesCreate": "Créer",
     "@familiesCreate": {
@@ -458,18 +270,6 @@
     "familiesConnect": "Rejoindre",
     "@familiesConnect": {
         "description": "connectButton"
-    },
-    "showAll": "Tout afficher",
-    "@showAll": {
-        "description": "showAll"
-    },
-    "priorityLabel": "Priorité",
-    "@priorityLabel": {
-        "description": "priorityLabel"
-    },
-    "everyDay": "Tous les jours",
-    "@everyDay": {
-        "description": "everyDay"
     },
     "newList": "Nouvelle liste",
     "@newList": {
@@ -482,10 +282,6 @@
     "cancel": "Annuler",
     "@cancel": {
         "description": "cancel"
-    },
-    "quantityLabel": "Qté",
-    "@quantityLabel": {
-        "description": "quantityLabel"
     },
     "personal": "Personnel",
     "@personal": {
@@ -528,11 +324,11 @@
     "@notifySent": {
         "description": "notifySent"
     },
-    "advancedSettings": "Paramètres avancés",
+    "advancedSettings": "Assistant Pora",
     "@advancedSettings": {
         "description": "advancedSettings"
     },
-    "appearance": "Apparence",
+    "appearance": "Thème",
     "@appearance": {
         "description": "appearance"
     },
@@ -548,10 +344,6 @@
     "@themeSystem": {
         "description": "themeSystem"
     },
-    "notificationsPermission": "Autorisation des notifications",
-    "@notificationsPermission": {
-        "description": "notificationsPermission"
-    },
     "granted": "Autorisé",
     "@granted": {
         "description": "granted"
@@ -560,19 +352,11 @@
     "@denied": {
         "description": "denied"
     },
-    "notDetermined": "Non demandé",
-    "@notDetermined": {
-        "description": "notDetermined"
-    },
     "requestPermission": "Demander",
     "@requestPermission": {
         "description": "requestPermission"
     },
-    "confirmations": "Confirmations",
-    "@confirmations": {
-        "description": "confirmations"
-    },
-    "askBeforeDelete": "Demander avant suppression",
+    "askBeforeDelete": "Demander avant de supprimer",
     "@askBeforeDelete": {
         "description": "askBeforeDelete"
     },
@@ -620,10 +404,6 @@
     "@done": {
         "description": "done"
     },
-    "errorGeneric": "Erreur",
-    "@errorGeneric": {
-        "description": "errorGeneric"
-    },
     "pushToken": "Jeton push",
     "@pushToken": {
         "description": "pushToken"
@@ -631,23 +411,6 @@
     "resync": "Synchroniser",
     "@resync": {
         "description": "resync"
-    },
-    "tokenSynced": "Jeton synchronisé",
-    "@tokenSynced": {
-        "description": "tokenSynced"
-    },
-    "deleteListTitle": "Supprimer la liste ?",
-    "@deleteListTitle": {
-        "description": "deleteListTitle"
-    },
-    "deleteListBody": "La liste « {listName} » et tous ses articles seront supprimés. Cette action est irréversible.",
-    "@deleteListBody": {
-        "description": "deleteListBody placeholder",
-        "placeholders": {
-            "listName": {
-                "type": "String"
-            }
-        }
     },
     "membersScreenTitle": "Membres",
     "@membersScreenTitle": {
@@ -660,10 +423,6 @@
     "member": "Membre",
     "@member": {
         "description": "member"
-    },
-    "addProduct": "Ajouter un produit",
-    "@addProduct": {
-        "description": "addProduct"
     },
     "productName": "Nom",
     "@productName": {
@@ -722,225 +481,17 @@
     "@splashLoadingSlow": {
         "description": "splashLoadingSlow"
     },
-    "splashLoadingVerySlow": "Chargement en cours… vérification de la connexion",
-    "@splashLoadingVerySlow": {
-        "description": "splashLoadingVerySlow"
-    },
-    "profileNameUpdate": "Mise à jour du profil",
-    "@profileNameUpdate": {
-        "description": "profileNameUpdate"
-    },
-    "briefSnackBar": "Vous avez peut-être oublié de sélectionner des produits ?",
-    "@briefSnackBar": {
-        "description": "briefSnackBar"
-    },
     "noInternet": "Pas de connexion Internet",
     "@noInternet": {
         "description": "noInternet"
     },
-    "noInternetButLoadYouLocally": "Pas de connexion Internet, nous chargeons vos données locales",
     "@groupDeletionTitle": {
         "description": "groupDeletionTitle"
     },
-    "groupDeletionTitle": "Voulez-vous vraiment supprimer le groupe ?",
-    "@noInternetButLoadYouLocally": {
-        "description": "noInternetButLoadYouLocally"
-    },
+    "groupDeletionTitle": "Supprimer cette liste ? Elle disparaîtra pour tout le monde.",
     "retry": "Réessayer",
     "@retry": {
         "description": "retry"
-    },
-    "groupsTitle": "Vos groupes",
-    "@groupsTitle": {
-        "description": "groupsTitle"
-    },
-    "groupsSubtitle": "Une liste est un groupe. Invitez des personnes — elles verront la liste.",
-    "@groupsSubtitle": {
-        "description": "groupsSubtitle"
-    },
-    "groupCreate": "Créer un groupe",
-    "@groupCreate": {
-        "description": "groupCreate"
-    },
-    "groupConnect": "Rejoindre",
-    "@groupConnect": {
-        "description": "groupConnect"
-    },
-    "groupNameHint": "Nom du groupe",
-    "@groupNameHint": {
-        "description": "groupNameHint"
-    },
-    "groupPersonal": "Personnel",
-    "@groupPersonal": {
-        "description": "groupPersonal"
-    },
-    "groupShared": "Partagé",
-    "@groupShared": {
-        "description": "groupShared"
-    },
-    "tutorialTitle": "Comment ça marche",
-    "@tutorialTitle": {
-        "description": "tutorialTitle"
-    },
-    "tutorialSkip": "Ignorer",
-    "@tutorialSkip": {
-        "description": "tutorialSkip"
-    },
-    "tutorialNext": "Suivant",
-    "@tutorialNext": {
-        "description": "tutorialNext"
-    },
-    "tutorialDone": "Commencer",
-    "@tutorialDone": {
-        "description": "tutorialDone"
-    },
-    "tutorialInviteTitle": "Invitez vos proches",
-    "@tutorialInviteTitle": {
-        "description": "tutorialInviteTitle"
-    },
-    "tutorialInviteBody": "Faites glisser un groupe vers la droite → Inviter. Votre partenaire voit la même liste.",
-    "@tutorialInviteBody": {
-        "description": "tutorialInviteBody"
-    },
-    "tutorialAddTitle": "Ajoutez un produit",
-    "@tutorialAddTitle": {
-        "description": "tutorialAddTitle"
-    },
-    "tutorialAddBody": "Appuyez sur + en bas de la liste. Nom, qté, section, priorité — c’est fait.",
-    "@tutorialAddBody": {
-        "description": "tutorialAddBody"
-    },
-    "tutorialEditTitle": "Modifiez et cochez",
-    "@tutorialEditTitle": {
-        "description": "tutorialEditTitle"
-    },
-    "tutorialEditBody": "Appuyez sur la case — c’est acheté. Appuyez sur la ligne — détails et modifications.",
-    "@tutorialEditBody": {
-        "description": "tutorialEditBody"
-    },
-    "tutorialDeleteTitle": "Supprimer",
-    "@tutorialDeleteTitle": {
-        "description": "tutorialDeleteTitle"
-    },
-    "tutorialDeleteBody": "Faites glisser un produit vers la gauche → Supprimer. La confirmation peut être désactivée.",
-    "@tutorialDeleteBody": {
-        "description": "tutorialDeleteBody"
-    },
-    "tutorialAiTitle": "Importez une recette",
-    "@tutorialAiTitle": {
-        "description": "tutorialAiTitle"
-    },
-    "tutorialAiBody": "Collez l’URL d’une recette, appuyez sur Analyser. Les ingrédients arrivent dans la liste, les doublons sont signalés.",
-    "@tutorialAiBody": {
-        "description": "tutorialAiBody"
-    },
-    "tutorialSettingsTitle": "Tout à portée de main",
-    "@tutorialSettingsTitle": {
-        "description": "tutorialSettingsTitle"
-    },
-    "tutorialSettingsBody": "Thème, langue, notifications, confirmations — Profil → Paramètres avancés.",
-    "@tutorialSettingsBody": {
-        "description": "tutorialSettingsBody"
-    },
-    "showTutorial": "Afficher le tutoriel",
-    "@showTutorial": {
-        "description": "showTutorial"
-    },
-    "tutorialSampleGroupFamily": "Famille",
-    "@tutorialSampleGroupFamily": {
-        "description": "sample group name in invite animation"
-    },
-    "tutorialSampleMilk": "Lait",
-    "@tutorialSampleMilk": {
-        "description": "sample product"
-    },
-    "tutorialSampleBread": "Pain",
-    "@tutorialSampleBread": {
-        "description": "sample product"
-    },
-    "tutorialSampleAvocado": "Avocat",
-    "@tutorialSampleAvocado": {
-        "description": "sample product added in add animation"
-    },
-    "tutorialSampleMilkQty": "Lait 2×1 L",
-    "@tutorialSampleMilkQty": {
-        "description": "sample product with qty"
-    },
-    "tutorialSampleCoffee": "Café",
-    "@tutorialSampleCoffee": {
-        "description": "sample product"
-    },
-    "tutorialSampleCola": "Cola",
-    "@tutorialSampleCola": {
-        "description": "sample product deleted"
-    },
-    "tutorialSampleRecipeUrl": "recipe.example/pasta",
-    "@tutorialSampleRecipeUrl": {
-        "description": "sample recipe url shown in AI import animation"
-    },
-    "tutorialSampleIngredient1": "Spaghetti 400 g",
-    "@tutorialSampleIngredient1": {
-        "description": "sample recipe ingredient"
-    },
-    "tutorialSampleIngredient2": "Tomates 500 g",
-    "@tutorialSampleIngredient2": {
-        "description": "sample recipe ingredient"
-    },
-    "tutorialSampleIngredient3": "Ail 3 gousses",
-    "@tutorialSampleIngredient3": {
-        "description": "sample recipe ingredient"
-    },
-    "tutorialSampleToggleTheme": "Thème",
-    "@tutorialSampleToggleTheme": {
-        "description": "toggle label in settings animation"
-    },
-    "tutorialSampleToggleNotif": "Notifications",
-    "@tutorialSampleToggleNotif": {
-        "description": "toggle label in settings animation"
-    },
-    "tutorialSampleToggleConfirm": "Confirmation",
-    "@tutorialSampleToggleConfirm": {
-        "description": "toggle label in settings animation"
-    },
-    "tutorialConnectTitle": "Rejoindre avec un code",
-    "@tutorialConnectTitle": {
-        "description": "tutorialConnectTitle"
-    },
-    "tutorialConnectBody": "Votre partenaire envoie un lien ou un code. Collez-le — vous voilà dans la liste partagée.",
-    "@tutorialConnectBody": {
-        "description": "tutorialConnectBody"
-    },
-    "tutorialNotifyTitle": "Alerte « il le faut maintenant »",
-    "@tutorialNotifyTitle": {
-        "description": "tutorialNotifyTitle"
-    },
-    "tutorialNotifyBody": "Appuyez sur « ! » sur un produit — votre partenaire reçoit une notification « à acheter tout de suite ». Pas besoin d’appeler.",
-    "@tutorialNotifyBody": {
-        "description": "tutorialNotifyBody"
-    },
-    "tutorialOutroTitle": "Vous découvrirez le reste",
-    "@tutorialOutroTitle": {
-        "description": "tutorialOutroTitle"
-    },
-    "tutorialOutroBody": "Appuyez, glissez, trompez-vous — l’app pardonne presque tout.",
-    "@tutorialOutroBody": {
-        "description": "tutorialOutroBody"
-    },
-    "tutorialSampleInviteCode": "PORA-4F72",
-    "@tutorialSampleInviteCode": {
-        "description": "sample invite code in connect animation"
-    },
-    "tutorialSamplePushSender": "Anna",
-    "@tutorialSamplePushSender": {
-        "description": "sample partner name in notify push preview"
-    },
-    "tutorialSamplePushBody": "Il faut du lait, urgent",
-    "@tutorialSamplePushBody": {
-        "description": "sample push body in notify animation"
-    },
-    "tutorialSampleInviteMessage": "Rejoins la liste",
-    "@tutorialSampleInviteMessage": {
-        "description": "sample chat message text before the invite link"
     },
     "supportMessage": "Contacter l’assistance",
     "@supportMessage": {
@@ -958,41 +509,13 @@
     "@supportMessageBottomSheetUnderButtonText": {
         "description": "supportMessageBottomSheetUnderButtonText"
     },
-    "allergen": "Allergène",
-    "@allergen": {
-        "description": "Allergen toggle label"
-    },
-    "predictionsGreeting": "Votre journée avec PORA",
-    "@predictionsGreeting": {
-        "description": "predictions main greeting"
-    },
-    "predictionsGreetingSub": "Des suggestions intelligentes d’après vos achats",
-    "@predictionsGreetingSub": {
-        "description": "predictions greeting subtitle"
-    },
     "predictionsSectionSoon": "Bientôt épuisé",
     "@predictionsSectionSoon": {
-        "description": "section title"
-    },
-    "predictionsSectionAiSuggests": "L’IA suggère",
-    "@predictionsSectionAiSuggests": {
         "description": "section title"
     },
     "refresh": "Actualiser",
     "@refresh": {
         "description": "refresh action"
-    },
-    "kpiWeek": "produits",
-    "@kpiWeek": {
-        "description": "kpi label"
-    },
-    "kpiRecipes": "achats fréquents",
-    "@kpiRecipes": {
-        "description": "kpi label"
-    },
-    "kpiDaysToRun": "bientôt épuisés",
-    "@kpiDaysToRun": {
-        "description": "kpi label"
     },
     "fallbackTip1": "Conservez les herbes comme un bouquet : dans un verre d’eau, couvertes d’un sachet — elles tiennent 2 semaines.",
     "@fallbackTip1": {
@@ -1034,7 +557,7 @@
     "@fallbackTip10": {
         "description": "fallback tip"
     },
-    "aiTipOfDayLabel": "ASTUCE DU JOUR",
+    "aiTipOfDayLabel": "Conseil du jour",
     "@aiTipOfDayLabel": {
         "description": "kicker"
     },
@@ -1042,29 +565,9 @@
     "@aiTipOfDayTopic": {
         "description": "default topic passed to tip prompt"
     },
-    "aiCtaTitle": "Demander à PORA",
+    "aiCtaTitle": "Demander à l’assistant",
     "@aiCtaTitle": {
         "description": "CTA title"
-    },
-    "aiCtaSubtitle": "recettes · substitutions · astuces",
-    "@aiCtaSubtitle": {
-        "description": "CTA subtitle"
-    },
-    "chatSheetTitle": "PORA",
-    "@chatSheetTitle": {
-        "description": "chat sheet title"
-    },
-    "chatSheetSubtitle": "poser des questions sur la cuisine, les courses et les substitutions",
-    "@chatSheetSubtitle": {
-        "description": "chat sheet subtitle"
-    },
-    "chatEmptyTitle": "Commencer une conversation",
-    "@chatEmptyTitle": {
-        "description": "chat empty state title"
-    },
-    "chatEmptyExamplesLabel": "Exemples de questions :",
-    "@chatEmptyExamplesLabel": {
-        "description": "chat empty state examples label"
     },
     "chatSample1": "Que puis-je cuisiner avec du poulet et du riz ?",
     "@chatSample1": {
@@ -1202,7 +705,7 @@
     "@tipTopicsEmpty": {
         "description": "warning when no topics selected"
     },
-    "insightsChampionKicker": "VOTRE PRODUIT N°1",
+    "insightsChampionKicker": "Ce que vous achetez le plus",
     "@insightsChampionKicker": {
         "description": "champion card kicker"
     },
@@ -1249,26 +752,6 @@
     "@insightsEmpty": {
         "description": "empty state on insights"
     },
-    "notificationsFilterAll": "Tous",
-    "@notificationsFilterAll": {
-        "description": "filter chip"
-    },
-    "notificationsFilterUrgent": "Urgent",
-    "@notificationsFilterUrgent": {
-        "description": "filter chip"
-    },
-    "notificationsFilterPrediction": "Prévisions",
-    "@notificationsFilterPrediction": {
-        "description": "filter chip"
-    },
-    "notificationsFilterPromo": "Promotion",
-    "@notificationsFilterPromo": {
-        "description": "filter chip"
-    },
-    "notificationsFilterOther": "Autre",
-    "@notificationsFilterOther": {
-        "description": "filter chip"
-    },
     "notificationsClearAll": "Tout effacer",
     "@notificationsClearAll": {
         "description": "menu action"
@@ -1293,10 +776,6 @@
     "@notificationsEmptyBody": {
         "description": "empty state body"
     },
-    "recipeCreateListCta": "Où ajouter cette recette ?",
-    "@recipeCreateListCta": {
-        "description": "recipe cta"
-    },
     "offlineWriteBlocked": "Pas d’Internet — la modification ne sera pas enregistrée",
     "@offlineWriteBlocked": {
         "description": "snackbar when write attempted offline"
@@ -1309,7 +788,7 @@
     "@offlineSyncDropped": {
         "description": "snackbar when queued offline changes were rejected by the server"
     },
-    "offlineReadBanner": "Hors ligne — affichage des données en cache",
+    "offlineReadBanner": "Hors ligne. Dernière liste enregistrée.",
     "@offlineReadBanner": {
         "description": "top banner when cached data shown"
     },
@@ -1317,7 +796,6 @@
     "@chatImportRecipeCta": {
         "description": "chat bubble cta"
     },
-    "aiModelSettingsSection": "Modèle Pora-AI",
     "aiConfigRow": "Modèle Pora-AI personnalisé",
     "aiConfigRowSubtitle": "Votre clé OpenRouter et vos modèles",
     "aiConfigTitle": "Modèle Pora-AI",
@@ -1425,16 +903,15 @@
     "@aiDisclaimer": {
         "description": "aiDisclaimer"
     },
-    "groupLeave": "Quitter",
-    "groupLeaveTitle": "Quitter ce groupe ? La liste reste disponible pour les autres membres.",
-    "groupDeleteOwnerOnly": "Seul le propriétaire du groupe peut le supprimer",
-    "groupDeleteFailed": "Impossible de supprimer le groupe. Réessayez.",
-    "groupLeaveFailed": "Impossible de quitter le groupe. Réessayez.",
+    "groupLeaveTitle": "Quitter cette liste ? Les autres la gardent.",
+    "groupDeleteOwnerOnly": "Seul le propriétaire peut supprimer cette liste",
+    "groupDeleteFailed": "Impossible de supprimer la liste. Réessayez.",
+    "groupLeaveFailed": "Impossible de quitter la liste. Réessayez.",
     "listNoProductsTitle": "Aucun produit pour l’instant",
     "@listNoProductsTitle": {
         "description": "Empty state title of a list without products"
     },
-    "listNoProductsSubtitle": "Touchez « Ajouter » pour mettre le premier produit sur la liste",
+    "listNoProductsSubtitle": "Écrivez ci-dessous ce qu’il faut acheter",
     "@listNoProductsSubtitle": {
         "description": "Empty state subtitle of a list without products"
     },
@@ -1490,10 +967,64 @@
     "@sectionOther": {
         "description": "Display label of server section 'Прочее' (items without a section)"
     },
-    "predictionEveryDay": "~chaque jour",
-    "predictionEvery": "{days, plural, other{~tous les {days} jours}}",
     "predictionBoughtRegularly": "Acheté régulièrement",
     "predictionBoughtToday": "acheté aujourd’hui",
     "predictionBoughtYesterday": "acheté hier",
-    "predictionBoughtDaysAgo": "{days, plural, one{acheté il y a {days} jour} other{acheté il y a {days} jours}}"
+    "predictionBoughtDaysAgo": "{days, plural, one{acheté il y a {days} jour} other{acheté il y a {days} jours}}",
+    "homeTitle": "Listes",
+    "itemsLeft": "encore {count}",
+    "@itemsLeft": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "allBought": "Tout est acheté",
+    "listEmpty": "Vide",
+    "haveInviteCode": "J’ai un code d’invitation",
+    "sharedList": "Liste partagée",
+    "sharedListHint": "Vous pouvez inviter d’autres personnes",
+    "quickAddHint": "Lait 2 l, pain",
+    "quickAddFailed": "Ajout impossible. Réessayez",
+    "changeFailed": "Enregistrement impossible. Réessayez",
+    "more": "Plus",
+    "editItem": "Modifier : {name}",
+    "@editItem": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "search": "Rechercher",
+    "addFromRecipe": "Ajouter depuis une recette",
+    "deleteList": "Supprimer la liste",
+    "leaveList": "Quitter la liste",
+    "shopMode": "Au magasin",
+    "shopTaken": "C’est pris",
+    "shopLater": "Plus tard, d’abord {name}",
+    "@shopLater": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "shopUndo": "Annuler : {name}",
+    "@shopUndo": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "shopBack": "Retour à la liste",
+    "joinListTitle": "Code d’invitation",
+    "joinListHint": "La personne qui vous invite le trouve dans le menu de la liste, « Inviter ».",
+    "joinListFailed": "Ce code ne fonctionne pas. Vérifiez-le et réessayez.",
+    "loadFailed": "Impossible de charger vos listes",
+    "otpInvalid": "Ce code est incorrect. Vérifiez-le et réessayez",
+    "itemRemind": "Me le rappeler",
+    "notifyAboutItem": "Prévenir les autres"
 }

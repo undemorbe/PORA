@@ -12,9 +12,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get language => 'Язык';
 
   @override
-  String get onlyYou => 'Только Вы';
-
-  @override
   String get sendAgainAfter => 'Отправить еще раз через...';
 
   @override
@@ -22,18 +19,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Продолжая, вы соглашаетесь с\nУсловиями и Политикой конфиденциальности';
 
   @override
-  String get authTitle => 'Почти с нами';
+  String get authTitle => 'Вход';
 
   @override
-  String get authSubtitle =>
-      'Введите номер телефона или почту — пришлём код для входа.';
+  String get authSubtitle => 'Введите телефон или почту — пришлём код.';
 
   @override
-  String get authSubtitle2 =>
-      'Начните вводить, сами определим, телефон это или почта.';
-
-  @override
-  String get authJoinButton => 'Присоединиться';
+  String get authJoinButton => 'Получить код';
 
   @override
   String get userCreateProfileNameRequired => 'Может все-же скажете имя?';
@@ -47,27 +39,24 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String authPhoneSendOtp(String isPhone) {
     String _temp0 = intl.Intl.selectLogic(isPhone, {
-      'true': 'в Telegram!',
-      'false': 'на почту!',
-      'other': 'куда-то',
+      'true': 'в Telegram',
+      'false': 'на почту',
+      'other': 'на указанный адрес',
     });
-    return 'Отправим код $_temp0';
+    return 'Код придёт $_temp0';
   }
 
   @override
-  String get otpTitle => 'Осталось немного!';
+  String get otpTitle => 'Введите код';
 
   @override
-  String get otpEnterCodeSentTo => 'Введите код отправленный на ';
-
-  @override
-  String get otpResendQuestion => 'Не получили код?';
+  String get otpEnterCodeSentTo => 'Отправили на';
 
   @override
   String get otpResend => 'Отправить еще раз';
 
   @override
-  String get otpVerifyButton => 'Проверить код';
+  String get otpVerifyButton => 'Войти';
 
   @override
   String get otpValidationLength => 'Введите 6-значный код';
@@ -82,72 +71,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authSwitchToPhone => 'Войти по телефону';
 
   @override
-  String onboardingStep(int step, int total) {
-    return 'Шаг $step из $total';
-  }
-
-  @override
-  String get onboardingSlide1Title => 'Рецепт → список\nза секунды';
-
-  @override
-  String get onboardingSlide1Body =>
-      'Киньте ссылку на рецепт — Pora соберёт ингредиенты и уберёт то, что уже есть.';
-
-  @override
-  String get onboardingSlide2Title => 'Один список\nна двоих';
-
-  @override
-  String get onboardingSlide2Body =>
-      'Добавляйте вместе — видно, кто что внёс. Партнёр захватит нужное по дороге домой.';
-
-  @override
-  String get onboardingSlide3Title => 'Pora знает,\nкогда пора';
-
-  @override
-  String get onboardingSlide3Body =>
-      'По вашим покупкам Pora подскажет, что скоро закончится, и напомнит добавить это в список.';
-
-  @override
-  String get onboardingSkip => 'Пропустить';
-
-  @override
-  String get onboardingStart => 'Начать';
-
-  @override
-  String get onboardingNext => 'Далее';
-
-  @override
-  String get splashTagline => 'Список, который помнит за вас';
-
-  @override
-  String get briefTitle => 'Что у вас часто заканчивается?';
-
-  @override
-  String get briefDeletionTitle => 'Вы уверены что хотите удалить продукт?';
-
-  @override
-  String get briefAddYourOwn => 'Добавить';
-
-  @override
-  String get briefInputProduct => 'Введите продукт или вид';
-
-  @override
-  String get briefInputEmoji => 'Введите эмодзи/обозначение для продукта';
-
-  @override
-  String get briefAlreadyContains => 'Данный продукт уже выбран';
-
-  @override
-  String get briefSubtitle =>
-      'Отметьте продукты — Pora напомнит вовремя. Это можно пропустить.';
-
-  @override
-  String get briefSkip => 'Пропустить';
-
-  @override
-  String get briefNext => 'Далее';
-
-  @override
   String get listUrgent => 'Срочно';
 
   @override
@@ -160,31 +83,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get predictionsDismiss => 'Не надо';
 
   @override
-  String get itemDetailAddedBy => 'Добавил(а)';
-
-  @override
-  String get itemDetailQuantity => 'Количество';
-
-  @override
-  String get itemDetailUrgent => 'Срочно';
-
-  @override
-  String get itemDetailRemind => 'Напоминать';
-
-  @override
   String get itemDetailMarkBought => 'Отметить купленным';
 
   @override
   String get itemDetailDelete => 'Удалить из списка';
-
-  @override
-  String get addItemQuantity => 'Количество';
-
-  @override
-  String get settingsTitle => 'Настройки';
-
-  @override
-  String get settingsAppSection => 'Приложение';
 
   @override
   String get settingsNotifications => 'Уведомления';
@@ -202,33 +104,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsInvitePill => 'Пригласить';
 
   @override
-  String get householdInviteTitle => 'Пригласить партнёра';
-
-  @override
-  String get householdCookTogether => 'Готовьте вместе';
+  String get householdInviteTitle => 'Пригласить в список';
 
   @override
   String get householdInviteDescription =>
-      'Pora работает лучше вдвоём. Пригласите партнёра — список и напоминания станут общими.';
+      'Отправьте ссылку. Кто откроет её, сможет добавлять и отмечать покупки.';
 
   @override
   String get householdShareLink => 'Поделиться ссылкой';
-
-  @override
-  String get householdShowQr => 'Показать QR-код';
-
-  @override
-  String get householdConnectToFamily => 'Подключиться к семье';
-
-  @override
-  String get householdInviteDescriptionWhenConnecting =>
-      'Определили код приглашения, но вы и сами можете его ввести, если мы ошиблись';
-
-  @override
-  String get householdGotInvited => 'Вас пригласили в семью';
-
-  @override
-  String get householdDoLater => 'Сделаю позже';
 
   @override
   String get householdCopyCode => 'Скопировали в буфер обмена!';
@@ -246,14 +129,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notificationsReadAll => 'Прочитать все';
 
   @override
-  String get notificationsAddToListPill => '＋ В список';
-
-  @override
   String get userCreateProfileTitle => 'Как вас зовут?';
 
   @override
   String get userCreateProfileSubtitle =>
-      'Добавьте имя и фото — их увидит партнёр в общем списке.';
+      'Имя увидят те, с кем у вас общий список.';
 
   @override
   String get userCreateProfileNameHint => 'Ваше имя';
@@ -262,7 +142,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get userCreateProfileSkip => 'Пропустить';
 
   @override
-  String get userCreateProfileNext => 'Далее';
+  String get userCreateProfileNext => 'Готово';
 
   @override
   String get searchHint => 'Название продукта…';
@@ -293,28 +173,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recipeParseButton => 'Разобрать';
 
   @override
-  String get navList => 'Список';
+  String get navList => 'Списки';
 
   @override
   String get navPora => 'Пора';
 
   @override
   String get navProfile => 'Профиль';
-
-  @override
-  String get familiesTitle => 'Семьи';
-
-  @override
-  String get familiesSubtitle => 'Выберите семью, чтобы открыть её список';
-
-  @override
-  String get familiesCreateDialog => 'Как назовем семью?';
-
-  @override
-  String get tryToUpdate => 'Попробуйте обновить';
-
-  @override
-  String get listsYour => 'Ваш личный список';
 
   @override
   String peopleCount(int count) {
@@ -365,31 +230,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get familiesNoUrgent => 'Нет срочного';
 
   @override
-  String get welcomeBackTitle => 'Вспомнили вас!';
-
-  @override
-  String get welcomeBackSubtitle => 'Секунду, открываем ваш список…';
-
-  @override
   String get errorDuringLoading => 'Ошибка при загрузке';
-
-  @override
-  String get familyName => 'Имя семьи';
 
   @override
   String get familiesCreate => 'Создать';
 
   @override
   String get familiesConnect => 'Присоединиться';
-
-  @override
-  String get showAll => 'Показать все';
-
-  @override
-  String get priorityLabel => 'Приоритет';
-
-  @override
-  String get everyDay => 'Каждый день';
 
   @override
   String get newList => 'Новый список';
@@ -399,9 +246,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cancel => 'Отмена';
-
-  @override
-  String get quantityLabel => 'Кол-во';
 
   @override
   String get personal => 'Личное';
@@ -433,10 +277,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifySent => 'Уведомление отправлено';
 
   @override
-  String get advancedSettings => 'Расширенные настройки';
+  String get advancedSettings => 'Помощник Pora';
 
   @override
-  String get appearance => 'Внешний вид';
+  String get appearance => 'Тема';
 
   @override
   String get themeLight => 'Светлая';
@@ -448,22 +292,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeSystem => 'Как в системе';
 
   @override
-  String get notificationsPermission => 'Разрешения на уведомления';
-
-  @override
   String get granted => 'Разрешено';
 
   @override
   String get denied => 'Запрещено';
 
   @override
-  String get notDetermined => 'Не запрошено';
-
-  @override
   String get requestPermission => 'Запросить';
-
-  @override
-  String get confirmations => 'Подтверждения';
 
   @override
   String get askBeforeDelete => 'Спрашивать перед удалением';
@@ -503,24 +338,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get done => 'Готово';
 
   @override
-  String get errorGeneric => 'Ошибка';
-
-  @override
   String get pushToken => 'Токен push-уведомлений';
 
   @override
   String get resync => 'Синхронизировать';
-
-  @override
-  String get tokenSynced => 'Токен отправлен';
-
-  @override
-  String get deleteListTitle => 'Удалить список?';
-
-  @override
-  String deleteListBody(String listName) {
-    return 'Список «$listName» и все продукты в нём будут удалены. Действие нельзя отменить.';
-  }
 
   @override
   String get membersScreenTitle => 'Участники';
@@ -530,9 +351,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get member => 'Участник';
-
-  @override
-  String get addProduct => 'Добавить продукт';
 
   @override
   String get productName => 'Название';
@@ -576,180 +394,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get splashLoadingSlow => 'Уже почти загрузились…';
 
   @override
-  String get splashLoadingVerySlow => 'Всё ещё грузимся… проверяем связь';
-
-  @override
-  String get profileNameUpdate => 'Обновление профиля';
-
-  @override
-  String get briefSnackBar => 'Может все-же добавим \nчто-нибудь?';
-
-  @override
   String get noInternet => 'Нет подключения к интернету';
 
   @override
-  String get noInternetButLoadYouLocally =>
-      'Нет интернета, но впустим вас и так!';
-
-  @override
-  String get groupDeletionTitle => 'Вы уверены, что хотите удалить группу?';
+  String get groupDeletionTitle =>
+      'Удалить список? Он исчезнет у всех участников.';
 
   @override
   String get retry => 'Обновить';
-
-  @override
-  String get groupsTitle => 'Ваши группы';
-
-  @override
-  String get groupsSubtitle =>
-      'Список равен группе. Пригласите людей — они увидят список.';
-
-  @override
-  String get groupCreate => 'Создать группу';
-
-  @override
-  String get groupConnect => 'Присоединиться';
-
-  @override
-  String get groupNameHint => 'Название группы';
-
-  @override
-  String get groupPersonal => 'Личная';
-
-  @override
-  String get groupShared => 'Общая';
-
-  @override
-  String get tutorialTitle => 'Как это работает';
-
-  @override
-  String get tutorialSkip => 'Пропустить';
-
-  @override
-  String get tutorialNext => 'Далее';
-
-  @override
-  String get tutorialDone => 'Начать';
-
-  @override
-  String get tutorialInviteTitle => 'Пригласите близких';
-
-  @override
-  String get tutorialInviteBody =>
-      'Свайп группы вправо → «Пригласить». Партнёр видит тот же список.';
-
-  @override
-  String get tutorialAddTitle => 'Добавить продукт';
-
-  @override
-  String get tutorialAddBody =>
-      'Кнопка «+» внизу списка. Название, количество, раздел, приоритет — и готово.';
-
-  @override
-  String get tutorialEditTitle => 'Изменить и отметить';
-
-  @override
-  String get tutorialEditBody =>
-      'Тап по чекбоксу — куплено. Тап по строке — детали и правки.';
-
-  @override
-  String get tutorialDeleteTitle => 'Удалить';
-
-  @override
-  String get tutorialDeleteBody =>
-      'Свайп продукта влево → «Удалить». Диалог подтверждения — можно отключить.';
-
-  @override
-  String get tutorialAiTitle => 'Импорт рецепта';
-
-  @override
-  String get tutorialAiBody =>
-      'Ссылку на рецепт — в поле, «Разобрать». Ингредиенты падают в список, дубли отмечаются.';
-
-  @override
-  String get tutorialSettingsTitle => 'Всё под рукой';
-
-  @override
-  String get tutorialSettingsBody =>
-      'Тема, язык, уведомления и подтверждения — в «Профиль → Расширенные настройки».';
-
-  @override
-  String get showTutorial => 'Показать туториал';
-
-  @override
-  String get tutorialSampleGroupFamily => 'Семья';
-
-  @override
-  String get tutorialSampleMilk => 'Молоко';
-
-  @override
-  String get tutorialSampleBread => 'Хлеб';
-
-  @override
-  String get tutorialSampleAvocado => 'Авокадо';
-
-  @override
-  String get tutorialSampleMilkQty => 'Молоко 2×1л';
-
-  @override
-  String get tutorialSampleCoffee => 'Кофе';
-
-  @override
-  String get tutorialSampleCola => 'Кола';
-
-  @override
-  String get tutorialSampleRecipeUrl => 'recipe.example/pasta';
-
-  @override
-  String get tutorialSampleIngredient1 => 'Спагетти 400 г';
-
-  @override
-  String get tutorialSampleIngredient2 => 'Помидоры 500 г';
-
-  @override
-  String get tutorialSampleIngredient3 => 'Чеснок 3 зубчика';
-
-  @override
-  String get tutorialSampleToggleTheme => 'Тема';
-
-  @override
-  String get tutorialSampleToggleNotif => 'Уведомления';
-
-  @override
-  String get tutorialSampleToggleConfirm => 'Подтверждение';
-
-  @override
-  String get tutorialConnectTitle => 'Присоединиться по коду';
-
-  @override
-  String get tutorialConnectBody =>
-      'Партнёр даёт ссылку или код. Вставьте — попадаете в общий список.';
-
-  @override
-  String get tutorialNotifyTitle => 'Пинг «срочно нужно»';
-
-  @override
-  String get tutorialNotifyBody =>
-      'Тап «!» на продукте — партнёру прилетит push «срочно купи». Без звонков.';
-
-  @override
-  String get tutorialOutroTitle => 'А с остальным разберётесь сами';
-
-  @override
-  String get tutorialOutroBody =>
-      'Тыкайте, свайпайте, ошибайтесь — приложение прощает почти всё.';
-
-  @override
-  String get tutorialSampleInviteCode => 'PORA-4F72';
-
-  @override
-  String get tutorialSamplePushSender => 'Аня';
-
-  @override
-  String get tutorialSamplePushBody => 'Срочно нужно молоко';
-
-  @override
-  String get tutorialSampleInviteMessage => 'Присоединяйся к списку';
 
   @override
   String get supportMessage => 'Написать письмо в поддержку';
@@ -766,31 +418,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Мы ответим как можно скорее на вашу почту Gmail или прямо в приложении!';
 
   @override
-  String get allergen => 'Аллерген';
-
-  @override
-  String get predictionsGreeting => 'Ваш день с PORA';
-
-  @override
-  String get predictionsGreetingSub => 'Умные подсказки на основе покупок';
-
-  @override
   String get predictionsSectionSoon => 'Скоро закончится';
 
   @override
-  String get predictionsSectionAiSuggests => 'ИИ предлагает';
-
-  @override
   String get refresh => 'Обновить';
-
-  @override
-  String get kpiWeek => 'продуктов';
-
-  @override
-  String get kpiRecipes => 'часто берёте';
-
-  @override
-  String get kpiDaysToRun => 'скоро закончатся';
 
   @override
   String get fallbackTip1 =>
@@ -833,28 +464,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Хлеб в морозилке живёт месяц; тост из замороженного — как свежий.';
 
   @override
-  String get aiTipOfDayLabel => 'СОВЕТ ДНЯ';
+  String get aiTipOfDayLabel => 'Совет дня';
 
   @override
   String get aiTipOfDayTopic => 'сегодня';
 
   @override
-  String get aiCtaTitle => 'Спросить PORA';
-
-  @override
-  String get aiCtaSubtitle => 'рецепты · замены · советы';
-
-  @override
-  String get chatSheetTitle => 'PORA';
-
-  @override
-  String get chatSheetSubtitle => 'спросите про еду, покупки, замены';
-
-  @override
-  String get chatEmptyTitle => 'Начните разговор';
-
-  @override
-  String get chatEmptyExamplesLabel => 'Примеры вопросов:';
+  String get aiCtaTitle => 'Спросить помощника';
 
   @override
   String get chatSample1 => 'Что приготовить из курицы и риса?';
@@ -960,7 +576,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tipTopicsEmpty => 'Ни одной темы не выбрано — совет будет общий';
 
   @override
-  String get insightsChampionKicker => 'ВАШ ЧЕМПИОН';
+  String get insightsChampionKicker => 'Чаще всего берёте';
 
   @override
   String insightsChampionSubtitle(int count) {
@@ -1006,21 +622,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get insightsEmpty => 'Пока нет данных — начните добавлять продукты';
 
   @override
-  String get notificationsFilterAll => 'Все';
-
-  @override
-  String get notificationsFilterUrgent => 'Срочные';
-
-  @override
-  String get notificationsFilterPrediction => 'Предсказания';
-
-  @override
-  String get notificationsFilterPromo => 'Промо';
-
-  @override
-  String get notificationsFilterOther => 'Прочее';
-
-  @override
   String get notificationsClearAll => 'Очистить все';
 
   @override
@@ -1039,9 +640,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notificationsEmptyBody => 'Новые уведомления появятся здесь';
 
   @override
-  String get recipeCreateListCta => 'Куда добавить рецепт?';
-
-  @override
   String get offlineWriteBlocked => 'Нет интернета — изменение не сохранится';
 
   @override
@@ -1053,19 +651,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get offlineReadBanner => 'Работаете офлайн — данные из кэша';
+  String get offlineReadBanner =>
+      'Нет сети. Показан последний сохранённый список.';
 
   @override
   String get chatImportRecipeCta => 'Импортировать рецепт';
 
   @override
   String get listsEmptyTitle => 'Списков у вас пока нет';
-
-  @override
-  String get listsEmptySubtitle => 'Может стоит создать новый?';
-
-  @override
-  String get aiModelSettingsSection => 'Модель Pora-AI';
 
   @override
   String get aiConfigRow => 'Своя модель Pora-AI';
@@ -1341,29 +934,24 @@ class AppLocalizationsRu extends AppLocalizations {
       'Pora AI может ошибаться. Проверяйте важную информацию.';
 
   @override
-  String get groupLeave => 'Выйти';
+  String get groupLeaveTitle => 'Выйти из списка? У остальных он останется.';
 
   @override
-  String get groupLeaveTitle =>
-      'Выйти из группы? Список останется у остальных участников.';
-
-  @override
-  String get groupDeleteOwnerOnly => 'Удалить группу может только её владелец';
+  String get groupDeleteOwnerOnly => 'Удалить список может только владелец';
 
   @override
   String get groupDeleteFailed =>
-      'Не удалось удалить группу. Попробуйте ещё раз.';
+      'Не удалось удалить список. Попробуйте ещё раз.';
 
   @override
   String get groupLeaveFailed =>
-      'Не удалось выйти из группы. Попробуйте ещё раз.';
+      'Не удалось выйти из списка. Попробуйте ещё раз.';
 
   @override
   String get listNoProductsTitle => 'Пока нет продуктов';
 
   @override
-  String get listNoProductsSubtitle =>
-      'Нажмите «Добавить», чтобы внести первый продукт в список';
+  String get listNoProductsSubtitle => 'Напишите внизу, что купить';
 
   @override
   String get unitPcs => 'шт';
@@ -1405,22 +993,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sectionOther => 'Прочее';
 
   @override
-  String get predictionEveryDay => '~каждый день';
-
-  @override
-  String predictionEvery(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '~раз в $days дня',
-      many: '~раз в $days дней',
-      few: '~раз в $days дня',
-      one: '~раз в $days день',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get predictionBoughtRegularly => 'Покупаете регулярно';
 
   @override
@@ -1441,4 +1013,98 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get homeTitle => 'Списки';
+
+  @override
+  String itemsLeft(int count) {
+    return 'осталось $count';
+  }
+
+  @override
+  String get allBought => 'Всё куплено';
+
+  @override
+  String get listEmpty => 'Пусто';
+
+  @override
+  String get haveInviteCode => 'У меня есть код приглашения';
+
+  @override
+  String get sharedList => 'Общий список';
+
+  @override
+  String get sharedListHint => 'Можно пригласить других людей';
+
+  @override
+  String get quickAddHint => 'Молоко 2 л, хлеб';
+
+  @override
+  String get quickAddFailed => 'Не удалось добавить. Попробуйте ещё раз';
+
+  @override
+  String get changeFailed => 'Не удалось сохранить. Попробуйте ещё раз';
+
+  @override
+  String get more => 'Ещё';
+
+  @override
+  String editItem(String name) {
+    return 'Изменить: $name';
+  }
+
+  @override
+  String get search => 'Поиск';
+
+  @override
+  String get addFromRecipe => 'Добавить из рецепта';
+
+  @override
+  String get deleteList => 'Удалить список';
+
+  @override
+  String get leaveList => 'Выйти из списка';
+
+  @override
+  String get shopMode => 'В магазин';
+
+  @override
+  String get shopTaken => 'Взято';
+
+  @override
+  String shopLater(String name) {
+    return 'Позже, сначала $name';
+  }
+
+  @override
+  String shopUndo(String name) {
+    return 'Вернуть: $name';
+  }
+
+  @override
+  String get shopBack => 'К списку';
+
+  @override
+  String get joinListTitle => 'Код приглашения';
+
+  @override
+  String get joinListHint =>
+      'Его показывает тот, кто приглашает: в меню списка, «Пригласить».';
+
+  @override
+  String get joinListFailed =>
+      'Код не подошёл. Проверьте его и попробуйте ещё раз.';
+
+  @override
+  String get loadFailed => 'Не удалось загрузить списки';
+
+  @override
+  String get otpInvalid => 'Код не подошёл. Проверьте и введите снова';
+
+  @override
+  String get itemRemind => 'Напоминать';
+
+  @override
+  String get notifyAboutItem => 'Напомнить другим';
 }

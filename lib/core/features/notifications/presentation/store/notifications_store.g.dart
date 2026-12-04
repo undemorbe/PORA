@@ -16,14 +16,6 @@ mixin _$NotificationsStore on _NotificationsStoreBase, Store {
     () => super.unreadCount,
     name: '_NotificationsStoreBase.unreadCount',
   )).value;
-  Computed<List<NotificationEntity>>? _$filteredComputed;
-
-  @override
-  List<NotificationEntity> get filtered =>
-      (_$filteredComputed ??= Computed<List<NotificationEntity>>(
-        () => super.filtered,
-        name: '_NotificationsStoreBase.filtered',
-      )).value;
 
   late final _$itemsAtom = Atom(
     name: '_NotificationsStoreBase.items',
@@ -58,24 +50,6 @@ mixin _$NotificationsStore on _NotificationsStoreBase, Store {
   set isLoading(bool value) {
     _$isLoadingAtom.reportWrite(value, super.isLoading, () {
       super.isLoading = value;
-    });
-  }
-
-  late final _$filterAtom = Atom(
-    name: '_NotificationsStoreBase.filter',
-    context: context,
-  );
-
-  @override
-  NotificationFilter get filter {
-    _$filterAtom.reportRead();
-    return super.filter;
-  }
-
-  @override
-  set filter(NotificationFilter value) {
-    _$filterAtom.reportWrite(value, super.filter, () {
-      super.filter = value;
     });
   }
 
@@ -147,25 +121,11 @@ mixin _$NotificationsStore on _NotificationsStoreBase, Store {
   }
 
   @override
-  void setFilter(NotificationFilter f) {
-    final _$actionInfo = _$_NotificationsStoreBaseActionController.startAction(
-      name: '_NotificationsStoreBase.setFilter',
-    );
-    try {
-      return super.setFilter(f);
-    } finally {
-      _$_NotificationsStoreBaseActionController.endAction(_$actionInfo);
-    }
-  }
-
-  @override
   String toString() {
     return '''
 items: ${items},
 isLoading: ${isLoading},
-filter: ${filter},
-unreadCount: ${unreadCount},
-filtered: ${filtered}
+unreadCount: ${unreadCount}
     ''';
   }
 }

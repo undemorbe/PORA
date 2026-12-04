@@ -62,7 +62,7 @@ void main() {
   group('sectionName', () {
     test('every preset section and server «Прочее» is translated', () {
       final names = [
-        for (final (_, name) in AddItemDefaults.sections) name,
+        for (final name in AddItemDefaults.sections) name,
         AddItemDefaults.othersSection,
       ];
       for (final code in ['en', 'de', 'fr', 'zh']) {
@@ -82,7 +82,7 @@ void main() {
 
     test('ru shows canonical names unchanged', () {
       final l = _l('ru');
-      for (final (_, name) in AddItemDefaults.sections) {
+      for (final name in AddItemDefaults.sections) {
         expect(l.sectionName(name), name);
       }
       expect(l.sectionName(AddItemDefaults.othersSection), 'Прочее');

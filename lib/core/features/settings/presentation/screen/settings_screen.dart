@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/privacy_store.dart';
 import 'package:pora/core/features/settings/presentation/store/settings_store.dart';
@@ -9,17 +10,16 @@ import 'package:pora/core/features/settings/presentation/widgets/delete_account_
 import 'package:pora/core/features/settings/presentation/widgets/support_message_bottom_bar.dart';
 import 'package:pora/core/internal/di/export.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/features/settings/presentation/widgets/preference_rows.dart';
 import 'package:pora/core/features/settings/presentation/widgets/profile_card.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/pora_setting_row.dart';
-import 'package:pora/core/internal/widgets/section_label.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
-/// Экран настроек: профиль, хозяйство, группы настроек.
+/// Профиль и все настройки на одном экране.
 @RoutePage()
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -32,14 +32,18 @@ class _SettingsPageState extends State<SettingsPage> {
   late final SettingsStore settingsStore;
 
   final PrivacyStore privacyStore = PrivacyStore();
+  bool _askBeforeDelete = true;
 
   @override
   void initState() {
     super.initState();
     settingsStore = SettingsStore()..getUserMe();
+    GetIt.I<ItemDetailsPrefs>().shouldSkipDeleteConfirm().then((skip) {
+      if (mounted) setState(() => _askBeforeDelete = !skip);
+    });
   }
 
-  /// Debug-инструменты (Talker, brief) — только вне release и при DEBUG=true.
+  /// Debug-инструменты (Talker) — только вне release и при DEBUG=true.
   bool get _debugTools =>
       !kReleaseMode && dotenv.getBool('DEBUG', fallback: false);
 
@@ -54,122 +58,89 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
+  Future<void> _setAskBeforeDelete(bool ask) async {
+    setState(() => _askBeforeDelete = ask);
+    await GetIt.I<ItemDetailsPrefs>().setSkipDeleteConfirm(!ask);
+  }
+
+  Future<void> _about() async {
+    final info = await PackageInfo.fromPlatform();
+    if (!mounted) return;
+    showAboutDialog(
+      context: context,
+      applicationName: 'Pora',
+      applicationVersion: info.version,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
       body: SafeArea(
         bottom: false,
         child: RefreshIndicator.adaptive(
-          onRefresh: () => settingsStore.getUserMe(),
+          onRefresh: settingsStore.getUserMe,
           child: ListView(
             padding: const EdgeInsets.fromLTRB(
-              PoraSpacing.screen,
-              6,
-              PoraSpacing.screen,
+              PoraSpacing.lg,
+              PoraSpacing.sm,
+              PoraSpacing.lg,
               PoraSpacing.xxl,
             ),
             children: [
-              Text(context.l10n.settingsTitle, style: PoraText.title),
+              Text(l.navProfile, style: PoraText.display),
               const SizedBox(height: PoraSpacing.lg),
-
               Observer(
                 builder: (_) {
+                  final user = settingsStore.user;
+                  final name = '${user?.name ?? ''} ${user?.surname ?? ''}'
+                      .trim();
                   return ProfileCard(
                     settingsStore: settingsStore,
-                    name:
-                        "${settingsStore.user?.name ?? 'You'} ${settingsStore.user?.surname ?? ''}",
-                    imageUrl: settingsStore.user?.imageUrl,
-                    colorOfAvatar: PoraColors.primary,
-                    email:
-                        (settingsStore.user?.phone ??
-                            settingsStore.user?.email) ??
-                        'unknown@unk.nown',
-                    onTap: () {
-                      context.router.push(
-                        UserCreateProfileRoute(isUpdating: true),
+                    name: name,
+                    email: user?.phone ?? user?.email ?? '',
+                    onTap: () async {
+                      await context.router.push(
+                        UserCreateProfileRoute(
+                          isUpdating: true,
+                          initialName: name,
+                        ),
                       );
+                      if (mounted) await settingsStore.getUserMe();
                     },
                   );
                 },
               ),
-              const SizedBox(height: PoraSpacing.xl),
-
-              SectionLabel(context.l10n.listsYour),
-
-              //! Personal lists — invite/members не показываем.
+              const SizedBox(height: PoraSpacing.lg),
               PoraRowsCard(
                 children: [
+                  const ThemeRow(),
+                  const LanguageRow(),
+                  const PushPermissionRow(),
                   PoraSettingRow(
-                    icon: PhosphorIconsRegular.user,
-                    label: context.l10n.personal,
-                    trailing: PoraSettingRow.chevron,
-                    onTap: () => context.router.push(
-                      PreviewListsRoute(isPersonal: true),
+                    icon: PhosphorIconsRegular.warning,
+                    label: l.askBeforeDelete,
+                    trailing: Switch(
+                      value: _askBeforeDelete,
+                      onChanged: _setAskBeforeDelete,
                     ),
                   ),
-                ],
-              ),
-
-              const SizedBox(height: PoraSpacing.xl),
-
-              SectionLabel(context.l10n.settingsAppSection),
-              PoraRowsCard(
-                children: [
                   PoraSettingRow(
-                    icon: PhosphorIconsRegular.bell,
-                    label: context.l10n.settingsNotifications,
-                    trailing: PoraSettingRow.chevron,
-                    onTap: () =>
-                        context.router.push(const NotificationsRoute()),
-                  ),
-
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.gear,
-                    label: context.l10n.advancedSettings,
-                    trailing: PoraSettingRow.chevron,
+                    icon: PhosphorIconsRegular.chatCircle,
+                    label: l.advancedSettings,
+                    trailing: const PoraChevron(),
                     onTap: () =>
                         context.router.push(const AdvancedSettingsRoute()),
                   ),
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.lock,
-                    label: context.l10n.settingsPrivacy,
-                    trailing: PoraSettingRow.chevron,
-                    onTap: () => privacyStore.openPrivacy(),
-                  ),
-                  if (_debugTools)
-                    PoraSettingRow(
-                      icon: Icons.zoom_out_sharp,
-                      label: 'Open debug route',
-                      trailing: PoraSettingRow.chevron,
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              TalkerScreen(talker: Logger.talker),
-                        ),
-                      ),
-                    ),
-                  if (_debugTools)
-                    PoraSettingRow(
-                      icon: Icons.add_ic_call,
-                      label: 'Open brief route',
-                      onTap: () => context.router.push(BriefRoute()),
-                    ),
                 ],
               ),
               const SizedBox(height: PoraSpacing.lg),
-
               PoraRowsCard(
                 children: [
                   PoraSettingRow(
-                    icon: PhosphorIconsRegular.info,
-                    label: context.l10n.settingsAboutPora,
-                    trailing: PoraSettingRow.chevron,
-                    onTap: () => showAboutDialog(context: context),
-                  ),
-                  PoraSettingRow(
                     icon: PhosphorIconsRegular.lifebuoy,
-                    trailing: PoraSettingRow.chevron,
-                    label: context.l10n.supportMessage,
+                    label: l.supportMessage,
                     onTap: () => showSupportMessageSheet(
                       context,
                       onSend: (text) =>
@@ -177,20 +148,38 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ),
                   PoraSettingRow(
-                    icon: PhosphorIconsRegular.signOut,
-                    label: context.l10n.settingsLogout,
-                    danger: true,
-                    onTap: () => settingsStore.logout(),
+                    icon: PhosphorIconsRegular.lock,
+                    label: l.settingsPrivacy,
+                    onTap: privacyStore.openPrivacy,
                   ),
+                  PoraSettingRow(
+                    icon: PhosphorIconsRegular.info,
+                    label: l.settingsAboutPora,
+                    onTap: _about,
+                  ),
+                  if (_debugTools)
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.bug,
+                      label: 'Talker',
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => TalkerScreen(talker: Logger.talker),
+                        ),
+                      ),
+                    ),
                 ],
               ),
               const SizedBox(height: PoraSpacing.lg),
-
               PoraRowsCard(
                 children: [
                   PoraSettingRow(
+                    icon: PhosphorIconsRegular.signOut,
+                    label: l.settingsLogout,
+                    onTap: settingsStore.logout,
+                  ),
+                  PoraSettingRow(
                     icon: PhosphorIconsRegular.trash,
-                    label: context.l10n.settingsDeleteAccount,
+                    label: l.settingsDeleteAccount,
                     danger: true,
                     onTap: _deleteAccount,
                   ),

@@ -3,7 +3,6 @@ import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 /// Сегментный переключатель периода статистики (7 / 30 / 90 дней).
 class PeriodSwitch extends StatelessWidget {
@@ -44,16 +43,15 @@ class PeriodSwitch extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 9),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: p == value ? c.surface : Colors.transparent,
+                      color: p == value ? c.bg : Colors.transparent,
                       borderRadius: PoraRadii.md,
-                      boxShadow: p == value ? PoraShadows.card : null,
                     ),
                     child: Text(
                       l.insightsPeriodDays(p),
                       style: PoraText.small.copyWith(
                         fontWeight: FontWeight.w700,
                         color: p == value
-                            ? PoraColors.primaryDark
+                            ? context.colors.primaryDark
                             : c.textMuted,
                       ),
                     ),

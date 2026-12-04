@@ -1,195 +1,93 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart';
-import 'package:pora/core/features/auth_and_validation/presentation/widgets/resend_otp.dart';
-import 'package:pora/core/internal/router/guard/auth_state.dart';
-import 'package:pora/core/features/auth_and_validation/presentation/controller/privacy_store.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_layout.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/pinput.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/widgets/resend_otp.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/notifications/device_token_sync.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
-import 'package:pora/core/internal/theme/constant/additional_constants.dart';
-import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/router/guard/auth_state.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
-import 'package:pora/core/features/onboarding/presentation/widgets/onboarding_progress_header.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 
 @RoutePage()
-class OTPConfirmationPage extends StatelessWidget {
-  // ignore: non_constant_identifier_names
+class OTPConfirmationPage extends StatefulWidget {
   const OTPConfirmationPage({
     super.key,
     required this.authStore,
-    // ignore: non_constant_identifier_names
-    required this.OTPController,
-    required this.isPhone,
-    required this.destinationController,
-    required this.privacyStore,
+    required this.destination,
   });
+
   final AuthStore authStore;
-  final bool isPhone;
-  final PrivacyStore privacyStore;
-  final TextEditingController destinationController;
-  // ignore: non_constant_identifier_names
-  final TextEditingController OTPController;
+  final String destination;
+
+  @override
+  State<OTPConfirmationPage> createState() => _OTPConfirmationPageState();
+}
+
+class _OTPConfirmationPageState extends State<OTPConfirmationPage> {
+  final _code = TextEditingController();
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  Future<void> _verify() async {
+    final auth = widget.authStore;
+    // Код уходит сам после шестой цифры; кнопка не должна отправить его снова.
+    if (auth.isLoading == true) return;
+    await auth.verifyOtp(destination: widget.destination, code: _code.text);
+    if (!mounted) return;
+    if (auth.success != true) {
+      _code.clear();
+      PoraSnackbar.show(
+        context,
+        message: auth.scaffoldMessage ?? context.l10n.otpInvalid,
+        type: PoraSnackType.failure,
+      );
+      return;
+    }
+    if (auth.needsProfile) {
+      await context.router.replaceAll([UserCreateProfileRoute()]);
+      return;
+    }
+    GetIt.I<AuthState>().setAuthenticated();
+    unawaited(syncDeviceToken());
+    await context.router.replaceAll([const MainShellRoute()]);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(
-                  PoraSpacing.screen,
-                  PoraSpacing.sm,
-                  PoraSpacing.screen,
-                  PoraSpacing.sm,
-                ),
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  const OnboardingProgressHeader(step: 2),
-                  const SizedBox(height: 28),
-                  Text(l.otpTitle, style: PoraText.display),
-                  const SizedBox(height: PoraSpacing.md + 5),
-                  Column(
-                    crossAxisAlignment: .center,
-                    mainAxisAlignment: .center,
-                    children: [
-                      Text(l.otpEnterCodeSentTo, style: PoraText.subtitle),
-                      Text(destinationController.text, style: PoraText.caption),
-                    ],
-                  ),
-                  const SizedBox(height: PoraSpacing.xxl),
-
-                  //! pinput
-                  Observer(
-                    builder: (_) {
-                      return PinputRoundedWithCustomCursor(
-                        onCompleted: (value) async {
-                          await authStore.verifyOtp(
-                            destination: destinationController.text,
-                            code: value,
-                          );
-
-                          if ((authStore.success == true && context.mounted)) {
-                            // notRegistered → создание профиля (без авторизации);
-                            // иначе → авторизуемся и «Вспомнили вас» → главный.
-                            if (authStore.needsProfile) {
-                              context.router.replaceAll([
-                                UserCreateProfileRoute(),
-                              ]);
-                            } else {
-                              GetIt.I<AuthState>().setAuthenticated();
-                              context.router.replaceAll([
-                                const WelcomeBackRoute(),
-                              ]);
-                            }
-                          } else {
-                            if (!context.mounted) return;
-                            PoraSnackbar.show(
-                              context,
-                              message:
-                                  authStore.scaffoldMessage ?? l.commonError,
-                            );
-                            authStore.success = null;
-                          }
-                        },
-                        controller: OTPController,
-                      );
-                    },
-                  ),
-
-                  const SizedBox(height: 20),
-                  Column(
-                    mainAxisSize: .min,
-                    mainAxisAlignment: .center,
-                    crossAxisAlignment: .center,
-                    children: [
-                      Text(
-                        l.otpResendQuestion,
-                        style: PoraText.subtitle.copyWith(fontSize: 14),
-                      ),
-                      ResendOtp(
-                        onTap: () async {
-                          await authStore.sendOtp(
-                            destination: destinationController.text,
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                PoraSpacing.screen,
-                0,
-                PoraSpacing.screen,
-                PoraSpacing.xxl,
-              ),
-              child: Column(
-                children: [
-                  InkWell(
-                    onTap: () {
-                      privacyStore.openPrivacy();
-                    },
-                    child: Text(
-                      l.authPrivatePolicy,
-                      style: PoraText.small.copyWith(
-                        height: 1.4,
-                        decoration: TextDecoration.underline,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: PoraSpacing.md),
-                  Observer(
-                    builder: (_) {
-                      return PoraPrimaryButton(
-                        label: l.otpVerifyButton,
-                        isLoading: authStore.isLoading,
-                        onPressed: () async {
-                          await authStore.verifyOtp(
-                            destination: destinationController.text,
-                            code: OTPController.text,
-                          );
-
-                          if ((authStore.success == true && context.mounted)) {
-                            // notRegistered → создание профиля (без авторизации);
-                            // иначе → авторизуемся и «Вспомнили вас» → главный.
-                            if (authStore.needsProfile) {
-                              context.router.replaceAll([
-                                UserCreateProfileRoute(),
-                              ]);
-                            } else {
-                              GetIt.I<AuthState>().setAuthenticated();
-                              context.router.replaceAll([
-                                const WelcomeBackRoute(),
-                              ]);
-                            }
-                          } else {
-                            if (!context.mounted) return;
-                            PoraSnackbar.show(
-                              context,
-                              message:
-                                  authStore.scaffoldMessage ?? l.commonError,
-                            );
-                            authStore.success = null;
-                          }
-                        },
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ],
+    return AuthLayout(
+      title: l.otpTitle,
+      subtitle: '${l.otpEnterCodeSentTo.trim()} ${widget.destination}',
+      action: Observer(
+        builder: (_) => PoraPrimaryButton(
+          label: l.otpVerifyButton,
+          isLoading: widget.authStore.isLoading,
+          onPressed: _verify,
         ),
       ),
+      footer: Center(
+        child: ResendOtp(
+          onTap: () =>
+              widget.authStore.sendOtp(destination: widget.destination),
+        ),
+      ),
+      children: [
+        PinputRoundedWithCustomCursor(
+          controller: _code,
+          onCompleted: (_) => _verify(),
+        ),
+      ],
     );
   }
 }

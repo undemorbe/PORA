@@ -1,35 +1,41 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
-import 'package:pora/core/internal/widgets/pora_bottom_nav.dart';
 
-/// Каркас приложения: floating bottom nav + connectivity banner.
-///
-/// `AutoTabsScaffold` — вкладки сохраняют state, ленивый build.
-/// `extendBody: true` — тело уходит за плавающую панель.
+/// Каркас приложения: три вкладки, каждая сохраняет своё состояние.
 @RoutePage()
 class MainShellPage extends StatelessWidget {
   const MainShellPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return AutoTabsScaffold(
-      extendBody: true,
-      routes: [
-        const GroupsRoute(),
-        const PredictionsRoute(),
-        const SettingsRoute(),
-      ],
-      transitionBuilder: (context, child, animation) =>
-          FadeTransition(opacity: animation, child: child),
-      bottomNavigationBuilder: (context, tabsRouter) {
-        return RepaintBoundary(
-          child: PoraBottomNav(
-            current: PoraTab.values[tabsRouter.activeIndex],
-            onTap: (tab) => tabsRouter.setActiveIndex(tab.index),
+      routes: const [GroupsRoute(), PredictionsRoute(), SettingsRoute()],
+      animationDuration: Duration.zero,
+      bottomNavigationBuilder: (_, tabs) => NavigationBar(
+        selectedIndex: tabs.activeIndex,
+        onDestinationSelected: tabs.setActiveIndex,
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(PhosphorIconsRegular.squaresFour),
+            selectedIcon: const Icon(PhosphorIconsFill.squaresFour),
+            label: l.navList,
           ),
-        );
-      },
+          NavigationDestination(
+            icon: const Icon(PhosphorIconsRegular.clock),
+            selectedIcon: const Icon(PhosphorIconsFill.clock),
+            label: l.navPora,
+          ),
+          NavigationDestination(
+            icon: const Icon(PhosphorIconsRegular.user),
+            selectedIcon: const Icon(PhosphorIconsFill.user),
+            label: l.navProfile,
+          ),
+        ],
+      ),
     );
   }
 }

@@ -3,14 +3,20 @@ import 'package:pora/core/internal/theme/themes_colors/dark_colors/app_colors_da
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 extension AppColorsX on BuildContext {
-  AppColors get colors {
-    final dark = Theme.of(this).brightness == Brightness.dark;
-    return dark ? AppColors._dark() : AppColors._light();
-  }
+  AppColors get colors => Theme.of(this).brightness == Brightness.dark
+      ? AppColors.dark
+      : AppColors.light;
 }
 
+/// Цвета, зависящие от темы. В виджетах берите их отсюда, а не из
+/// `PoraColors` — иначе тёмная тема получит светлые значения.
 class AppColors {
   const AppColors._({
+    required this.primary,
+    required this.primaryDark,
+    required this.primaryTint,
+    required this.onPrimary,
+    required this.danger,
     required this.ink,
     required this.inkInverse,
     required this.textMuted,
@@ -22,7 +28,12 @@ class AppColors {
     required this.bg,
   });
 
-  factory AppColors._light() => const AppColors._(
+  static const AppColors light = AppColors._(
+    primary: PoraColors.primary,
+    primaryDark: PoraColors.primaryDark,
+    primaryTint: PoraColors.primaryTint,
+    onPrimary: PoraColors.inkInverse,
+    danger: PoraColors.danger,
     ink: PoraColors.ink,
     inkInverse: PoraColors.inkInverse,
     textMuted: PoraColors.textMuted,
@@ -31,10 +42,15 @@ class AppColors {
     surfaceAlt: PoraColors.surface,
     border: PoraColors.border,
     divider: PoraColors.divider,
-    bg: PoraColors.cream,
+    bg: PoraColors.bg,
   );
 
-  factory AppColors._dark() => const AppColors._(
+  static const AppColors dark = AppColors._(
+    primary: PoraColorsDark.primary,
+    primaryDark: PoraColorsDark.primaryDark,
+    primaryTint: PoraColorsDark.primaryTint,
+    onPrimary: PoraColorsDark.inkInverse,
+    danger: PoraColorsDark.danger,
     ink: PoraColorsDark.ink,
     inkInverse: PoraColorsDark.inkInverse,
     textMuted: PoraColorsDark.textMuted,
@@ -46,6 +62,15 @@ class AppColors {
     bg: PoraColorsDark.bg,
   );
 
+  final Color primary;
+
+  /// Текст и иконки на [primaryTint].
+  final Color primaryDark;
+  final Color primaryTint;
+
+  /// Текст на [primary].
+  final Color onPrimary;
+  final Color danger;
   final Color ink;
   final Color inkInverse;
   final Color textMuted;

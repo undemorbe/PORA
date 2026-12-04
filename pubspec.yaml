@@ -30,7 +30,6 @@ dependencies:
   image_picker: ^1.2.3
   pretty_qr_code: ^3.6.0
   share_plus: ^13.2.0
-  flutter_slidable: ^4.0.3
   image_cropper: ^12.2.1
   flutter_image_compress: ^2.4.0
   firebase_core: ^4.12.1
@@ -42,24 +41,22 @@ dependencies:
   html: ^0.15.4
   web_socket_channel: ^3.0.3
   connectivity_plus: ^6.1.0
-  liquid_glass_easy: ^3.3.1
   path_provider: any
   collection: any
   flutter_markdown_plus: ^1.0.12
   quick_actions: ^1.1.0
   receive_sharing_intent: ^1.8.1
-  dynamic_color: ^1.7.0
   home_widget: ^0.7.0
-  device_preview: ^3.0.0
   flutter_localizations:
     sdk: flutter
   recipe_scraper: 1.0.1 # пин: ревью исходников 1.0.1 (только html+http, без I/O). Новые версии — после аудита.
   package_info_plus: ^10.2.2
+  flutter_svg: ^2.5.1
+  flutter_slidable: ^4.0.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
   fake_async: ^1.3.3 # детерминированные таймеры (debounce UsageTracker)
-  golden_toolkit: ^0.15.0 # loadAppFonts для golden/widget-тестов
   flutter_launcher_icons: ^0.14.4 # генерация иконок (adaptive + iOS dark/tinted)
   flutter_lints: ^6.0.0
   build_runner: ^2.15.0
@@ -75,19 +72,17 @@ flutter:
   assets:
     - .env
     - assets/app_logo.png
+    - assets/products/
+    - assets/fonts/OFL.txt
 
   fonts:
-      - family: Inter
+      - family: Rubik
         fonts:
-              - asset: assets/fonts/Inter_18pt-Regular.ttf
-              - asset: assets/fonts/Inter_18pt-Medium.ttf
+              - asset: assets/fonts/Rubik-Regular.ttf
+              - asset: assets/fonts/Rubik-Medium.ttf
                 weight: 500
-              - asset: assets/fonts/Inter_18pt-SemiBold.ttf
-                weight: 600
-              - asset: assets/fonts/Inter_18pt-Bold.ttf
+              - asset: assets/fonts/Rubik-Bold.ttf
                 weight: 700
-              - asset: assets/fonts/Inter_18pt-ExtraBold.ttf
-                weight: 800
 
 flutter_launcher_icons:
   image_path: "assets/icon/icon_full.png"

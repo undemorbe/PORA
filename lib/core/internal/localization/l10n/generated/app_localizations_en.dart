@@ -12,9 +12,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
-  String get onlyYou => 'Only you';
-
-  @override
   String get sendAgainAfter => 'Send again in...';
 
   @override
@@ -22,18 +19,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'By continuing, you agree to the\nTerms and Privacy Policy';
 
   @override
-  String get authTitle => 'Almost there';
+  String get authTitle => 'Sign in';
 
   @override
   String get authSubtitle =>
-      'Enter your phone number or email — we\'ll send you a sign-in code.';
+      'Enter your phone or email and we\'ll send a code.';
 
   @override
-  String get authSubtitle2 =>
-      'Start typing — we\'ll detect whether it\'s a phone number or email.';
-
-  @override
-  String get authJoinButton => 'Join';
+  String get authJoinButton => 'Get a code';
 
   @override
   String get userCreateProfileNameRequired => 'How about telling us your name?';
@@ -47,27 +40,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String authPhoneSendOtp(String isPhone) {
     String _temp0 = intl.Intl.selectLogic(isPhone, {
-      'true': 'Telegram!',
-      'false': 'email!',
-      'other': 'destination you wrote',
+      'true': 'to Telegram',
+      'false': 'by email',
+      'other': 'to that address',
     });
-    return 'We\'ll send code onto $_temp0';
+    return 'We\'ll send the code $_temp0';
   }
 
   @override
-  String get otpTitle => 'Almost there!';
+  String get otpTitle => 'Enter the code';
 
   @override
-  String get otpEnterCodeSentTo => 'Enter the code sent to ';
-
-  @override
-  String get otpResendQuestion => 'Didn\'t receive the code?';
+  String get otpEnterCodeSentTo => 'Sent to';
 
   @override
   String get otpResend => 'Send again';
 
   @override
-  String get otpVerifyButton => 'Verify code';
+  String get otpVerifyButton => 'Sign in';
 
   @override
   String get otpValidationLength => 'Enter the 6-digit code';
@@ -82,73 +72,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSwitchToPhone => 'Sign in with phone';
 
   @override
-  String onboardingStep(int step, int total) {
-    return 'Step $step of $total';
-  }
-
-  @override
-  String get onboardingSlide1Title => 'Recipe → list\nin seconds';
-
-  @override
-  String get onboardingSlide1Body =>
-      'Drop a recipe link — Pora collects the ingredients and removes what you already have.';
-
-  @override
-  String get onboardingSlide2Title => 'One list\nfor two';
-
-  @override
-  String get onboardingSlide2Body =>
-      'Add things together — you can see who added what. Your partner can pick up what you need on the way home.';
-
-  @override
-  String get onboardingSlide3Title => 'Pora knows\nwhen it\'s time';
-
-  @override
-  String get onboardingSlide3Body =>
-      'Based on your purchases, Pora predicts what will run out soon and reminds you to add it to your list.';
-
-  @override
-  String get onboardingSkip => 'Skip';
-
-  @override
-  String get onboardingStart => 'Start';
-
-  @override
-  String get onboardingNext => 'Next';
-
-  @override
-  String get splashTagline => 'The list that remembers for you';
-
-  @override
-  String get briefTitle => 'What do you often run out of?';
-
-  @override
-  String get briefDeletionTitle =>
-      'Are you sure you want to delete this product?';
-
-  @override
-  String get briefAddYourOwn => 'Add';
-
-  @override
-  String get briefInputProduct => 'Enter a product or category';
-
-  @override
-  String get briefInputEmoji => 'Enter an emoji/icon for the product';
-
-  @override
-  String get briefAlreadyContains => 'This product is already selected';
-
-  @override
-  String get briefSubtitle =>
-      'Select products — Pora will remind you at the right time. You can skip this.';
-
-  @override
-  String get briefSkip => 'Skip';
-
-  @override
-  String get briefNext => 'Next';
-
-  @override
   String get listUrgent => 'Urgent';
 
   @override
@@ -161,31 +84,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get predictionsDismiss => 'No thanks';
 
   @override
-  String get itemDetailAddedBy => 'Added by';
-
-  @override
-  String get itemDetailQuantity => 'Quantity';
-
-  @override
-  String get itemDetailUrgent => 'Urgent';
-
-  @override
-  String get itemDetailRemind => 'Remind me';
-
-  @override
   String get itemDetailMarkBought => 'Mark as bought';
 
   @override
   String get itemDetailDelete => 'Remove from list';
-
-  @override
-  String get addItemQuantity => 'Quantity';
-
-  @override
-  String get settingsTitle => 'Settings';
-
-  @override
-  String get settingsAppSection => 'App';
 
   @override
   String get settingsNotifications => 'Notifications';
@@ -203,33 +105,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsInvitePill => 'Invite';
 
   @override
-  String get householdInviteTitle => 'Invite your partner';
-
-  @override
-  String get householdCookTogether => 'Cook together';
+  String get householdInviteTitle => 'Invite to the list';
 
   @override
   String get householdInviteDescription =>
-      'Pora works better for two. Invite your partner — your list and reminders will be shared.';
+      'Send the link. Anyone who opens it can add and tick off items.';
 
   @override
   String get householdShareLink => 'Share link';
-
-  @override
-  String get householdShowQr => 'Show QR code';
-
-  @override
-  String get householdConnectToFamily => 'Join a family';
-
-  @override
-  String get householdInviteDescriptionWhenConnecting =>
-      'We detected an invite code, but you can enter it yourself if we got it wrong';
-
-  @override
-  String get householdGotInvited => 'You\'ve been invited to a family';
-
-  @override
-  String get householdDoLater => 'I\'ll do it later';
 
   @override
   String get householdCopyCode => 'Copied to clipboard!';
@@ -247,14 +130,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsReadAll => 'Read all';
 
   @override
-  String get notificationsAddToListPill => '＋ Add to list';
-
-  @override
   String get userCreateProfileTitle => 'What\'s your name?';
 
   @override
   String get userCreateProfileSubtitle =>
-      'Add a name and photo — your partner will see them in the shared list.';
+      'People you share lists with will see it.';
 
   @override
   String get userCreateProfileNameHint => 'Your name';
@@ -263,7 +143,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get userCreateProfileSkip => 'Skip';
 
   @override
-  String get userCreateProfileNext => 'Next';
+  String get userCreateProfileNext => 'Done';
 
   @override
   String get searchHint => 'Product or recipe…';
@@ -294,28 +174,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recipeParseButton => 'Parse';
 
   @override
-  String get navList => 'List';
+  String get navList => 'Lists';
 
   @override
   String get navPora => 'Pora';
 
   @override
   String get navProfile => 'Profile';
-
-  @override
-  String get familiesTitle => 'Families';
-
-  @override
-  String get familiesSubtitle => 'Choose a family to open its list';
-
-  @override
-  String get familiesCreateDialog => 'What should we call the family?';
-
-  @override
-  String get tryToUpdate => 'Try refreshing';
-
-  @override
-  String get listsYour => 'Your personal list';
 
   @override
   String peopleCount(int count) {
@@ -360,31 +225,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get familiesNoUrgent => 'Nothing urgent';
 
   @override
-  String get welcomeBackTitle => 'Welcome back!';
-
-  @override
-  String get welcomeBackSubtitle => 'One second, opening your list…';
-
-  @override
   String get errorDuringLoading => 'Error while loading';
-
-  @override
-  String get familyName => 'Family name';
 
   @override
   String get familiesCreate => 'Create';
 
   @override
   String get familiesConnect => 'Join';
-
-  @override
-  String get showAll => 'Show all';
-
-  @override
-  String get priorityLabel => 'Priority';
-
-  @override
-  String get everyDay => 'Every day';
 
   @override
   String get newList => 'New list';
@@ -394,9 +241,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
-
-  @override
-  String get quantityLabel => 'Qty';
 
   @override
   String get personal => 'Personal';
@@ -428,10 +272,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifySent => 'Notification sent';
 
   @override
-  String get advancedSettings => 'Advanced settings';
+  String get advancedSettings => 'Pora assistant';
 
   @override
-  String get appearance => 'Appearance';
+  String get appearance => 'Theme';
 
   @override
   String get themeLight => 'Light';
@@ -443,25 +287,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeSystem => 'System';
 
   @override
-  String get notificationsPermission => 'Notifications permission';
-
-  @override
   String get granted => 'Granted';
 
   @override
   String get denied => 'Denied';
 
   @override
-  String get notDetermined => 'Not requested';
-
-  @override
   String get requestPermission => 'Request';
 
   @override
-  String get confirmations => 'Confirmations';
-
-  @override
-  String get askBeforeDelete => 'Ask before deletion';
+  String get askBeforeDelete => 'Ask before deleting';
 
   @override
   String get about => 'About';
@@ -497,24 +332,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get done => 'Done';
 
   @override
-  String get errorGeneric => 'Error';
-
-  @override
   String get pushToken => 'Push token';
 
   @override
   String get resync => 'Sync';
-
-  @override
-  String get tokenSynced => 'Token synced';
-
-  @override
-  String get deleteListTitle => 'Delete list?';
-
-  @override
-  String deleteListBody(String listName) {
-    return 'List “$listName” and all its items will be deleted. This cannot be undone.';
-  }
 
   @override
   String get membersScreenTitle => 'Members';
@@ -524,9 +345,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get member => 'Member';
-
-  @override
-  String get addProduct => 'Add product';
 
   @override
   String get productName => 'Name';
@@ -570,180 +388,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashLoadingSlow => 'Almost there…';
 
   @override
-  String get splashLoadingVerySlow => 'Still loading… checking connection';
-
-  @override
-  String get profileNameUpdate => 'Profile updating';
-
-  @override
-  String get briefSnackBar => 'Maybe you forgot to select any products?';
-
-  @override
   String get noInternet => 'No internet connection';
 
   @override
-  String get noInternetButLoadYouLocally =>
-      'No internet connection, but we will load you locally';
-
-  @override
-  String get groupDeletionTitle => 'Are you sure want to delete group?';
+  String get groupDeletionTitle =>
+      'Delete this list? It disappears for everyone.';
 
   @override
   String get retry => 'Retry';
-
-  @override
-  String get groupsTitle => 'Your groups';
-
-  @override
-  String get groupsSubtitle =>
-      'A list is a group. Invite people — they\'ll see the list.';
-
-  @override
-  String get groupCreate => 'Create group';
-
-  @override
-  String get groupConnect => 'Join';
-
-  @override
-  String get groupNameHint => 'Group name';
-
-  @override
-  String get groupPersonal => 'Personal';
-
-  @override
-  String get groupShared => 'Shared';
-
-  @override
-  String get tutorialTitle => 'How it works';
-
-  @override
-  String get tutorialSkip => 'Skip';
-
-  @override
-  String get tutorialNext => 'Next';
-
-  @override
-  String get tutorialDone => 'Start';
-
-  @override
-  String get tutorialInviteTitle => 'Invite your people';
-
-  @override
-  String get tutorialInviteBody =>
-      'Swipe a group right → Invite. Your partner sees the same list.';
-
-  @override
-  String get tutorialAddTitle => 'Add a product';
-
-  @override
-  String get tutorialAddBody =>
-      'Tap + at the bottom of the list. Name, qty, section, priority — done.';
-
-  @override
-  String get tutorialEditTitle => 'Edit and check off';
-
-  @override
-  String get tutorialEditBody =>
-      'Tap the checkbox — bought. Tap the row — details and edits.';
-
-  @override
-  String get tutorialDeleteTitle => 'Delete';
-
-  @override
-  String get tutorialDeleteBody =>
-      'Swipe a product left → Delete. Confirmation can be turned off.';
-
-  @override
-  String get tutorialAiTitle => 'Import a recipe';
-
-  @override
-  String get tutorialAiBody =>
-      'Paste a recipe URL, tap Parse. Ingredients drop into the list, duplicates marked.';
-
-  @override
-  String get tutorialSettingsTitle => 'Everything in reach';
-
-  @override
-  String get tutorialSettingsBody =>
-      'Theme, language, notifications, confirmations — Profile → Advanced settings.';
-
-  @override
-  String get showTutorial => 'Show tutorial';
-
-  @override
-  String get tutorialSampleGroupFamily => 'Family';
-
-  @override
-  String get tutorialSampleMilk => 'Milk';
-
-  @override
-  String get tutorialSampleBread => 'Bread';
-
-  @override
-  String get tutorialSampleAvocado => 'Avocado';
-
-  @override
-  String get tutorialSampleMilkQty => 'Milk 2×1L';
-
-  @override
-  String get tutorialSampleCoffee => 'Coffee';
-
-  @override
-  String get tutorialSampleCola => 'Cola';
-
-  @override
-  String get tutorialSampleRecipeUrl => 'recipe.example/pasta';
-
-  @override
-  String get tutorialSampleIngredient1 => 'Spaghetti 400 g';
-
-  @override
-  String get tutorialSampleIngredient2 => 'Tomatoes 500 g';
-
-  @override
-  String get tutorialSampleIngredient3 => 'Garlic 3 cloves';
-
-  @override
-  String get tutorialSampleToggleTheme => 'Theme';
-
-  @override
-  String get tutorialSampleToggleNotif => 'Notifications';
-
-  @override
-  String get tutorialSampleToggleConfirm => 'Confirmation';
-
-  @override
-  String get tutorialConnectTitle => 'Join by code';
-
-  @override
-  String get tutorialConnectBody =>
-      'Partner sends a link or code. Paste it — you\'re in the shared list.';
-
-  @override
-  String get tutorialNotifyTitle => 'Ping «need it now»';
-
-  @override
-  String get tutorialNotifyBody =>
-      'Tap «!» on a product — your partner gets a push «buy it now». No calls needed.';
-
-  @override
-  String get tutorialOutroTitle => 'You\'ll figure out the rest';
-
-  @override
-  String get tutorialOutroBody =>
-      'Tap, swipe, mess up — the app forgives almost anything.';
-
-  @override
-  String get tutorialSampleInviteCode => 'PORA-4F72';
-
-  @override
-  String get tutorialSamplePushSender => 'Anna';
-
-  @override
-  String get tutorialSamplePushBody => 'Need milk, urgent';
-
-  @override
-  String get tutorialSampleInviteMessage => 'Join the list';
 
   @override
   String get supportMessage => 'Email support';
@@ -760,31 +412,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'We will answer as soon as possible, and mail to your gmail or inapp!';
 
   @override
-  String get allergen => 'Allergen';
-
-  @override
-  String get predictionsGreeting => 'Your day with PORA';
-
-  @override
-  String get predictionsGreetingSub => 'Smart hints from your purchases';
-
-  @override
   String get predictionsSectionSoon => 'Running out soon';
 
   @override
-  String get predictionsSectionAiSuggests => 'AI suggests';
-
-  @override
   String get refresh => 'Refresh';
-
-  @override
-  String get kpiWeek => 'products';
-
-  @override
-  String get kpiRecipes => 'bought often';
-
-  @override
-  String get kpiDaysToRun => 'running out';
 
   @override
   String get fallbackTip1 =>
@@ -827,28 +458,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Bread keeps a month in the freezer; toasting it goes straight from frozen.';
 
   @override
-  String get aiTipOfDayLabel => 'TIP OF THE DAY';
+  String get aiTipOfDayLabel => 'Tip of the day';
 
   @override
   String get aiTipOfDayTopic => 'today';
 
   @override
-  String get aiCtaTitle => 'Ask PORA';
-
-  @override
-  String get aiCtaSubtitle => 'recipes · swaps · tips';
-
-  @override
-  String get chatSheetTitle => 'PORA';
-
-  @override
-  String get chatSheetSubtitle => 'ask about food, groceries, substitutions';
-
-  @override
-  String get chatEmptyTitle => 'Start a conversation';
-
-  @override
-  String get chatEmptyExamplesLabel => 'Example questions:';
+  String get aiCtaTitle => 'Ask the assistant';
 
   @override
   String get chatSample1 => 'What can I cook with chicken and rice?';
@@ -954,7 +570,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tipTopicsEmpty => 'No topics selected — tip will be generic';
 
   @override
-  String get insightsChampionKicker => 'YOUR TOP PRODUCT';
+  String get insightsChampionKicker => 'You buy this most';
 
   @override
   String insightsChampionSubtitle(int count) {
@@ -996,21 +612,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insightsEmpty => 'No data yet — start adding products';
 
   @override
-  String get notificationsFilterAll => 'All';
-
-  @override
-  String get notificationsFilterUrgent => 'Urgent';
-
-  @override
-  String get notificationsFilterPrediction => 'Predictions';
-
-  @override
-  String get notificationsFilterPromo => 'Promo';
-
-  @override
-  String get notificationsFilterOther => 'Other';
-
-  @override
   String get notificationsClearAll => 'Clear all';
 
   @override
@@ -1029,9 +630,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsEmptyBody => 'New notifications will appear here';
 
   @override
-  String get recipeCreateListCta => 'Where to add this recipe?';
-
-  @override
   String get offlineWriteBlocked => 'No internet — change won\'t be saved';
 
   @override
@@ -1044,19 +642,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get offlineReadBanner => 'Offline — showing cached data';
+  String get offlineReadBanner => 'Offline. Showing the last saved list.';
 
   @override
   String get chatImportRecipeCta => 'Import recipe';
 
   @override
   String get listsEmptyTitle => 'You don\'t have any lists yet';
-
-  @override
-  String get listsEmptySubtitle => 'Maybe you should create a new one?';
-
-  @override
-  String get aiModelSettingsSection => 'Pora-AI model';
 
   @override
   String get aiConfigRow => 'Custom Pora-AI model';
@@ -1330,27 +922,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pora AI can make mistakes. Check important information.';
 
   @override
-  String get groupLeave => 'Leave';
+  String get groupLeaveTitle => 'Leave this list? Others keep it.';
 
   @override
-  String get groupLeaveTitle =>
-      'Leave this group? Its list stays with the other members.';
+  String get groupDeleteOwnerOnly => 'Only the owner can delete this list';
 
   @override
-  String get groupDeleteOwnerOnly => 'Only the group owner can delete it';
+  String get groupDeleteFailed => 'Couldn\'t delete the list. Try again.';
 
   @override
-  String get groupDeleteFailed => 'Couldn\'t delete the group. Try again.';
-
-  @override
-  String get groupLeaveFailed => 'Couldn\'t leave the group. Try again.';
+  String get groupLeaveFailed => 'Couldn\'t leave the list. Try again.';
 
   @override
   String get listNoProductsTitle => 'No products yet';
 
   @override
-  String get listNoProductsSubtitle =>
-      'Tap “Add” to put the first one on the list';
+  String get listNoProductsSubtitle => 'Type what to buy below';
 
   @override
   String get unitPcs => 'pcs';
@@ -1392,19 +979,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionOther => 'Other';
 
   @override
-  String get predictionEveryDay => '~every day';
-
-  @override
-  String predictionEvery(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '~every $days days',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get predictionBoughtRegularly => 'Bought regularly';
 
   @override
@@ -1423,4 +997,98 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get homeTitle => 'Lists';
+
+  @override
+  String itemsLeft(int count) {
+    return '$count left';
+  }
+
+  @override
+  String get allBought => 'All bought';
+
+  @override
+  String get listEmpty => 'Empty';
+
+  @override
+  String get haveInviteCode => 'I have an invite code';
+
+  @override
+  String get sharedList => 'Shared list';
+
+  @override
+  String get sharedListHint => 'You can invite other people';
+
+  @override
+  String get quickAddHint => 'Milk 2 l, bread';
+
+  @override
+  String get quickAddFailed => 'Couldn\'t add it. Try again';
+
+  @override
+  String get changeFailed => 'Couldn\'t save. Try again';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String editItem(String name) {
+    return 'Edit: $name';
+  }
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get addFromRecipe => 'Add from a recipe';
+
+  @override
+  String get deleteList => 'Delete list';
+
+  @override
+  String get leaveList => 'Leave list';
+
+  @override
+  String get shopMode => 'Shop';
+
+  @override
+  String get shopTaken => 'Got it';
+
+  @override
+  String shopLater(String name) {
+    return 'Later, $name first';
+  }
+
+  @override
+  String shopUndo(String name) {
+    return 'Undo: $name';
+  }
+
+  @override
+  String get shopBack => 'Back to the list';
+
+  @override
+  String get joinListTitle => 'Invite code';
+
+  @override
+  String get joinListHint =>
+      'The person inviting you finds it in the list menu under “Invite”.';
+
+  @override
+  String get joinListFailed =>
+      'That code didn\'t work. Check it and try again.';
+
+  @override
+  String get loadFailed => 'Couldn\'t load your lists';
+
+  @override
+  String get otpInvalid => 'That code didn\'t work. Check it and try again';
+
+  @override
+  String get itemRemind => 'Remind me';
+
+  @override
+  String get notifyAboutItem => 'Remind others';
 }

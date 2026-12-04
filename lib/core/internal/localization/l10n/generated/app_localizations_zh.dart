@@ -12,25 +12,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get language => '语言';
 
   @override
-  String get onlyYou => '仅你';
-
-  @override
   String get sendAgainAfter => '重新发送倒计时';
 
   @override
   String get authPrivatePolicy => '继续即表示你同意\n《服务条款》和《隐私政策》';
 
   @override
-  String get authTitle => '快完成了';
+  String get authTitle => '登录';
 
   @override
-  String get authSubtitle => '输入你的手机号或邮箱，我们会发送登录验证码。';
+  String get authSubtitle => '输入手机号或邮箱，我们会发送验证码。';
 
   @override
-  String get authSubtitle2 => '直接输入即可，我们会自动识别是手机号还是邮箱。';
-
-  @override
-  String get authJoinButton => '加入';
+  String get authJoinButton => '获取验证码';
 
   @override
   String get userCreateProfileNameRequired => '能告诉我们你的名字吗？';
@@ -44,27 +38,24 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String authPhoneSendOtp(String isPhone) {
     String _temp0 = intl.Intl.selectLogic(isPhone, {
-      'true': 'Telegram！',
-      'false': '邮箱！',
-      'other': '你填写的地址',
+      'true': 'Telegram',
+      'false': '邮箱',
+      'other': '该地址',
     });
-    return '我们会将验证码发送到$_temp0';
+    return '验证码将发送到$_temp0';
   }
 
   @override
-  String get otpTitle => '快完成了！';
+  String get otpTitle => '输入验证码';
 
   @override
-  String get otpEnterCodeSentTo => '请输入验证码，已发送至 ';
-
-  @override
-  String get otpResendQuestion => '没有收到验证码？';
+  String get otpEnterCodeSentTo => '已发送至';
 
   @override
   String get otpResend => '重新发送';
 
   @override
-  String get otpVerifyButton => '验证';
+  String get otpVerifyButton => '登录';
 
   @override
   String get otpValidationLength => '请输入 6 位验证码';
@@ -79,68 +70,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authSwitchToPhone => '使用手机号登录';
 
   @override
-  String onboardingStep(int step, int total) {
-    return '第 $step 步，共 $total 步';
-  }
-
-  @override
-  String get onboardingSlide1Title => '食谱 → 清单\n只需几秒';
-
-  @override
-  String get onboardingSlide1Body => '粘贴食谱链接，Pora 会整理所需食材，并去掉你已经有的东西。';
-
-  @override
-  String get onboardingSlide2Title => '一份清单\n两人共享';
-
-  @override
-  String get onboardingSlide2Body => '一起添加商品，谁加了什么一目了然。你的伴侣可以在回家路上顺手买齐。';
-
-  @override
-  String get onboardingSlide3Title => 'Pora 知道\n什么时候该买';
-
-  @override
-  String get onboardingSlide3Body => 'Pora 会根据你的购买记录预测哪些东西快用完了，并提醒你把它们加入清单。';
-
-  @override
-  String get onboardingSkip => '跳过';
-
-  @override
-  String get onboardingStart => '开始';
-
-  @override
-  String get onboardingNext => '下一步';
-
-  @override
-  String get splashTagline => '替你记住一切的清单';
-
-  @override
-  String get briefTitle => '你经常用完哪些东西？';
-
-  @override
-  String get briefDeletionTitle => '确定要删除这个商品吗？';
-
-  @override
-  String get briefAddYourOwn => '添加';
-
-  @override
-  String get briefInputProduct => '输入商品或类别';
-
-  @override
-  String get briefInputEmoji => '为商品输入一个表情或图标';
-
-  @override
-  String get briefAlreadyContains => '该商品已选择';
-
-  @override
-  String get briefSubtitle => '选择商品，Pora 会在合适的时候提醒你。也可以跳过这一步。';
-
-  @override
-  String get briefSkip => '跳过';
-
-  @override
-  String get briefNext => '下一步';
-
-  @override
   String get listUrgent => '紧急';
 
   @override
@@ -153,31 +82,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get predictionsDismiss => '不用了';
 
   @override
-  String get itemDetailAddedBy => '添加者';
-
-  @override
-  String get itemDetailQuantity => '数量';
-
-  @override
-  String get itemDetailUrgent => '紧急';
-
-  @override
-  String get itemDetailRemind => '提醒我';
-
-  @override
   String get itemDetailMarkBought => '标记为已购买';
 
   @override
   String get itemDetailDelete => '从清单中移除';
-
-  @override
-  String get addItemQuantity => '数量';
-
-  @override
-  String get settingsTitle => '设置';
-
-  @override
-  String get settingsAppSection => '应用';
 
   @override
   String get settingsNotifications => '通知';
@@ -195,32 +103,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsInvitePill => '邀请';
 
   @override
-  String get householdInviteTitle => '邀请你的伴侣';
+  String get householdInviteTitle => '邀请加入清单';
 
   @override
-  String get householdCookTogether => '一起做饭';
-
-  @override
-  String get householdInviteDescription => '两个人用 Pora 更方便。邀请你的伴侣，一起共享清单和提醒。';
+  String get householdInviteDescription => '发送链接。打开链接的人可以添加和勾选商品。';
 
   @override
   String get householdShareLink => '分享链接';
-
-  @override
-  String get householdShowQr => '显示二维码';
-
-  @override
-  String get householdConnectToFamily => '加入家庭';
-
-  @override
-  String get householdInviteDescriptionWhenConnecting =>
-      '我们检测到了邀请码，如果识别有误，你也可以手动输入';
-
-  @override
-  String get householdGotInvited => '你已被邀请加入一个家庭';
-
-  @override
-  String get householdDoLater => '我稍后再做';
 
   @override
   String get householdCopyCode => '已复制到剪贴板！';
@@ -238,13 +127,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationsReadAll => '全部已读';
 
   @override
-  String get notificationsAddToListPill => '＋ 加入清单';
-
-  @override
   String get userCreateProfileTitle => '你叫什么名字？';
 
   @override
-  String get userCreateProfileSubtitle => '添加名字和照片，你的伴侣会在共享清单中看到。';
+  String get userCreateProfileSubtitle => '与你共享清单的人会看到。';
 
   @override
   String get userCreateProfileNameHint => '你的名字';
@@ -253,7 +139,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get userCreateProfileSkip => '跳过';
 
   @override
-  String get userCreateProfileNext => '下一步';
+  String get userCreateProfileNext => '完成';
 
   @override
   String get searchHint => '商品或食谱…';
@@ -291,21 +177,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get navProfile => '个人资料';
-
-  @override
-  String get familiesTitle => '家庭';
-
-  @override
-  String get familiesSubtitle => '选择一个家庭以打开它的清单';
-
-  @override
-  String get familiesCreateDialog => '给家庭起个什么名字？';
-
-  @override
-  String get tryToUpdate => '尝试刷新';
-
-  @override
-  String get listsYour => '你的个人清单';
 
   @override
   String peopleCount(int count) {
@@ -347,31 +218,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get familiesNoUrgent => '暂无紧急事项';
 
   @override
-  String get welcomeBackTitle => '欢迎回来！';
-
-  @override
-  String get welcomeBackSubtitle => '稍等，正在打开你的清单…';
-
-  @override
   String get errorDuringLoading => '加载时出错';
-
-  @override
-  String get familyName => '家庭名称';
 
   @override
   String get familiesCreate => '创建';
 
   @override
   String get familiesConnect => '加入';
-
-  @override
-  String get showAll => '查看全部';
-
-  @override
-  String get priorityLabel => '优先级';
-
-  @override
-  String get everyDay => '每天';
 
   @override
   String get newList => '新清单';
@@ -381,9 +234,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cancel => '取消';
-
-  @override
-  String get quantityLabel => '数量';
 
   @override
   String get personal => '个人';
@@ -415,10 +265,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifySent => '通知已发送';
 
   @override
-  String get advancedSettings => '高级设置';
+  String get advancedSettings => 'Pora 助手';
 
   @override
-  String get appearance => '外观';
+  String get appearance => '主题';
 
   @override
   String get themeLight => '浅色';
@@ -430,22 +280,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themeSystem => '跟随系统';
 
   @override
-  String get notificationsPermission => '通知权限';
-
-  @override
   String get granted => '已允许';
 
   @override
   String get denied => '已拒绝';
 
   @override
-  String get notDetermined => '未请求';
-
-  @override
   String get requestPermission => '请求权限';
-
-  @override
-  String get confirmations => '确认';
 
   @override
   String get askBeforeDelete => '删除前询问';
@@ -484,24 +325,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get done => '完成';
 
   @override
-  String get errorGeneric => '错误';
-
-  @override
   String get pushToken => '推送令牌';
 
   @override
   String get resync => '同步';
-
-  @override
-  String get tokenSynced => '令牌已同步';
-
-  @override
-  String get deleteListTitle => '删除清单？';
-
-  @override
-  String deleteListBody(String listName) {
-    return '清单“$listName”及其中的所有商品都将被删除。此操作无法撤销。';
-  }
 
   @override
   String get membersScreenTitle => '成员';
@@ -511,9 +338,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get member => '成员';
-
-  @override
-  String get addProduct => '添加商品';
 
   @override
   String get productName => '名称';
@@ -557,169 +381,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splashLoadingSlow => '快完成了…';
 
   @override
-  String get splashLoadingVerySlow => '仍在加载…正在检查连接';
-
-  @override
-  String get profileNameUpdate => '正在更新资料';
-
-  @override
-  String get briefSnackBar => '是不是忘了选择商品？';
-
-  @override
   String get noInternet => '无网络连接';
 
   @override
-  String get noInternetButLoadYouLocally => '无网络连接，将为你加载本地数据';
-
-  @override
-  String get groupDeletionTitle => '确定要删除该群组吗？';
+  String get groupDeletionTitle => '删除清单？所有成员都将看不到它。';
 
   @override
   String get retry => '重试';
-
-  @override
-  String get groupsTitle => '你的群组';
-
-  @override
-  String get groupsSubtitle => '一个清单就是一个群组。邀请他人后，他们就能看到这个清单。';
-
-  @override
-  String get groupCreate => '创建群组';
-
-  @override
-  String get groupConnect => '加入';
-
-  @override
-  String get groupNameHint => '群组名称';
-
-  @override
-  String get groupPersonal => '个人';
-
-  @override
-  String get groupShared => '共享';
-
-  @override
-  String get tutorialTitle => '使用方法';
-
-  @override
-  String get tutorialSkip => '跳过';
-
-  @override
-  String get tutorialNext => '下一步';
-
-  @override
-  String get tutorialDone => '开始';
-
-  @override
-  String get tutorialInviteTitle => '邀请你的家人';
-
-  @override
-  String get tutorialInviteBody => '将群组向右滑动 → 邀请。你的伴侣会看到同一份清单。';
-
-  @override
-  String get tutorialAddTitle => '添加商品';
-
-  @override
-  String get tutorialAddBody => '点击清单底部的 +，填写名称、数量、分类、优先级，就完成了。';
-
-  @override
-  String get tutorialEditTitle => '编辑与勾选';
-
-  @override
-  String get tutorialEditBody => '点击复选框表示已购买；点击该行可查看详情和编辑。';
-
-  @override
-  String get tutorialDeleteTitle => '删除';
-
-  @override
-  String get tutorialDeleteBody => '将商品向左滑动 → 删除。删除确认可以关闭。';
-
-  @override
-  String get tutorialAiTitle => '导入食谱';
-
-  @override
-  String get tutorialAiBody => '粘贴食谱链接，点击“解析”。食材会加入清单，重复项会被标记。';
-
-  @override
-  String get tutorialSettingsTitle => '一切触手可及';
-
-  @override
-  String get tutorialSettingsBody => '主题、语言、通知、确认，都在 个人资料 → 高级设置 中。';
-
-  @override
-  String get showTutorial => '查看教程';
-
-  @override
-  String get tutorialSampleGroupFamily => '家庭';
-
-  @override
-  String get tutorialSampleMilk => '牛奶';
-
-  @override
-  String get tutorialSampleBread => '面包';
-
-  @override
-  String get tutorialSampleAvocado => '牛油果';
-
-  @override
-  String get tutorialSampleMilkQty => '牛奶 2×1L';
-
-  @override
-  String get tutorialSampleCoffee => '咖啡';
-
-  @override
-  String get tutorialSampleCola => '可乐';
-
-  @override
-  String get tutorialSampleRecipeUrl => 'recipe.example/pasta';
-
-  @override
-  String get tutorialSampleIngredient1 => '意大利面 400 克';
-
-  @override
-  String get tutorialSampleIngredient2 => '番茄 500 克';
-
-  @override
-  String get tutorialSampleIngredient3 => '大蒜 3 瓣';
-
-  @override
-  String get tutorialSampleToggleTheme => '主题';
-
-  @override
-  String get tutorialSampleToggleNotif => '通知';
-
-  @override
-  String get tutorialSampleToggleConfirm => '确认';
-
-  @override
-  String get tutorialConnectTitle => '通过邀请码加入';
-
-  @override
-  String get tutorialConnectBody => '伴侣发来链接或邀请码，粘贴后你就加入共享清单了。';
-
-  @override
-  String get tutorialNotifyTitle => '提醒「现在需要」';
-
-  @override
-  String get tutorialNotifyBody => '在商品上点击「!」，你的伴侣会收到「马上买」的推送，不用再打电话。';
-
-  @override
-  String get tutorialOutroTitle => '剩下的你自己就能搞定';
-
-  @override
-  String get tutorialOutroBody => '随便点、随便滑，弄错也没关系，应用几乎都能包容。';
-
-  @override
-  String get tutorialSampleInviteCode => 'PORA-4F72';
-
-  @override
-  String get tutorialSamplePushSender => '安娜';
-
-  @override
-  String get tutorialSamplePushBody => '急需牛奶';
-
-  @override
-  String get tutorialSampleInviteMessage => '加入清单吧';
 
   @override
   String get supportMessage => '联系客服';
@@ -735,31 +403,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportMessageBottomSheetUnderButtonText => '我们会尽快通过邮件或应用内消息回复你！';
 
   @override
-  String get allergen => '过敏原';
-
-  @override
-  String get predictionsGreeting => '你与 PORA 的一天';
-
-  @override
-  String get predictionsGreetingSub => '根据你的购买记录生成的智能提示';
-
-  @override
   String get predictionsSectionSoon => '即将用完';
 
   @override
-  String get predictionsSectionAiSuggests => 'AI 推荐';
-
-  @override
   String get refresh => '刷新';
-
-  @override
-  String get kpiWeek => '商品';
-
-  @override
-  String get kpiRecipes => '常买';
-
-  @override
-  String get kpiDaysToRun => '快用完';
 
   @override
   String get fallbackTip1 => '像插花一样保存香草：插进一杯水里，再用袋子罩住，可保鲜 2 周。';
@@ -792,28 +439,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fallbackTip10 => '面包放冷冻室可以保存一个月，烤的时候无需解冻，直接烤即可。';
 
   @override
-  String get aiTipOfDayLabel => '每日小贴士';
+  String get aiTipOfDayLabel => '今日提示';
 
   @override
   String get aiTipOfDayTopic => '今天';
 
   @override
-  String get aiCtaTitle => '询问 PORA';
-
-  @override
-  String get aiCtaSubtitle => '食谱 · 食材替代 · 小贴士';
-
-  @override
-  String get chatSheetTitle => 'PORA';
-
-  @override
-  String get chatSheetSubtitle => '询问食物、采购和替代方案';
-
-  @override
-  String get chatEmptyTitle => '开始对话';
-
-  @override
-  String get chatEmptyExamplesLabel => '示例问题：';
+  String get aiCtaTitle => '问问助手';
 
   @override
   String get chatSample1 => '鸡肉和米饭能做什么菜？';
@@ -918,7 +550,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tipTopicsEmpty => '未选择主题，将显示通用小贴士';
 
   @override
-  String get insightsChampionKicker => '你的最爱';
+  String get insightsChampionKicker => '最常购买';
 
   @override
   String insightsChampionSubtitle(int count) {
@@ -948,21 +580,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get insightsEmpty => '暂无数据，先添加一些商品吧';
 
   @override
-  String get notificationsFilterAll => '全部';
-
-  @override
-  String get notificationsFilterUrgent => '紧急';
-
-  @override
-  String get notificationsFilterPrediction => '预测';
-
-  @override
-  String get notificationsFilterPromo => '促销';
-
-  @override
-  String get notificationsFilterOther => '其他';
-
-  @override
   String get notificationsClearAll => '全部清除';
 
   @override
@@ -981,9 +598,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationsEmptyBody => '新通知会显示在这里';
 
   @override
-  String get recipeCreateListCta => '要把这个食谱添加到哪里？';
-
-  @override
   String get offlineWriteBlocked => '无网络，此更改不会保存';
 
   @override
@@ -995,19 +609,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get offlineReadBanner => '离线 — 正在显示缓存数据';
+  String get offlineReadBanner => '离线。显示上次保存的清单。';
 
   @override
   String get chatImportRecipeCta => '导入食谱';
 
   @override
   String get listsEmptyTitle => '你还没有任何清单';
-
-  @override
-  String get listsEmptySubtitle => '要不要创建一个新的？';
-
-  @override
-  String get aiModelSettingsSection => 'Pora-AI 模型';
 
   @override
   String get aiConfigRow => '自定义 Pora-AI 模型';
@@ -1276,25 +884,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiDisclaimer => 'Pora AI 可能会出错，请核实重要信息。';
 
   @override
-  String get groupLeave => '退出';
+  String get groupLeaveTitle => '退出清单？其他成员会保留它。';
 
   @override
-  String get groupLeaveTitle => '退出此群组？清单将保留给其他成员。';
+  String get groupDeleteOwnerOnly => '只有所有者可以删除此清单';
 
   @override
-  String get groupDeleteOwnerOnly => '只有群组所有者可以删除它';
+  String get groupDeleteFailed => '无法删除清单，请重试。';
 
   @override
-  String get groupDeleteFailed => '无法删除群组，请重试。';
-
-  @override
-  String get groupLeaveFailed => '无法退出群组，请重试。';
+  String get groupLeaveFailed => '无法退出清单，请重试。';
 
   @override
   String get listNoProductsTitle => '还没有商品';
 
   @override
-  String get listNoProductsSubtitle => '点击“添加”，把第一件商品加入清单';
+  String get listNoProductsSubtitle => '在下方输入要买的东西';
 
   @override
   String get unitPcs => '个';
@@ -1336,19 +941,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sectionOther => '其他';
 
   @override
-  String get predictionEveryDay => '~每天';
-
-  @override
-  String predictionEvery(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '~每$days天',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get predictionBoughtRegularly => '经常购买';
 
   @override
@@ -1366,4 +958,96 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get homeTitle => '清单';
+
+  @override
+  String itemsLeft(int count) {
+    return '还剩 $count 件';
+  }
+
+  @override
+  String get allBought => '全部买好了';
+
+  @override
+  String get listEmpty => '空';
+
+  @override
+  String get haveInviteCode => '我有邀请码';
+
+  @override
+  String get sharedList => '共享清单';
+
+  @override
+  String get sharedListHint => '可以邀请其他人';
+
+  @override
+  String get quickAddHint => '牛奶 2 升，面包';
+
+  @override
+  String get quickAddFailed => '添加失败，请重试';
+
+  @override
+  String get changeFailed => '保存失败，请重试';
+
+  @override
+  String get more => '更多';
+
+  @override
+  String editItem(String name) {
+    return '编辑：$name';
+  }
+
+  @override
+  String get search => '搜索';
+
+  @override
+  String get addFromRecipe => '从食谱添加';
+
+  @override
+  String get deleteList => '删除清单';
+
+  @override
+  String get leaveList => '退出清单';
+
+  @override
+  String get shopMode => '去购物';
+
+  @override
+  String get shopTaken => '拿到了';
+
+  @override
+  String shopLater(String name) {
+    return '稍后，先拿$name';
+  }
+
+  @override
+  String shopUndo(String name) {
+    return '撤回：$name';
+  }
+
+  @override
+  String get shopBack => '返回清单';
+
+  @override
+  String get joinListTitle => '邀请码';
+
+  @override
+  String get joinListHint => '邀请你的人可在清单菜单的“邀请”中找到。';
+
+  @override
+  String get joinListFailed => '邀请码无效，请检查后重试。';
+
+  @override
+  String get loadFailed => '无法加载清单';
+
+  @override
+  String get otpInvalid => '验证码错误，请检查后重试';
+
+  @override
+  String get itemRemind => '提醒我';
+
+  @override
+  String get notifyAboutItem => '提醒其他人';
 }

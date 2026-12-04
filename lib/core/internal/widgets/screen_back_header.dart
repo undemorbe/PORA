@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 
-/// Шапка экрана: кнопка «назад» слева, заголовок по центру, опц. трейлинг справа.
+/// Шапка экрана: «назад», заголовок, действия справа.
 class ScreenBackHeader extends StatelessWidget {
   const ScreenBackHeader({super.key, required this.title, this.trailing});
 
@@ -12,27 +12,20 @@ class ScreenBackHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 40,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => context.router.maybePop(),
-              child: const PhosphorIcon(
-                PhosphorIconsRegular.caretLeft,
-                size: 26,
-              ),
-            ),
+    return Row(
+      children: [
+        // Стрелка стоит по краю текста, а не внутри 48 pt зоны нажатия.
+        Transform.translate(
+          offset: const Offset(-12, 0),
+          child: IconButton(
+            onPressed: () => context.router.maybePop(),
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            icon: const Icon(PhosphorIconsRegular.caretLeft, size: 26),
           ),
-          Text(title, style: PoraText.navTitle),
-          if (trailing != null)
-            Align(alignment: Alignment.centerRight, child: trailing!),
-        ],
-      ),
+        ),
+        Expanded(child: Text(title, style: PoraText.title)),
+        ?trailing,
+      ],
     );
   }
 }
