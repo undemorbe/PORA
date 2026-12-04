@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Оборачивает child мягким «press-scale» откликом на тап:
 /// 0.97 при удержании, плавно возвращается. Не мешает GestureDetector'у внутри

@@ -1,6 +1,11 @@
 import { apiFetch } from './client';
 import type {
   AdminActiveUsers,
+  AdminAiCatalog,
+  AdminAiSettings,
+  AdminAiUsage,
+  AdminAudit,
+  AdminChallenge,
   AdminEventSeries,
   AdminFeatures,
   AdminFunnel,
@@ -10,10 +15,12 @@ import type {
   AdminRetention,
   AdminSections,
   AdminSeries,
+  AdminSession,
   AdminTopProducts,
+  AdminSubscription,
+  AdminSubscriptions,
   AdminUserDetail,
   AdminUsersPage,
-  TokensResponse,
 } from './types';
 
 export interface Period {
@@ -22,17 +29,15 @@ export interface Period {
   tz: string;
 }
 
-export const adminApi = {
-  sendOtp: (email: string) =>
-    apiFetch<void>('/api/authorize/send-otp', { method: 'POST', body: { email }, auth: false }),
+const subscriptionPath = (id: string) => `/api/admin/users/${encodeURIComponent(id)}/subscription`;
 
-  /** Вход в админку только по email; не-админ или неизвестный email → 403 FORBIDDEN. */
-  verifyOtp: (email: string, otp: string) =>
-    apiFetch<TokensResponse>('/api/authorize/verify-otp', {
-      method: 'POST',
-      body: { email, otp, client: 'admin' },
-      auth: false,
-    }),
+export const adminApi = {
+  sendCode: (email: string) =>
+    apiFetch<void>('/api/admin/auth/code', { method: 'POST', body: { email }, auth: false }),
+  verifyCode: (email: string, code: string) =>
+    apiFetch<AdminChallenge>('/api/admin/auth/verify', { method: 'POST', body: { email, code }, auth: false }),
+  verifySecondFactor: (challenge: string, code: string) =>
+    apiFetch<AdminSession>('/api/admin/auth/totp', { method: 'POST', body: { challenge, code }, auth: false }),
 
   me: () => apiFetch<AdminMe>('/api/admin/me'),
   logout: () => apiFetch<void>('/api/admin/logout', { method: 'POST' }),
@@ -53,6 +58,20 @@ export const adminApi = {
 
   users: (q: string, page: number) => apiFetch<AdminUsersPage>('/api/admin/users', { query: { q, page } }),
   user: (id: string) => apiFetch<AdminUserDetail>(`/api/admin/users/${encodeURIComponent(id)}`),
+
+  subscription: (id: string) => apiFetch<AdminSubscription>(subscriptionPath(id)),
+  grantPremium: (id: string, days: number) =>
+    apiFetch<AdminSubscription>(subscriptionPath(id), { method: 'POST', body: { days } }),
+  revokePremium: (id: string) => apiFetch<AdminSubscription>(subscriptionPath(id), { method: 'DELETE' }),
+
+  subscriptions: (p: Period) => apiFetch<AdminSubscriptions>('/api/admin/subscriptions', { query: { ...p } }),
+  aiUsage: (p: Period) => apiFetch<AdminAiUsage>('/api/admin/ai/usage', { query: { ...p } }),
+  aiSettings: () => apiFetch<AdminAiSettings>('/api/admin/ai/settings'),
+  aiCatalog: () => apiFetch<AdminAiCatalog>('/api/admin/ai/catalog'),
+  /** Пустая строка возвращает модель из .env. */
+  setAiModel: (alias: string, model: string) =>
+    apiFetch<AdminAiSettings>(`/api/admin/ai/models/${encodeURIComponent(alias)}`, { method: 'PUT', body: { model } }),
+  audit: () => apiFetch<AdminAudit>('/api/admin/audit'),
 
   push: (title: string, body: string) =>
     apiFetch<void>('/api/admin/push', { method: 'POST', body: { title, body } }),

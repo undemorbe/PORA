@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pinput/pinput.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/extensions/string_extension.dart';
@@ -45,7 +45,7 @@ class _PinputRoundedWithCustomCursorState
       textStyle: PoraText.code.copyWith(
         fontSize: 22,
         fontWeight: FontWeight.w700,
-        color: PoraColors.primary,
+        color: context.colors.primary,
       ),
       decoration: BoxDecoration(
         // surfaceAlt в dark ярче bg — на тёмном фоне ячейки видны.
@@ -57,28 +57,29 @@ class _PinputRoundedWithCustomCursorState
     );
 
     final focusedPinTheme = defaultPinTheme.copyDecorationWith(
-      color: PoraColors.primaryTint,
+      color: context.colors.primaryTint,
       borderRadius: PoraRadii.input,
 
-      border: Border.all(color: PoraColors.primary, width: 1.6),
+      border: Border.all(color: context.colors.primary, width: 1.6),
     );
 
     final submittedPinTheme = defaultPinTheme.copyDecorationWith(
-      color: PoraColors.primaryTint,
+      color: context.colors.primaryTint,
       borderRadius: PoraRadii.input,
-      border: Border.all(color: PoraColors.primary),
+      border: Border.all(color: context.colors.primary),
     );
 
     final errorPinTheme = defaultPinTheme.copyDecorationWith(
       color: PoraColors.surface,
       borderRadius: PoraRadii.input,
-      border: Border.all(color: PoraColors.danger, width: 1.4),
+      border: Border.all(color: context.colors.danger, width: 1.4),
     );
 
     return Form(
       key: _formKey,
       child: Pinput(
         length: _length,
+        autofocus: true,
         controller: widget.controller,
         focusNode: _focusNode,
         defaultPinTheme: defaultPinTheme,
@@ -90,7 +91,7 @@ class _PinputRoundedWithCustomCursorState
         hapticFeedbackType: HapticFeedbackType.lightImpact,
         closeKeyboardWhenCompleted: true,
         pinputAutovalidateMode: PinputAutovalidateMode.onSubmit,
-        errorTextStyle: PoraText.small.copyWith(color: PoraColors.danger),
+        errorTextStyle: PoraText.small.copyWith(color: context.colors.danger),
         validator: (value) {
           if (value == null || value.length < _length) {
             return context.l10n.otpValidationLength;
@@ -108,7 +109,7 @@ class _PinputRoundedWithCustomCursorState
               width: 20,
               height: 2,
               decoration: BoxDecoration(
-                color: PoraColors.primary,
+                color: context.colors.primary,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),

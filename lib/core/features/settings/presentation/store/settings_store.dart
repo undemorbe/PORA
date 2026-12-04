@@ -11,6 +11,8 @@ import 'package:pora/core/features/settings/domain/usecase/send_support_msg.dart
 import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
 import 'package:pora/core/internal/cache/hive_json_cache.dart';
 import 'package:pora/core/internal/di/export.dart';
+import 'package:pora/core/internal/platform/home_widget_service.dart';
+import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/offline/outbox.dart';
 part 'settings_store.g.dart';
 
@@ -117,6 +119,9 @@ abstract class _SettingsStoreBase with Store {
     await HiveJsonCache.clear();
     await UsageTracker.instance.clear();
     GetIt.I<AuthState>().setUnauthenticated();
+    // После смены статуса: поздняя загрузка групп виджет уже не заполнит.
+    await HomeWidgetService.instance.clear();
+    await PendingBoughtQueue.instance.clear();
   }
 
   @observable

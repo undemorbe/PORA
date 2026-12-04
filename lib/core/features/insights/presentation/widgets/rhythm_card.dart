@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/insights/presentation/widgets/insight_card.dart';
@@ -58,9 +58,8 @@ class RhythmCard extends StatelessWidget {
             const SizedBox(height: PoraSpacing.md),
             Text(
               l.insightsPeakWeekday(
-                intl.DateFormat.EEEE(
-                  locale,
-                ).format(DateTime(2024, 1, weekday)), // 2024-01-01 = пн
+                intl.DateFormat.EEEE(locale)
+                    .format(DateTime(2024, 1, weekday)), // 2024-01-01 = пн
               ),
               style: PoraText.small.copyWith(color: c.textMuted),
             ),
@@ -110,13 +109,13 @@ class _PartColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final color = highlighted ? PoraColors.primary : PoraColors.sand;
+    final color = highlighted ? context.colors.primary : PoraColors.sand;
     return Column(
       children: [
         Text(
           '${(share * 100).round()}%',
           style: PoraText.micro.copyWith(
-            color: highlighted ? PoraColors.primaryDark : c.textSubtle,
+            color: highlighted ? context.colors.primaryDark : c.textSubtle,
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -144,7 +143,7 @@ class _PartColumn extends StatelessWidget {
         Icon(
           icon,
           size: 16,
-          color: highlighted ? PoraColors.primary : c.textMuted,
+          color: highlighted ? context.colors.primary : c.textMuted,
         ),
         const SizedBox(height: 2),
         Text(

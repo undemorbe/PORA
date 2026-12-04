@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/mark_item_bought.dart';
 import 'package:pora/core/internal/localization/l10n/generated/app_localizations.dart';
+import 'package:pora/core/internal/localization/localizations_for.dart';
 import 'package:pora/core/internal/localization/store/localization_store.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/notifications/live_activity_bridge.dart';
@@ -26,14 +26,26 @@ class ImportantReminderService {
   /// actionId кнопки «Куплено» в уведомлении.
   static const String actionMarkBought = 'REMINDER_MARK_BOUGHT';
 
+  static const String iosCategoryId = 'important_reminders';
+
+  /// iOS показывает кнопку «Куплено» только у зарегистрированной категории.
+  DarwinNotificationCategory get iosCategory => DarwinNotificationCategory(
+    iosCategoryId,
+    actions: [
+      DarwinNotificationAction.plain(
+        actionMarkBought,
+        _l.importantReminderMarkBought,
+      ),
+    ],
+  );
+
   /// Детерминированный id из item-id: повторный [show] обновляет то же
   /// уведомление, а не плодит новые.
   int _idFor(String itemId) => itemId.hashCode & 0x7fffffff;
 
   /// Локализация без BuildContext — по активной локали приложения.
-  AppLocalizations get _l => lookupAppLocalizations(
-    Locale(GetIt.I<LocalizationStore>().currentLocale),
-  );
+  AppLocalizations get _l =>
+      localizationsFor(GetIt.I<LocalizationStore>().currentLocale);
 
   /// Регистрирует канал (вызывать один раз при инициализации нотификаций).
   Future<void> ensureChannel() async {
@@ -62,12 +74,13 @@ class ImportantReminderService {
     // iOS 16.1+: пытаемся поднять настоящий LiveActivity (Dynamic Island /
     // экран блокировки) — строки уже локализованы. Если нативный target не
     // подключён — вернёт false, и ниже покажется уведомление как fallback.
-    await LiveActivityBridge.start(
+    final live = await LiveActivityBridge.start(
       itemId: itemId,
       title: title,
       subtitle: subtitle,
       actionLabel: l.importantReminderMarkBought,
     );
+    if (live) return;
 
     await _local.show(
       id: _idFor(itemId),
@@ -94,7 +107,7 @@ class ImportantReminderService {
         ),
         iOS: const DarwinNotificationDetails(
           interruptionLevel: InterruptionLevel.timeSensitive,
-          categoryIdentifier: 'important_reminders',
+          categoryIdentifier: iosCategoryId,
           presentBanner: true,
         ),
       ),
@@ -109,8 +122,12 @@ class ImportantReminderService {
   /// Снимает напоминание (товар куплен / более не актуален) — и уведомление,
   /// и нативный LiveActivity (если был запущен).
   Future<void> dismiss(String itemId) async {
-    await LiveActivityBridge.end(itemId);
-    await _local.cancel(id: _idFor(itemId));
+    try {
+      await LiveActivityBridge.end(itemId);
+      await _local.cancel(id: _idFor(itemId));
+    } catch (e, s) {
+      Logger.talker.warning('Important reminder dismiss failed', e, s);
+    }
   }
 
   /// Обрабатывает тап по кнопке действия в уведомлении. Возвращает `true`,

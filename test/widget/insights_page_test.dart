@@ -1,7 +1,10 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -107,14 +110,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Инсайты'), findsOneWidget);
-    expect(find.text('ПОРА ДОКУПИТЬ'), findsOneWidget);
-    expect(find.text('ЧАСТО ПОКУПАЕТЕ'), findsOneWidget);
-    expect(find.text('ЗА ВСЁ ВРЕМЯ'), findsOneWidget);
+    expect(find.text('Пора докупить'), findsOneWidget);
+    expect(find.text('Часто покупаете'), findsOneWidget);
+    expect(find.text('За всё время'), findsOneWidget);
     // Чемпион (сервер) + строка популярных.
     expect(find.text('Молоко'), findsNWidgets(2));
     expect(find.text('×12'), findsOneWidget);
     // Локальный топ пуст → секция скрыта; категорий нет → скрыта.
-    expect(find.text('ЧАЩЕ ВСЕГО ПОКУПАЛИ ЗА ПЕРИОД'), findsNothing);
+    expect(find.text('Чаще всего покупали за период'), findsNothing);
     expect(find.text('Что вы добавляете'), findsNothing);
   });
 }

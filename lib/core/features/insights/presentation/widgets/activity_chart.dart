@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:pora/core/internal/analytics/usage/usage_summary.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
@@ -39,10 +39,10 @@ class ActivityChart extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const _LegendSwatch(color: _addedColor),
-          const SizedBox(width: 4),
+          SizedBox(width: 4),
           Text(l.insightsKpiAdded, style: _legendStyle(c)),
-          const SizedBox(width: PoraSpacing.sm),
-          const _LegendSwatch(color: PoraColors.primary),
+          SizedBox(width: PoraSpacing.sm),
+          _LegendSwatch(color: context.colors.primary),
           const SizedBox(width: 4),
           Text(l.insightsKpiBought, style: _legendStyle(c)),
         ],
@@ -120,7 +120,7 @@ class _BarPair extends StatelessWidget {
         children: [
           Expanded(child: _bar(point.added, ActivityChart._addedColor, track)),
           const SizedBox(width: 1),
-          Expanded(child: _bar(point.bought, PoraColors.primary, track)),
+          Expanded(child: _bar(point.bought, context.colors.primary, track)),
         ],
       ),
     );

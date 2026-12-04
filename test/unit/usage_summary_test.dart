@@ -62,18 +62,15 @@ void main() {
       expect(UsageSummary.deltaPercent(s.added, s.prevAdded), -60);
     });
 
-    test(
-      'current streak survives morning without activity (counts from yesterday)',
-      () {
-        final s = UsageSummary.compute(
-          days: [day(d(2026, 10, 5)), day(d(2026, 10, 4)), day(d(2026, 10, 3))],
-          periodDays: 7,
-          now: now,
-        );
-        expect(s.currentStreak, 3);
-        expect(s.bestStreak, 3);
-      },
-    );
+    test('current streak survives morning without activity (counts from yesterday)', () {
+      final s = UsageSummary.compute(
+        days: [day(d(2026, 10, 5)), day(d(2026, 10, 4)), day(d(2026, 10, 3))],
+        periodDays: 7,
+        now: now,
+      );
+      expect(s.currentStreak, 3);
+      expect(s.bestStreak, 3);
+    });
 
     test('best streak kept after a gap; extra active days merged', () {
       final s = UsageSummary.compute(

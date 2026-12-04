@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 
 /// «Пора докупить»: продукты, у которых прошёл ≥75% обычного цикла
@@ -44,8 +43,8 @@ class DueSoonCard extends StatelessWidget {
                           minHeight: 5,
                           backgroundColor: c.surfaceAlt,
                           color: p.currentDay >= 1
-                              ? PoraColors.danger
-                              : PoraColors.primary,
+                              ? context.colors.danger
+                              : context.colors.primary,
                         ),
                       ),
                     ],
@@ -57,8 +56,8 @@ class DueSoonCard extends StatelessWidget {
                   style: PoraText.small.copyWith(
                     fontWeight: FontWeight.w700,
                     color: p.currentDay >= 1
-                        ? PoraColors.danger
-                        : PoraColors.primaryDark,
+                        ? context.colors.danger
+                        : context.colors.primaryDark,
                   ),
                 ),
               ],

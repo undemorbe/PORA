@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/insights/presentation/widgets/metric_tiles.dart';
 import 'package:pora/core/internal/analytics/usage/usage_summary.dart';

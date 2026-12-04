@@ -3,7 +3,6 @@ import 'package:mobx/mobx.dart';
 import 'package:pora/core/features/auth_and_validation/domain/usecase/save_tokens.dart';
 import 'package:pora/core/features/auth_and_validation/domain/usecase/send_otp.dart';
 import 'package:pora/core/features/auth_and_validation/domain/usecase/verify_otp.dart';
-import 'package:pora/core/features/onboarding/domain/usecase/update_sawed_onboarding.dart';
 import 'package:pora/core/internal/extensions/string_extension.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/notifications/notification_service.dart';
@@ -71,15 +70,14 @@ abstract class _AuthStoreBase with Store {
       );
       isLoading = false;
       await GetIt.I<SaveTokensUseCase>().call(tokens: result.right);
-      await GetIt.I<UpdateIsSawedOnboardingUseCase>().call(isSawed: true);
       // Авторизацию (AuthState.setAuthenticated) выставляем НЕ здесь, а в момент
       // перехода в защищённую зону — иначе reevaluateListenable срабатывает
       // прямо во время replaceAll и сбрасывает только что открытый маршрут.
     } else {
       isLoading = false;
       success = false;
-      //! Localize!!!!!!!
-      scaffoldMessage = 'Invalid OTP';
+      // null — код неверный, текст берёт UI.
+      scaffoldMessage = result.left.isConnectivity ? result.left.message : null;
     }
   }
 }

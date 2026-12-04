@@ -57,14 +57,13 @@ describe('adminApi', () => {
     expect(params.get('page')).toBe('2');
   });
 
-  it('verifyOtp posts the admin client marker without auth', async () => {
+  it('second factor is posted without auth, relative to the secret page path', async () => {
     const fetchMock = mockFetch();
-    await adminApi.verifyOtp('admin@example.com', '123456');
+    await adminApi.verifySecondFactor('challenge', '123456');
 
-    const { path, init } = requestOf(fetchMock);
-    expect(path).toBe('/api/authorize/verify-otp');
-    expect(init.method).toBe('POST');
-    expect(JSON.parse(init.body as string)).toEqual({ email: 'admin@example.com', otp: '123456', client: 'admin' });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(new URL(url, 'https://admin.test/s3cret/').href).toBe('https://admin.test/s3cret/api/admin/auth/totp');
+    expect(JSON.parse(init.body as string)).toEqual({ challenge: 'challenge', code: '123456' });
     expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
   });
 });

@@ -98,9 +98,9 @@ platform :android do
     # .env пакуется в APK/AAB как asset: ключ из него достаётся распаковкой.
     # CI вырезает его в prepare_android.sh; локально — не даём собрать.
     env_file = File.read(File.join(ROOT, ".env"))
-    if env_file =~ /^AI_API_KEY=\S/ && ENV["EMBED_AI_KEY"] != "true"
+    if env_file =~ /^AI_API_KEY=\S/
       UI.user_error!(".env contains AI_API_KEY — it would ship inside the release build. " \
-                     "Remove it or set EMBED_AI_KEY=true (only for a key with a hard spend limit)")
+                     "Remove it: the key belongs on the server")
     end
   end
 

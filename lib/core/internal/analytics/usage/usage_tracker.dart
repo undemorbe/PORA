@@ -43,9 +43,8 @@ class UsageTracker {
     try {
       final raw = await db.get(key: storageKey, boxName: LocalDBNames.settings);
       final loaded = _decode(raw);
-      final cutoff = UsageDay.dayOf(
-        _clock(),
-      ).subtract(const Duration(days: retentionDays));
+      final cutoff = UsageDay.dayOf(_clock())
+          .subtract(const Duration(days: retentionDays));
       runInAction(() {
         for (final d in loaded) {
           if (d.date.isBefore(cutoff)) continue;

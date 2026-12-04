@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 
@@ -111,13 +110,13 @@ class _SupportMessageSheetState extends State<_SupportMessageSheet> {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(PoraSpacing.sm),
-                    decoration: const BoxDecoration(
-                      color: PoraColors.primaryTint,
+                    decoration: BoxDecoration(
+                      color: context.colors.primaryTint,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       PhosphorIconsFill.lifebuoy,
-                      color: PoraColors.primary,
+                      color: context.colors.primary,
                       size: 22,
                     ),
                   ),

@@ -8,6 +8,7 @@ analyzer:
     - "build/**"
     - android/**
     - ios/**
+    - web/**
   errors:
     missing_required_param: error
     missing_return: error

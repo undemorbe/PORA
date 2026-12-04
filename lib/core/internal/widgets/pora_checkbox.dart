@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
@@ -21,7 +22,7 @@ class PoraCheckbox extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: checked
-              ? PoraColors.primary
+              ? context.colors.primary
               : Theme.of(context).colorScheme.surface,
           borderRadius: PoraRadii.sm,
           border: checked
@@ -29,10 +30,10 @@ class PoraCheckbox extends StatelessWidget {
               : Border.all(color: PoraColors.toggleOff, width: 1.5),
         ),
         child: checked
-            ? const PhosphorIcon(
+            ? PhosphorIcon(
                 PhosphorIconsBold.check,
                 size: 15,
-                color: PoraColors.inkInverse,
+                color: context.colors.onPrimary,
               )
             : null,
       ),

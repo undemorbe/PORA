@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Палитра виджета = PoraColors (light). -->
+<resources>
+    <color name="widget_bg">#FBF5EC</color>
+    <color name="widget_accent">#C2553B</color>
+    <color name="widget_ink">#3A332C</color>
+    <color name="widget_muted">#6E655A</color>
+</resources>

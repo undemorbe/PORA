@@ -1,41 +1,37 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/add_item/domain/add_item_defaults.dart';
 import 'package:pora/core/features/add_item/presentation/item_labels.dart';
+import 'package:pora/core/features/add_item/presentation/widgets/quantity_stepper.dart';
+import 'package:pora/core/features/add_item/presentation/widgets/section_selector.dart';
+import 'package:pora/core/features/add_item/presentation/widgets/unit_selector.dart';
+import 'package:pora/core/features/catalog/domain/product_catalog.dart';
+import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/item_detail/domain/item_draft.dart';
 import 'package:pora/core/features/item_detail/presentation/store/item_details_store.dart';
-import 'package:pora/core/features/item_detail/presentation/widgets/added_by.dart';
 import 'package:pora/core/features/item_detail/presentation/widgets/delete_confirmation_dialog.dart';
-import 'package:pora/core/features/item_detail/presentation/widgets/info_row.dart';
 import 'package:pora/core/features/item_detail/presentation/widgets/notify_sheet.dart';
-import 'package:pora/core/features/lists/domain/entity/products/product.dart';
-import 'package:pora/core/internal/theme/constant/additional_constants.dart';
-import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
-import 'package:pora/core/internal/widgets/pora_buttons.dart';
-import 'package:pora/core/internal/widgets/pora_icon_tile.dart';
-import 'package:pora/core/internal/widgets/pora_rows_card.dart';
-import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
+import 'package:pora/core/internal/theme/constant/additional_constants.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
+import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/pora_buttons.dart';
+import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
-import 'package:pora/core/internal/widgets/pora_toggle.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
 
-/// Карточка товара: детали, тумблеры, удаление.
+/// Карточка товара: всё правится на месте, сохраняется одной кнопкой.
 @RoutePage()
 class ItemDetailPage extends StatefulWidget {
-  const ItemDetailPage({
-    super.key,
-    required this.itemId,
-    required this.additionalEffectOnDeletion,
-  });
+  const ItemDetailPage({super.key, required this.itemId});
 
   final String itemId;
-  final VoidCallback additionalEffectOnDeletion;
 
   @override
   State<ItemDetailPage> createState() => _ItemDetailPageState();
@@ -44,15 +40,17 @@ class ItemDetailPage extends StatefulWidget {
 class _ItemDetailPageState extends State<ItemDetailPage> {
   late final ItemDetailsStore store;
   StreamSubscription<FlushOutcome>? _syncSub;
+  ItemDraft? _draft;
 
   @override
   void initState() {
     super.initState();
     store = ItemDetailsStore(itemId: widget.itemId);
-    store.load();
+    _load();
     // Очередь доехала до сервера (или отклонена) — перечитываем товар.
     _syncSub = GetIt.I<OutboxReplayer>().events.listen((_) {
-      if (mounted && !store.isDeleted) store.load();
+      // Несохранённую правку не затираем.
+      if (mounted && !store.isDeleted && _draft?.isChanged != true) _load();
     });
   }
 
@@ -62,19 +60,44 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
     super.dispose();
   }
 
-  void _snackIfQueued() {
-    if (!mounted || !store.lastWriteQueued) return;
-    PoraSnackbar.show(context, message: context.l10n.offlineSavedQueued);
+  Future<void> _load() async {
+    await store.load();
+    final item = store.item;
+    if (mounted && item != null) setState(() => _draft = ItemDraft(item));
   }
 
-  Future<void> _toggleUrgent() async {
-    final it = store.item;
-    if (it == null) return;
-    if (await store.save(urgent: !it.urgent)) _snackIfQueued();
+  Future<void> _save(ItemDraft d) async {
+    final ok = await store.save(
+      quantity: d.quantity,
+      unit: d.unit,
+      section: d.section,
+      urgent: d.urgent,
+      remindEveryDays: d.remindDays,
+      clearRemind: d.remindDays == null,
+    );
+    if (!mounted) return;
+    if (!ok) return _showFailure();
+    _snackIfQueued();
+    await context.router.maybePop();
   }
 
   Future<void> _toggleBought() async {
-    if (await store.toggleBought()) _snackIfQueued();
+    final ok = await store.toggleBought();
+    if (!mounted) return;
+    if (!ok) return _showFailure();
+    _snackIfQueued();
+    await context.router.maybePop();
+  }
+
+  void _showFailure() => PoraSnackbar.show(
+    context,
+    message: context.l10n.changeFailed,
+    type: PoraSnackType.failure,
+  );
+
+  void _snackIfQueued() {
+    if (!mounted || !store.lastWriteQueued) return;
+    PoraSnackbar.show(context, message: context.l10n.offlineSavedQueued);
   }
 
   Future<void> _notify() async {
@@ -103,213 +126,194 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
   Future<void> _delete() async {
     final ok = await confirmDeleteItem(context);
     if (!ok || !mounted) return;
-    final res = await store.delete().whenComplete(
-      () => widget.additionalEffectOnDeletion(),
-    );
+    final res = await store.delete();
     if (!mounted) return;
-    if (res) {
-      _snackIfQueued();
-      context.router.maybePop();
-    } else {
-      PoraSnackbar.show(
-        context,
-        message: store.errorMessage ?? context.l10n.errorGeneric,
-      );
-    }
+    if (!res) return _showFailure();
+    _snackIfQueued();
+    await context.router.maybePop();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
       body: SafeArea(
         child: Observer(
           builder: (context) {
-            if (store.isLoading && store.item == null) {
-              return const Center(child: CircularProgressIndicator.adaptive());
-            }
-            final it = store.item;
-            if (it == null) {
-              return _LoadError(
-                message: store.loadFailedOffline
-                    ? context.l10n.noInternet
-                    : store.errorMessage ?? context.l10n.notFound,
-                onRetry: store.loadFailedOffline ? store.load : null,
+            final draft = _draft;
+            final saving = store.isLoading && draft != null;
+            if (draft == null) {
+              return Padding(
+                padding: const EdgeInsets.all(PoraSpacing.lg),
+                child: Column(
+                  children: [
+                    const ScreenBackHeader(title: ''),
+                    if (store.isLoading || store.item != null)
+                      const Expanded(
+                        child: Center(
+                          child: CircularProgressIndicator.adaptive(),
+                        ),
+                      )
+                    else
+                      PoraMessage(
+                        title: store.loadFailedOffline
+                            ? l.noInternet
+                            : l.notFound,
+                        actionLabel: store.loadFailedOffline ? l.retry : null,
+                        onAction: _load,
+                      ),
+                  ],
+                ),
               );
             }
-            return _Body(
-              item: it,
-              onDelete: _delete,
-              onToggleUrgent: _toggleUrgent,
-              onNotify: _notify,
-              onToggleBought: _toggleBought,
+            return Column(
+              children: [
+                Expanded(child: _fields(context, draft)),
+                Padding(
+                  padding: const EdgeInsets.all(PoraSpacing.lg),
+                  child: draft.isChanged
+                      ? PoraPrimaryButton(
+                          label: l.save,
+                          isLoading: saving,
+                          onPressed: () => _save(draft),
+                        )
+                      : PoraOutlineButton(
+                          label: draft.source.checked
+                              ? l.returnToList
+                              : l.itemDetailMarkBought,
+                          onPressed: _toggleBought,
+                        ),
+                ),
+              ],
             );
           },
         ),
       ),
     );
   }
-}
 
-/// Товар не загрузился: кнопка «назад» остаётся (без неё экран тупиковый),
-/// при сетевой ошибке — повтор.
-class _LoadError extends StatelessWidget {
-  const _LoadError({required this.message, this.onRetry});
+  Widget _fields(BuildContext context, ItemDraft d) {
+    final l = context.l10n;
+    final c = context.colors;
+    final item = d.source;
+    final kind = ProductCatalog.match(item.name);
+    final author = item.addedBy?.name ?? '';
+    const gap = SizedBox(height: PoraSpacing.xxl);
 
-  final String message;
-  final VoidCallback? onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final retry = onRetry;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        PoraSpacing.screen,
-        PoraSpacing.sm,
-        PoraSpacing.screen,
-        PoraSpacing.xxl,
+    return ListView(
+      padding: const EdgeInsets.symmetric(
+        horizontal: PoraSpacing.lg,
+        vertical: PoraSpacing.sm,
       ),
-      child: Column(
-        children: [
-          const ScreenBackHeader(title: ''),
-          Expanded(
-            child: Center(
+      children: [
+        const ScreenBackHeader(title: ''),
+        const SizedBox(height: PoraSpacing.sm),
+        Row(
+          children: [
+            Container(
+              width: 92,
+              height: 92,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: productTint(context, kind),
+                borderRadius: PoraRadii.card,
+              ),
+              child: ProductArt(kind, size: 60),
+            ),
+            const SizedBox(width: PoraSpacing.lg),
+            Expanded(
               child: Column(
-                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    message,
-                    style: PoraText.body,
-                    textAlign: TextAlign.center,
-                  ),
-                  if (retry != null) ...[
-                    const SizedBox(height: PoraSpacing.lg),
-                    PoraOutlineButton(
-                      label: context.l10n.retry,
-                      onPressed: retry,
+                  Text(item.name, style: PoraText.title),
+                  if (author.isNotEmpty)
+                    Text(
+                      l.addedByName(author),
+                      style: PoraText.body.copyWith(color: c.textMuted),
                     ),
-                  ],
                 ],
               ),
             ),
+          ],
+        ),
+        gap,
+        Center(
+          child: QuantityStepper(
+            label: l.quantityWithUnit(d.quantity, d.unit),
+            onDecrement: d.canDecrement ? () => setState(d.decrement) : null,
+            onIncrement: () => setState(d.increment),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Body extends StatelessWidget {
-  const _Body({
-    required this.item,
-    required this.onDelete,
-    required this.onToggleUrgent,
-    required this.onNotify,
-    required this.onToggleBought,
-  });
-
-  final ProductEntity item;
-  final VoidCallback onDelete;
-  final VoidCallback onToggleUrgent;
-  final VoidCallback onNotify;
-  final VoidCallback onToggleBought;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(
-        PoraSpacing.screen,
-        PoraSpacing.sm,
-        PoraSpacing.screen,
-        PoraSpacing.xxl,
-      ),
-      children: [
-        ScreenBackHeader(title: item.name),
+        ),
         const SizedBox(height: PoraSpacing.lg),
         Center(
-          child: Column(
-            children: [
-              PoraIconTile(
-                color: PoraColors.sand,
-                size: 80,
-                borderRadius: const BorderRadius.all(Radius.circular(24)),
-                child: PhosphorIcon(
-                  PhosphorIconsRegular.shoppingCart,
-                  color: PoraColors.danger,
-                  size: 40,
+          child: UnitSelector(
+            value: d.unit,
+            isCustom: !AddItemDefaults.units.contains(d.unit),
+            onChanged: (v) => setState(() => d.unit = v),
+          ),
+        ),
+        gap,
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.urgent, style: PoraText.bodyLarge),
+          value: d.urgent,
+          onChanged: (v) => setState(() => d.urgent = v),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.itemRemind, style: PoraText.bodyLarge),
+          value: d.remindDays != null,
+          onChanged: (v) => setState(() => d.toggleRemind(v)),
+        ),
+        if (d.remindDays case final days?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: PoraSpacing.lg),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              runSpacing: PoraSpacing.sm,
+              children: [
+                Text(l.remindEvery, style: PoraText.body),
+                QuantityStepper(
+                  label: '$days ${l.days}',
+                  onDecrement: days > AddItemDefaults.remindDaysMin
+                      ? () => setState(() => d.remindDays = days - 1)
+                      : null,
+                  onIncrement: days < AddItemDefaults.remindDaysMax
+                      ? () => setState(() => d.remindDays = days + 1)
+                      : null,
                 ),
-              ),
-              const SizedBox(height: 14),
-              Text(item.name, style: PoraText.title),
-            ],
-          ),
-        ),
-        const SizedBox(height: PoraSpacing.xxl),
-        PoraRowsCard(
-          children: [
-            if (item.addedBy != null)
-              InfoRow(
-                label: context.l10n.itemDetailAddedBy,
-                trailing: AddedBy(member: item.addedBy!),
-              ),
-            InfoRow(
-              label: context.l10n.itemDetailQuantity,
-              value: context.l10n.quantityWithUnit(item.quantity, item.unit),
-            ),
-            InfoRow(
-              label: context.l10n.priorityLabel,
-              value: context.l10n.priorityName(item.priority),
-            ),
-            if (item.remindEveryDay != null)
-              InfoRow(
-                label: context.l10n.itemDetailRemind,
-                value: item.remindEveryDay != null && item.remindEveryDay! > 0
-                    ? "${context.l10n.everyDay} ${item.remindEveryDay.toString()}"
-                    : context.l10n.errorGeneric,
-              ),
-          ],
-        ),
-        const SizedBox(height: PoraSpacing.lg),
-        PoraRowsCard(
-          children: [
-            PoraSettingRow(
-              icon: PhosphorIconsRegular.clock,
-              label: context.l10n.itemDetailUrgent,
-              trailing: GestureDetector(
-                onTap: onToggleUrgent,
-                child: PoraToggle(value: item.urgent),
-              ),
-            ),
-            if (item.remindEveryDay != null && item.remindEveryDay! > 0)
-              PoraSettingRow(
-                icon: PhosphorIconsRegular.arrowsClockwise,
-                label: context.l10n.itemDetailRemind,
-                subtitle:
-                    "${context.l10n.everyDay} ${item.remindEveryDay?.toString()}",
-                trailing: const PoraToggle(value: true),
-              ),
-          ],
-        ),
-        const SizedBox(height: PoraSpacing.xl),
-        PoraPrimaryButton(label: context.l10n.notify, onPressed: onNotify),
-        const SizedBox(height: PoraSpacing.md),
-        PoraPrimaryButton(
-          label: item.checked
-              ? context.l10n.returnToList
-              : context.l10n.itemDetailMarkBought,
-          onPressed: onToggleBought,
-        ),
-        const SizedBox(height: PoraSpacing.lg),
-        Center(
-          child: TextButton(
-            onPressed: onDelete,
-            child: Text(
-              context.l10n.itemDetailDelete,
-              style: PoraText.bodyLarge.copyWith(
-                color: PoraColors.danger,
-                fontWeight: FontWeight.w600,
-              ),
+              ],
             ),
           ),
+        const SizedBox(height: PoraSpacing.lg),
+        Text(l.section, style: PoraText.bodyLarge),
+        const SizedBox(height: PoraSpacing.sm),
+        SectionSelector(
+          value: d.section,
+          isCustom:
+              d.section.isNotEmpty &&
+              !AddItemDefaults.sections.contains(d.section),
+          onChanged: (v) => setState(() => d.section = v),
+        ),
+        gap,
+        if (item.addedBy != null)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(PhosphorIconsRegular.bell),
+            title: Text(l.notifyAboutItem, style: PoraText.bodyLarge),
+            onTap: _notify,
+          ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(PhosphorIconsRegular.trash),
+          iconColor: c.danger,
+          textColor: c.danger,
+          title: Text(
+            l.itemDetailDelete,
+            style: PoraText.bodyLarge.copyWith(color: c.danger),
+          ),
+          onTap: _delete,
         ),
       ],
     );

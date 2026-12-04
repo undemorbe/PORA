@@ -17,16 +17,41 @@ the Go API in `backend/`.
 
 ## Tech Stack
 
-- Flutter with Dart SDK `^3.12.2`.
+Mobile app:
+
+- Flutter `3.50.1` (pinned in CI) with Dart SDK `^3.13.0`.
 - `auto_route` for generated navigation.
 - `mobx` and `flutter_mobx` for state management.
 - `get_it` for dependency injection.
-- `dio` and `retrofit` for HTTP clients.
+- `dio` and `retrofit` for HTTP clients, `web_socket_channel` for real-time
+  updates.
+- `json_serializable` for JSON models.
 - `flutter_secure_storage` for token storage.
-- `hive` and `hive_flutter` for local storage.
+- `hive` and `hive_flutter` for local storage, `connectivity_plus` for network
+  status.
+- Firebase Cloud Messaging, Crashlytics and Analytics;
+  `flutter_local_notifications` for local notifications.
+- `home_widget`, `quick_actions`, `receive_sharing_intent` and `dynamic_color`
+  for platform integrations.
+- `recipe_scraper` for recipe import.
 - `flutter_dotenv` for runtime environment configuration.
-- `flutter_gen-l10n` ARB localization.
+- `flutter gen-l10n` ARB localization.
 - `talker_flutter` for logging and route observation.
+
+Admin analytics site (`admin/`):
+
+- Vue 3, `vue-router`, TypeScript and Vite.
+- Vitest for tests.
+
+Web version of the app (`web/`):
+
+- Vue 3, TypeScript and Vite; Pinia and `vue-router`.
+- Same Go API and accounts. Translations, product art and the shared Dart logic
+  (product catalog, quick add, recipe import, AI prompts) are taken from the app
+  by `npm run sync`; run it after changing them.
+- `npm run dev` serves it on `http://localhost:5174`.
+
+CI/CD: GitHub Actions and fastlane (Android releases).
 
 ## Project Layout
 
@@ -121,3 +146,8 @@ Optional runtime configuration:
   MobX stores.
 - Keep feature code inside `lib/app/features/<feature>/` and shared UI or
   infrastructure inside `lib/app/internal/`.
+
+## License
+
+The source code is available for educational use only. Commercial use and any
+AI use, including model training, are prohibited. See [LICENSE](LICENSE).

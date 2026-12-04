@@ -1,9 +1,10 @@
 /// Backend error codes из контракта:
 ///   INVALID_INPUT / INVALID_PHONE / OTP_EXPIRED / OTP_INCORRECT /
 ///   UNAUTHORIZED / ACCESS_TOKEN_EXPIRED / REFRESH_TOKEN_EXPIRED /
-///   NOT_FOUND / FORBIDDEN / CONFLICT / FILE_TOO_LARGE / INTERNAL_ERROR
+///   NOT_FOUND / FORBIDDEN / CONFLICT / FILE_TOO_LARGE / INTERNAL_ERROR /
+///   PREMIUM_REQUIRED / LIST_LIMIT_REACHED / AI_LIMIT_REACHED
 ///
-/// Приходит в теле ответа `{"error": {"code": "…", "message": "…"}}`.
+/// Приходит в теле ответа `{"code": "…", "message": "…"}`.
 enum ApiErrorCode {
   invalidInput('INVALID_INPUT'),
   invalidPhone('INVALID_PHONE'),
@@ -17,6 +18,9 @@ enum ApiErrorCode {
   conflict('CONFLICT'),
   fileTooLarge('FILE_TOO_LARGE'),
   internalError('INTERNAL_ERROR'),
+  premiumRequired('PREMIUM_REQUIRED'),
+  listLimitReached('LIST_LIMIT_REACHED'),
+  aiLimitReached('AI_LIMIT_REACHED'),
   unknown('UNKNOWN');
 
   const ApiErrorCode(this.wire);

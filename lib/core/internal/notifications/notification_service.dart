@@ -15,6 +15,7 @@ import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/notifications/deep_link_handler.dart';
 import 'package:pora/core/internal/notifications/device_token_sync.dart';
 import 'package:pora/core/internal/notifications/important_reminder_service.dart';
+import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 
 /// Имя Hive-бокса для истории уведомлений.
 /// Хранится под собственным ключом (не через [ILocalDB]), т.к. background
@@ -38,6 +39,19 @@ Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
   final box = await Hive.openBox<String>(kNotificationsBoxName);
   final entity = _messageToEntity(message, unread: true);
   await box.put(entity.id, jsonEncode(entity.toJson()));
+}
+
+/// Кнопка «Куплено», нажатая без открытия приложения: фоновый изолят, DI нет.
+@pragma('vm:entry-point')
+Future<void> notificationActionBackground(NotificationResponse response) async {
+  if (response.actionId != ImportantReminderService.actionMarkBought) return;
+  try {
+    final data = jsonDecode(response.payload ?? '') as Map<String, dynamic>;
+    final itemId = data['item-id']?.toString() ?? '';
+    if (itemId.isNotEmpty) await PendingBoughtQueue.instance.add(itemId);
+  } catch (e, s) {
+    Logger.talker.warning('Background notification action failed', e, s);
+  }
 }
 
 NotificationEntity _messageToEntity(
@@ -99,11 +113,14 @@ class NotificationService {
     await Hive.openBox<String>(kNotificationsBoxName);
 
     await _local.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        iOS: DarwinInitializationSettings(),
+      settings: InitializationSettings(
+        android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
+        iOS: DarwinInitializationSettings(
+          notificationCategories: [_importantReminder.iosCategory],
+        ),
       ),
       onDidReceiveNotificationResponse: _onLocalTap,
+      onDidReceiveBackgroundNotificationResponse: notificationActionBackground,
     );
 
     await _local
@@ -132,9 +149,12 @@ class NotificationService {
       );
     }
 
+    // Бэкенд шлёт по FCM-токену; register() выдаёт FID — нужна правка бэкенда.
+    // ignore: deprecated_member_use
     _fcmToken = await _fcm.getToken();
     Logger.talker.info('FCM token: $_fcmToken');
 
+    // ignore: deprecated_member_use
     _fcm.onTokenRefresh.listen((token) {
       _fcmToken = token;
       Logger.talker.info('FCM token refreshed: $token');
@@ -242,9 +262,8 @@ class NotificationService {
     if (raw == null) return;
     try {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
-      final entity = NotificationEntity.fromJson(
-        decoded,
-      ).copyWith(unread: false);
+      final entity = NotificationEntity.fromJson(decoded)
+          .copyWith(unread: false);
       await box.put(id, jsonEncode(entity.toJson()));
     } catch (_) {}
   }
@@ -256,9 +275,8 @@ class NotificationService {
       if (raw == null) continue;
       try {
         final decoded = jsonDecode(raw) as Map<String, dynamic>;
-        final entity = NotificationEntity.fromJson(
-          decoded,
-        ).copyWith(unread: false);
+        final entity = NotificationEntity.fromJson(decoded)
+            .copyWith(unread: false);
         await box.put(key, jsonEncode(entity.toJson()));
       } catch (_) {}
     }
@@ -276,6 +294,7 @@ class NotificationService {
   }
 
   Future<void> deleteToken() async {
+    // ignore: deprecated_member_use
     await _fcm.deleteToken();
     _fcmToken = null;
   }

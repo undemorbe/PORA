@@ -22,7 +22,6 @@ class AppRouter extends RootStackRouter {
       page: OTPConfirmationRoute.page,
       path: "/${OTPConfirmationRoute.name}",
     ),
-    AutoRoute(page: WelcomeBackRoute.page, path: "/${WelcomeBackRoute.name}"),
     AutoRoute(
       page: MainShellRoute.page,
       path: "/main",
@@ -40,18 +39,13 @@ class AppRouter extends RootStackRouter {
     ),
 
     AutoRoute(
-      page: PreviewListsRoute.page,
-      path: "/${PreviewListsRoute.name}",
-      guards: [_authGuard],
-    ),
-    AutoRoute(
       page: ListRoute.page,
       path: "/${ListRoute.name}",
       guards: [_authGuard],
     ),
     AutoRoute(
-      page: AddItemRoute.page,
-      path: "/${AddItemRoute.name}",
+      page: ShopModeRoute.page,
+      path: "/${ShopModeRoute.name}",
       guards: [_authGuard],
     ),
     AutoRoute(
@@ -70,6 +64,11 @@ class AppRouter extends RootStackRouter {
       guards: [_authGuard],
     ),
     AutoRoute(
+      page: WeekMenuRoute.page,
+      path: "/${WeekMenuRoute.name}",
+      guards: [_authGuard],
+    ),
+    AutoRoute(
       page: InsightsRoute.page,
       path: "/${InsightsRoute.name}",
       guards: [_authGuard],
@@ -78,10 +77,6 @@ class AppRouter extends RootStackRouter {
       page: NotificationsRoute.page,
       path: "/${NotificationsRoute.name}",
       guards: [_authGuard],
-    ),
-    AutoRoute(
-      page: OnboardingSliderRoute.page,
-      path: "/${OnboardingSliderRoute.name}",
     ),
     AutoRoute(
       page: AdvancedSettingsRoute.page,
@@ -94,12 +89,15 @@ class AppRouter extends RootStackRouter {
       guards: [_authGuard],
     ),
     AutoRoute(
+      page: PremiumRoute.page,
+      path: "/${PremiumRoute.name}",
+      guards: [_authGuard],
+    ),
+    AutoRoute(
       page: MembersRoute.page,
       path: "/${MembersRoute.name}",
       guards: [_authGuard],
     ),
-    AutoRoute(page: BriefRoute.page, path: "/${BriefRoute.name}"),
-    AutoRoute(page: TutorialRoute.page, path: "/${TutorialRoute.name}"),
     AutoRoute(
       page: UserCreateProfileRoute.page,
       path: "/${UserCreateProfileRoute.name}",

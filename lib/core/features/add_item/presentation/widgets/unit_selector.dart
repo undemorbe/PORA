@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/add_item/domain/add_item_defaults.dart';
 import 'package:pora/core/features/add_item/presentation/item_labels.dart';
 import 'package:pora/core/features/add_item/presentation/widgets/custom_value_dialog.dart';
@@ -29,14 +29,11 @@ class UnitSelector extends StatelessWidget {
           PoraChip(
             // На backend уходит каноническое u, на чипе — перевод.
             label: context.l10n.unitName(u),
-            dense: true,
             selected: u == value,
             onTap: () => onChanged(u),
           ),
         PoraChip(
           label: isCustom ? value : context.l10n.customValue,
-          leading: '✏️',
-          dense: true,
           selected: isCustom,
           onTap: () async {
             final v = await showCustomValueDialog(

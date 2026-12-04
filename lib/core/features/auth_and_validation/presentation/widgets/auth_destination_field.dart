@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
@@ -121,7 +121,7 @@ class _AuthDestinationFieldState extends State<AuthDestinationField> {
 
   @override
   Widget build(BuildContext context) {
-    final accent = _isValid ? PoraColors.success : PoraColors.primary;
+    final accent = _isValid ? PoraColors.success : context.colors.textMuted;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -134,29 +134,8 @@ class _AuthDestinationFieldState extends State<AuthDestinationField> {
           style: PoraText.bodyLarge.copyWith(fontSize: 18),
           inputFormatters: [_formatter],
           decoration: InputDecoration(
-            helper: Row(
-              mainAxisSize: .min,
-              children: [
-                Text(
-                  context.l10n.authPhoneSendOtp(_isPhone.toString()),
-                  style: PoraText.small.copyWith(
-                    color: context.colors.textSubtle,
-                  ),
-                ),
-                SizedBox(width: 6),
-                _isPhone
-                    ? const Icon(
-                        Icons.telegram,
-                        size: 18,
-                        color: Colors.lightBlue,
-                      )
-                    : const PhosphorIcon(
-                        PhosphorIcons.mailboxDuotone,
-                        size: 18,
-                        color: Colors.orange,
-                      ),
-              ],
-            ),
+            helperText: context.l10n.authPhoneSendOtp(_isPhone.toString()),
+            helperMaxLines: 2,
             hintText: _isPhone ? '+7 900 000-00-00' : 'you@example.com',
             prefixIcon: _ModeToggleButton(
               isPhone: _isPhone,
@@ -191,43 +170,13 @@ class _ModeToggleButton extends StatelessWidget {
       tooltip: isPhone
           ? context.l10n.authSwitchToEmail
           : context.l10n.authSwitchToPhone,
-      splashRadius: 22,
-      icon: _AnimatedSwap(
-        child: PhosphorIcon(
-          key: ValueKey(isPhone),
-          isPhone
-              ? PhosphorIconsRegular.phone
-              : PhosphorIconsRegular.envelopeSimple,
-          size: 18,
-          color: iconColor,
-        ),
+      icon: PhosphorIcon(
+        isPhone
+            ? PhosphorIconsRegular.phone
+            : PhosphorIconsRegular.envelopeSimple,
+        size: 22,
+        color: iconColor,
       ),
-    );
-  }
-}
-
-class _AnimatedSwap extends StatelessWidget {
-  const _AnimatedSwap({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 380),
-      switchInCurve: Curves.easeOutBack,
-      switchOutCurve: Curves.easeIn,
-      transitionBuilder: (child, anim) => FadeTransition(
-        opacity: anim,
-        child: ScaleTransition(
-          scale: Tween<double>(begin: 0.7, end: 1).animate(anim),
-          child: RotationTransition(
-            turns: Tween<double>(begin: -0.18, end: 0).animate(anim),
-            child: child,
-          ),
-        ),
-      ),
-      child: child,
     );
   }
 }

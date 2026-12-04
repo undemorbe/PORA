@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/recipe/domain/chat_recipe_extractor.dart';
@@ -7,7 +7,6 @@ import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/press_scale.dart';
 
 class ChatMessageBubble extends StatelessWidget {
@@ -63,7 +62,7 @@ class ChatMessageBubble extends StatelessWidget {
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: fromUser ? PoraColors.primary : c.surface,
+                  color: fromUser ? context.colors.primary : c.surface,
                   borderRadius: BorderRadius.only(
                     topLeft: const Radius.circular(16),
                     topRight: const Radius.circular(16),
@@ -101,7 +100,12 @@ class ChatMessageBubble extends StatelessWidget {
                     visualDensity: VisualDensity.compact,
                   ),
                   icon: const Icon(PhosphorIconsRegular.flag, size: 14),
-                  label: Text(context.l10n.chatReportAi, style: PoraText.small),
+                  label: Text(
+                    context.l10n.chatReportAi,
+                    style: PoraText.small.copyWith(
+                      color: context.colors.textMuted,
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -186,27 +190,27 @@ class _RecipeCta extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: PoraColors.primary.withValues(alpha: 0.12),
+              color: context.colors.primary.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: PoraColors.primary.withValues(alpha: 0.4),
+                color: context.colors.primary.withValues(alpha: 0.4),
                 width: 1,
               ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   PhosphorIconsFill.forkKnife,
                   size: 14,
-                  color: PoraColors.primary,
+                  color: context.colors.primary,
                 ),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
                     '${context.l10n.chatImportRecipeCta}: ${recipe.title} · ${recipe.ingredients.length}',
                     style: PoraText.small.copyWith(
-                      color: PoraColors.primaryDark,
+                      color: context.colors.primaryDark,
                       fontWeight: FontWeight.w700,
                     ),
                     maxLines: 1,
@@ -214,10 +218,10 @@ class _RecipeCta extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 6),
-                const Icon(
+                Icon(
                   PhosphorIconsRegular.arrowRight,
                   size: 14,
-                  color: PoraColors.primary,
+                  color: context.colors.primary,
                 ),
               ],
             ),

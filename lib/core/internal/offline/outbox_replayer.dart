@@ -9,8 +9,9 @@ import 'package:pora/core/internal/offline/outbox_entry.dart';
 /// Обработчик одного типа операции: выполняет реальный remote-вызов.
 /// Должен бить по сети НАПРЯМУЮ (remote), не через сервис с outbox — иначе
 /// при повторном офлайне операция уйдёт в очередь снова (петля).
-typedef OutboxHandler =
-    Future<Either<Failure, Object?>> Function(Map<String, dynamic> args);
+typedef OutboxHandler = Future<Either<Failure, Object?>> Function(
+  Map<String, dynamic> args,
+);
 
 /// Фабрика таймеров — подменяется в тестах.
 typedef TimerFactory = Timer Function(Duration delay, void Function() callback);

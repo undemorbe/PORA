@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/add_item/domain/add_item_defaults.dart';
 import 'package:pora/core/features/add_item/presentation/item_labels.dart';
 import 'package:pora/core/features/add_item/presentation/widgets/custom_value_dialog.dart';
@@ -21,22 +21,18 @@ class SectionSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: 9,
-      runSpacing: 9,
+      spacing: 8,
+      runSpacing: 8,
       children: [
-        for (final (emoji, name) in AddItemDefaults.sections)
+        for (final name in AddItemDefaults.sections)
           PoraChip(
             // На backend уходит каноническое name, на чипе — перевод.
             label: context.l10n.sectionName(name),
-            leading: emoji,
-            dense: true,
             selected: name == value,
             onTap: () => onChanged(name),
           ),
         PoraChip(
           label: isCustom ? value : context.l10n.customValue,
-          leading: '✏️',
-          dense: true,
           selected: isCustom,
           onTap: () async {
             final v = await showCustomValueDialog(

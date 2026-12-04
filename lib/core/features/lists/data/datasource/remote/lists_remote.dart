@@ -2,6 +2,7 @@ import 'package:pora/core/features/lists/domain/entity/lists/lists.dart';
 import 'package:pora/core/features/lists/domain/entity/lists/lists_array.dart';
 import 'package:pora/core/internal/di/export.dart';
 import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_mapper.dart';
 import 'package:pora/core/internal/errors/success.dart';
 import 'package:pora/core/internal/extensions/either.dart';
 
@@ -17,6 +18,9 @@ abstract class ListsRemote {
   });
   Future<Either<Failure, ListEntity>> getList({required String lid});
   Future<Either<Failure, Success>> deleteList({required String lid});
+
+  /// Просит семью дополнить список. Возвращает, скольким дошло.
+  Future<Either<Failure, int>> startShoppingTrip({required String lid});
 }
 
 class ListsRemoteImpl implements ListsRemote {
@@ -38,8 +42,8 @@ class ListsRemoteImpl implements ListsRemote {
         return Left(const ServerFailure('create-list: no id in response'));
       }
       return Right(id);
-    } on Exception catch (e) {
-      return Left(NetworkFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 
@@ -74,6 +78,20 @@ class ListsRemoteImpl implements ListsRemote {
       return Right(response);
     } on Exception catch (e) {
       return Left(NetworkFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, int>> startShoppingTrip({required String lid}) async {
+    try {
+      final res = await apiClient.startShoppingTrip(listId: lid);
+      final notified = res is Map ? res['notified'] : null;
+      if (notified is! int) {
+        return Left(const ServerFailure('shopping-trip: bad response'));
+      }
+      return Right(notified);
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 }

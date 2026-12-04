@@ -294,9 +294,8 @@ class HttpRecipeScraper implements RecipeScraper {
       final response = await _client
           .get(
             endpoint,
-            headers: _profile(
-              languageCode,
-            ).apiHeaders(origin: 'https://www.justtherecipe.com'),
+            headers: _profile(languageCode)
+                .apiHeaders(origin: 'https://www.justtherecipe.com'),
           )
           .timeout(const Duration(seconds: 12));
       if (response.statusCode < 200 || response.statusCode >= 300) return null;

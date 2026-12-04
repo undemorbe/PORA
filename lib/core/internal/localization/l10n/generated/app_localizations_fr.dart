@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -12,28 +13,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get language => 'Langue';
 
   @override
-  String get onlyYou => 'Vous seulement';
-
-  @override
-  String get sendAgainAfter => 'Renvoyer dans...';
+  String sendAgainAfter(int seconds) {
+    return 'Renvoyer dans $seconds s';
+  }
 
   @override
   String get authPrivatePolicy =>
       'En continuant, vous acceptez les\nConditions d’utilisation et la Politique de confidentialité';
 
   @override
-  String get authTitle => 'Presque terminé';
+  String get authTitle => 'Connexion';
 
   @override
   String get authSubtitle =>
-      'Saisissez votre numéro de téléphone ou votre e-mail — nous vous enverrons un code de connexion.';
+      'Saisissez votre téléphone ou e-mail, nous enverrons un code.';
 
   @override
-  String get authSubtitle2 =>
-      'Commencez à taper — nous détecterons s’il s’agit d’un numéro de téléphone ou d’un e-mail.';
-
-  @override
-  String get authJoinButton => 'Rejoindre';
+  String get authJoinButton => 'Recevoir un code';
 
   @override
   String get userCreateProfileNameRequired =>
@@ -48,27 +44,24 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String authPhoneSendOtp(String isPhone) {
     String _temp0 = intl.Intl.selectLogic(isPhone, {
-      'true': 'sur Telegram !',
-      'false': 'par e-mail !',
-      'other': 'à l’adresse indiquée',
+      'true': 'sur Telegram',
+      'false': 'par e-mail',
+      'other': 'à cette adresse',
     });
-    return 'Nous enverrons le code $_temp0';
+    return 'Le code arrive $_temp0';
   }
 
   @override
-  String get otpTitle => 'Presque terminé !';
+  String get otpTitle => 'Saisissez le code';
 
   @override
-  String get otpEnterCodeSentTo => 'Saisissez le code envoyé à ';
-
-  @override
-  String get otpResendQuestion => 'Vous n’avez pas reçu le code ?';
+  String get otpEnterCodeSentTo => 'Envoyé à';
 
   @override
   String get otpResend => 'Renvoyer';
 
   @override
-  String get otpVerifyButton => 'Vérifier le code';
+  String get otpVerifyButton => 'Se connecter';
 
   @override
   String get otpValidationLength => 'Saisissez le code à 6 chiffres';
@@ -83,74 +76,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authSwitchToPhone => 'Se connecter avec un numéro de téléphone';
 
   @override
-  String onboardingStep(int step, int total) {
-    return 'Étape $step sur $total';
-  }
-
-  @override
-  String get onboardingSlide1Title => 'Recette → liste\nen quelques secondes';
-
-  @override
-  String get onboardingSlide1Body =>
-      'Déposez le lien d’une recette — Pora rassemble les ingrédients et retire ce que vous avez déjà.';
-
-  @override
-  String get onboardingSlide2Title => 'Une liste\npour deux';
-
-  @override
-  String get onboardingSlide2Body =>
-      'Ajoutez des articles ensemble — vous voyez qui a ajouté quoi. Votre partenaire peut acheter ce qu’il vous faut en rentrant.';
-
-  @override
-  String get onboardingSlide3Title => 'Pora sait\nquand c’est le moment';
-
-  @override
-  String get onboardingSlide3Body =>
-      'D’après vos achats, Pora prévoit ce qui va bientôt manquer et vous rappelle de l’ajouter à votre liste.';
-
-  @override
-  String get onboardingSkip => 'Ignorer';
-
-  @override
-  String get onboardingStart => 'Commencer';
-
-  @override
-  String get onboardingNext => 'Suivant';
-
-  @override
-  String get splashTagline => 'La liste qui se souvient pour vous';
-
-  @override
-  String get briefTitle => 'Qu’est-ce qui vous manque souvent ?';
-
-  @override
-  String get briefDeletionTitle =>
-      'Voulez-vous vraiment supprimer ce produit ?';
-
-  @override
-  String get briefAddYourOwn => 'Ajouter';
-
-  @override
-  String get briefInputProduct => 'Saisissez un produit ou une catégorie';
-
-  @override
-  String get briefInputEmoji =>
-      'Saisissez un emoji ou une icône pour le produit';
-
-  @override
-  String get briefAlreadyContains => 'Ce produit est déjà sélectionné';
-
-  @override
-  String get briefSubtitle =>
-      'Sélectionnez des produits — Pora vous les rappellera au bon moment. Vous pouvez passer cette étape.';
-
-  @override
-  String get briefSkip => 'Ignorer';
-
-  @override
-  String get briefNext => 'Suivant';
-
-  @override
   String get listUrgent => 'Urgent';
 
   @override
@@ -163,31 +88,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get predictionsDismiss => 'Non merci';
 
   @override
-  String get itemDetailAddedBy => 'Ajouté par';
-
-  @override
-  String get itemDetailQuantity => 'Quantité';
-
-  @override
-  String get itemDetailUrgent => 'Urgent';
-
-  @override
-  String get itemDetailRemind => 'Me rappeler';
-
-  @override
   String get itemDetailMarkBought => 'Marquer comme acheté';
 
   @override
   String get itemDetailDelete => 'Retirer de la liste';
-
-  @override
-  String get addItemQuantity => 'Quantité';
-
-  @override
-  String get settingsTitle => 'Paramètres';
-
-  @override
-  String get settingsAppSection => 'Application';
 
   @override
   String get settingsNotifications => 'Notifications';
@@ -205,34 +109,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsInvitePill => 'Inviter';
 
   @override
-  String get householdInviteTitle => 'Invitez votre partenaire';
-
-  @override
-  String get householdCookTogether => 'Cuisiner ensemble';
+  String get householdInviteTitle => 'Inviter à la liste';
 
   @override
   String get householdInviteDescription =>
-      'Pora fonctionne mieux à deux. Invitez votre partenaire — votre liste et vos rappels seront partagés.';
+      'Envoyez le lien. Toute personne qui l’ouvre peut ajouter et cocher des articles.';
 
   @override
   String get householdShareLink => 'Partager le lien';
-
-  @override
-  String get householdShowQr => 'Afficher le code QR';
-
-  @override
-  String get householdConnectToFamily => 'Rejoindre une famille';
-
-  @override
-  String get householdInviteDescriptionWhenConnecting =>
-      'Nous avons détecté un code d’invitation, mais vous pouvez le saisir vous-même si nous nous sommes trompés';
-
-  @override
-  String get householdGotInvited =>
-      'Vous avez été invité à rejoindre une famille';
-
-  @override
-  String get householdDoLater => 'Je le ferai plus tard';
 
   @override
   String get householdCopyCode => 'Copié dans le presse-papiers !';
@@ -250,14 +134,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationsReadAll => 'Tout lire';
 
   @override
-  String get notificationsAddToListPill => '＋ Ajouter à la liste';
-
-  @override
   String get userCreateProfileTitle => 'Comment vous appelez-vous ?';
 
   @override
   String get userCreateProfileSubtitle =>
-      'Ajoutez un nom et une photo — votre partenaire les verra dans la liste partagée.';
+      'Visible par les personnes avec qui vous partagez des listes.';
 
   @override
   String get userCreateProfileNameHint => 'Votre nom';
@@ -266,7 +147,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get userCreateProfileSkip => 'Ignorer';
 
   @override
-  String get userCreateProfileNext => 'Suivant';
+  String get userCreateProfileNext => 'Terminé';
 
   @override
   String get searchHint => 'Produit ou recette…';
@@ -290,35 +171,20 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     final String countString = countNumberFormat.format(count);
 
-    return 'Ajouter $countString produit(s) à la liste';
+    return 'Ajouter à la liste : $countString';
   }
 
   @override
   String get recipeParseButton => 'Analyser';
 
   @override
-  String get navList => 'Liste';
+  String get navList => 'Listes';
 
   @override
   String get navPora => 'Pora';
 
   @override
   String get navProfile => 'Profil';
-
-  @override
-  String get familiesTitle => 'Familles';
-
-  @override
-  String get familiesSubtitle => 'Choisissez une famille pour ouvrir sa liste';
-
-  @override
-  String get familiesCreateDialog => 'Comment appeler la famille ?';
-
-  @override
-  String get tryToUpdate => 'Réessayer';
-
-  @override
-  String get listsYour => 'Votre liste personnelle';
 
   @override
   String peopleCount(int count) {
@@ -363,31 +229,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get familiesNoUrgent => 'Rien d’urgent';
 
   @override
-  String get welcomeBackTitle => 'Bon retour !';
-
-  @override
-  String get welcomeBackSubtitle => 'Un instant, ouverture de votre liste…';
-
-  @override
   String get errorDuringLoading => 'Erreur lors du chargement';
-
-  @override
-  String get familyName => 'Nom de la famille';
 
   @override
   String get familiesCreate => 'Créer';
 
   @override
   String get familiesConnect => 'Rejoindre';
-
-  @override
-  String get showAll => 'Tout afficher';
-
-  @override
-  String get priorityLabel => 'Priorité';
-
-  @override
-  String get everyDay => 'Tous les jours';
 
   @override
   String get newList => 'Nouvelle liste';
@@ -397,9 +245,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cancel => 'Annuler';
-
-  @override
-  String get quantityLabel => 'Qté';
 
   @override
   String get personal => 'Personnel';
@@ -431,10 +276,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notifySent => 'Notification envoyée';
 
   @override
-  String get advancedSettings => 'Paramètres avancés';
+  String get advancedSettings => 'Assistant Pora';
 
   @override
-  String get appearance => 'Apparence';
+  String get appearance => 'Thème';
 
   @override
   String get themeLight => 'Clair';
@@ -446,25 +291,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themeSystem => 'Système';
 
   @override
-  String get notificationsPermission => 'Autorisation des notifications';
-
-  @override
   String get granted => 'Autorisé';
 
   @override
   String get denied => 'Refusé';
 
   @override
-  String get notDetermined => 'Non demandé';
+  String get requestPermission => 'Autoriser';
 
   @override
-  String get requestPermission => 'Demander';
-
-  @override
-  String get confirmations => 'Confirmations';
-
-  @override
-  String get askBeforeDelete => 'Demander avant suppression';
+  String get askBeforeDelete => 'Demander avant de supprimer';
 
   @override
   String get about => 'À propos';
@@ -501,24 +337,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get done => 'Terminé';
 
   @override
-  String get errorGeneric => 'Erreur';
-
-  @override
   String get pushToken => 'Jeton push';
 
   @override
   String get resync => 'Synchroniser';
-
-  @override
-  String get tokenSynced => 'Jeton synchronisé';
-
-  @override
-  String get deleteListTitle => 'Supprimer la liste ?';
-
-  @override
-  String deleteListBody(String listName) {
-    return 'La liste « $listName » et tous ses articles seront supprimés. Cette action est irréversible.';
-  }
 
   @override
   String get membersScreenTitle => 'Membres';
@@ -528,9 +350,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get member => 'Membre';
-
-  @override
-  String get addProduct => 'Ajouter un produit';
 
   @override
   String get productName => 'Nom';
@@ -574,182 +393,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get splashLoadingSlow => 'Presque terminé…';
 
   @override
-  String get splashLoadingVerySlow =>
-      'Chargement en cours… vérification de la connexion';
-
-  @override
-  String get profileNameUpdate => 'Mise à jour du profil';
-
-  @override
-  String get briefSnackBar =>
-      'Vous avez peut-être oublié de sélectionner des produits ?';
-
-  @override
   String get noInternet => 'Pas de connexion Internet';
 
   @override
-  String get noInternetButLoadYouLocally =>
-      'Pas de connexion Internet, nous chargeons vos données locales';
-
-  @override
-  String get groupDeletionTitle => 'Voulez-vous vraiment supprimer le groupe ?';
+  String get groupDeletionTitle =>
+      'Supprimer cette liste ? Elle disparaîtra pour tout le monde.';
 
   @override
   String get retry => 'Réessayer';
-
-  @override
-  String get groupsTitle => 'Vos groupes';
-
-  @override
-  String get groupsSubtitle =>
-      'Une liste est un groupe. Invitez des personnes — elles verront la liste.';
-
-  @override
-  String get groupCreate => 'Créer un groupe';
-
-  @override
-  String get groupConnect => 'Rejoindre';
-
-  @override
-  String get groupNameHint => 'Nom du groupe';
-
-  @override
-  String get groupPersonal => 'Personnel';
-
-  @override
-  String get groupShared => 'Partagé';
-
-  @override
-  String get tutorialTitle => 'Comment ça marche';
-
-  @override
-  String get tutorialSkip => 'Ignorer';
-
-  @override
-  String get tutorialNext => 'Suivant';
-
-  @override
-  String get tutorialDone => 'Commencer';
-
-  @override
-  String get tutorialInviteTitle => 'Invitez vos proches';
-
-  @override
-  String get tutorialInviteBody =>
-      'Faites glisser un groupe vers la droite → Inviter. Votre partenaire voit la même liste.';
-
-  @override
-  String get tutorialAddTitle => 'Ajoutez un produit';
-
-  @override
-  String get tutorialAddBody =>
-      'Appuyez sur + en bas de la liste. Nom, qté, section, priorité — c’est fait.';
-
-  @override
-  String get tutorialEditTitle => 'Modifiez et cochez';
-
-  @override
-  String get tutorialEditBody =>
-      'Appuyez sur la case — c’est acheté. Appuyez sur la ligne — détails et modifications.';
-
-  @override
-  String get tutorialDeleteTitle => 'Supprimer';
-
-  @override
-  String get tutorialDeleteBody =>
-      'Faites glisser un produit vers la gauche → Supprimer. La confirmation peut être désactivée.';
-
-  @override
-  String get tutorialAiTitle => 'Importez une recette';
-
-  @override
-  String get tutorialAiBody =>
-      'Collez l’URL d’une recette, appuyez sur Analyser. Les ingrédients arrivent dans la liste, les doublons sont signalés.';
-
-  @override
-  String get tutorialSettingsTitle => 'Tout à portée de main';
-
-  @override
-  String get tutorialSettingsBody =>
-      'Thème, langue, notifications, confirmations — Profil → Paramètres avancés.';
-
-  @override
-  String get showTutorial => 'Afficher le tutoriel';
-
-  @override
-  String get tutorialSampleGroupFamily => 'Famille';
-
-  @override
-  String get tutorialSampleMilk => 'Lait';
-
-  @override
-  String get tutorialSampleBread => 'Pain';
-
-  @override
-  String get tutorialSampleAvocado => 'Avocat';
-
-  @override
-  String get tutorialSampleMilkQty => 'Lait 2×1 L';
-
-  @override
-  String get tutorialSampleCoffee => 'Café';
-
-  @override
-  String get tutorialSampleCola => 'Cola';
-
-  @override
-  String get tutorialSampleRecipeUrl => 'recipe.example/pasta';
-
-  @override
-  String get tutorialSampleIngredient1 => 'Spaghetti 400 g';
-
-  @override
-  String get tutorialSampleIngredient2 => 'Tomates 500 g';
-
-  @override
-  String get tutorialSampleIngredient3 => 'Ail 3 gousses';
-
-  @override
-  String get tutorialSampleToggleTheme => 'Thème';
-
-  @override
-  String get tutorialSampleToggleNotif => 'Notifications';
-
-  @override
-  String get tutorialSampleToggleConfirm => 'Confirmation';
-
-  @override
-  String get tutorialConnectTitle => 'Rejoindre avec un code';
-
-  @override
-  String get tutorialConnectBody =>
-      'Votre partenaire envoie un lien ou un code. Collez-le — vous voilà dans la liste partagée.';
-
-  @override
-  String get tutorialNotifyTitle => 'Alerte « il le faut maintenant »';
-
-  @override
-  String get tutorialNotifyBody =>
-      'Appuyez sur « ! » sur un produit — votre partenaire reçoit une notification « à acheter tout de suite ». Pas besoin d’appeler.';
-
-  @override
-  String get tutorialOutroTitle => 'Vous découvrirez le reste';
-
-  @override
-  String get tutorialOutroBody =>
-      'Appuyez, glissez, trompez-vous — l’app pardonne presque tout.';
-
-  @override
-  String get tutorialSampleInviteCode => 'PORA-4F72';
-
-  @override
-  String get tutorialSamplePushSender => 'Anna';
-
-  @override
-  String get tutorialSamplePushBody => 'Il faut du lait, urgent';
-
-  @override
-  String get tutorialSampleInviteMessage => 'Rejoins la liste';
 
   @override
   String get supportMessage => 'Contacter l’assistance';
@@ -766,32 +417,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Nous vous répondrons dès que possible, par e-mail ou dans l’application !';
 
   @override
-  String get allergen => 'Allergène';
-
-  @override
-  String get predictionsGreeting => 'Votre journée avec PORA';
-
-  @override
-  String get predictionsGreetingSub =>
-      'Des suggestions intelligentes d’après vos achats';
+  String get predictionsNothingSoon =>
+      'Rien à racheter. Un produit apparaîtra ici quand il sera temps de le racheter.';
 
   @override
   String get predictionsSectionSoon => 'Bientôt épuisé';
 
   @override
-  String get predictionsSectionAiSuggests => 'L’IA suggère';
-
-  @override
   String get refresh => 'Actualiser';
-
-  @override
-  String get kpiWeek => 'produits';
-
-  @override
-  String get kpiRecipes => 'achats fréquents';
-
-  @override
-  String get kpiDaysToRun => 'bientôt épuisés';
 
   @override
   String get fallbackTip1 =>
@@ -834,29 +467,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le pain se garde un mois au congélateur ; on peut le griller directement sans le décongeler.';
 
   @override
-  String get aiTipOfDayLabel => 'ASTUCE DU JOUR';
+  String get aiTipOfDayLabel => 'Conseil du jour';
 
   @override
   String get aiTipOfDayTopic => 'aujourd’hui';
 
   @override
-  String get aiCtaTitle => 'Demander à PORA';
-
-  @override
-  String get aiCtaSubtitle => 'recettes · substitutions · astuces';
-
-  @override
-  String get chatSheetTitle => 'PORA';
-
-  @override
-  String get chatSheetSubtitle =>
-      'poser des questions sur la cuisine, les courses et les substitutions';
-
-  @override
-  String get chatEmptyTitle => 'Commencer une conversation';
-
-  @override
-  String get chatEmptyExamplesLabel => 'Exemples de questions :';
+  String get aiCtaTitle => 'Demander à l’assistant';
 
   @override
   String get chatSample1 => 'Que puis-je cuisiner avec du poulet et du riz ?';
@@ -971,7 +588,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun thème sélectionné — l’astuce sera générale';
 
   @override
-  String get insightsChampionKicker => 'VOTRE PRODUIT N°1';
+  String get insightsChampionKicker => 'Ce que vous achetez le plus';
 
   @override
   String insightsChampionSubtitle(int count) {
@@ -1014,21 +631,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas encore de données — commencez à ajouter des produits';
 
   @override
-  String get notificationsFilterAll => 'Tous';
-
-  @override
-  String get notificationsFilterUrgent => 'Urgent';
-
-  @override
-  String get notificationsFilterPrediction => 'Prévisions';
-
-  @override
-  String get notificationsFilterPromo => 'Promotion';
-
-  @override
-  String get notificationsFilterOther => 'Autre';
-
-  @override
   String get notificationsClearAll => 'Tout effacer';
 
   @override
@@ -1048,9 +650,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les nouvelles notifications apparaîtront ici';
 
   @override
-  String get recipeCreateListCta => 'Où ajouter cette recette ?';
-
-  @override
   String get offlineWriteBlocked =>
       'Pas d’Internet — la modification ne sera pas enregistrée';
 
@@ -1063,20 +662,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get offlineReadBanner => 'Hors ligne — affichage des données en cache';
+  String get offlineReadBanner => 'Hors ligne. Dernière liste enregistrée.';
 
   @override
   String get chatImportRecipeCta => 'Importer une recette';
 
   @override
   String get listsEmptyTitle => 'Vous n’avez encore aucune liste';
-
-  @override
-  String get listsEmptySubtitle =>
-      'Vous devriez peut-être en créer une nouvelle ?';
-
-  @override
-  String get aiModelSettingsSection => 'Modèle Pora-AI';
 
   @override
   String get aiConfigRow => 'Modèle Pora-AI personnalisé';
@@ -1331,7 +923,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible.';
+      'Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement Google Play sera désactivé.';
 
   @override
   String get deleteAccountFailed =>
@@ -1352,29 +944,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pora AI peut se tromper. Vérifiez les informations importantes.';
 
   @override
-  String get groupLeave => 'Quitter';
-
-  @override
-  String get groupLeaveTitle =>
-      'Quitter ce groupe ? La liste reste disponible pour les autres membres.';
+  String get groupLeaveTitle => 'Quitter cette liste ? Les autres la gardent.';
 
   @override
   String get groupDeleteOwnerOnly =>
-      'Seul le propriétaire du groupe peut le supprimer';
+      'Seul le propriétaire peut supprimer cette liste';
 
   @override
   String get groupDeleteFailed =>
-      'Impossible de supprimer le groupe. Réessayez.';
+      'Impossible de supprimer la liste. Réessayez.';
 
   @override
-  String get groupLeaveFailed => 'Impossible de quitter le groupe. Réessayez.';
+  String get groupLeaveFailed => 'Impossible de quitter la liste. Réessayez.';
 
   @override
   String get listNoProductsTitle => 'Aucun produit pour l’instant';
 
   @override
   String get listNoProductsSubtitle =>
-      'Touchez « Ajouter » pour mettre le premier produit sur la liste';
+      'Écrivez ci-dessous ce qu’il faut acheter';
 
   @override
   String get unitPcs => 'pc';
@@ -1416,19 +1004,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sectionOther => 'Autre';
 
   @override
-  String get predictionEveryDay => '~chaque jour';
-
-  @override
-  String predictionEvery(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '~tous les $days jours',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get predictionBoughtRegularly => 'Acheté régulièrement';
 
   @override
@@ -1446,5 +1021,350 @@ class AppLocalizationsFr extends AppLocalizations {
       one: 'acheté il y a $days jour',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get homeTitle => 'Listes';
+
+  @override
+  String itemsLeft(int count) {
+    return 'encore $count';
+  }
+
+  @override
+  String get allBought => 'Tout est acheté';
+
+  @override
+  String get listEmpty => 'Vide';
+
+  @override
+  String get haveInviteCode => 'J’ai un code d’invitation';
+
+  @override
+  String get sharedList => 'Liste partagée';
+
+  @override
+  String get sharedListHint => 'Vous pouvez inviter d’autres personnes';
+
+  @override
+  String get quickAddHint => 'Lait 2 l, pain';
+
+  @override
+  String get quickAddFailed => 'Ajout impossible. Réessayez';
+
+  @override
+  String get changeFailed => 'Enregistrement impossible. Réessayez';
+
+  @override
+  String get more => 'Plus';
+
+  @override
+  String editItem(String name) {
+    return 'Modifier : $name';
+  }
+
+  @override
+  String get search => 'Rechercher';
+
+  @override
+  String get addFromRecipe => 'Ajouter depuis une recette';
+
+  @override
+  String get deleteList => 'Supprimer la liste';
+
+  @override
+  String get leaveList => 'Quitter la liste';
+
+  @override
+  String get shopMode => 'Au magasin';
+
+  @override
+  String get shopTaken => 'C’est pris';
+
+  @override
+  String shopLater(String name) {
+    return 'Plus tard, d’abord $name';
+  }
+
+  @override
+  String shopUndo(String name) {
+    return 'Annuler : $name';
+  }
+
+  @override
+  String get shopBack => 'Retour à la liste';
+
+  @override
+  String get callFamily => 'Demander à la famille';
+
+  @override
+  String get callFamilySent => 'Votre famille a été prévenue';
+
+  @override
+  String get callFamilyNobody =>
+      'Personne dans la famille n’a activé les notifications';
+
+  @override
+  String get callFamilyRecent => 'Votre famille est déjà au courant';
+
+  @override
+  String get callFamilyFailed => 'Impossible de prévenir la famille';
+
+  @override
+  String shopAdded(String names) {
+    return 'Ajouté : $names';
+  }
+
+  @override
+  String get joinListTitle => 'Code d’invitation';
+
+  @override
+  String get joinListHint =>
+      'La personne qui vous invite le trouve dans le menu de la liste, « Inviter ».';
+
+  @override
+  String get joinListFailed =>
+      'Ce code ne fonctionne pas. Vérifiez-le et réessayez.';
+
+  @override
+  String get loadFailed => 'Impossible de charger vos listes';
+
+  @override
+  String get otpInvalid => 'Ce code est incorrect. Vérifiez-le et réessayez';
+
+  @override
+  String get itemRemind => 'Me le rappeler';
+
+  @override
+  String get notifyAboutItem => 'Prévenir les autres';
+
+  @override
+  String get homeWidgetEmpty => 'Aucune liste pour le moment';
+
+  @override
+  String get premiumTitle => 'Pora Premium';
+
+  @override
+  String get premiumHeadline => 'Plus d’aide pour vos courses';
+
+  @override
+  String get premiumActive => 'Premium est actif';
+
+  @override
+  String get premiumSettingsSubtitle => 'AI Pora et listes illimitées';
+
+  @override
+  String get premiumFeatureAi => 'AI Pora';
+
+  @override
+  String get premiumFeatureAiSub => 'Chat et conseils personnalisés';
+
+  @override
+  String get premiumFeatureLists => 'Listes illimitées';
+
+  @override
+  String premiumListsUsage(int used, int limit) {
+    return '$used listes gratuites utilisées sur $limit';
+  }
+
+  @override
+  String get premiumFeatureRecipes => 'Import intelligent de recettes';
+
+  @override
+  String get premiumFeatureRecipesSub =>
+      'L’IA nettoie et traduit les ingrédients';
+
+  @override
+  String get premiumSubscribe => 'S’abonner';
+
+  @override
+  String get premiumTryFree => 'Essayer gratuitement';
+
+  @override
+  String premiumTrial(String period) {
+    return 'Essai gratuit : $period';
+  }
+
+  @override
+  String premiumTerms(String price) {
+    return '$price. L’abonnement est renouvelé automatiquement jusqu’à son annulation dans Google Play.';
+  }
+
+  @override
+  String premiumTermsTrial(String trial, String price) {
+    return 'Essai gratuit : $trial, puis $price. L’abonnement est renouvelé automatiquement. Annulez dans Google Play avant la fin de l’essai pour ne pas être débité.';
+  }
+
+  @override
+  String get premiumRestore => 'Restaurer les achats';
+
+  @override
+  String get premiumManage => 'Gérer dans Google Play';
+
+  @override
+  String premiumRenewsOn(String date) {
+    return 'Renouvellement le $date';
+  }
+
+  @override
+  String premiumActiveUntil(String date) {
+    return 'Actif jusqu’au $date';
+  }
+
+  @override
+  String get premiumPaymentProblem => 'Problème de paiement';
+
+  @override
+  String get premiumPaymentProblemSub =>
+      'Mettez à jour votre moyen de paiement dans Google Play pour garder Premium';
+
+  @override
+  String get premiumUnavailable =>
+      'Les abonnements ne sont pas encore disponibles sur cet appareil';
+
+  @override
+  String get premiumPlansFailed =>
+      'Impossible de charger les prix depuis Google Play';
+
+  @override
+  String get premiumNoticeActivated => 'Premium est activé. Merci !';
+
+  @override
+  String get premiumNoticePending =>
+      'Le paiement est en cours. Premium sera activé ensuite';
+
+  @override
+  String get premiumNoticeDelayed =>
+      'Achat pas encore confirmé. Premium sera activé au retour de la connexion';
+
+  @override
+  String get premiumNoticeOtherAccount =>
+      'Cet abonnement est lié à un autre compte Pora';
+
+  @override
+  String get premiumNoticeNothing => 'Aucun abonnement actif trouvé';
+
+  @override
+  String get premiumNoticeFailed => 'L’achat n’a pas abouti. Réessayez';
+
+  @override
+  String get aiLimitReached =>
+      'Limite quotidienne d’AI Pora atteinte. Revenez demain';
+
+  @override
+  String get aiPremiumRequired => 'AI Pora est disponible avec Premium';
+
+  @override
+  String periodDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours',
+      one: 'jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mois',
+      one: 'mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: 'an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekMenuTitle => 'Menu de la semaine';
+
+  @override
+  String get weekMenuCuisine => 'Cuisine';
+
+  @override
+  String get weekMenuCuisineHint => 'Au choix';
+
+  @override
+  String get weekMenuWishes => 'Préférences';
+
+  @override
+  String get weekMenuWishesHint => 'Par exemple sans poisson, rapide';
+
+  @override
+  String get weekMenuPeople => 'Portions';
+
+  @override
+  String get weekMenuGenerate => 'Créer le menu';
+
+  @override
+  String get weekMenuContinue => 'Continuer';
+
+  @override
+  String get weekMenuFailed => 'Le menu est incomplet. Essayez de continuer.';
+
+  @override
+  String weekMenuPortion(String size) {
+    return 'Portion $size';
+  }
+
+  @override
+  String get weekMenuToBuy => 'À acheter';
+
+  @override
+  String get weekMenuHave => 'Déjà acheté ou dans une liste';
+
+  @override
+  String weekMenuDishes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plats',
+      one: '1 plat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealBreakfast => 'Petit-déjeuner';
+
+  @override
+  String get mealLunch => 'Déjeuner';
+
+  @override
+  String get mealDinner => 'Dîner';
+
+  @override
+  String get listActionsApply => 'Appliquer';
+
+  @override
+  String listActionsCreate(String name) {
+    return 'Nouvelle liste : $name';
+  }
+
+  @override
+  String listActionsBought(String name) {
+    return 'Acheté : $name';
+  }
+
+  @override
+  String listActionsNotBought(String name) {
+    return 'À racheter : $name';
+  }
+
+  @override
+  String listActionsDelete(String name) {
+    return 'Supprimer : $name';
   }
 }

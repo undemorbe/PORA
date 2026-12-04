@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/insights/presentation/widgets/champion_card.dart';
 import 'package:pora/core/internal/analytics/usage/usage_summary.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';

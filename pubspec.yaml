@@ -4,7 +4,7 @@ publish_to: 'none'
 version: 1.1.0+5
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.0
   
 dependencies:
   flutter:
@@ -19,47 +19,48 @@ dependencies:
   flutter_dotenv: ^6.0.1
   talker_flutter: ^5.1.17
   talker_dio_logger: ^5.1.19
-  pinput: ^6.0.2
-  equatable: ^2.0.8
+  pinput: ^7.0.0
+  equatable: ^3.0.0
   phosphoricons_flutter: ^1.0.0
   retrofit: ^4.9.2
   dio: ^5.10.0
   json_annotation: ^4.12.0
-  flutter_secure_storage: ^10.3.1
+  flutter_secure_storage: ^11.2.0
   url_launcher: ^6.3.2
   image_picker: ^1.2.3
   pretty_qr_code: ^3.6.0
   share_plus: ^13.2.0
-  flutter_slidable: ^4.0.3
-  image_cropper: ^12.2.1
+  flutter_slidable: ^5.2.0
+  image_cropper: ^14.0.0
   flutter_image_compress: ^2.4.0
-  firebase_core: ^4.12.1
-  firebase_messaging: ^16.4.3
-  firebase_crashlytics: ^5.0.3
-  firebase_analytics: ^12.1.1
-  flutter_local_notifications: ^22.0.1
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
+  firebase_crashlytics: ^6.1.0
+  firebase_analytics: ^13.1.0
+  flutter_local_notifications: ^23.0.4
   http: ^1.2.0
   html: ^0.15.4
   web_socket_channel: ^3.0.3
-  connectivity_plus: ^6.1.0
-  liquid_glass_easy: ^3.3.1
+  connectivity_plus: ^7.3.2
   path_provider: any
   collection: any
   flutter_markdown_plus: ^1.0.12
   quick_actions: ^1.1.0
   receive_sharing_intent: ^1.8.1
-  dynamic_color: ^1.7.0
-  home_widget: ^0.7.0
-  device_preview: ^3.0.0
+  home_widget: ^0.10.0
   flutter_localizations:
     sdk: flutter
   recipe_scraper: 1.0.1 # пин: ревью исходников 1.0.1 (только html+http, без I/O). Новые версии — после аудита.
   package_info_plus: ^10.2.2
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
+  flutter_svg: ^2.5.1
+  in_app_purchase: ^3.3.0
+  in_app_purchase_android: ^0.5.5
 dev_dependencies:
   flutter_test:
     sdk: flutter
   fake_async: ^1.3.3 # детерминированные таймеры (debounce UsageTracker)
-  golden_toolkit: ^0.15.0 # loadAppFonts для golden/widget-тестов
   flutter_launcher_icons: ^0.14.4 # генерация иконок (adaptive + iOS dark/tinted)
   flutter_lints: ^6.0.0
   build_runner: ^2.15.0
@@ -75,19 +76,17 @@ flutter:
   assets:
     - .env
     - assets/app_logo.png
+    - assets/products/
+    - assets/fonts/OFL.txt
 
   fonts:
-      - family: Inter
+      - family: Rubik
         fonts:
-              - asset: assets/fonts/Inter_18pt-Regular.ttf
-              - asset: assets/fonts/Inter_18pt-Medium.ttf
+              - asset: assets/fonts/Rubik-Regular.ttf
+              - asset: assets/fonts/Rubik-Medium.ttf
                 weight: 500
-              - asset: assets/fonts/Inter_18pt-SemiBold.ttf
-                weight: 600
-              - asset: assets/fonts/Inter_18pt-Bold.ttf
+              - asset: assets/fonts/Rubik-Bold.ttf
                 weight: 700
-              - asset: assets/fonts/Inter_18pt-ExtraBold.ttf
-                weight: 800
 
 flutter_launcher_icons:
   image_path: "assets/icon/icon_full.png"

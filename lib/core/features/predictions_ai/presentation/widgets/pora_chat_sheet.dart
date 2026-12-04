@@ -1,6 +1,7 @@
+import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pora/core/features/predictions_ai/domain/usecase/chat_with_pora.dart';
@@ -8,21 +9,22 @@ import 'package:pora/core/features/predictions_ai/domain/prompt/ai_context.dart'
 import 'package:pora/core/features/brief/domain/entity/brief_product.dart';
 import 'package:pora/core/features/brief/domain/usecases/get_brief.dart';
 import 'package:pora/core/features/predictions_ai/presentation/store/ai_chat_store.dart';
-import 'package:pora/core/features/recipe/domain/entity/recipe.dart';
-import 'package:pora/core/features/recipe/domain/recipe_creator.dart';
-import 'package:pora/core/features/recipe/presentation/widgets/recipe_target_sheet.dart';
-import 'package:pora/core/features/settings/domain/entity/message_entity.dart';
-import 'package:pora/core/features/settings/domain/usecase/send_support_msg.dart';
+import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/apply_list_actions.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
+import 'package:pora/core/features/predictions_ai/presentation/ai_feedback.dart';
+import 'package:pora/core/features/predictions_ai/presentation/widgets/list_actions_card.dart';
+import 'package:pora/core/features/recipe/presentation/import_recipe.dart';
+import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/chat_message_bubble.dart';
-import 'package:pora/core/features/predictions_ai/presentation/widgets/pora_hero_tags.dart';
 import 'package:pora/core/features/insights/presentation/store/statistics_store.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/pora_chat_widgets.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 
@@ -32,11 +34,7 @@ import 'package:pora/core/internal/analytics/analytics_service.dart';
 /// Открывать через `showModalBottomSheet(isScrollControlled: true, ...)` —
 /// see `openPoraChatSheet(context)`.
 class PoraChatSheet extends StatefulWidget {
-  const PoraChatSheet({super.key, required this.heroTag});
-
-  /// Тег Hero-морфа. Приходит от entry-point (CTA/FAB) чтобы избежать
-  /// коллизии «Multiple Hero» — оба источника живут в IndexedStack одновременно.
-  final Object heroTag;
+  const PoraChatSheet({super.key});
 
   @override
   State<PoraChatSheet> createState() => _PoraChatSheetState();
@@ -45,6 +43,8 @@ class PoraChatSheet extends StatefulWidget {
 class _PoraChatSheetState extends State<PoraChatSheet> {
   late final AiChatStore _store = AiChatStore(
     useCase: GetIt.I<ChatWithPoraUseCase>(),
+    loadLists: GetIt.I<LoadUserListsUseCase>(),
+    applyActions: GetIt.I<ApplyListActionsUseCase>(),
   );
   final StatisticsStore _statistics = GetIt.I<StatisticsStore>();
   final _input = TextEditingController();
@@ -78,7 +78,7 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
             l.chatSample14,
           ]
           ..shuffle(math.Random())
-          ..removeRange(4, 10);
+          ..length = 4;
     _statistics.loadAll();
     _loadBrief();
   }
@@ -138,37 +138,15 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
     ].join(' ');
   }
 
-  /// Импорт рецепта из assistant-сообщения: показывает target sheet,
-  /// dispatch по выбору. Все callsites закрыты `ConnectivityGuard`.
-  Future<void> _importRecipe(RecipeEntity recipe) async {
-    if (!await ConnectivityGuard.checkWrite(context)) return;
-    if (!mounted) return;
-    final choice = await showRecipeTargetSheet(
-      context,
-      recipeTitle: recipe.title,
-    );
-    if (choice == null || !mounted) return;
-    String? outcome;
-    switch (choice.kind) {
-      case RecipeTargetKind.createShared:
-        outcome = await RecipeCreator.createShared(recipe);
-        break;
-      case RecipeTargetKind.createPersonal:
-        outcome = await RecipeCreator.createPersonal(recipe);
-        break;
-      case RecipeTargetKind.existing:
-        final errs = await RecipeCreator.addToExisting(
-          recipe,
-          choice.existingLid!,
-        );
-        outcome = errs.isEmpty ? choice.existingLid : null;
-        break;
+  Future<void> _applyProposal(int index) async {
+    if (!await ConnectivityGuard.checkWrite(context) || !mounted) return;
+    final creates = _store.proposals[index]!.any((a) => a is CreateListAction);
+    if (creates && (!await ensureCanCreateList(context) || !mounted)) return;
+    final ok = await _store.applyProposal(index);
+    unawaited(GetIt.I<GroupsStore>().load());
+    if (mounted && !ok) {
+      PoraSnackbar.show(context, message: context.l10n.commonError);
     }
-    if (!mounted) return;
-    PoraSnackbar.show(
-      context,
-      message: outcome != null ? context.l10n.done : context.l10n.commonError,
-    );
   }
 
   /// Жалоба на ответ AI (политика Google Play «AI-Generated Content»):
@@ -178,20 +156,12 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
     final answer = history[index].content;
     final question = index > 0 ? history[index - 1].content : '';
     setState(() => _reported.add(index));
-    final res = await GetIt.I<SendSupportMsgUseCase>().call(
-      message: MessageEntity(
-        title: 'AI content report',
-        message: 'Question:\n$question\n\nAnswer:\n$answer',
-      ),
-    );
-    if (!mounted) return;
-    if (res.isLeft) setState(() => _reported.remove(index));
-    PoraSnackbar.show(
+    final sent = await reportAiContent(
       context,
-      message: res.isRight
-          ? context.l10n.chatReportSent
-          : context.l10n.chatReportFailed,
+      question: question,
+      answer: answer,
     );
+    if (mounted && !sent) setState(() => _reported.remove(index));
   }
 
   void _scrollToBottom() {
@@ -214,18 +184,12 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
       maxChildSize: 0.95,
       expand: false,
       builder: (context, scrollController) {
-        return Container(
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(24),
-              topRight: Radius.circular(24),
-            ),
-          ),
+        return Material(
+          color: c.bg,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           child: Column(
             children: [
-              ChatSheetGrabber(),
-              ChatSheetHeader(heroTag: widget.heroTag),
+              const ChatSheetHeader(),
               Expanded(
                 child: Observer(
                   builder: (_) => _store.isEmpty
@@ -245,13 +209,31 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
                           itemCount: _store.history.length,
                           itemBuilder: (_, i) {
                             final m = _store.history[i];
-                            return ChatMessageBubble(
+                            final bubble = ChatMessageBubble(
                               text: m.content,
                               fromUser: m.role == 'user',
-                              onImportRecipe: _importRecipe,
+                              onImportRecipe: (recipe) =>
+                                  importRecipe(context, recipe),
                               onReport: _reported.contains(i)
                                   ? null
                                   : () => _reportAnswer(i),
+                            );
+                            return Observer(
+                              builder: (_) {
+                                final actions = _store.proposals[i];
+                                if (actions == null) return bubble;
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    bubble,
+                                    ListActionsCard(
+                                      actions: actions,
+                                      busy: _store.isApplying,
+                                      onApply: () => _applyProposal(i),
+                                    ),
+                                  ],
+                                );
+                              },
                             );
                           },
                         ),
@@ -276,9 +258,10 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              _store.errorMessage!,
+                              aiErrorText(context, _store.errorCode) ??
+                                  _store.errorMessage!,
                               style: PoraText.small.copyWith(
-                                color: PoraColors.danger,
+                                color: context.colors.danger,
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -318,18 +301,17 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
   }
 }
 
-/// Открывает модалку с чатом. [heroTag] — тег для Hero-морфа
-/// (по умолчанию FAB-тег; для CTA передавайте `PoraHeroTags.poraAvatarCta`).
-Future<void> openPoraChatSheet(
-  BuildContext context, {
-  Object heroTag = PoraHeroTags.poraAvatarFab,
-}) {
+/// Открывает чат с Pora (нужен Premium).
+Future<void> openPoraChatSheet(BuildContext context) async {
+  if (!await ensurePremium(context, source: 'ai_chat') || !context.mounted) {
+    return;
+  }
   AnalyticsService.instance.logAiChatOpened();
-  return showModalBottomSheet<void>(
+  await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => PoraChatSheet(heroTag: heroTag),
+    builder: (_) => const PoraChatSheet(),
   );
 }

@@ -1,11 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-import 'package:pora/core/internal/theme/constant/additional_constants.dart';
-import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
-import 'package:pora/core/internal/widgets/pora_circle_progress.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 
-/// Основная (терракотовая) кнопка с тёплой тенью. Наследует ElevatedButtonTheme.
+/// Главное действие экрана. Вид — из `elevatedButtonTheme`.
 class PoraPrimaryButton extends StatelessWidget {
   const PoraPrimaryButton({
     super.key,
@@ -22,23 +19,29 @@ class PoraPrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final child = icon == null
-        ? ElevatedButton(onPressed: onPressed, child: Text(label))
+    final busy = isLoading == true;
+    final child = busy
+        ? SizedBox.square(
+            dimension: 24,
+            child: CircularProgressIndicator(
+              strokeWidth: 2.5,
+              color: context.colors.onPrimary,
+            ),
+          )
+        : Text(label, textAlign: TextAlign.center);
+    // Пустой обработчик вместо null: кнопка не сереет на время запроса.
+    final onTap = busy ? () {} : onPressed;
+    return icon == null || busy
+        ? ElevatedButton(onPressed: onTap, child: child)
         : ElevatedButton.icon(
-            onPressed: onPressed,
-            icon: PhosphorIcon(icon!, size: 18),
-            label: Text(label),
+            onPressed: onTap,
+            icon: PhosphorIcon(icon!, size: 20),
+            label: child,
           );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: PoraRadii.button,
-        boxShadow: onPressed == null ? null : PoraShadows.warm,
-      ),
-      child: isLoading == true ? const PoraCircleProgress() : child,
-    );
   }
 }
 
+/// Второстепенное действие. Вид — из `outlinedButtonTheme`.
 class PoraOutlineButton extends StatelessWidget {
   const PoraOutlineButton({super.key, required this.label, this.onPressed});
 
@@ -46,18 +49,8 @@ class PoraOutlineButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size.fromHeight(PoraSizes.buttonHeight),
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        foregroundColor: PoraColors.textSecondary,
-        side: const BorderSide(color: PoraColors.borderStrong, width: 1.5),
-        shape: const RoundedRectangleBorder(borderRadius: PoraRadii.button),
-        textStyle: PoraText.button,
-      ),
-      child: Text(label),
-    );
-  }
+  Widget build(BuildContext context) => OutlinedButton(
+    onPressed: onPressed,
+    child: Text(label, textAlign: TextAlign.center),
+  );
 }

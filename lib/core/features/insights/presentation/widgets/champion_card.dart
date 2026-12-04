@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 /// Продукт-«чемпион» месяца: (опциональный emoji) + название + счётчик.
 class ChampionCard extends StatelessWidget {
@@ -35,16 +34,16 @@ class ChampionCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 PhosphorIconsFill.trophy,
                 size: 16,
-                color: PoraColors.primary,
+                color: context.colors.primary,
               ),
               const SizedBox(width: 6),
               Text(
                 l.insightsChampionKicker,
                 style: PoraText.small.copyWith(
-                  color: PoraColors.primary,
+                  color: context.colors.primary,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.5,
                 ),
@@ -59,15 +58,15 @@ class ChampionCard extends StatelessWidget {
                 height: 64,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: PoraColors.primary.withValues(alpha: 0.1),
+                  color: context.colors.primary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: emoji != null
                     ? Text(emoji!, style: const TextStyle(fontSize: 32))
-                    : const Icon(
+                    : Icon(
                         PhosphorIconsFill.package,
                         size: 30,
-                        color: PoraColors.primary,
+                        color: context.colors.primary,
                       ),
               ),
               const SizedBox(width: PoraSpacing.md),

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
 import 'package:pora/core/features/families/domain/repository/family_repository.dart';
+import 'package:pora/core/features/families/domain/usecase/create_family.dart';
 import 'package:pora/core/features/families/domain/usecase/delete_family.dart';
 import 'package:pora/core/features/families/domain/usecase/leave_family.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
@@ -12,6 +13,8 @@ import 'package:pora/core/features/groups/domain/entity/user_groups.dart';
 import 'package:pora/core/features/groups/domain/repository/groups_repository.dart';
 import 'package:pora/core/features/groups/domain/usecase/get_user_groups.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/lists/domain/create_shared_list.dart';
+import 'package:pora/core/features/lists/domain/usecase/create_list.dart';
 import 'package:pora/core/features/lists/domain/repository/lists_repository.dart';
 import 'package:pora/core/features/lists/domain/usecase/delete_list.dart';
 import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
@@ -116,6 +119,10 @@ class _FakeFamilyRepository implements FamilyRepository {
   final left = <String>[];
 
   @override
+  Future<Either<Failure, String>> createFamily({required String name}) async =>
+      Right('{"id":"fam-9"}');
+
+  @override
   Future<Either<Failure, Success>> deleteFamily({
     required String familyId,
   }) async {
@@ -136,6 +143,14 @@ class _FakeFamilyRepository implements FamilyRepository {
 }
 
 class _FakeListsRepository implements ListsRepository {
+  Either<Failure, String> createResult = Right('l-9');
+
+  @override
+  Future<Either<Failure, String>> createList({
+    required String name,
+    String? fid,
+  }) async => createResult;
+
   final deleted = <String>[];
 
   @override
@@ -172,6 +187,24 @@ void main() {
     await Hive.deleteFromDisk();
     await Hive.close();
     await tmp.delete(recursive: true);
+  });
+
+  test('shared group: family is removed when the list is refused', () async {
+    final families = _FakeFamilyRepository();
+    final lists = _FakeListsRepository();
+    GetIt.I
+      ..registerSingleton(CreateFamilyUseCase(familyRepository: families))
+      ..registerSingleton(DeleteFamilyUseCase(familyRepository: families))
+      ..registerSingleton(CreateListUseCase(listsRepository: lists));
+
+    expect((await createSharedList('Дом')).right, 'l-9');
+    expect(families.deleted, isEmpty);
+
+    lists.createResult = Left(
+      const PremiumRequiredFailure(code: ApiErrorCode.listLimitReached),
+    );
+    expect((await createSharedList('Дом')).left, isA<PremiumRequiredFailure>());
+    expect(families.deleted, ['fam-9']);
   });
 
   test('UserGroupsModel flattens families lists then personal lists', () {

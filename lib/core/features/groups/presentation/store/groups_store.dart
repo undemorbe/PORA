@@ -1,16 +1,15 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/internal/platform/home_widget_service.dart';
 import 'package:pora/core/features/families/data/models/member_model.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
-import 'package:pora/core/features/families/domain/usecase/create_family.dart';
 import 'package:pora/core/features/families/domain/usecase/delete_family.dart';
 import 'package:pora/core/features/families/domain/usecase/leave_family.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/domain/usecase/get_user_groups.dart';
+import 'package:pora/core/features/lists/domain/create_shared_list.dart';
 import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
 import 'package:pora/core/features/lists/domain/usecase/create_list.dart';
 import 'package:pora/core/features/lists/domain/usecase/delete_list.dart';
@@ -18,12 +17,15 @@ import 'package:pora/core/features/lists/domain/usecase/get_families_lists.dart'
 import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
 import 'package:pora/core/internal/cache/hive_json_cache.dart';
 import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/localization/localizations_for.dart';
+import 'package:pora/core/internal/localization/store/localization_store.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/network/single_flight.dart';
+import 'package:pora/core/internal/router/guard/auth_state.dart';
 part 'groups_store.g.dart';
 
 /// Ключ снапшота групп в HiveJsonCache.
-const _kGroupsCacheKey = 'groups-snapshot-v1';
+const _kGroupsCacheKey = 'groups-snapshot-v2';
 
 class GroupsStore = _GroupsStoreBase with _$GroupsStore;
 
@@ -149,11 +151,15 @@ abstract class _GroupsStoreBase with Store {
   }
 
   void _updateHomeWidget(List<GroupEntity> data) {
-    // Android home-screen widget: краткая сводка по спискам.
+    final getIt = GetIt.I;
+    if (!getIt.isRegistered<LocalizationStore>()) return;
+    // Загрузка могла закончиться уже после logout — чужое не показываем.
+    if (!getIt<AuthState>().isAuthenticated) return;
     unawaited(
       HomeWidgetService.instance.update(
-        count: data.length,
-        items: data.map((g) => g.list.name).toList(),
+        groups: data,
+        emptyLabel: localizationsFor(getIt<LocalizationStore>().currentLocale)
+            .homeWidgetEmpty,
       ),
     );
   }
@@ -173,11 +179,12 @@ abstract class _GroupsStoreBase with Store {
   }
 
   Map<String, dynamic> _serializeGroup(GroupEntity g) {
-    // ListEntity → сериализуем минимум (id/name/пустые sections).
-    // Секции не тянем в snapshot: groups-экран их не показывает,
-    // а offline-детали конкретного списка требуют сети (guard закрывает).
+    // Товары нужны и офлайн: по ним плитка рисует картинки и «осталось N».
+    final list = g.list;
     return {
-      'list': {'id': g.list.id, 'name': g.list.name, 'sections': const []},
+      'list': list is ListModel
+          ? list.toJson()
+          : {'id': list.id, 'name': list.name, 'sections': const []},
       'members': g.members
           .map(
             (m) => {
@@ -202,16 +209,14 @@ abstract class _GroupsStoreBase with Store {
       members: (j['members'] as List? ?? const [])
           .whereType<Map>()
           .map(
-            (m) =>
-                MemberModel(
-                      id: (m['id'] as String?) ?? '',
-                      name: (m['name'] as String?) ?? '',
-                      surname: m['surname'] as String?,
-                      imageUrl: m['image-url'] as String?,
-                      joinedAt: (m['joined-at'] as String?) ?? '',
-                      colorCode: (m['color'] as String?) ?? '',
-                    )
-                    as MemberEntity,
+            (m) => MemberModel(
+              id: (m['id'] as String?) ?? '',
+              name: (m['name'] as String?) ?? '',
+              surname: m['surname'] as String?,
+              imageUrl: m['image-url'] as String?,
+              joinedAt: (m['joined-at'] as String?) ?? '',
+              colorCode: (m['color'] as String?) ?? '',
+            ) as MemberEntity,
           )
           .toList(),
       ownerId: j['ownerId'] as String?,
@@ -221,42 +226,29 @@ abstract class _GroupsStoreBase with Store {
 
   /// Создать группу. Личная → просто createList(fid: null).
   /// Общая → createFamily(name) → createList(name, fid).
+  /// Возвращает id списка, `null` — не получилось.
   @action
-  Future<bool> createGroup({required String name, required bool shared}) async {
+  Future<String?> createGroup({
+    required String name,
+    required bool shared,
+  }) async {
     isLoading = true;
     try {
-      if (shared) {
-        final famRes = await GetIt.I<CreateFamilyUseCase>().call(name: name);
-        if (famRes.isLeft) {
-          isLoading = false;
-          errorMessage = famRes.left.message;
-          return false;
-        }
-        final fid = jsonDecode(famRes.right) as Map<String, dynamic>;
-        final listRes = await GetIt.I<CreateListUseCase>().call(
-          name: name,
-          fid: fid['id'],
-        );
-        if (listRes.isLeft) {
-          isLoading = false;
-          errorMessage = listRes.left.message;
-          return false;
-        }
-      } else {
-        final res = await GetIt.I<CreateListUseCase>().call(name: name);
-        if (res.isLeft) {
-          isLoading = false;
-          errorMessage = res.left.message;
-          return false;
-        }
+      final res = shared
+          ? await createSharedList(name)
+          : await GetIt.I<CreateListUseCase>().call(name: name);
+      if (res.isLeft) {
+        isLoading = false;
+        errorMessage = res.left.message;
+        return null;
       }
       await load();
-      return true;
+      return res.right;
     } catch (e, s) {
       Logger.talker.error('createGroup failed', e, s);
       isLoading = false;
       errorMessage = e.toString();
-      return false;
+      return null;
     }
   }
 

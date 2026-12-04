@@ -1,0 +1,87 @@
+<script setup lang="ts">
+import { PhBell, PhCaretRight, PhChatCircle, PhCrown, PhGlobe, PhInfo, PhLifebuoy, PhLock, PhMoon, PhSignOut, PhTrash, PhWarning } from '@phosphor-icons/vue';
+import { ref } from 'vue';
+import { PRIVACY_URL } from '../domain/destination';
+import { personName } from '../domain/shopping';
+import { locale, locales, setLocale, t, type Locale } from '../i18n';
+import { useNotices } from '../stores/notices';
+import { usePrefs } from '../stores/prefs';
+import { useSession } from '../stores/session';
+import { ask, showError } from '../ui/feedback';
+import PersonAvatar from '../ui/PersonAvatar.vue';
+import SupportSheet from '../ui/SupportSheet.vue';
+
+const session = useSession();
+const notices = useNotices();
+const prefs = usePrefs();
+const writing = ref(false);
+const deleting = ref(false);
+const version = __APP_VERSION__;
+void session.loadMe().catch(() => undefined);
+void session.loadSubscription().catch(() => undefined);
+
+const changeLocale = (event: Event) => setLocale((event.target as HTMLSelectElement).value as Locale).catch((e) => showError(e));
+
+async function logout(): Promise<void> {
+  if ((await ask({ title: `${t('settingsLogout')}?`, action: t('settingsLogout') })).ok) await session.logout();
+}
+
+async function deleteAccount(): Promise<void> {
+  if (!(await ask({ title: t('deleteAccountTitle'), body: t('deleteAccountBody'), action: t('settingsDeleteAccount') })).ok) return;
+  deleting.value = true;
+  try {
+    await session.deleteAccount();
+  } catch (e) {
+    showError(e, 'deleteAccountFailed');
+  } finally {
+    deleting.value = false;
+  }
+}
+</script>
+
+<template>
+  <div class="page narrow stack">
+    <h1>{{ t('navProfile') }}</h1>
+    <RouterLink class="rows" to="/settings/profile">
+      <span class="line">
+        <PersonAvatar :person="session.me" :size="56" />
+        <span class="grow ellipsis">{{ session.me ? personName(session.me) : '' }}<br /><span class="small muted">{{ session.me?.phone || session.me?.email }}</span></span>
+        <PhCaretRight :size="18" />
+      </span>
+    </RouterLink>
+    <div class="rows">
+      <RouterLink class="line" :to="{ name: 'PremiumRoute', query: { from: 'settings' } }">
+        <PhCrown :size="24" />
+        <span class="grow">{{ t('premiumTitle') }}<template v-if="session.subscription"><br /><span class="small muted">{{ t(session.subscription.premium ? 'premiumActive' : 'premiumSettingsSubtitle') }}</span></template></span>
+        <PhCaretRight :size="18" />
+      </RouterLink>
+    </div>
+    <div class="rows">
+      <label class="line"><PhMoon :size="24" /><span class="grow">{{ t('appearance') }}</span>
+        <select v-model="prefs.theme"><option value="system">{{ t('themeSystem') }}</option><option value="light">{{ t('themeLight') }}</option><option value="dark">{{ t('themeDark') }}</option></select>
+      </label>
+      <label class="line"><PhGlobe :size="24" /><span class="grow">{{ t('language') }}</span>
+        <select :value="locale" @change="changeLocale"><option v-for="(name, code) in locales" :key="code" :value="code">{{ name }}</option></select>
+      </label>
+      <RouterLink class="line" to="/notifications"><PhBell :size="24" /><span class="grow">{{ t('settingsNotifications') }}</span><span v-if="notices.unread">{{ notices.unread }}</span><PhCaretRight :size="18" /></RouterLink>
+      <label class="line"><PhWarning :size="24" /><span class="grow">{{ t('askBeforeDelete') }}</span><input v-model="prefs.confirmDelete" class="switch" type="checkbox" role="switch" /></label>
+      <RouterLink class="line" to="/settings/assistant"><PhChatCircle :size="24" /><span class="grow">{{ t('advancedSettings') }}</span><PhCaretRight :size="18" /></RouterLink>
+    </div>
+    <div class="rows">
+      <button class="line" type="button" @click="writing = true"><PhLifebuoy :size="24" />{{ t('supportMessage') }}</button>
+      <a class="line" :href="PRIVACY_URL" target="_blank" rel="noopener noreferrer"><PhLock :size="24" />{{ t('settingsPrivacy') }}</a>
+      <p class="line"><PhInfo :size="24" /><span class="grow">{{ t('settingsAboutPora') }}</span><span class="small muted">{{ version }}</span></p>
+    </div>
+    <div class="rows">
+      <button class="line" type="button" @click="logout"><PhSignOut :size="24" />{{ t('settingsLogout') }}</button>
+      <button class="line danger" type="button" :disabled="deleting" @click="deleteAccount"><PhTrash :size="24" />{{ t('settingsDeleteAccount') }}</button>
+    </div>
+  </div>
+  <SupportSheet v-if="writing" @close="writing = false" />
+</template>
+
+<style scoped>
+h1 { margin-bottom: 4px; }
+.line > svg { flex: none; }
+select { min-height: 40px; max-width: 50%; padding: 4px 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+</style>

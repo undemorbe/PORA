@@ -6,6 +6,7 @@ export const EVENT_LABELS: Record<string, string> = {
   item_deleted: 'Товар удалён',
   family_created: 'Семья создана',
   family_joined: 'Вступление в семью',
+  shopping_trip_started: 'Семью позвали в магазин',
   session_start: 'Сессия',
   screen_view: 'Экран',
   ai_chat_opened: 'AI-чат открыт',
@@ -14,6 +15,9 @@ export const EVENT_LABELS: Record<string, string> = {
   recipe_import: 'Импорт рецепта',
   support_message_sent: 'Поддержка',
   view_mode_changed: 'Режим отображения',
+  paywall_viewed: 'Экран подписки',
+  subscription_started: 'Подписка началась',
+  subscription_expired: 'Подписка закончилась',
 };
 
 export const FUNNEL_LABELS: Record<string, string> = {
@@ -30,7 +34,35 @@ export const FEATURE_LABELS: Record<string, string> = {
   families: 'Семьи',
 };
 
+export const SUBSCRIPTION_LABELS: Record<string, string> = {
+  none: 'нет',
+  active: 'действует',
+  grace_period: 'не прошла оплата, доступ пока есть',
+  canceled: 'отменена, действует до конца периода',
+  on_hold: 'не прошла оплата, доступа нет',
+  paused: 'приостановлена',
+  pending: 'ждёт оплаты',
+  expired: 'закончилась',
+};
+
 export const PLATFORM_LABELS: Record<string, string> = {
   ios: 'iOS',
   android: 'Android',
+};
+
+export const AI_ALIAS_LABELS: Record<string, string> = {
+  'pora-chat': 'Чат',
+  'pora-tips': 'Советы к списку',
+};
+
+export const AUDIT_LABELS: Record<string, string> = {
+  login: 'Вход',
+  login_failed: 'Неудачный вход',
+  login_blocked: 'Вход заблокирован: много попыток',
+  totp_enabled: 'Подключена 2FA',
+  'POST /api/admin/logout': 'Выход',
+  'POST /api/admin/push': 'Рассылка всем',
+  'POST /api/admin/users/:user_id/subscription': 'Выдан Premium',
+  'DELETE /api/admin/users/:user_id/subscription': 'Отозван Premium',
+  'PUT /api/admin/ai/models/:alias': 'Смена модели AI',
 };

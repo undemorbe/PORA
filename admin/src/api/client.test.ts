@@ -27,7 +27,7 @@ describe('apiFetch', () => {
     });
 
     expect(result.dau).toBe(3);
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/admin/overview?from=2026-10-01&to=2026-10-15&tz=UTC');
+    expect(fetchMock.mock.calls[0][0]).toBe('./api/admin/overview?from=2026-10-01&to=2026-10-15&tz=UTC');
     expect(headerOf(fetchMock.mock.calls[0], 'Authorization')).toBe('Bearer access-1');
   });
 
@@ -44,7 +44,7 @@ describe('apiFetch', () => {
 
     // Токен уходит в теле POST, не в URL (query попадает в логи)
     const [refreshUrl, refreshInit] = fetchMock.mock.calls[1];
-    expect(String(refreshUrl)).toBe('/api/authorize/refresh');
+    expect(String(refreshUrl)).toBe('./api/admin/auth/refresh');
     expect(refreshInit?.method).toBe('POST');
     expect(JSON.parse(String(refreshInit?.body))).toEqual({ 'refresh-token': 'r1' });
     expect(headerOf(fetchMock.mock.calls[2], 'Authorization')).toBe('Bearer new');
@@ -116,7 +116,7 @@ describe('apiFetch', () => {
       releaseRefresh = resolve;
     });
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
-      if (url.startsWith('/api/authorize/refresh')) {
+      if (url.startsWith('./api/admin/auth/refresh')) {
         await refreshGate;
         return json(200, { 'access-token': 'new', 'refresh-token': 'r2' });
       }
@@ -126,15 +126,15 @@ describe('apiFetch', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const both = Promise.all([apiFetch<{ url: string }>('/api/admin/a'), apiFetch<{ url: string }>('/api/admin/b')]);
-    await vi.waitFor(() => expect(fetchMock.mock.calls.filter(([u]) => u.startsWith('/api/authorize/refresh'))).toHaveLength(1));
+    await vi.waitFor(() => expect(fetchMock.mock.calls.filter(([u]) => u.startsWith('./api/admin/auth/refresh'))).toHaveLength(1));
     await new Promise((resolve) => setTimeout(resolve, 0)); // оба 401 уже получены, refresh ещё висит
     releaseRefresh();
 
-    expect(await both).toEqual([{ url: '/api/admin/a' }, { url: '/api/admin/b' }]);
-    const refreshCalls = fetchMock.mock.calls.filter(([u]) => u.startsWith('/api/authorize/refresh'));
+    expect(await both).toEqual([{ url: './api/admin/a' }, { url: './api/admin/b' }]);
+    const refreshCalls = fetchMock.mock.calls.filter(([u]) => u.startsWith('./api/admin/auth/refresh'));
     expect(refreshCalls).toHaveLength(1);
     const retries = fetchMock.mock.calls.filter((call) => call[1] && headerOf(call, 'Authorization') === 'Bearer new');
-    expect(retries.map(([u]) => u).sort()).toEqual(['/api/admin/a', '/api/admin/b']);
+    expect(retries.map(([u]) => u).sort()).toEqual(['./api/admin/a', './api/admin/b']);
   });
 
   it('keeps the session and reports NETWORK when the refresh request itself fails', async () => {

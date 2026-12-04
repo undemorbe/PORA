@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
 import 'package:pora/core/features/insights/presentation/widgets/sections/categories_section.dart';
@@ -52,7 +55,7 @@ void main() {
     );
     expect(find.byType(SizedBox), findsWidgets);
     expect(find.text('Хлеб'), findsNothing);
-    expect(find.text('ПОРА ДОКУПИТЬ'), findsNothing);
+    expect(find.text('Пора докупить'), findsNothing);
   });
 
   testWidgets('champion and top bought render names', (tester) async {
@@ -147,9 +150,9 @@ void main() {
       ),
     );
     expect(find.text('добавлено'), findsOneWidget);
-    expect(find.text('ЗА ВСЁ ВРЕМЯ'), findsOneWidget);
+    expect(find.text('За всё время'), findsOneWidget);
     expect(find.text('17'), findsOneWidget);
-    expect(find.text('ПОРА ДОКУПИТЬ'), findsOneWidget);
+    expect(find.text('Пора докупить'), findsOneWidget);
     expect(find.text('Кофе'), findsOneWidget);
   });
 }

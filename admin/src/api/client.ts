@@ -14,7 +14,7 @@ export class ApiError extends Error {
 type Query = Record<string, string | number | undefined>;
 
 interface RequestOptions {
-  method?: 'GET' | 'POST';
+  method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   query?: Query;
   body?: unknown;
   /** false — публичный вызов: без токена и без refresh. */
@@ -61,7 +61,7 @@ async function doRefresh(): Promise<RefreshOutcome> {
   let res: Response;
   try {
     // Токен в теле POST: query-строка попадает в логи прокси и историю.
-    res = await fetch('/api/authorize/refresh', {
+    res = await fetch(buildUrl('/api/admin/auth/refresh'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ 'refresh-token': refresh }),
@@ -88,14 +88,14 @@ async function doRefresh(): Promise<RefreshOutcome> {
   return { result: 'ok' };
 }
 
-function buildUrl(path: string, query?: Query): string {
-  if (!query) return path;
+/** Путь считается от адреса страницы: админка живёт по случайному пути. */
+function buildUrl(path: string, query: Query = {}): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined && value !== '') params.set(key, String(value));
   }
   const search = params.toString();
-  return search ? `${path}?${search}` : path;
+  return search ? `.${path}?${search}` : `.${path}`;
 }
 
 async function errorFrom(res: Response): Promise<ApiError> {

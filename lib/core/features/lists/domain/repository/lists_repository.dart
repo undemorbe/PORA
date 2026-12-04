@@ -16,4 +16,7 @@ abstract class ListsRepository {
   });
   Future<Either<Failure, ListEntity>> getList({required String lid});
   Future<Either<Failure, Success>> deleteList({required String lid});
+
+  /// Просит семью дополнить список. Возвращает, скольким дошло.
+  Future<Either<Failure, int>> startShoppingTrip({required String lid});
 }

@@ -1,12 +1,11 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/internal/extensions/color_parser.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/pora_avatar.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
@@ -39,7 +38,9 @@ class MembersPage extends StatelessWidget {
                 child: Center(
                   child: Text(
                     context.l10n.familiesNoUrgent,
-                    style: PoraText.subtitle,
+                    style: PoraText.subtitle.copyWith(
+                      color: context.colors.textMuted,
+                    ),
                   ),
                 ),
               )
@@ -106,7 +107,7 @@ class _MemberRow extends StatelessWidget {
                 Text(
                   isOwner ? l.owner : l.member,
                   style: PoraText.small.copyWith(
-                    color: isOwner ? PoraColors.primaryDark : c.textSubtle,
+                    color: isOwner ? context.colors.primaryDark : c.textSubtle,
                     fontWeight: isOwner ? FontWeight.w600 : FontWeight.w500,
                   ),
                 ),

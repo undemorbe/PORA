@@ -1,10 +1,14 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:pora/core/features/predictions_ai/data/datasource/pora_ai_client.dart';
+import 'package:pora/core/features/subscription/data/service/subscription_service.dart';
+import 'package:pora/core/features/subscription/domain/repository/subscription_repository.dart';
+import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/features/brief/data/datasource/brief_remote.dart';
 import 'package:pora/core/features/brief/data/services/brief_service.dart';
 import 'package:pora/core/features/brief/domain/repository/brief_repository.dart';
 import 'package:pora/core/features/brief/domain/usecases/get_brief.dart';
-import 'package:pora/core/features/brief/domain/usecases/post_brief.dart';
-import 'package:pora/core/features/brief/presentation/controller/brief_store.dart';
-import 'package:pora/core/features/groups/data/home_view_prefs.dart';
 import 'package:pora/core/features/predictions_ai/data/config/ai_config.dart';
 import 'package:pora/core/features/predictions_ai/data/prefs/ai_config_prefs.dart';
 import 'package:pora/core/internal/cache/list_cache_patcher.dart';
@@ -46,7 +50,6 @@ class InjectionContainer {
     _getIt.registerSingleton<AuthState>(AuthState());
     _getIt.registerSingleton<AppRouter>(AppRouter(_getIt<AuthState>()));
     _getIt.registerSingleton<ThemeStore>(ThemeStore());
-    _getIt.registerSingleton<SelectedFamilyStore>(SelectedFamilyStore());
     _getIt.registerSingleton<ConnectivityStore>(ConnectivityStore());
     _getIt.registerLazySingleton<TokensSecureStore>(() => TokensSecureStore());
 
@@ -55,7 +58,7 @@ class InjectionContainer {
     _getIt.registerLazySingleton<ApiClient>(() => ApiClient(_getIt<Dio>()));
     _getIt.registerLazySingleton<IUriLauncher>(() => UriLauncherImpl());
 
-    //! AI (OpenRouter — ключ и модели через AiConfig: prefs переопределяют .env)
+    //! AI: через сервер Pora либо со своим ключом OpenRouter (AiConfig)
     _getIt.registerLazySingleton<AiConfigPrefs>(
       () => AiConfigPrefs(db: _getIt<ILocalDB<dynamic>>()),
     );
@@ -87,18 +90,24 @@ class InjectionContainer {
           },
         ),
       );
-      return OpenRouterApiClient(dio);
+      return PoraAiClient(
+        config: config,
+        api: _getIt<ApiClient>(),
+        direct: OpenRouterApiClient(dio),
+      );
     });
     _getIt.registerLazySingleton<AiRemote>(
       () => AiRemoteImpl(
         client: _getIt<OpenRouterApiClient>(),
         modelResolver: () => _getIt<AiConfig>().poraModel,
+        hasAccess: () => _getIt<SubscriptionStore>().hasPremium(),
       ),
     );
     _getIt.registerLazySingleton<AiRemote>(
       () => AiRemoteImpl(
         client: _getIt<OpenRouterApiClient>(),
         modelResolver: () => _getIt<AiConfig>().tipsModel,
+        hasAccess: () => _getIt<SubscriptionStore>().hasPremium(),
       ),
       instanceName: 'tips',
     );
@@ -116,6 +125,31 @@ class InjectionContainer {
     );
     _getIt.registerFactory<ChatWithPoraUseCase>(
       () => ChatWithPoraUseCase(repository: _getIt<AiRepository>()),
+    );
+    _getIt.registerFactory<LoadUserListsUseCase>(
+      () => LoadUserListsUseCase(
+        groups: _getIt<GetUserGroupsUseCase>(),
+        list: _getIt<GetConcreteListUseCase>(),
+      ),
+    );
+    _getIt.registerFactory<ApplyListActionsUseCase>(
+      () => ApplyListActionsUseCase(
+        createList: _getIt<CreateListUseCase>(),
+        addItem: _getIt<AddItemUseCase>(),
+        getItem: _getIt<GetItemUseCase>(),
+        updateItem: _getIt<UpdateItemUseCase>(),
+        markBought: _getIt<MarkItemBoughtUseCase>(),
+        deleteItem: _getIt<DeleteItemUseCase>(),
+      ),
+    );
+    _getIt.registerFactory<WeekMenuStore>(
+      () => WeekMenuStore(
+        generateMenu: GenerateWeekMenuUseCase(
+          repository: _getIt<AiRepository>(),
+        ),
+        loadLists: _getIt<LoadUserListsUseCase>(),
+        getBrief: _getIt<GetBriefUseCase>(),
+      ),
     );
     _getIt.registerLazySingleton<TipTopicsPrefs>(
       () => TipTopicsPrefs(_getIt<ILocalDB<dynamic>>()),
@@ -198,9 +232,6 @@ class InjectionContainer {
     _getIt.registerFactory<GetBriefUseCase>(
       () => GetBriefUseCase(briefRepository: _getIt<BriefRepository>()),
     );
-    _getIt.registerFactory<PostBriefUseCase>(
-      () => PostBriefUseCase(briefRepository: _getIt<BriefRepository>()),
-    );
 
     //! Auth(otp) feature
     _getIt.registerFactory<SendOtpUseCase>(
@@ -208,18 +239,6 @@ class InjectionContainer {
     );
     _getIt.registerFactory<VerifyOtpUseCase>(
       () => VerifyOtpUseCase(authRepository: _getIt<AuthRepository>()),
-    );
-
-    //! Onboarding feature
-    _getIt.registerFactory<IsSawedOnboardingUseCase>(
-      () => IsSawedOnboardingUseCase(
-        onboardingRepository: _getIt<OnboardingRepository>(),
-      ),
-    );
-    _getIt.registerFactory<UpdateIsSawedOnboardingUseCase>(
-      () => UpdateIsSawedOnboardingUseCase(
-        onboardingRepository: _getIt<OnboardingRepository>(),
-      ),
     );
 
     //! Families
@@ -265,6 +284,10 @@ class InjectionContainer {
     );
     _getIt.registerFactory<GetConcreteListUseCase>(
       () => GetConcreteListUseCase(listsRepository: _getIt<ListsRepository>()),
+    );
+    _getIt.registerFactory<StartShoppingTripUseCase>(
+      () =>
+          StartShoppingTripUseCase(listsRepository: _getIt<ListsRepository>()),
     );
 
     //! Items
@@ -332,18 +355,6 @@ class InjectionContainer {
     _getIt.registerLazySingleton<AuthRepository>(
       () => AuthService(authRemote: _getIt<AuthRemote>()),
     );
-
-    //! ONBOARDING feature
-    _getIt.registerLazySingleton<OnboardingLocalDataSourceImpl>(
-      () => OnboardingLocalDataSourceImpl(iLocalDB: _getIt<ILocalDB>()),
-    );
-    _getIt.registerLazySingleton<OnboardingRepository>(
-      () => OnboardingService(
-        onboardingLocaleDataSource: _getIt<OnboardingLocalDataSourceImpl>(),
-      ),
-    );
-    //! Brief feature
-    _getIt.registerLazySingleton<BriefStore>(() => BriefStore());
 
     //! Families
     _getIt.registerLazySingleton<FamilyRemoteDataSource>(
@@ -429,9 +440,6 @@ class InjectionContainer {
     _getIt.registerLazySingleton<ItemDetailsPrefs>(
       () => ItemDetailsPrefs(db: _getIt<ILocalDB<dynamic>>()),
     );
-    _getIt.registerLazySingleton<TutorialPrefs>(
-      () => TutorialPrefs(_getIt<ILocalDB<dynamic>>()),
-    );
 
     //! Notifications store — singleton, чтобы bell на groups и NotificationsPage
     //! видели один и тот же live-стейт unreadCount.
@@ -442,8 +450,19 @@ class InjectionContainer {
     //! Groups store — singleton чтобы recipe-import и другие фичи могли
     //! читать список групп/личных списков без пересоздания store'а.
     _getIt.registerLazySingleton<GroupsStore>(() => GroupsStore()..load());
-    _getIt.registerLazySingleton<HomeViewPrefs>(
-      () => HomeViewPrefs(_getIt<ILocalDB<dynamic>>()),
+
+    //! Subscription — singleton: покупки приходят в течение всего запуска.
+    _getIt.registerLazySingleton<SubscriptionRepository>(
+      () => SubscriptionService(apiClient: _getIt<ApiClient>()),
+    );
+    _getIt.registerLazySingleton<SubscriptionStore>(
+      () => SubscriptionStore(
+        repository: _getIt<SubscriptionRepository>(),
+        // Подписка продаётся только в Google Play.
+        billing: defaultTargetPlatform == TargetPlatform.android
+            ? InAppPurchase.instance
+            : null,
+      ),
     );
 
     //! Support messaging

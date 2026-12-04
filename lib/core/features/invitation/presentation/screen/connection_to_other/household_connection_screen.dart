@@ -1,24 +1,23 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:get_it/get_it.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_layout.dart';
+import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/invitation/domain/invite_code.dart';
 import 'package:pora/core/features/invitation/presentation/store/invitations_store.dart';
-import 'package:pora/core/features/invitation/presentation/widgets/invite_avatars.dart';
-import 'package:pora/core/features/invitation/presentation/widgets/invite_code_card.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
-import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
-import 'package:pora/core/internal/widgets/screen_back_header.dart';
 
-/// Подключение себя к семье
-
+/// Вход в чужой список по коду. Из ссылки код приходит уже вписанным.
 @RoutePage()
 class InvitationConnectPage extends StatefulWidget {
   const InvitationConnectPage({
     super.key,
-    @PathParam('linkCode') required this.linkCode,
+    @PathParam('link_code') required this.linkCode,
   });
 
   final String linkCode;
@@ -28,104 +27,74 @@ class InvitationConnectPage extends StatefulWidget {
 }
 
 class _InvitationConnectPageState extends State<InvitationConnectPage> {
-  final InvitationsStore invitationsStore = InvitationsStore();
-  final TextEditingController codeController = TextEditingController();
+  final _store = InvitationsStore();
+  late final _code = TextEditingController(text: widget.linkCode);
+  bool _busy = false;
+  bool _failed = false;
 
   @override
   void dispose() {
-    codeController.dispose();
+    _code.dispose();
     super.dispose();
+  }
+
+  Future<void> _join() async {
+    if (_busy || _code.text.trim().isEmpty) return;
+    final code = parseInviteCode(_code.text);
+    if (code == null) {
+      setState(() => _failed = true);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    await _store.connectToFamily(code: code);
+    if (!mounted) return;
+    if (_store.isSuccess != true) {
+      setState(() {
+        _busy = false;
+        _failed = true;
+      });
+      return;
+    }
+    unawaited(GetIt.I<GroupsStore>().load());
+    PoraSnackbar.show(
+      context,
+      message: context.l10n.connectionSuccess,
+      type: PoraSnackType.success,
+    );
+    await context.router.maybePop();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: PoraSpacing.screen),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ScreenBackHeader(title: context.l10n.householdGotInvited),
-              const SizedBox(height: 34),
-              const InviteAvatars(),
-              const SizedBox(height: 30),
-              Text(
-                context.l10n.householdCookTogether,
-                style: PoraText.title,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: PoraSpacing.md),
-              Text(
-                context.l10n.householdInviteDescriptionWhenConnecting,
-                style: PoraText.subtitle,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 30),
-              //! Можно ввести самому
-              Observer(
-                builder: (_) {
-                  return InviteCodeCard(
-                    controller: codeController,
-                    code: invitationsStore.linkCode ?? widget.linkCode,
-                    onCopy: () async {
-                      await invitationsStore
-                          .copyToClipboard(
-                            invitationsStore.linkCode ?? widget.linkCode,
-                          )
-                          .whenComplete(() {
-                            if (context.mounted) {
-                              PoraSnackbar.show(
-                                context,
-                                message: context.l10n.householdCopyCode,
-                              );
-                            }
-                          });
-                    },
-                  );
-                },
-              ),
-              const SizedBox(height: PoraSpacing.lg),
-
-              PoraOutlineButton(
-                label: context.l10n.householdConnectToFamily,
-                //! Connect with invite code + deeplink
-                onPressed: () async {
-                  await invitationsStore
-                      .connectToFamily(
-                        code: invitationsStore.linkCode ?? widget.linkCode,
-                      )
-                      .whenComplete(() {
-                        if (invitationsStore.isSuccess == true &&
-                            context.mounted) {
-                          PoraSnackbar.show(
-                            context,
-                            message: context.l10n.connectionSuccess,
-                          );
-                          context.router.pop();
-                        }
-                      });
-                },
-              ),
-              const Spacer(),
-              Center(
-                child: TextButton(
-                  onPressed: () {
-                    context.router.pop();
-                  },
-                  child: Text(
-                    context.l10n.householdDoLater,
-                    style: PoraText.bodyLarge.copyWith(
-                      color: context.colors.textSubtle,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: PoraSpacing.lg),
-            ],
+    final l = context.l10n;
+    return AuthLayout(
+      title: l.joinListTitle,
+      subtitle: l.joinListHint,
+      action: PoraPrimaryButton(
+        isLoading: _busy,
+        label: l.familiesConnect,
+        onPressed: _join,
+      ),
+      children: [
+        TextField(
+          controller: _code,
+          autofocus: widget.linkCode.isEmpty,
+          autocorrect: false,
+          enableSuggestions: false,
+          maxLength: 200,
+          style: PoraText.code,
+          onSubmitted: (_) => _join(),
+          decoration: InputDecoration(
+            hintText: l.householdInviteCodeLabel,
+            counterText: '',
+            errorText: _failed ? l.joinListFailed : null,
+            errorMaxLines: 3,
           ),
         ),
-      ),
+      ],
     );
   }
 }

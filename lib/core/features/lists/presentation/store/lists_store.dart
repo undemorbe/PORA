@@ -4,18 +4,14 @@ import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
-import 'package:pora/core/features/lists/data/models/lists/lists_array_model.dart';
 import 'package:pora/core/features/lists/domain/entity/lists/list_section.dart';
 import 'package:pora/core/features/lists/domain/entity/lists/lists.dart';
-import 'package:pora/core/features/lists/domain/entity/lists/lists_array.dart';
-import 'package:pora/core/features/lists/domain/usecase/create_list.dart';
-import 'package:pora/core/features/lists/domain/usecase/delete_list.dart';
-import 'package:pora/core/features/lists/domain/usecase/get_families_lists.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/domain/usecase/get_list_data.dart';
-import 'package:pora/core/features/item_detail/domain/usecase/delete_item.dart';
+import 'package:pora/core/features/add_item/domain/add_item_defaults.dart';
+import 'package:pora/core/features/add_item/domain/quick_add.dart';
+import 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/mark_item_bought.dart';
-import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
 import 'package:pora/core/internal/cache/cache_keys.dart';
 import 'package:pora/core/internal/cache/hive_json_cache.dart';
 import 'package:pora/core/internal/cache/list_cache_patcher.dart';
@@ -44,6 +40,14 @@ abstract class _ListStoreBase with Store {
   bool? isSelfUpdated;
 
   Timer? _selfUpdateTimer;
+  bool _refreshDeferred = false;
+
+  /// Список изменился на сервере. `true` — пользователь только что отмечал
+  /// товар, и список загрузится сам, когда закроется это окно.
+  bool deferRefresh() {
+    if (isSelfUpdated != true) return false;
+    return _refreshDeferred = true;
+  }
 
   /// True когда contract показывает данные из cache (offline read).
   @observable
@@ -55,41 +59,29 @@ abstract class _ListStoreBase with Store {
   @observable
   bool lastWriteQueued = false;
 
-  @observable
-  ListsArrayEntity? listsWithPreview;
-
   /// Локальный поиск по продуктам concrete list.
   @observable
   String query = '';
 
-  @computed
-  int get productsAmount {
-    final sections = list?.sections;
-    if (sections == null) return 0;
-    return sections.fold<int>(0, (acc, s) => acc + s.items.length);
-  }
+  /// Все товары списка, включая купленные.
+  Iterable<ProductEntity> get items =>
+      list?.sections.expand((s) => s.items) ?? const [];
 
-  /// Секции с продуктами, отфильтрованными по [query]. Пустые секции
-  /// после фильтра выпадают.
+  /// Что осталось купить, в порядке разделов магазина.
   @computed
-  List<ListSectionEntity> get filteredSections {
-    final sections = list?.sections ?? const <ListSectionEntity>[];
+  List<ProductEntity> get toBuy => [
+    for (final p in items)
+      if (!p.checked) p,
+  ];
+
+  /// Плитки экрана: сначала несделанное, купленное — в конце.
+  @computed
+  List<ProductEntity> get tiles {
     final q = query.trim().toLowerCase();
-
-    if (q.isEmpty) {
-      return sections;
-    }
-
+    final found = items.where((p) => p.name.toLowerCase().contains(q));
     return [
-      for (final section in sections)
-        if (section.items.any((item) => item.name.toLowerCase().contains(q)))
-          _FilteredSection(
-            name: section.name,
-            items: [
-              for (final item in section.items)
-                if (item.name.toLowerCase().contains(q)) item,
-            ],
-          ),
+      ...found.where((p) => !p.checked),
+      ...found.where((p) => p.checked),
     ];
   }
 
@@ -168,47 +160,17 @@ abstract class _ListStoreBase with Store {
   }
 
   @action
-  Future<void> getFamilyLists({required String fid}) async {
-    isSuccess = null;
-    errorMessage = null;
-    isLoading = true;
-    final response = await getIt<GetFamiliesListsUseCase>().call(fid: fid);
-    isLoading = false;
-    if (response.isRight) {
-      isSuccess = true;
-      listsWithPreview = response.right;
-      usingCache = false;
-      if (response.right is ListsArrayModel) {
-        await HiveJsonCache.put(
-          CacheKeys.familyLists(fid),
-          (response.right as ListsArrayModel).toJson(),
-        );
-      }
-    } else {
-      if (canServeCache(response.left)) {
-        final cached = await HiveJsonCache.read(CacheKeys.familyLists(fid));
-        if (cached is Map<String, dynamic>) {
-          try {
-            listsWithPreview = ListsArrayModel.fromJson(cached);
-            isSuccess = true;
-            usingCache = true;
-            return;
-          } catch (_) {}
-        }
-      }
-      isSuccess = false;
-      errorMessage = response.left.message;
-    }
-  }
-
-  @action
   Future<bool> toggleItemBought({required String itemId}) async {
-    // Окно, в котором WS-эхо собственного изменения не перезагружает список.
-    // Повторный тап продлевает окно, а не плодит параллельные таймеры.
+    // Окно, в котором WS-события не перезагружают список сразу: ответ мог бы
+    // откатить отметку. Повторный тап продлевает окно.
     isSelfUpdated = true;
     _selfUpdateTimer?.cancel();
     _selfUpdateTimer = Timer(const Duration(seconds: 2), () {
       isSelfUpdated = false;
+      final lid = list?.id;
+      if (!_refreshDeferred || lid == null) return;
+      _refreshDeferred = false;
+      unawaited(getConcreteList(lid: lid));
     });
     final cur = list;
     if (cur == null) return false;
@@ -252,92 +214,30 @@ abstract class _ListStoreBase with Store {
     list = _ConcreteList(id: cur.id, name: cur.name, sections: newSections);
   }
 
+  /// Добавляет всё, что введено в строку («молоко 2 л, хлеб»), и перечитывает
+  /// список. Возвращает то, что добавить не вышло, — UI вернёт это в поле.
   @action
-  Future<void> deleteItem({required String itemId}) async {
-    final res = await getIt<DeleteItemUseCase>().call(itemId: itemId);
-    if (res.isRight) {
-      lastWriteQueued = res.right is QueuedSuccess;
-      // Оптимистично убираем item из loaded list.
-      final cur = list;
-      if (cur != null) {
-        final newSections = cur.sections
-            .map(
-              (s) => _FilteredSection(
-                name: s.name,
-                items: s.items.where((p) => p.id != itemId).toList(),
-              ),
-            )
-            .where((s) => s.items.isNotEmpty)
-            .toList();
-        list = _ConcreteList(id: cur.id, name: cur.name, sections: newSections);
-      }
-    } else {
-      errorMessage = res.left.message;
+  Future<List<QuickAddItem>> quickAdd({
+    required String lid,
+    required String input,
+  }) async {
+    final failed = <QuickAddItem>[];
+    for (final item in QuickAdd.parse(input)) {
+      final res = await getIt<AddItemUseCase>().call(
+        listId: lid,
+        name: item.name,
+        section: item.section,
+        quantity: item.quantity,
+        unit: item.unit,
+        priority: AddItemDefaults.priorityLow,
+        urgent: false,
+        remindEveryDays: null,
+      );
+      if (res.isLeft) failed.add(item);
     }
+    await getConcreteList(lid: lid);
+    return failed;
   }
-
-  @action
-  Future<void> deleteList({required String lid}) async {
-    final response = await getIt<DeleteListUseCase>().call(lid: lid);
-    isLoading = false;
-    if (response.isRight) {
-      isSuccess = true;
-      final current = listsWithPreview;
-      if (current != null) {
-        listsWithPreview = _RemovedList(
-          current.lists.where((l) => l.id != lid).toList(),
-        );
-      }
-    } else {
-      isSuccess = false;
-      errorMessage = response.left.message;
-    }
-  }
-
-  @action
-  Future<void> createList({required String name, String? fid}) async {
-    final response = await getIt<CreateListUseCase>().call(
-      name: name,
-      fid: fid,
-    );
-    isLoading = false;
-    if (response.isRight) {
-      isSuccess = true;
-      if (fid != null) {
-        await getFamilyLists(fid: fid);
-      } else {
-        await loadPersonalLists();
-      }
-    } else {
-      isSuccess = false;
-      errorMessage = response.left.message;
-    }
-  }
-
-  /// Личные списки — читаются из `user/me`, не отдельным endpoint.
-  @action
-  Future<void> loadPersonalLists() async {
-    isSuccess = null;
-    errorMessage = null;
-    isLoading = true;
-    final response = await getIt<GetUserUseCase>().call();
-    isLoading = false;
-    if (response.isRight) {
-      isSuccess = true;
-      listsWithPreview = _PersonalArray(response.right.selfLists ?? const []);
-    } else {
-      isSuccess = false;
-      errorMessage = response.left.message;
-    }
-  }
-}
-
-class _PersonalArray extends ListsArrayEntity {
-  const _PersonalArray(List<ListEntity> lists) : super(lists: lists);
-}
-
-class _RemovedList extends ListsArrayEntity {
-  const _RemovedList(List<ListEntity> lists) : super(lists: lists);
 }
 
 class _FilteredSection extends ListSectionEntity {

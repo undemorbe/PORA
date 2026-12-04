@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 /// Показывает подтверждение удаления с тумблером «Не спрашивать снова».
 /// Если пользователь ранее выключил подтверждение — сразу возвращает `true`.
@@ -68,7 +67,7 @@ class _DeleteDialogState extends State<_DeleteDialog> {
           child: Text(l.cancel),
         ),
         TextButton(
-          style: TextButton.styleFrom(foregroundColor: PoraColors.danger),
+          style: TextButton.styleFrom(foregroundColor: context.colors.danger),
           onPressed: () async {
             if (_skip) {
               await GetIt.I<ItemDetailsPrefs>().setSkipDeleteConfirm(true);

@@ -1,7 +1,5 @@
-import 'package:get_it/get_it.dart';
 import 'package:pora/core/internal/logging/logger.dart';
-import 'package:pora/core/internal/router/app_router.dart';
-import 'package:pora/core/internal/router/app_router.gr.dart';
+import 'package:pora/core/internal/notifications/deep_link_handler.dart';
 import 'package:quick_actions/quick_actions.dart';
 
 /// App Shortcuts (Android long-press иконки; на iOS — Home Screen Quick
@@ -52,15 +50,9 @@ class AppShortcutsService {
   }
 
   void _handle(String type) {
-    final router = GetIt.I<AppRouter>();
-    switch (type) {
-      case _openPora:
-        router.navigate(const PredictionsRoute());
-      case _addItem:
-      // Товар добавляется в конкретный список → ведём к спискам, выбор там.
-      case _openLists:
-      default:
-        router.navigate(const GroupsRoute());
-    }
+    // «Добавить товар» тоже ведёт к спискам: список выбирается там.
+    DeepLinkHandler.instance.handle({
+      'screen': type == _openPora ? 'pora' : 'families',
+    });
   }
 }

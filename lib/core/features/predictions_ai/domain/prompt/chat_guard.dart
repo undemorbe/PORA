@@ -1,4 +1,6 @@
 import 'package:pora/core/features/predictions_ai/domain/entity/ai_message.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
 
 String _buildSystemPrompt(String languageCode, {String? contextSummary}) =>
     '''
@@ -64,10 +66,14 @@ List<AiMessage> guardedMessages(
   List<AiMessage> history, {
   required String languageCode,
   String? contextSummary,
+  UserLists? lists,
 }) {
   return [
     AiMessage.system(
-      _buildSystemPrompt(languageCode, contextSummary: contextSummary),
+      [
+        _buildSystemPrompt(languageCode, contextSummary: contextSummary),
+        if (lists != null) listToolsPrompt(lists),
+      ].join('\n'),
     ),
     ...history,
   ];

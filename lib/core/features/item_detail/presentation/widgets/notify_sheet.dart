@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/features/item_detail/presentation/store/item_details_store.dart';
 import 'package:pora/core/internal/extensions/color_parser.dart';
@@ -6,7 +6,6 @@ import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/pora_avatar.dart';
 
 /// Bottom-sheet отправки уведомления о товаре.
@@ -141,7 +140,12 @@ class _NotifySheetState extends State<_NotifySheet> {
               const SizedBox(height: PoraSpacing.lg),
 
               if (!_isFixed) ...[
-                Text(l.notifyRecipients, style: PoraText.overline),
+                Text(
+                  l.notifyRecipients,
+                  style: PoraText.overline.copyWith(
+                    color: context.colors.textMuted,
+                  ),
+                ),
                 const SizedBox(height: PoraSpacing.sm),
                 _EveryoneChip(
                   selected: _selectedIds.isEmpty,
@@ -220,7 +224,12 @@ class _NotifySheetState extends State<_NotifySheet> {
                 const SizedBox(height: PoraSpacing.lg),
               ],
 
-              Text(l.notifyMessageLabel, style: PoraText.overline),
+              Text(
+                l.notifyMessageLabel,
+                style: PoraText.overline.copyWith(
+                  color: context.colors.textMuted,
+                ),
+              ),
               const SizedBox(height: PoraSpacing.sm),
               TextField(
                 controller: _messageController,
@@ -247,12 +256,12 @@ class _NotifySheetState extends State<_NotifySheet> {
                     child: ElevatedButton(
                       onPressed: _busy ? null : _send,
                       child: _busy
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: PoraColors.inkInverse,
+                                color: context.colors.onPrimary,
                               ),
                             )
                           : Text(l.notifySend),
@@ -290,16 +299,16 @@ class _EveryoneChip extends StatelessWidget {
           vertical: PoraSpacing.sm,
         ),
         decoration: BoxDecoration(
-          color: selected ? PoraColors.primaryTint : Colors.transparent,
+          color: selected ? context.colors.primaryTint : Colors.transparent,
           border: Border.all(
-            color: selected ? PoraColors.primary : context.colors.border,
+            color: selected ? context.colors.primary : context.colors.border,
           ),
           borderRadius: PoraRadii.pill,
         ),
         child: Text(
           label,
           style: PoraText.button.copyWith(
-            color: selected ? PoraColors.primaryDark : context.colors.ink,
+            color: selected ? context.colors.primaryDark : context.colors.ink,
           ),
         ),
       ),
@@ -331,9 +340,9 @@ class _MemberChip extends StatelessWidget {
           PoraSpacing.xs,
         ),
         decoration: BoxDecoration(
-          color: selected ? PoraColors.primaryTint : Colors.transparent,
+          color: selected ? context.colors.primaryTint : Colors.transparent,
           border: Border.all(
-            color: selected ? PoraColors.primary : context.colors.border,
+            color: selected ? context.colors.primary : context.colors.border,
           ),
           borderRadius: PoraRadii.pill,
         ),

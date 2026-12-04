@@ -12,11 +12,16 @@ class AiRemoteImpl implements AiRemote {
   const AiRemoteImpl({
     required this.client,
     required this.modelResolver,
+    this.hasAccess,
     this.maxRetries = 2,
     this.sleep = _delay,
   });
 
   final OpenRouterApiClient client;
+
+  /// Доступ к AI — только по подписке. Проверка здесь закрывает сразу чат,
+  /// советы и разбор рецептов; сервер проверяет подписку сам.
+  final Future<bool> Function()? hasAccess;
 
   /// Повторы для временных сбоев провайдера (timeout, 5xx, короткий 429).
   final int maxRetries;
@@ -34,6 +39,9 @@ class AiRemoteImpl implements AiRemote {
     required int maxTokens,
     required double temperature,
   }) async {
+    if (hasAccess != null && !await hasAccess!()) {
+      return Left(const PremiumRequiredFailure());
+    }
     final model = modelResolver();
     if (model.isEmpty) {
       return Left(const ServerFailure('AI model is not configured'));

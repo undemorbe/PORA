@@ -1,0 +1,104 @@
+import { createPinia, setActivePinia } from 'pinia';
+import { flushPromises } from '@vue/test-utils';
+import { aiConfig } from '../domain/aiConfig';
+import { readTopics, saveTopics, tipOfDay } from '../domain/tips';
+import { useGroups } from '../stores/groups';
+import { useNotices } from '../stores/notices';
+import { useSession } from '../stores/session';
+import { useUsage } from '../stores/usage';
+import { backend, signIn } from './helpers';
+
+const free = { premium: false, state: 'none', 'auto-renewing': false, 'lists-used': 1, 'lists-limit': 5 };
+
+beforeEach(() => {
+  setActivePinia(createPinia());
+  signIn();
+});
+
+it('выход стирает данные аккаунта, но не настройки браузера', async () => {
+  backend({ 'POST /authorize/logout': () => new Response(null, { status: 500 }) });
+  localStorage.setItem('pora-prefs', '{}');
+  aiConfig.save({ key: 'sk', chat: '', tips: '' });
+  useNotices().add({ type: 'notification', title: 'а', body: '' });
+  useUsage().record('added');
+  await useSession().logout();
+  expect(Object.keys(localStorage)).toEqual(['pora-prefs']);
+  expect([useNotices().items.length, useUsage().days.length, useSession().signedIn]).toEqual([0, 0, false]);
+});
+
+it('уведомления: непрочитанные, порядок, предел', () => {
+  const notices = useNotices();
+  for (let i = 0; i < 105; i++) notices.add({ type: 'notification', title: String(i), body: '', data: { 'list-id': 'l' } });
+  expect([notices.items.length, notices.items[0]!.title, notices.items[0]!.listId]).toEqual([100, '104', 'l']);
+  expect(new Set(notices.items.map((n) => n.id)).size).toBe(100);
+  notices.markRead(notices.items[0]!.id);
+  expect(notices.unread).toBe(99);
+  notices.markRead();
+  expect(notices.unread).toBe(0);
+});
+
+it('статистика устройства копится по дням', () => {
+  const usage = useUsage();
+  usage.record('added', { section: 'Хлеб' });
+  usage.record('bought', { bought: 'Хлеб' });
+  usage.record('bought', { bought: 'Хлеб' });
+  expect(usage.days).toHaveLength(1);
+  expect(usage.days[0]).toMatchObject({ added: 1, bought: 2, 'bought-names': { Хлеб: 2 }, 'added-sections': { Хлеб: 1 } });
+  expect(usage.days[0]!.hours!.reduce((a, b) => a + b)).toBe(3);
+});
+
+describe('новый список', () => {
+  it('сверх лимита не создаёт даже семью', async () => {
+    const calls = backend({ 'GET /subscription': () => ({ ...free, 'lists-used': 5 }) });
+    await expect(useGroups().create('Дом', true)).rejects.toMatchObject({ code: 'LIST_LIMIT_REACHED' });
+    expect(calls).toHaveLength(1);
+  });
+
+  it('убирает семью, если список не создался', async () => {
+    const calls = backend({
+      'GET /subscription': () => free,
+      'POST /families/create-family': () => ({ id: 'f' }),
+      'POST /lists/create-list': () => new Response('{}', { status: 500 }),
+      'DELETE /families/f': () => ({}),
+    });
+    await expect(useGroups().create('Дом', true)).rejects.toMatchObject({ status: 500 });
+    expect(calls.at(-1)!.key).toBe('DELETE /families/f');
+  });
+
+  it('после приглашения открывает появившийся список', async () => {
+    let joined = false;
+    backend({
+      'GET /user/groups': () => ({ families: null, 'personal-lists': [{ id: 'a' }, ...(joined ? [{ id: 'b' }] : [])] }),
+      'POST /families/join/code': () => ((joined = true), {}),
+    });
+    expect(await useGroups().join('code')).toBe('b');
+  });
+});
+
+describe('AI', () => {
+  it('свой ключ уходит только в OpenRouter и требует Premium', async () => {
+    aiConfig.save({ key: ' sk ', chat: 'm', tips: '' });
+    let premium = false;
+    const calls = backend({
+      'GET /subscription': () => ({ ...free, premium }),
+      'POST https://openrouter.ai/api/v1/chat/completions': () => ({ choices: [{ message: { content: 'да' } }] }),
+    });
+    await expect(aiConfig.complete('tips', {})).rejects.toMatchObject({ code: 'PREMIUM_REQUIRED' });
+    expect(calls).toHaveLength(1);
+    premium = true;
+    setActivePinia(createPinia());
+    expect(await aiConfig.complete('tips', { messages: [] })).toBe('да');
+    expect(calls.at(-1)).toEqual({ key: 'POST https://openrouter.ai/api/v1/chat/completions', body: { messages: [], model: 'm' } });
+    const headers = vi.mocked(fetch).mock.calls.at(-1)![1]!.headers as Record<string, string>;
+    expect(headers.Authorization).toBe('Bearer sk');
+  });
+
+  it('без Premium совет дня готовый, AI не спрашивают', async () => {
+    saveTopics({ off: ['tipTopicFish'], custom: ['каши'] });
+    expect(readTopics().custom).toEqual(['каши']);
+    const calls = backend({ 'GET /subscription': () => free });
+    expect(await tipOfDay()).toBeTruthy();
+    await flushPromises();
+    expect(calls.map((c) => c.key)).toEqual(['GET /subscription']);
+  });
+});

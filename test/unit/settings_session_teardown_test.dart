@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
@@ -16,6 +17,8 @@ import 'package:pora/core/internal/errors/success.dart';
 import 'package:pora/core/internal/extensions/either.dart';
 import 'package:pora/core/internal/local_storage/abstract_local_db.dart';
 import 'package:pora/core/internal/offline/outbox.dart';
+import 'package:pora/core/internal/platform/home_widget_service.dart';
+import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/router/guard/auth_state.dart';
 
 import '../helpers/fake_local_db.dart';
@@ -138,6 +141,28 @@ void main() {
     expect(await stored(), isNull);
     expect(await GetIt.I<TokensSecureStore>().getAccessToken(), isNull);
     expect(auth.isAuthenticated, isFalse);
+  });
+
+  test('logout wipes the home widget and queued purchases', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    const channel = MethodChannel('home_widget');
+    final storage = <String, Object?>{
+      HomeWidgetService.storageKey: 'lists',
+      PendingBoughtQueue.storageKey: 'item',
+    };
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'saveWidgetData') {
+        storage[call.arguments['id'] as String] = call.arguments['data'];
+      }
+      return true;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    await SettingsStore().logout();
+
+    expect(storage.values, everyElement(isNull));
   });
 
   test('logout clears unsent events when the flush fails', () async {

@@ -5,28 +5,6 @@ import WidgetKit
 #if canImport(ActivityKit)
 import ActivityKit
 
-// Интерактивная кнопка «Куплено» на самой Live Activity (iOS 17+). Завершает
-// активность для данного товара прямо с экрана блокировки, без открытия
-// приложения. Отметка товара в приложении подхватится при следующем открытии.
-@available(iOS 17.0, *)
-struct MarkBoughtIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Mark bought"
-
-    @Parameter(title: "itemId")
-    var itemId: String
-
-    init() {}
-    init(itemId: String) { self.itemId = itemId }
-
-    func perform() async throws -> some IntentResult {
-        for activity in Activity<PoraActivityAttributes>.activities
-        where activity.attributes.itemId == itemId {
-            await activity.end(dismissalPolicy: .immediate)
-        }
-        return .result()
-    }
-}
-
 // Widget Extension target «PoraLiveActivityWidget». Точка входа — @main
 // WidgetBundle ниже. PoraActivityAttributes.swift шарится с Runner (обе
 // галочки Target Membership).
@@ -36,6 +14,7 @@ struct MarkBoughtIntent: LiveActivityIntent {
 struct PoraWidgetBundle: WidgetBundle {
     var body: some Widget {
         PoraLiveActivityWidget()
+        PoraHomeWidget()
     }
 }
 

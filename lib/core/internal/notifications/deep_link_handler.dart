@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/router/app_router.dart';
@@ -27,8 +28,9 @@ import 'package:pora/core/internal/router/guard/auth_state.dart';
 ///   - `families` → FamiliesRoute (tab)
 ///   - `list` → ListRoute(listId=data['list-id'])
 ///
-/// Cold-start: если роутер ещё не готов или пользователь не залогинен,
-/// payload кладётся в [_pending] и раскрывается через [flushPending].
+/// Cold-start: пока пользователь не залогинен или не открыт главный экран
+/// (splash заменил бы наш route), payload лежит в [_pending] и раскрывается
+/// через [flushPending].
 class DeepLinkHandler {
   DeepLinkHandler._();
   static final DeepLinkHandler instance = DeepLinkHandler._();
@@ -55,7 +57,10 @@ class DeepLinkHandler {
     final auth = _tryGet<AuthState>();
     final router = _tryGet<AppRouter>();
 
-    if (router == null || auth == null || !auth.isAuthenticated) {
+    if (router == null ||
+        auth == null ||
+        !auth.isAuthenticated ||
+        !router.stackData.any((r) => r.name == MainShellRoute.name)) {
       _pending = data;
       Logger.talker.info('DeepLink pending (router/auth not ready): $data');
       return;
@@ -83,14 +88,14 @@ class DeepLinkHandler {
         return;
       case 'predictions':
       case 'pora':
-        await router.push(const PredictionsRoute());
+        await _openTab(router, const PredictionsRoute());
         return;
       case 'settings':
       case 'profile':
-        await router.push(const SettingsRoute());
+        await _openTab(router, const SettingsRoute());
         return;
       case 'families':
-        await router.push(const GroupsRoute());
+        await _openTab(router, const GroupsRoute());
         return;
       case 'list':
         // Контракт backend: ключ `list-id` (hyphen).
@@ -107,6 +112,10 @@ class DeepLinkHandler {
         await router.push(const NotificationsRoute());
     }
   }
+
+  /// Вкладки живут внутри MainShell — с корневого роутера их не запушить.
+  Future<void> _openTab(AppRouter router, PageRouteInfo tab) =>
+      router.navigate(MainShellRoute(children: [tab]));
 
   T? _tryGet<T extends Object>() {
     try {

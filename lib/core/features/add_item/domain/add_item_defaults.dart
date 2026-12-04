@@ -10,14 +10,13 @@ class AddItemDefaults {
 
   static const List<String> units = ['шт', 'г', 'кг', 'мл', 'л', 'уп'];
 
-  /// (emoji, name). Name уходит на backend, emoji — только UI.
-  static const List<(String, String)> sections = [
-    ('🥦', 'Овощи и фрукты'),
-    ('🥛', 'Молочное'),
-    ('🍝', 'Бакалея'),
-    ('🧃', 'Напитки'),
-    ('🍞', 'Хлеб'),
-    ('🧀', 'Разное'),
+  static const List<String> sections = [
+    'Овощи и фрукты',
+    'Молочное',
+    'Бакалея',
+    'Напитки',
+    'Хлеб',
+    'Разное',
   ];
 
   static const String defaultUnit = 'шт';

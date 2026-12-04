@@ -18,6 +18,7 @@ import '../helpers/fake_local_db.dart';
 
 class _CountingRepository implements StatisticsRepository {
   int productCalls = 0;
+  List<PopularProductEntity> popular = [];
 
   @override
   Future<Either<Failure, List<DateTime>>> getLoginTimes() async => Right([]);
@@ -30,7 +31,7 @@ class _CountingRepository implements StatisticsRepository {
 
   @override
   Future<Either<Failure, List<PopularProductEntity>>>
-  getPopularProducts() async => Right([]);
+  getPopularProducts() async => Right(popular);
 }
 
 /// Вкладка Pora не должна показывать старые KPI после своих же изменений.
@@ -84,6 +85,19 @@ void main() {
     // Без новых изменений — снова throttle.
     await store.loadAll();
     expect(repo.productCalls, 3);
+  });
+
+  test('just bought products are not due soon', () async {
+    PopularProductEntity product(String name, double share) =>
+        PopularProductEntity(
+          name: name,
+          quantity: 1,
+          howOftenEnds: 4,
+          currentDay: share,
+        );
+    repo.popular = [product('Сыр', 0.1), product('Хлеб', 0.8)];
+    await store.loadAll();
+    expect(store.dueSoon.map((p) => p.name), ['Хлеб']);
   });
 
   test('force bypasses the throttle', () async {

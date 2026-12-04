@@ -118,9 +118,8 @@ abstract final class IngredientLineParser {
     final taste = _taste.firstMatch(line);
     if (taste != null) {
       notes.add(taste[1]!.toLowerCase());
-      line = clean(
-        line.replaceRange(taste.start, taste.end, ' '),
-      ).replaceAll(RegExp(r'[\s,;:—–-]+$'), '');
+      line = clean(line.replaceRange(taste.start, taste.end, ' '))
+          .replaceAll(RegExp(r'[\s,;:—–-]+$'), '');
     }
 
     String? quantity;
