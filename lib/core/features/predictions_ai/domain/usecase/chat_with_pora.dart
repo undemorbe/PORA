@@ -1,4 +1,5 @@
 import 'package:pora/core/features/predictions_ai/domain/entity/ai_message.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
 import 'package:pora/core/features/predictions_ai/domain/prompt/chat_guard.dart';
 import 'package:pora/core/features/predictions_ai/domain/prompt/ai_context.dart';
 import 'package:pora/core/features/predictions_ai/domain/entity/ai_completion.dart';
@@ -17,11 +18,13 @@ class ChatWithPoraUseCase {
     required String languageCode,
     String? contextSummary,
     AiContext context = const AiContext(),
+    UserLists? lists,
   }) {
     final recentHistory = compactHistory(history);
     final guarded = guardedMessages(
       recentHistory,
       languageCode: languageCode,
+      lists: lists,
       contextSummary: [
         contextSummary,
         context.summary,

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -8,13 +9,14 @@ import 'package:pora/core/features/predictions_ai/domain/prompt/ai_context.dart'
 import 'package:pora/core/features/brief/domain/entity/brief_product.dart';
 import 'package:pora/core/features/brief/domain/usecases/get_brief.dart';
 import 'package:pora/core/features/predictions_ai/presentation/store/ai_chat_store.dart';
-import 'package:pora/core/features/recipe/domain/entity/recipe.dart';
-import 'package:pora/core/features/recipe/domain/recipe_creator.dart';
-import 'package:pora/core/features/recipe/presentation/widgets/recipe_target_sheet.dart';
-import 'package:pora/core/features/settings/domain/entity/message_entity.dart';
-import 'package:pora/core/features/settings/domain/usecase/send_support_msg.dart';
+import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/apply_list_actions.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
+import 'package:pora/core/features/predictions_ai/presentation/ai_feedback.dart';
+import 'package:pora/core/features/predictions_ai/presentation/widgets/list_actions_card.dart';
+import 'package:pora/core/features/recipe/presentation/import_recipe.dart';
 import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
-import 'package:pora/core/internal/errors/api_error_code.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/chat_message_bubble.dart';
@@ -41,6 +43,8 @@ class PoraChatSheet extends StatefulWidget {
 class _PoraChatSheetState extends State<PoraChatSheet> {
   late final AiChatStore _store = AiChatStore(
     useCase: GetIt.I<ChatWithPoraUseCase>(),
+    loadLists: GetIt.I<LoadUserListsUseCase>(),
+    applyActions: GetIt.I<ApplyListActionsUseCase>(),
   );
   final StatisticsStore _statistics = GetIt.I<StatisticsStore>();
   final _input = TextEditingController();
@@ -134,38 +138,15 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
     ].join(' ');
   }
 
-  /// Импорт рецепта из assistant-сообщения: показывает target sheet,
-  /// dispatch по выбору. Все callsites закрыты `ConnectivityGuard`.
-  Future<void> _importRecipe(RecipeEntity recipe) async {
-    if (!await ConnectivityGuard.checkWrite(context)) return;
-    if (!mounted) return;
-    final choice = await showRecipeTargetSheet(context);
-    if (choice == null || !mounted) return;
-    if (choice.kind != RecipeTargetKind.existing &&
-        (!await ensureCanCreateList(context) || !mounted)) {
-      return;
+  Future<void> _applyProposal(int index) async {
+    if (!await ConnectivityGuard.checkWrite(context) || !mounted) return;
+    final creates = _store.proposals[index]!.any((a) => a is CreateListAction);
+    if (creates && (!await ensureCanCreateList(context) || !mounted)) return;
+    final ok = await _store.applyProposal(index);
+    unawaited(GetIt.I<GroupsStore>().load());
+    if (mounted && !ok) {
+      PoraSnackbar.show(context, message: context.l10n.commonError);
     }
-    String? outcome;
-    switch (choice.kind) {
-      case RecipeTargetKind.createShared:
-        outcome = await RecipeCreator.createShared(recipe);
-        break;
-      case RecipeTargetKind.createPersonal:
-        outcome = await RecipeCreator.createPersonal(recipe);
-        break;
-      case RecipeTargetKind.existing:
-        final errs = await RecipeCreator.addToExisting(
-          recipe,
-          choice.existingLid!,
-        );
-        outcome = errs.isEmpty ? choice.existingLid : null;
-        break;
-    }
-    if (!mounted) return;
-    PoraSnackbar.show(
-      context,
-      message: outcome != null ? context.l10n.done : context.l10n.commonError,
-    );
   }
 
   /// Жалоба на ответ AI (политика Google Play «AI-Generated Content»):
@@ -175,28 +156,13 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
     final answer = history[index].content;
     final question = index > 0 ? history[index - 1].content : '';
     setState(() => _reported.add(index));
-    final res = await GetIt.I<SendSupportMsgUseCase>().call(
-      message: MessageEntity(
-        title: 'AI content report',
-        message: 'Question:\n$question\n\nAnswer:\n$answer',
-      ),
-    );
-    if (!mounted) return;
-    if (res.isLeft) setState(() => _reported.remove(index));
-    PoraSnackbar.show(
+    final sent = await reportAiContent(
       context,
-      message: res.isRight
-          ? context.l10n.chatReportSent
-          : context.l10n.chatReportFailed,
+      question: question,
+      answer: answer,
     );
+    if (mounted && !sent) setState(() => _reported.remove(index));
   }
-
-  /// Ожидаемые отказы объясняем на языке пользователя.
-  String? _errorText(ApiErrorCode? code) => switch (code) {
-    ApiErrorCode.aiLimitReached => context.l10n.aiLimitReached,
-    ApiErrorCode.premiumRequired => context.l10n.aiPremiumRequired,
-    _ => null,
-  };
 
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -243,13 +209,31 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
                           itemCount: _store.history.length,
                           itemBuilder: (_, i) {
                             final m = _store.history[i];
-                            return ChatMessageBubble(
+                            final bubble = ChatMessageBubble(
                               text: m.content,
                               fromUser: m.role == 'user',
-                              onImportRecipe: _importRecipe,
+                              onImportRecipe: (recipe) =>
+                                  importRecipe(context, recipe),
                               onReport: _reported.contains(i)
                                   ? null
                                   : () => _reportAnswer(i),
+                            );
+                            return Observer(
+                              builder: (_) {
+                                final actions = _store.proposals[i];
+                                if (actions == null) return bubble;
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    bubble,
+                                    ListActionsCard(
+                                      actions: actions,
+                                      busy: _store.isApplying,
+                                      onApply: () => _applyProposal(i),
+                                    ),
+                                  ],
+                                );
+                              },
                             );
                           },
                         ),
@@ -274,7 +258,7 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              _errorText(_store.errorCode) ??
+                              aiErrorText(context, _store.errorCode) ??
                                   _store.errorMessage!,
                               style: PoraText.small.copyWith(
                                 color: context.colors.danger,

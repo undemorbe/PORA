@@ -64,6 +64,11 @@ class AppRouter extends RootStackRouter {
       guards: [_authGuard],
     ),
     AutoRoute(
+      page: WeekMenuRoute.page,
+      path: "/${WeekMenuRoute.name}",
+      guards: [_authGuard],
+    ),
+    AutoRoute(
       page: InsightsRoute.page,
       path: "/${InsightsRoute.name}",
       guards: [_authGuard],

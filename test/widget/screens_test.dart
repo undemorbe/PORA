@@ -5,13 +5,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:hive/hive.dart';
 import 'package:pora/core/features/invitation/presentation/screen/connection_to_other/household_connection_screen.dart';
 import 'package:pora/core/features/user/presentation/screens/user_create_profile_screen.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_screen.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_otp_confirm.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart';
+import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
+import 'package:pora/core/features/predictions_ai/presentation/widgets/list_actions_card.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/soon_products.dart';
+import 'package:pora/core/features/week_menu/domain/generate_week_menu.dart';
+import 'package:pora/core/features/week_menu/domain/week_menu.dart';
+import 'package:pora/core/features/week_menu/presentation/screen/week_menu_screen.dart';
+import 'package:pora/core/features/week_menu/presentation/store/week_menu_store.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
 import 'package:pora/core/features/families/data/models/member_model.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
@@ -45,6 +53,7 @@ import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/recipe/presentation/screen/recipe_import_screen.dart';
 
+import '../helpers/fake_ai.dart';
 import '../helpers/fake_local_db.dart';
 import '../helpers/fake_repositories.dart';
 import '../helpers/fake_subscription.dart';
@@ -156,7 +165,24 @@ void main() {
       ..registerSingleton<ThemeStore>(ThemeStore())
       ..registerSingleton<LocalizationStore>(LocalizationStore())
       ..registerSingleton(ItemDetailsPrefs(db: FakeLocalDB()))
-      ..registerFactory(() => GetUserUseCase(_Users()));
+      ..registerFactory(() => GetUserUseCase(_Users()))
+      ..registerFactory(
+        () =>
+            WeekMenuStore(
+                generateMenu: GenerateWeekMenuUseCase(
+                  repository: FakeAi([null]),
+                ),
+                loadLists: fakeLoadLists(shop),
+                getBrief: NoBrief(),
+              )
+              ..meals.addAll([
+                for (final slot in weekSlots)
+                  MenuMeal.parse(
+                    '${slot.day}|${slot.type.name}|Паста с курицей и томатным соусом'
+                    '|320|Куриное филе=120 g;Паста=80 g;Лук=0.25 pcs;Сыр=10 g',
+                  )!,
+              ]),
+      );
   });
 
   tearDown(() async {
@@ -183,6 +209,25 @@ void main() {
     ),
     'name': () => const UserCreateProfilePage(),
     'join': () => const InvitationConnectPage(linkCode: ''),
+    'week-menu': () => const WeekMenuPage(),
+    'list-actions': () => Scaffold(
+      body: ListView(
+        children: [
+          ListActionsCard(
+            actions: ListActionParser.parse(
+              '<actions>[{"do":"add","list":"L1","name":"Свёкла","quantity":500,"unit":"g"},'
+              '{"do":"update","item":"L1-1","quantity":3},'
+              '{"do":"bought","item":"L1-2","value":true},'
+              '{"do":"delete","item":"L1-3"},'
+              '{"do":"create","name":"Пикник","items":[{"name":"Уголь"}]}]</actions>',
+              UserLists([ListModel.fromJson(listJson(shop.items))]),
+            ).actions,
+            busy: false,
+            onApply: () {},
+          ),
+        ],
+      ),
+    ),
     'soon': () => Scaffold(
       body: SoonProducts(
         products: const [
@@ -230,6 +275,24 @@ void main() {
       });
     }
   }
+
+  testWidgets('week menu: servings change amounts, rows can be unticked', (
+    t,
+  ) async {
+    await pumpScreen(t, const WeekMenuPage(), size: const Size(390, 6000));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('5040 г · 21 блюдо'), findsOne);
+    await shot(t, 'week-menu-full');
+
+    await t.tap(find.byIcon(PhosphorIconsBold.plus));
+    await t.pump();
+    expect(find.text('7560 г · 21 блюдо'), findsOne);
+
+    expect(find.text('Добавить в список: 4'), findsOne);
+    await t.tap(find.text('7560 г · 21 блюдо'));
+    await t.pump();
+    expect(find.text('Добавить в список: 3'), findsOne);
+  });
 
   testWidgets('tile: tap buys, long press and dots open the card', (t) async {
     final calls = <String>[];

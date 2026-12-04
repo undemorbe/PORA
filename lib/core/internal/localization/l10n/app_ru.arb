@@ -1082,5 +1082,68 @@
     "aiPremiumRequired": "AI Pora доступен по подписке Premium",
     "periodDays": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
     "periodMonths": "{count, plural, one{месяц} few{{count} месяца} many{{count} месяцев} other{{count} месяца}}",
-    "periodYears": "{count, plural, one{год} few{{count} года} many{{count} лет} other{{count} года}}"
+    "periodYears": "{count, plural, one{год} few{{count} года} many{{count} лет} other{{count} года}}",
+    "weekMenuTitle": "Меню на неделю",
+    "weekMenuCuisine": "Кухня",
+    "weekMenuCuisineHint": "Любая",
+    "weekMenuWishes": "Пожелания",
+    "weekMenuWishesHint": "Например, без рыбы, быстро",
+    "weekMenuPeople": "Порций",
+    "weekMenuGenerate": "Составить меню",
+    "weekMenuContinue": "Продолжить",
+    "weekMenuFailed": "Не удалось составить меню до конца. Попробуйте продолжить.",
+    "weekMenuPortion": "Порция {size}",
+    "@weekMenuPortion": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "weekMenuToBuy": "Купить",
+    "weekMenuHave": "Уже куплено или в списке",
+    "weekMenuDishes": "{count, plural, one{{count} блюдо} few{{count} блюда} other{{count} блюд}}",
+    "@weekMenuDishes": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "mealBreakfast": "Завтрак",
+    "mealLunch": "Обед",
+    "mealDinner": "Ужин",
+    "listActionsApply": "Применить",
+    "listActionsCreate": "Новый список: {name}",
+    "@listActionsCreate": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsBought": "Куплено: {name}",
+    "@listActionsBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsNotBought": "Снова купить: {name}",
+    "@listActionsNotBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsDelete": "Удалить: {name}",
+    "@listActionsDelete": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    }
 }

@@ -1447,5 +1447,68 @@
                 "type": "int"
             }
         }
+    },
+    "weekMenuTitle": "Weekly menu",
+    "weekMenuCuisine": "Cuisine",
+    "weekMenuCuisineHint": "Any",
+    "weekMenuWishes": "Preferences",
+    "weekMenuWishesHint": "For example, no fish, quick",
+    "weekMenuPeople": "Servings",
+    "weekMenuGenerate": "Create menu",
+    "weekMenuContinue": "Continue",
+    "weekMenuFailed": "The menu is not complete. Try to continue.",
+    "weekMenuPortion": "Portion {size}",
+    "@weekMenuPortion": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "weekMenuToBuy": "To buy",
+    "weekMenuHave": "Already bought or on a list",
+    "weekMenuDishes": "{count, plural, =1{1 dish} other{{count} dishes}}",
+    "@weekMenuDishes": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "mealBreakfast": "Breakfast",
+    "mealLunch": "Lunch",
+    "mealDinner": "Dinner",
+    "listActionsApply": "Apply",
+    "listActionsCreate": "New list: {name}",
+    "@listActionsCreate": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsBought": "Bought: {name}",
+    "@listActionsBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsNotBought": "Buy again: {name}",
+    "@listActionsNotBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsDelete": "Delete: {name}",
+    "@listActionsDelete": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
     }
 }

@@ -1082,5 +1082,68 @@
     "aiPremiumRequired": "AI Pora est disponible avec Premium",
     "periodDays": "{count, plural, =1{jour} other{{count} jours}}",
     "periodMonths": "{count, plural, =1{mois} other{{count} mois}}",
-    "periodYears": "{count, plural, =1{an} other{{count} ans}}"
+    "periodYears": "{count, plural, =1{an} other{{count} ans}}",
+    "weekMenuTitle": "Menu de la semaine",
+    "weekMenuCuisine": "Cuisine",
+    "weekMenuCuisineHint": "Au choix",
+    "weekMenuWishes": "Préférences",
+    "weekMenuWishesHint": "Par exemple sans poisson, rapide",
+    "weekMenuPeople": "Portions",
+    "weekMenuGenerate": "Créer le menu",
+    "weekMenuContinue": "Continuer",
+    "weekMenuFailed": "Le menu est incomplet. Essayez de continuer.",
+    "weekMenuPortion": "Portion {size}",
+    "@weekMenuPortion": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "weekMenuToBuy": "À acheter",
+    "weekMenuHave": "Déjà acheté ou dans une liste",
+    "weekMenuDishes": "{count, plural, =1{1 plat} other{{count} plats}}",
+    "@weekMenuDishes": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "mealBreakfast": "Petit-déjeuner",
+    "mealLunch": "Déjeuner",
+    "mealDinner": "Dîner",
+    "listActionsApply": "Appliquer",
+    "listActionsCreate": "Nouvelle liste : {name}",
+    "@listActionsCreate": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsBought": "Acheté : {name}",
+    "@listActionsBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsNotBought": "À racheter : {name}",
+    "@listActionsNotBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsDelete": "Supprimer : {name}",
+    "@listActionsDelete": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    }
 }

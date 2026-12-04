@@ -1082,5 +1082,68 @@
     "aiPremiumRequired": "AI Pora 需要 Premium 订阅",
     "periodDays": "{count, plural, other{{count} 天}}",
     "periodMonths": "{count, plural, =1{月} other{{count} 个月}}",
-    "periodYears": "{count, plural, =1{年} other{{count} 年}}"
+    "periodYears": "{count, plural, =1{年} other{{count} 年}}",
+    "weekMenuTitle": "一周菜单",
+    "weekMenuCuisine": "菜系",
+    "weekMenuCuisineHint": "不限",
+    "weekMenuWishes": "偏好",
+    "weekMenuWishesHint": "例如：不要鱼，快手菜",
+    "weekMenuPeople": "份数",
+    "weekMenuGenerate": "生成菜单",
+    "weekMenuContinue": "继续",
+    "weekMenuFailed": "菜单未能全部生成，请尝试继续。",
+    "weekMenuPortion": "每份 {size}",
+    "@weekMenuPortion": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "weekMenuToBuy": "需购买",
+    "weekMenuHave": "已购买或已在清单中",
+    "weekMenuDishes": "{count, plural, other{{count} 道菜}}",
+    "@weekMenuDishes": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "mealBreakfast": "早餐",
+    "mealLunch": "午餐",
+    "mealDinner": "晚餐",
+    "listActionsApply": "应用",
+    "listActionsCreate": "新清单：{name}",
+    "@listActionsCreate": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsBought": "已购买：{name}",
+    "@listActionsBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsNotBought": "重新购买：{name}",
+    "@listActionsNotBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsDelete": "删除：{name}",
+    "@listActionsDelete": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    }
 }

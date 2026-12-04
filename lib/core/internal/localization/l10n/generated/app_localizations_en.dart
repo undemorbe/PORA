@@ -1266,4 +1266,85 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get weekMenuTitle => 'Weekly menu';
+
+  @override
+  String get weekMenuCuisine => 'Cuisine';
+
+  @override
+  String get weekMenuCuisineHint => 'Any';
+
+  @override
+  String get weekMenuWishes => 'Preferences';
+
+  @override
+  String get weekMenuWishesHint => 'For example, no fish, quick';
+
+  @override
+  String get weekMenuPeople => 'Servings';
+
+  @override
+  String get weekMenuGenerate => 'Create menu';
+
+  @override
+  String get weekMenuContinue => 'Continue';
+
+  @override
+  String get weekMenuFailed => 'The menu is not complete. Try to continue.';
+
+  @override
+  String weekMenuPortion(String size) {
+    return 'Portion $size';
+  }
+
+  @override
+  String get weekMenuToBuy => 'To buy';
+
+  @override
+  String get weekMenuHave => 'Already bought or on a list';
+
+  @override
+  String weekMenuDishes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dishes',
+      one: '1 dish',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mealBreakfast => 'Breakfast';
+
+  @override
+  String get mealLunch => 'Lunch';
+
+  @override
+  String get mealDinner => 'Dinner';
+
+  @override
+  String get listActionsApply => 'Apply';
+
+  @override
+  String listActionsCreate(String name) {
+    return 'New list: $name';
+  }
+
+  @override
+  String listActionsBought(String name) {
+    return 'Bought: $name';
+  }
+
+  @override
+  String listActionsNotBought(String name) {
+    return 'Buy again: $name';
+  }
+
+  @override
+  String listActionsDelete(String name) {
+    return 'Delete: $name';
+  }
 }
