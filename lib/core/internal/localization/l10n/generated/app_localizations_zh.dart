@@ -1037,6 +1037,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopBack => '返回清单';
 
   @override
+  String get callFamily => '问问家人';
+
+  @override
+  String get callFamilySent => '已通知家人';
+
+  @override
+  String get callFamilyNobody => '家人都没有开启通知';
+
+  @override
+  String get callFamilyRecent => '家人已经知道了';
+
+  @override
+  String get callFamilyFailed => '无法通知家人';
+
+  @override
+  String shopAdded(String names) {
+    return '新增：$names';
+  }
+
+  @override
   String get joinListTitle => '邀请码';
 
   @override

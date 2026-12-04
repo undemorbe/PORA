@@ -11,6 +11,7 @@ import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
+import 'package:pora/core/features/lists/presentation/widgets/call_family_button.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
 import 'package:pora/core/features/lists/presentation/widgets/quick_add_bar.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
@@ -106,6 +107,14 @@ class _ListPageState extends State<ListPage> {
       .where((g) => g.list.id == widget.listId)
       .firstOrNull
       ?.familyId;
+
+  /// Есть ли в семье списка кто-то, кроме пользователя.
+  bool get _canCallFamily => GetIt.I<GroupsStore>().groups.any(
+    (g) =>
+        g.list.id == widget.listId &&
+        g.familyId != null &&
+        g.members.length > 1,
+  );
 
   List<MemberEntity> get _members => widget.members?.isNotEmpty == true
       ? widget.members!
@@ -347,19 +356,27 @@ class _ListPageState extends State<ListPage> {
             label: Text(l.shopMode),
           );
           // Крупный системный шрифт — кнопке нет места рядом с названием.
-          if (MediaQuery.textScalerOf(context).scale(1) > 1.25) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
+          final large = MediaQuery.textScalerOf(context).scale(1) > 1.25;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (large) ...[
                 title,
                 if (left > 0) ...[const SizedBox(height: PoraSpacing.sm), shop],
+              ] else
+                Row(
+                  children: [
+                    Expanded(child: title),
+                    if (left > 0) ...[
+                      const SizedBox(width: PoraSpacing.md),
+                      shop,
+                    ],
+                  ],
+                ),
+              if (_canCallFamily) ...[
+                const SizedBox(height: PoraSpacing.sm),
+                CallFamilyButton(listId: widget.listId),
               ],
-            );
-          }
-          return Row(
-            children: [
-              Expanded(child: title),
-              if (left > 0) ...[const SizedBox(width: PoraSpacing.md), shop],
             ],
           );
         },

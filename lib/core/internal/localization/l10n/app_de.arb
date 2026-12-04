@@ -1025,6 +1025,19 @@
         }
     },
     "shopBack": "Zur Liste",
+    "callFamily": "Familie fragen",
+    "callFamilySent": "Deine Familie wurde benachrichtigt",
+    "callFamilyNobody": "Niemand in der Familie hat Mitteilungen aktiviert",
+    "callFamilyRecent": "Deine Familie weiß schon Bescheid",
+    "callFamilyFailed": "Familie konnte nicht benachrichtigt werden",
+    "shopAdded": "Hinzugefügt: {names}",
+    "@shopAdded": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
     "joinListTitle": "Einladungscode",
     "joinListHint": "Die einladende Person findet ihn im Listenmenü unter „Einladen“.",
     "joinListFailed": "Der Code passt nicht. Prüfe ihn und versuche es noch einmal.",

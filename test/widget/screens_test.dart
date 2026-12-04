@@ -13,6 +13,7 @@ import 'package:pora/core/features/auth_and_validation/presentation/screens/auth
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/soon_products.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
+import 'package:pora/core/features/families/data/models/member_model.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/screen/groups_screen.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
@@ -32,6 +33,7 @@ import 'package:pora/core/features/subscription/presentation/store/subscription_
 import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
 import 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
 import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
+import 'package:pora/core/internal/errors/api_error_code.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/extensions/either.dart';
 import 'package:pora/core/internal/localization/store/localization_store.dart';
@@ -47,6 +49,13 @@ import '../helpers/fake_local_db.dart';
 import '../helpers/fake_repositories.dart';
 import '../helpers/fake_subscription.dart';
 import '../helpers/pora_harness.dart';
+
+MemberModel _member(String id) => MemberModel(
+  id: id,
+  name: id,
+  joinedAt: '2026-01-01',
+  colorCode: '0xFF64B5F6',
+);
 
 class _Groups extends GroupsStore {
   _Groups(List<GroupEntity> data) {
@@ -114,6 +123,7 @@ void main() {
     }) => GroupEntity(
       familyId: f,
       ownerId: 'u-1',
+      members: f == null ? const [] : [_member('u-1'), _member('u-2')],
       list: ListModel.fromJson(
         listJson(
           [for (final i in items) itemJson('$id-$i', i)],
@@ -374,6 +384,46 @@ void main() {
       expect(find.text('Хлеб бородинский нарезанный'), findsOneWidget);
       expect(t.takeException(), isNull);
       await t.pump(const Duration(seconds: 3));
+    });
+  }
+
+  testWidgets('call family: only in a list shared with someone', (t) async {
+    final groups = GetIt.I<GroupsStore>().groups;
+    final button = find.text('Позвать семью');
+
+    shop.items = [];
+    await pumpScreen(t, const ListPage(listId: 'l-1'));
+    expect(button, findsOne);
+
+    await pumpScreen(t, const ListPage(key: ValueKey(2), listId: 'l-2'));
+    expect(button, findsNothing);
+
+    groups[0] = GroupEntity(
+      list: groups[0].list,
+      familyId: 'f',
+      members: [_member('u-1')],
+    );
+    await pumpScreen(t, const ListPage(key: ValueKey(3), listId: 'l-1'));
+    expect(button, findsNothing);
+  });
+
+  for (final (result, message) in <(Either<Failure, int>, String)>[
+    (Right(2), 'Семья получила уведомление'),
+    (Right(0), 'Ни у кого в семье не включены уведомления'),
+    (Left(const RateLimitFailure(message: '')), 'Семья уже знает'),
+    (Left(const NetworkFailure()), 'Не удалось позвать семью'),
+    (
+      Left(const ApiFailure(code: ApiErrorCode.forbidden, message: '')),
+      'Не удалось позвать семью',
+    ),
+  ]) {
+    final outcome = result.fold<Object>((f) => f.runtimeType, (n) => n);
+    testWidgets('call family: $outcome → $message', (t) async {
+      shop.tripResult = result;
+      await pumpScreen(t, const ListPage(listId: 'l-1'));
+      await t.tap(find.text('Позвать семью'));
+      await t.pumpAndSettle();
+      expect(find.text(message), findsOne);
     });
   }
 }

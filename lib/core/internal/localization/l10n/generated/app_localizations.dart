@@ -1994,6 +1994,42 @@ abstract class AppLocalizations {
   /// **'Back to the list'**
   String get shopBack;
 
+  /// No description provided for @callFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the family'**
+  String get callFamily;
+
+  /// No description provided for @callFamilySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family has been notified'**
+  String get callFamilySent;
+
+  /// No description provided for @callFamilyNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No one in the family has notifications on'**
+  String get callFamilyNobody;
+
+  /// No description provided for @callFamilyRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family already knows'**
+  String get callFamilyRecent;
+
+  /// No description provided for @callFamilyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not notify the family'**
+  String get callFamilyFailed;
+
+  /// No description provided for @shopAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {names}'**
+  String shopAdded(String names);
+
   /// No description provided for @joinListTitle.
   ///
   /// In en, this message translates to:

@@ -1025,6 +1025,19 @@
         }
     },
     "shopBack": "Retour à la liste",
+    "callFamily": "Demander à la famille",
+    "callFamilySent": "Votre famille a été prévenue",
+    "callFamilyNobody": "Personne dans la famille n’a activé les notifications",
+    "callFamilyRecent": "Votre famille est déjà au courant",
+    "callFamilyFailed": "Impossible de prévenir la famille",
+    "shopAdded": "Ajouté : {names}",
+    "@shopAdded": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
     "joinListTitle": "Code d’invitation",
     "joinListHint": "La personne qui vous invite le trouve dans le menu de la liste, « Inviter ».",
     "joinListFailed": "Ce code ne fonctionne pas. Vérifiez-le et réessayez.",

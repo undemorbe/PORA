@@ -1098,6 +1098,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shopBack => 'Zur Liste';
 
   @override
+  String get callFamily => 'Familie fragen';
+
+  @override
+  String get callFamilySent => 'Deine Familie wurde benachrichtigt';
+
+  @override
+  String get callFamilyNobody =>
+      'Niemand in der Familie hat Mitteilungen aktiviert';
+
+  @override
+  String get callFamilyRecent => 'Deine Familie weiß schon Bescheid';
+
+  @override
+  String get callFamilyFailed => 'Familie konnte nicht benachrichtigt werden';
+
+  @override
+  String shopAdded(String names) {
+    return 'Hinzugefügt: $names';
+  }
+
+  @override
   String get joinListTitle => 'Einladungscode';
 
   @override

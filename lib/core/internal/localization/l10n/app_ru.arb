@@ -1025,6 +1025,19 @@
         }
     },
     "shopBack": "К списку",
+    "callFamily": "Позвать семью",
+    "callFamilySent": "Семья получила уведомление",
+    "callFamilyNobody": "Ни у кого в семье не включены уведомления",
+    "callFamilyRecent": "Семья уже знает",
+    "callFamilyFailed": "Не удалось позвать семью",
+    "shopAdded": "Добавили: {names}",
+    "@shopAdded": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
     "joinListTitle": "Код приглашения",
     "joinListHint": "Его показывает тот, кто приглашает: в меню списка, «Пригласить».",
     "joinListFailed": "Код не подошёл. Проверьте его и попробуйте ещё раз.",

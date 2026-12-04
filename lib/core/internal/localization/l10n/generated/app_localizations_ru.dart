@@ -1093,6 +1093,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopBack => 'К списку';
 
   @override
+  String get callFamily => 'Позвать семью';
+
+  @override
+  String get callFamilySent => 'Семья получила уведомление';
+
+  @override
+  String get callFamilyNobody => 'Ни у кого в семье не включены уведомления';
+
+  @override
+  String get callFamilyRecent => 'Семья уже знает';
+
+  @override
+  String get callFamilyFailed => 'Не удалось позвать семью';
+
+  @override
+  String shopAdded(String names) {
+    return 'Добавили: $names';
+  }
+
+  @override
   String get joinListTitle => 'Код приглашения';
 
   @override
