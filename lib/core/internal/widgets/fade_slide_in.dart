@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/internal/widgets/motion_gate.dart';
 
 /// Мягкое появление: opacity 0→1 + translateY [dy]→0 через easeOutCubic.

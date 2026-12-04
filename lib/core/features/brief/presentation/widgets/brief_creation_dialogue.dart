@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/brief/domain/entity/brief_product.dart';
@@ -93,7 +93,7 @@ class _BriefCreationDialogueState extends State<BriefCreationDialogue> {
                     ),
                     leading: const Icon(PhosphorIconsRegular.trash),
                     contentPadding: .only(left: 16),
-                    trailing: LiquidGlassToggle(
+                    trailing: LiquidGlassSwitch(
                       value: _isAllergen,
                       onChanged: (v) {
                         setState(() {

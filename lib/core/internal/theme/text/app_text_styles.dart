@@ -2,7 +2,7 @@
 //  TYPOGRAPHY  (Inter)
 //  Веса: Regular 400 · Medium 500 · SemiBold 600 · Bold 700 · ExtraBold 800
 // -----------------------------------------------------------------------------
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 const String kPoraFontFamily = 'Inter';

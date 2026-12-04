@@ -27,8 +27,7 @@ const _$TokensModelJsonSchema = {
     'refresh-token': {'type': 'string'},
     'status': {
       'type': 'string',
-      'description':
-          'Статус пользователя из ответа verify-otp (например, `notRegistered`).\nМожет отсутствовать (refresh-эндпоинт его не отдаёт).',
+      'description': 'Статус пользователя из ответа verify-otp (например, `notRegistered`).\nМожет отсутствовать (refresh-эндпоинт его не отдаёт).',
     },
   },
   'required': ['access-token', 'refresh-token'],

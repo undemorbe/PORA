@@ -11,8 +11,9 @@ import 'package:pora/core/internal/logging/logger.dart';
 enum SendOutcome { sent, retry, drop }
 
 /// Отправляет батч событий (уже в JSON-формате API) и классифицирует ответ.
-typedef AnalyticsBatchSender =
-    Future<SendOutcome> Function(List<Map<String, dynamic>> events);
+typedef AnalyticsBatchSender = Future<SendOutcome> Function(
+  List<Map<String, dynamic>> events,
+);
 
 /// Персистентная очередь клиентских событий для `POST /api/analytics/events`.
 ///

@@ -1811,5 +1811,9 @@
                 "type": "int"
             }
         }
+    },
+    "homeWidgetEmpty": "No lists yet",
+    "@homeWidgetEmpty": {
+        "description": "Home screen widget without lists"
     }
 }

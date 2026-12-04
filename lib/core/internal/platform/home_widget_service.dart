@@ -1,37 +1,75 @@
-import 'dart:io';
+import 'dart:convert';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb, visibleForTesting;
 import 'package:home_widget/home_widget.dart';
+import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 
-/// Home-screen widget (Android-эксклюзив по задаче). Толкает в нативный
-/// AppWidget краткую сводку: сколько товаров нужно купить и первые позиции.
+/// Виджеты домашнего экрана (Android AppWidget + iOS WidgetKit). Dart отдаёт
+/// готовый снапшот с локализованными строками, натив только рисует.
 class HomeWidgetService {
   HomeWidgetService._();
   static final HomeWidgetService instance = HomeWidgetService._();
 
-  // Ключи, которые читает нативный provider (SharedPreferences).
-  static const _kCount = 'pora_needed_count';
-  static const _kItems = 'pora_needed_items';
+  /// App Group: общее хранилище Runner и widget-extension на iOS.
+  static const appGroupId = 'group.com.boris.pora';
 
-  // Имя нативного provider'а (класс Kotlin) для updateWidget.
+  /// Ключ снапшота, который читают PoraWidgetProvider.kt и PoraHomeWidget.swift.
+  static const storageKey = 'pora_widget';
   static const _androidProvider = 'PoraWidgetProvider';
+  static const _iosKind = 'PoraHomeWidget';
+  static const _maxLists = 4;
+  static const _maxItems = 4;
 
-  /// Обновляет виджет: [count] — сколько всего нужно купить, [items] — первые
-  /// названия для превью.
-  Future<void> update({required int count, required List<String> items}) async {
-    if (!Platform.isAndroid) return; // iOS-виджет — отдельная нативная работа
+  static bool get isSupported =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
+  /// [emptyLabel] — локализованный текст виджета без списков.
+  Future<void> update({
+    required List<GroupEntity> groups,
+    required String emptyLabel,
+  }) => _push(encode(groups: groups, emptyLabel: emptyLabel));
+
+  /// Стирает данные (logout): чужие списки не остаются на домашнем экране.
+  Future<void> clear() => _push(null);
+
+  @visibleForTesting
+  static String encode({
+    required List<GroupEntity> groups,
+    required String emptyLabel,
+  }) => jsonEncode({
+    'empty': emptyLabel,
+    'lists': [
+      for (final g in groups.take(_maxLists))
+        {'id': g.list.id, 'name': g.list.name, 'items': _preview(g)},
+    ],
+  });
+
+  /// Некупленные товары через запятую, срочные — первыми.
+  static String _preview(GroupEntity g) {
+    final items = [
+      for (final s in g.list.sections) ...s.items.where((i) => !i.checked),
+    ];
+    return [
+      ...items.where((i) => i.urgent),
+      ...items.where((i) => !i.urgent),
+    ].take(_maxItems).map((i) => i.name).join(', ');
+  }
+
+  Future<void> _push(String? data) async {
+    if (!isSupported) return;
     try {
-      await HomeWidget.saveWidgetData<int>(_kCount, count);
-      await HomeWidget.saveWidgetData<String>(
-        _kItems,
-        items.take(3).join('\n'),
+      await HomeWidget.setAppGroupId(appGroupId);
+      await HomeWidget.saveWidgetData<String>(storageKey, data);
+      await HomeWidget.updateWidget(
+        androidName: _androidProvider,
+        iOSName: _iosKind,
       );
-      await HomeWidget.updateWidget(androidName: _androidProvider);
     } catch (e, s) {
       Logger.talker.warning('HomeWidget update failed', e, s);
     }
   }
-
-  /// Чистит виджет (например, при logout).
-  Future<void> clear() => update(count: 0, items: const []);
 }

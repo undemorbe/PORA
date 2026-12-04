@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/pora_chat_sheet.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/tip_topics_editor.dart';
@@ -164,7 +164,7 @@ class _AdvancedSettingsPageState extends State<AdvancedSettingsPage> {
                             ),
                             leading: const Icon(PhosphorIconsRegular.trash),
                             contentPadding: const EdgeInsets.only(left: 16),
-                            trailing: LiquidGlassToggle(
+                            trailing: LiquidGlassSwitch(
                               value: _askBeforeDelete,
                               onChanged: _setDeletePref,
                             ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Устраняет boilerplate `AnimationController` в каждом step'е.
 /// Заводит контроллер с `.repeat()`, даёт билдеру нормализованный t в [0..1].

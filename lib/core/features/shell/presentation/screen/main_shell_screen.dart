@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pora/core/internal/notifications/deep_link_handler.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/widgets/pora_bottom_nav.dart';
 
@@ -8,8 +9,22 @@ import 'package:pora/core/internal/widgets/pora_bottom_nav.dart';
 /// `AutoTabsScaffold` — вкладки сохраняют state, ленивый build.
 /// `extendBody: true` — тело уходит за плавающую панель.
 @RoutePage()
-class MainShellPage extends StatelessWidget {
+class MainShellPage extends StatefulWidget {
   const MainShellPage({super.key});
+
+  @override
+  State<MainShellPage> createState() => _MainShellPageState();
+}
+
+class _MainShellPageState extends State<MainShellPage> {
+  @override
+  void initState() {
+    super.initState();
+    // Переход из пуша / виджета / ярлыка, пришедший до главного экрана.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => DeepLinkHandler.instance.flushPending(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

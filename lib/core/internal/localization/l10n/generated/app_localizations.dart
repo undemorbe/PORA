@@ -2653,6 +2653,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, one{bought {days} day ago} other{bought {days} days ago}}'**
   String predictionBoughtDaysAgo(int days);
+
+  /// Home screen widget without lists
+  ///
+  /// In en, this message translates to:
+  /// **'No lists yet'**
+  String get homeWidgetEmpty;
 }
 
 class _AppLocalizationsDelegate

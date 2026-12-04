@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/add_item/domain/add_item_defaults.dart';
 import 'package:pora/core/features/add_item/presentation/item_labels.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';

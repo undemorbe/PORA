@@ -1,10 +1,13 @@
 import 'dart:io';
 
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:auto_route/auto_route.dart';
 import 'package:dynamic_color/dynamic_color.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/internal/analytics/analytics_observer.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:pora/core/internal/di/injection_container.dart';
 import 'package:pora/core/internal/localization/l10n/generated/app_localizations.dart';
@@ -41,6 +44,11 @@ class MainApp extends StatelessWidget {
           builder: (context) => MaterialApp.router(
             title: 'PORA',
             debugShowCheckedModeBanner: false,
+            // Тема для пакетов, ещё не перешедших на material_ui
+            // (talker_flutter, flutter_markdown_plus, liquid_glass_easy).
+            builder: (context, child) =>
+                // ignore: deprecated_member_use
+                MaterialUiCompatibilityBridge(child: child!),
             scaffoldMessengerKey: appMessengerKey,
             //!Routing
             routerConfig: router.config(
@@ -61,7 +69,11 @@ class MainApp extends StatelessWidget {
                     InvitationConnectRoute(linkCode: code),
                   ]);
                 } else {
-                  return DeepLink.defaultPath;
+                  // На ходу `defaultPath` заново открыл бы splash; тапы по
+                  // виджету разбирает HomeWidgetLinks.
+                  return deepLink.initial
+                      ? DeepLink.defaultPath
+                      : DeepLink.none;
                 }
               },
             ),

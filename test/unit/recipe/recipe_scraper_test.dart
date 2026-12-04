@@ -245,9 +245,9 @@ void main() {
 
     test('invalid url → typed exception', () {
       expect(
-        () => HttpRecipeScraper(
-          client: MockClient((_) async => _html('')),
-        ).scrape('not a url'),
+        () =>
+            HttpRecipeScraper(client: MockClient((_) async => _html('')))
+                .scrape('not a url'),
         throwsA(
           isA<RecipeScrapeException>().having(
             (e) => e.kind,

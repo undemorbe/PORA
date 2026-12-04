@@ -1,8 +1,9 @@
 import 'dart:async';
+
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kDebugMode, visibleForTesting;
-import 'package:flutter/widgets.dart' show AppLifecycleListener, Locale;
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:mobx/mobx.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
@@ -14,12 +15,15 @@ import 'package:pora/core/internal/di/export.dart';
 import 'package:pora/core/internal/network/websocket/app_websocket.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:pora/core/internal/di/injection_container.dart';
-import 'package:pora/core/internal/localization/l10n/generated/app_localizations.dart';
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/localization/localizations_for.dart';
 import 'package:pora/core/internal/notifications/deep_link_handler.dart';
 import 'package:pora/core/internal/notifications/device_token_sync.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
 import 'package:pora/core/internal/offline/outbox_sync_effects.dart';
 import 'package:pora/core/internal/platform/app_shortcuts_service.dart';
+import 'package:pora/core/internal/platform/home_widget_links.dart';
+import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/platform/share_intent_service.dart';
 
 /// Backend-сессия на логине: только повторный вход в рамках того же запуска
@@ -200,17 +204,50 @@ class AppBootstrap {
   /// локали.
   Future<void> _initPlatformIntegrations(InjectionContainer container) async {
     try {
-      final locale = Locale(container.getIt<LocalizationStore>().currentLocale);
-      final l = lookupAppLocalizations(locale);
+      final l = localizationsFor(
+        container.getIt<LocalizationStore>().currentLocale,
+      );
       await AppShortcutsService.instance.init(
         listsLabel: l.shortcutOpenLists,
         poraLabel: l.shortcutOpenPora,
         addLabel: l.shortcutAddItem,
       );
       await ShareIntentService.instance.init();
+      await HomeWidgetLinks.instance.init();
+      // «Куплено» из уведомления / Live Activity: старт, логин, resume.
+      final auth = container.getIt<AuthState>();
+      _pendingBoughtLifecycle ??= AppLifecycleListener(
+        onResume: () => unawaited(drainPendingBought()),
+      );
+      _pendingBoughtAuthSub ??= auth.stream.listen(
+        (_) => unawaited(drainPendingBought()),
+      );
+      await drainPendingBought();
     } catch (e, s) {
       Logger.talker.warning('Platform integrations init failed', e, s);
     }
+  }
+
+  AppLifecycleListener? _pendingBoughtLifecycle;
+
+  // Живёт весь lifecycle приложения.
+  // ignore: cancel_subscriptions
+  StreamSubscription<AuthStatus>? _pendingBoughtAuthSub;
+
+  @visibleForTesting
+  Future<void> drainPendingBought() async {
+    final getIt = GetIt.I;
+    if (!getIt<AuthState>().isAuthenticated) return;
+    await PendingBoughtQueue.instance.drain((itemId) async {
+      final res = await getIt<MarkItemBoughtUseCase>().call(
+        itemId: itemId,
+        checked: true,
+      );
+      if (res.isRight) return true;
+      // Связь и протухшая сессия — повторим; 403/404 повторять незачем.
+      final f = res.left;
+      return !f.isConnectivity && !(f is ApiFailure && f.isAuthLoss);
+    });
   }
 
   /// Шаги независимы: сбой Firebase (нет конфига, симулятор) не должен

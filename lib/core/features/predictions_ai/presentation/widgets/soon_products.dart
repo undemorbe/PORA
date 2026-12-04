@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
 import 'package:pora/core/features/predictions_ai/domain/entity/prediction.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/prediction_card.dart';

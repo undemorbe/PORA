@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/add_item/presentation/item_labels.dart';
 import 'package:pora/core/features/insights/presentation/widgets/category_bars.dart';
 import 'package:pora/core/features/insights/presentation/widgets/insight_card.dart';

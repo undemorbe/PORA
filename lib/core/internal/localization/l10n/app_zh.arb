@@ -1495,5 +1495,9 @@
     "predictionBoughtRegularly": "经常购买",
     "predictionBoughtToday": "今天买过",
     "predictionBoughtYesterday": "昨天买过",
-    "predictionBoughtDaysAgo": "{days, plural, other{{days}天前买过}}"
+    "predictionBoughtDaysAgo": "{days, plural, other{{days}天前买过}}",
+    "homeWidgetEmpty": "暂无清单",
+    "@homeWidgetEmpty": {
+        "description": "Home screen widget without lists"
+    }
 }

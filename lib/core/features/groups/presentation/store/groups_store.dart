@@ -18,8 +18,11 @@ import 'package:pora/core/features/lists/domain/usecase/get_families_lists.dart'
 import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
 import 'package:pora/core/internal/cache/hive_json_cache.dart';
 import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/localization/localizations_for.dart';
+import 'package:pora/core/internal/localization/store/localization_store.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/network/single_flight.dart';
+import 'package:pora/core/internal/router/guard/auth_state.dart';
 part 'groups_store.g.dart';
 
 /// Ключ снапшота групп в HiveJsonCache.
@@ -149,11 +152,15 @@ abstract class _GroupsStoreBase with Store {
   }
 
   void _updateHomeWidget(List<GroupEntity> data) {
-    // Android home-screen widget: краткая сводка по спискам.
+    final getIt = GetIt.I;
+    if (!getIt.isRegistered<LocalizationStore>()) return;
+    // Загрузка могла закончиться уже после logout — чужое не показываем.
+    if (!getIt<AuthState>().isAuthenticated) return;
     unawaited(
       HomeWidgetService.instance.update(
-        count: data.length,
-        items: data.map((g) => g.list.name).toList(),
+        groups: data,
+        emptyLabel: localizationsFor(getIt<LocalizationStore>().currentLocale)
+            .homeWidgetEmpty,
       ),
     );
   }
@@ -202,16 +209,14 @@ abstract class _GroupsStoreBase with Store {
       members: (j['members'] as List? ?? const [])
           .whereType<Map>()
           .map(
-            (m) =>
-                MemberModel(
-                      id: (m['id'] as String?) ?? '',
-                      name: (m['name'] as String?) ?? '',
-                      surname: m['surname'] as String?,
-                      imageUrl: m['image-url'] as String?,
-                      joinedAt: (m['joined-at'] as String?) ?? '',
-                      colorCode: (m['color'] as String?) ?? '',
-                    )
-                    as MemberEntity,
+            (m) => MemberModel(
+              id: (m['id'] as String?) ?? '',
+              name: (m['name'] as String?) ?? '',
+              surname: m['surname'] as String?,
+              imageUrl: m['image-url'] as String?,
+              joinedAt: (m['joined-at'] as String?) ?? '',
+              colorCode: (m['color'] as String?) ?? '',
+            ) as MemberEntity,
           )
           .toList(),
       ownerId: j['ownerId'] as String?,

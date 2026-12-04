@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 
 /// iOS-эксклюзивная «стеклянная» обёртка поверх liquid_glass_easy.
@@ -40,10 +40,8 @@ class PoraGlass extends StatelessWidget {
       style: LiquidGlassStyle(
         shape: LiquidGlassShape.continuousRoundedRectangle(
           cornerRadius: cornerRadius,
-          borderWidth: 1.0,
-          lightIntensity: 1.1,
-          lightDirection: 39,
         ),
+        specular: const LiquidGlassLight.specular(intensity: 1.1),
       ),
       child: child,
     );

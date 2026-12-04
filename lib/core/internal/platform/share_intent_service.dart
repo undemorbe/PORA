@@ -1,11 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:get_it/get_it.dart';
 import 'package:pora/core/internal/logging/logger.dart';
+import 'package:pora/core/internal/notifications/deep_link_handler.dart';
 import 'package:pora/core/internal/platform/shared_content_holder.dart';
-import 'package:pora/core/internal/router/app_router.dart';
-import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 /// Share-to-app (Android-эксклюзив по задаче; на iOS требует Share Extension —
@@ -54,11 +52,7 @@ class ShareIntentService {
     ReceiveSharingIntent.instance.reset();
 
     // Ведём к спискам — там пользователь выберет, куда импортировать рецепт.
-    try {
-      GetIt.I<AppRouter>().navigate(const GroupsRoute());
-    } catch (e, s) {
-      Logger.talker.warning('share navigate failed', e, s);
-    }
+    DeepLinkHandler.instance.handle({'screen': 'families'});
   }
 
   void dispose() {

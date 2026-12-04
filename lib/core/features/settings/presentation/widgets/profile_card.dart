@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/settings/presentation/store/settings_store.dart';
 import 'package:pora/core/features/settings/presentation/widgets/profile_photo_picker.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';

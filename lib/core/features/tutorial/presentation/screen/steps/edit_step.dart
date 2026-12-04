@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/tutorial/presentation/widgets/tutorial_finger.dart';
 import 'package:pora/core/features/tutorial/presentation/widgets/tutorial_frame.dart';
 import 'package:pora/core/features/tutorial/presentation/widgets/tutorial_row_tile.dart';

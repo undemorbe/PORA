@@ -1495,5 +1495,9 @@
     "predictionBoughtRegularly": "Acheté régulièrement",
     "predictionBoughtToday": "acheté aujourd’hui",
     "predictionBoughtYesterday": "acheté hier",
-    "predictionBoughtDaysAgo": "{days, plural, one{acheté il y a {days} jour} other{acheté il y a {days} jours}}"
+    "predictionBoughtDaysAgo": "{days, plural, one{acheté il y a {days} jour} other{acheté il y a {days} jours}}",
+    "homeWidgetEmpty": "Aucune liste pour le moment",
+    "@homeWidgetEmpty": {
+        "description": "Home screen widget without lists"
+    }
 }

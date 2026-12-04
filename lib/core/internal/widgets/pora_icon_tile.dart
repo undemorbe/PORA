@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Скруглённая плитка с эмодзи/иконкой (превью рецепта, карточка товара, поиск).
 class PoraIconTile extends StatelessWidget {

@@ -12,7 +12,7 @@
 
 import 'package:auto_route/auto_route.dart' as _i26;
 import 'package:collection/collection.dart' as _i29;
-import 'package:flutter/material.dart' as _i27;
+import 'package:material_ui/material_ui.dart' as _i27;
 import 'package:pora/core/features/add_item/presentation/screen/add_item_screen.dart'
     as _i1;
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart'

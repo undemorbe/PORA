@@ -6,7 +6,7 @@ import 'package:pora/core/features/brief/presentation/widgets/selection_chip.dar
 import 'package:pora/core/features/onboarding/presentation/widgets/onboarding_progress_header.dart';
 import 'package:pora/core/features/tutorial/data/tutorial_prefs.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/router/guard/auth_state.dart';

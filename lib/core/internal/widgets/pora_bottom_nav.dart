@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
@@ -81,12 +81,7 @@ class PoraBottomNav extends StatelessWidget {
                 ),
                 child: Stack(
                   children: [
-                    LiquidGlassBottomNavBar(
-                      pillStyle: LiquidGlassNavPillStyle(
-                        animated: true,
-                        jelly: LiquidGlassJellyConfig(),
-                      ),
-
+                    LiquidGlassTabBar(
                       selectedIndex: _selectedIndex,
                       onChanged: (i) => onTap?.call(_order[i]),
                       width: barWidth,
