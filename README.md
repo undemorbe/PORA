@@ -146,3 +146,8 @@ Optional runtime configuration:
   MobX stores.
 - Keep feature code inside `lib/app/features/<feature>/` and shared UI or
   infrastructure inside `lib/app/internal/`.
+
+## License
+
+The source code is available for educational use only. Commercial use and any
+AI use, including model training, are prohibited. See [LICENSE](LICENSE).
