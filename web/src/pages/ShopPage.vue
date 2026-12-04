@@ -1,0 +1,79 @@
+<script setup lang="ts">
+import { PhArrowCounterClockwise, PhX } from '@phosphor-icons/vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import type { Item } from '../api/types';
+import { postpone, shopOrder } from '../domain/shopping';
+import { useList } from '../domain/useList';
+import { quantityText, t } from '../i18n';
+import ProductArt from '../ui/ProductArt.vue';
+
+const props = defineProps<{ id: string }>();
+const { toBuy, loaded, error, load, setBought } = useList(props.id);
+const later = ref<string[]>([]);
+const last = ref<Item | null>(null);
+const queue = computed(() => shopOrder(toBuy.value, later.value));
+const current = computed(() => queue.value[0]);
+const next = computed(() => queue.value[1]);
+
+// Экран не гаснет, пока человек в магазине.
+let lock: WakeLockSentinel | undefined;
+onMounted(async () => {
+  lock = await navigator.wakeLock?.request('screen').catch(() => undefined);
+});
+onBeforeUnmount(() => void lock?.release());
+
+async function take(item: Item): Promise<void> {
+  last.value = item;
+  if (!(await setBought(item, true)) && last.value?.id === item.id) last.value = null;
+}
+async function undo(): Promise<void> {
+  const item = last.value!;
+  last.value = null;
+  await setBought(item, false);
+}
+</script>
+
+<template>
+  <div class="shop">
+    <header class="row">
+      <b class="grow">{{ queue.length ? t('itemsLeft', { count: queue.length }) : '' }}</b>
+      <RouterLink class="icon-btn" :to="{ name: 'ListRoute', params: { id } }" replace :aria-label="t('shopBack')"><PhX :size="28" /></RouterLink>
+    </header>
+    <div v-if="!loaded" class="body">
+      <button v-if="error" class="btn" type="button" @click="load">{{ t('retry') }}</button>
+      <div v-else class="spinner" role="status" />
+    </div>
+    <div v-else class="body" aria-live="polite">
+      <template v-if="current">
+        <ProductArt :name="current.name" />
+        <h1>{{ current.name }}</h1>
+        <p class="amount">{{ quantityText(current.quantity, current.unit) }}</p>
+      </template>
+      <h1 v-else>{{ t('allBought') }}</h1>
+    </div>
+    <footer class="stack">
+      <button v-if="last" class="btn undo" type="button" @click="undo"><PhArrowCounterClockwise :size="20" /><span class="ellipsis">{{ t('shopUndo', { name: last.name }) }}</span></button>
+      <button v-if="current" class="btn take" type="button" @click="take(current)">{{ t('shopTaken') }}</button>
+      <button v-if="current && next" class="btn later" type="button" @click="later = postpone(later, current.id)"><span class="ellipsis">{{ t('shopLater', { name: next.name }) }}</span></button>
+      <RouterLink v-if="loaded && !current" class="btn take" :to="{ name: 'ListRoute', params: { id } }" replace>{{ t('shopBack') }}</RouterLink>
+    </footer>
+  </div>
+</template>
+
+<style scoped>
+.shop { display: flex; flex-direction: column; height: 100dvh; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; background: var(--shop); color: #fff; }
+.shop :focus-visible { outline-color: #fff; }
+header { font-size: 1.125rem; }
+.body { flex: 1; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 16px 0; text-align: center; }
+.body img { width: min(38vh, 220px); margin-bottom: 16px; }
+h1 { font-size: 2.5rem; }
+.amount { font-size: 1.75rem; font-weight: 500; }
+footer { width: min(100%, 560px); margin: 0 auto; gap: 10px; }
+.btn { border-radius: 40px; color: #fff; background: var(--shop-dark); }
+.btn.take { min-height: 80px; font-size: 1.75rem; font-weight: 700; background: var(--shop-action); color: #111; }
+.btn.undo { background: none; }
+@media (hover: hover) {
+  .btn:hover, .icon-btn:hover { background: var(--shop-dark) !important; }
+  .btn.take:hover { background: #ffdc6b !important; }
+}
+</style>

@@ -1,0 +1,146 @@
+/** Импорт рецептов, Pora AI и сводка статистики: логика приложения из Dart. */
+import { ApiError } from '../api/client';
+import { pora } from '../api/pora';
+import type { BriefItem, Item } from '../api/types';
+import type { UsageDay } from '../stores/usage';
+import { aiConfig } from './aiConfig';
+
+type Ask = (request: string) => Promise<string>;
+
+interface RawAssistant {
+  scrapeRecipe(url: string, language: string, loadPage: Ask, ask: Ask): Promise<string>;
+  extractRecipe(text: string): string;
+  chat(request: string, ask: Ask): Promise<string>;
+  tip(request: string, ask: Ask): Promise<string>;
+  usageSummary(request: string): string;
+}
+
+export interface Ingredient {
+  name: string;
+  quantity: string | null;
+  unit: string | null;
+  note: string | null;
+  /** Количество в единицах списка покупок. */
+  shopping: { quantity: number; unit: string };
+}
+
+export interface Recipe {
+  title: string;
+  servings: string | null;
+  ingredients: Ingredient[];
+}
+
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface Count {
+  name: string;
+  count: number;
+}
+
+export interface UsageSummary {
+  periodDays: number;
+  opens: number;
+  minutes: number;
+  avgSessionMinutes: number | null;
+  added: number;
+  bought: number;
+  deleted: number;
+  listsOpened: number;
+  listsCreated: number;
+  recipes: number;
+  aiMessages: number;
+  activeDays: number;
+  completionRate: number | null;
+  addedDelta: number | null;
+  boughtDelta: number | null;
+  activeDaysDelta: number | null;
+  currentStreak: number;
+  bestStreak: number;
+  series: { start: string; added: number; bought: number }[];
+  dayParts: Record<'morning' | 'afternoon' | 'evening' | 'night', number>;
+  peakDayPart: 'morning' | 'afternoon' | 'evening' | 'night' | null;
+  peakWeekday: number | null;
+  topBought: Count[];
+  topSections: Count[];
+  heatmap: Record<string, number>;
+}
+
+export type RecipeError = 'invalidUrl' | 'http' | 'noIngredients' | 'youtube';
+
+let raw: Promise<RawAssistant> | undefined;
+
+function assistant(): Promise<RawAssistant> {
+  raw ??= import('../generated/assistant.js').then(
+    () => (globalThis as unknown as { poraAssistant: RawAssistant }).poraAssistant,
+    (e) => {
+      raw = undefined;
+      throw e;
+    },
+  );
+  return raw;
+}
+
+const loadPage: Ask = async (request) => {
+  try {
+    return JSON.stringify(await pora.recipePage(JSON.parse(request)));
+  } catch {
+    return JSON.stringify({ status: 502 });
+  }
+};
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const RETRIES = 2;
+
+/** Запрос к AI с повтором временных сбоев; ошибку отдаёт через onError. */
+function asker(model: 'chat' | 'tips', onError: (e: unknown) => void = () => undefined): Ask {
+  return async (request) => {
+    const body = JSON.parse(request) as object;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return JSON.stringify({ content: await aiConfig.complete(model, body) });
+      } catch (e) {
+        const status = e instanceof ApiError ? e.status : 0;
+        if (attempt >= RETRIES || status < 500) {
+          onError(e);
+          return '{}';
+        }
+        await sleep(700 * 2 ** attempt);
+      }
+    }
+  };
+}
+
+export interface AiContext {
+  products: Item[];
+  brief: BriefItem[];
+}
+
+async function answer(run: (raw: RawAssistant, ask: Ask) => Promise<string>, model: 'chat' | 'tips'): Promise<string> {
+  let error: unknown;
+  const engine = await assistant();
+  const result = JSON.parse(await run(engine, asker(model, (e) => (error = e)))) as { content: string | null };
+  const content = result.content?.trim();
+  if (!content) throw error ?? new ApiError(502, 'AI_UNAVAILABLE', 'empty');
+  return content;
+}
+
+export const askPora = (request: AiContext & { history: ChatMessage[]; language: string; summary?: string }) =>
+  answer((engine, ask) => engine.chat(JSON.stringify(request), ask), 'chat');
+
+export const generateTip = (request: AiContext & { topic: string; language: string }) =>
+  answer((engine, ask) => engine.tip(JSON.stringify(request), ask), 'tips');
+
+export async function scrapeRecipe(url: string, language: string): Promise<{ recipe?: Recipe; error?: RecipeError }> {
+  return JSON.parse(await (await assistant()).scrapeRecipe(url, language, loadPage, asker('chat')));
+}
+
+export async function extractRecipe(text: string): Promise<{ text: string; recipe: Recipe | null }> {
+  return JSON.parse((await assistant()).extractRecipe(text));
+}
+
+export async function usageSummary(request: { days: UsageDay[]; period: number; now: string; logins: string[] }): Promise<UsageSummary> {
+  return JSON.parse((await assistant()).usageSummary(JSON.stringify(request)));
+}

@@ -44,6 +44,14 @@ Admin analytics site (`admin/`):
 - `react-router-dom`, `@tanstack/react-query` and Recharts.
 - Vitest and Testing Library for tests.
 
+Web version of the app (`web/`):
+
+- Vue 3, TypeScript and Vite; Pinia and `vue-router`.
+- Same Go API and accounts. Translations, product art and the shared Dart logic
+  (product catalog, quick add, recipe import, AI prompts) are taken from the app
+  by `npm run sync`; run it after changing them.
+- `npm run dev` serves it on `http://localhost:5174`.
+
 CI/CD: GitHub Actions and fastlane (Android releases).
 
 ## Project Layout
