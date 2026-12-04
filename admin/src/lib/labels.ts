@@ -49,3 +49,20 @@ export const PLATFORM_LABELS: Record<string, string> = {
   ios: 'iOS',
   android: 'Android',
 };
+
+export const AI_ALIAS_LABELS: Record<string, string> = {
+  'pora-chat': 'Чат',
+  'pora-tips': 'Советы к списку',
+};
+
+export const AUDIT_LABELS: Record<string, string> = {
+  login: 'Вход',
+  login_failed: 'Неудачный вход',
+  login_blocked: 'Вход заблокирован: много попыток',
+  totp_enabled: 'Подключена 2FA',
+  'POST /api/admin/logout': 'Выход',
+  'POST /api/admin/push': 'Рассылка всем',
+  'POST /api/admin/users/:user_id/subscription': 'Выдан Premium',
+  'DELETE /api/admin/users/:user_id/subscription': 'Отозван Premium',
+  'PUT /api/admin/ai/models/:alias': 'Смена модели AI',
+};

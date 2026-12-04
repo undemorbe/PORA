@@ -1,0 +1,57 @@
+# Шаблон образа nginx: при старте контейнера ${ADMIN_PATH} заменяется
+# случайным адресом админки из backend/.env.
+
+#! Хэшированные ассеты кэшируются навсегда, страница — никогда, /api не трогаем.
+map $uri $pora_cache_control {
+    ~/assets/  "public, max-age=31536000, immutable";
+    ~/api/     "";
+    default    "no-store";
+}
+
+server {
+    listen 80;
+    server_name _;
+    server_tokens off;
+    absolute_redirect off;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json;
+    gzip_min_length 1024;
+
+    #! Заголовки только на уровне server: add_header внутри location
+    #! отменил бы наследование их всех.
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Cache-Control $pora_cache_control;
+
+    #! Резолв app на каждый запрос: nginx стартует без бэкенда (502 вместо
+    #! падения) и подхватывает новый IP после пересоздания контейнера.
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    set $pora_api http://app:5040;
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    # Без этого заголовка бэкенд отвечает на /api/admin 404.
+    proxy_set_header X-Admin-Path ${ADMIN_PATH};
+
+    location / {
+        return 404;
+    }
+
+    location = /${ADMIN_PATH} {
+        return 301 /${ADMIN_PATH}/;
+    }
+
+    location /${ADMIN_PATH}/ {
+        alias /usr/share/nginx/html/;
+    }
+
+    location /${ADMIN_PATH}/api/admin/ {
+        rewrite ^/[^/]+(/api/.*)$ $1 break;
+        proxy_pass $pora_api;
+    }
+}

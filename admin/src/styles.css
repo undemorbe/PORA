@@ -49,7 +49,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1 { font-size: 22px; margin: 0 0 var(--gap); letter-spacing: -0.01em; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
 h2 { font-size: 15px; margin: 0; font-weight: 600; }
 a { color: var(--accent-strong); }
 
@@ -97,7 +97,7 @@ a { color: var(--accent-strong); }
 .bar-row { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; gap: 10px; align-items: center; }
 .bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar-track { background: var(--surface-2); border-radius: 999px; height: 8px; overflow: hidden; }
-.bar-fill { background: var(--accent-strong); height: 100%; border-radius: 999px; }
+.bar-fill { display: block; background: var(--accent-strong); height: 100%; border-radius: 999px; }
 .bar-value { font-variant-numeric: tabular-nums; color: var(--text-muted); min-width: 64px; text-align: right; }
 
 /* Контролы */
@@ -148,3 +148,27 @@ tbody tr.clickable:hover { background: var(--surface-2); }
 /* Push-превью */
 .push-preview { background: var(--surface-2); border-radius: 14px; padding: 12px 14px; max-width: 360px; }
 .push-preview strong { display: block; }
+
+/* Вход: QR и резервные коды */
+.qr { width: 200px; justify-self: center; background: #fff; border-radius: 8px; }
+.secret { overflow-wrap: anywhere; }
+.codes { list-style: none; margin: 0; padding: 12px; display: grid; gap: 6px; background: var(--surface-2); border-radius: 8px; text-align: center; }
+
+/* Смена модели */
+.model-form { display: grid; gap: 10px; align-content: start; }
+.model-form p { margin: 0; }
+.select { width: auto; max-width: 100%; }
+
+/* Столбцы по дням */
+.chart { margin: 0; }
+.chart-plot { position: relative; height: 200px; border-bottom: 1px solid var(--border); }
+.chart-line { position: absolute; inset-inline: 0; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); pointer-events: none; }
+.chart-line-top { top: 0; }
+.chart-line-mid { top: 50%; }
+.chart-columns { position: absolute; inset: 0 0 0 36px; display: flex; }
+.chart-column { flex: 1; min-width: 0; padding-inline: 1px; display: flex; align-items: flex-end; justify-content: center; }
+.chart-column.dim { opacity: 0.45; }
+.chart-bar { width: 100%; max-width: 24px; background: var(--accent-strong); border-radius: 4px 4px 0 0; }
+.chart-axis { display: flex; justify-content: space-between; margin: 6px 0 0 36px; font-size: 11px; color: var(--text-muted); }
+.chart-tip { position: absolute; top: 6px; transform: translateX(-50%); padding: 4px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; white-space: nowrap; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

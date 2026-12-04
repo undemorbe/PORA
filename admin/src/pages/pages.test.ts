@@ -1,0 +1,93 @@
+import { describe, expect, it, vi } from 'vitest';
+import { click, mockApi, render, submit, type } from '../test-utils';
+import AiPage from './AiPage.vue';
+import PushPage from './PushPage.vue';
+import SubscriptionsPage from './SubscriptionsPage.vue';
+import UsersPage from './UsersPage.vue';
+
+const usage = { requests: 3, failed: 1, tokens: 1500, users: 2, 'avg-ms': 2000, days: [], models: [], 'top-users': [] };
+const setting = (model: string) => ({
+  'key-configured': true,
+  models: [{ alias: 'pora-chat', model, default: 'a/old' }],
+});
+const price = { 'context-length': 1, 'prompt-price': '0.000001', 'completion-price': '0.000002' };
+
+describe('AI', () => {
+  it('меняет модель только на существующую', async () => {
+    const fetchMock = mockApi({
+      'GET /api/admin/ai/usage': [200, usage],
+      'GET /api/admin/ai/settings': [200, setting('a/old')],
+      'GET /api/admin/ai/catalog': [200, { models: [{ id: 'b/new', name: 'New', ...price }] }],
+      'PUT /api/admin/ai/models/pora-chat': [200, setting('b/new')],
+    });
+    const root = await render(AiPage);
+    await vi.waitFor(() => expect(root.querySelectorAll('#ai-models option')).toHaveLength(1));
+    const save = () => root.querySelector<HTMLButtonElement>('.model-form [type=submit]')!;
+
+    type(root, '.model-form input', 'b/typo');
+    await vi.waitFor(() => expect(root.textContent).toContain('Такой модели нет'));
+    expect(save().disabled).toBe(true);
+
+    type(root, '.model-form input', 'b/new');
+    await vi.waitFor(() => expect(root.textContent).toContain('$1 вход, $2 выход'));
+    submit(root, '.model-form');
+    await vi.waitFor(() => expect(root.textContent).toContain('Модель изменена'));
+
+    const put = fetchMock.mock.calls.find(([, init]) => init?.method === 'PUT')!;
+    expect(JSON.parse(String(put[1]!.body))).toEqual({ model: 'b/new' });
+    expect(root.textContent).toContain('Вернуть a/old');
+  });
+
+  it('без ключа подсказывает, что настроить', async () => {
+    mockApi({
+      'GET /api/admin/ai/usage': [200, usage],
+      'GET /api/admin/ai/settings': [200, { 'key-configured': false, models: [] }],
+      'GET /api/admin/ai/catalog': [503, { code: 'AI_UNAVAILABLE', message: '' }],
+    });
+    const root = await render(AiPage);
+    await vi.waitFor(() => expect(root.textContent).toContain('Ключ OpenRouter не настроен'));
+  });
+});
+
+it('подписки: смена периода запрашивает новые данные', async () => {
+  const fetchMock = mockApi({
+    'GET /api/admin/subscriptions': [
+      200,
+      { buyers: 17, paying: 9, canceling: 2, granted: 1, new: 4, 'new-prev': 2, days: [], plans: [], latest: [] },
+    ],
+  });
+  const root = await render(SubscriptionsPage, '/subscriptions?days=7');
+  await vi.waitFor(() => expect(root.textContent).toContain('Купили за всё время17'));
+  expect(root.textContent).toContain('+100%');
+
+  const { router } = await import('../router');
+  await router.replace({ query: { days: 90 } });
+  await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+  const from = fetchMock.mock.calls.map(([url]) => new URL(url, 'http://x').searchParams.get('from')!);
+  expect(from[1] < from[0]).toBe(true);
+});
+
+it('рассылка уходит только после подтверждения', async () => {
+  const fetchMock = mockApi({ 'POST /api/admin/push': [200, {}] });
+  const root = await render(PushPage);
+  type(root, 'input', ' Привет ');
+  type(root, 'textarea', 'Текст');
+  submit(root);
+  await vi.waitFor(() => expect(document.activeElement?.textContent).toBe('Отмена'));
+  expect(fetchMock).not.toHaveBeenCalled();
+
+  click(root, 'Да, отправить');
+  await vi.waitFor(() => expect(root.textContent).toContain('Рассылка отправлена'));
+  expect(JSON.parse(String(fetchMock.mock.calls[0][1]!.body))).toEqual({ title: 'Привет', body: 'Текст' });
+});
+
+it('пользователи: ошибка показывает «Повторить», повтор загружает список', async () => {
+  const routes: Record<string, [number, unknown]> = { 'GET /api/admin/users': [500, {}] };
+  mockApi(routes);
+  const root = await render(UsersPage);
+  await vi.waitFor(() => expect(root.textContent).toContain('Сервер недоступен'));
+
+  routes['GET /api/admin/users'] = [200, { users: [], total: 0, page: 1, 'page-size': 50 }];
+  click(root, 'Повторить');
+  await vi.waitFor(() => expect(root.textContent).toContain('Пользователей пока нет'));
+});
