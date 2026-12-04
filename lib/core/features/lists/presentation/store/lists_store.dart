@@ -40,6 +40,14 @@ abstract class _ListStoreBase with Store {
   bool? isSelfUpdated;
 
   Timer? _selfUpdateTimer;
+  bool _refreshDeferred = false;
+
+  /// Список изменился на сервере. `true` — пользователь только что отмечал
+  /// товар, и список загрузится сам, когда закроется это окно.
+  bool deferRefresh() {
+    if (isSelfUpdated != true) return false;
+    return _refreshDeferred = true;
+  }
 
   /// True когда contract показывает данные из cache (offline read).
   @observable
@@ -153,12 +161,16 @@ abstract class _ListStoreBase with Store {
 
   @action
   Future<bool> toggleItemBought({required String itemId}) async {
-    // Окно, в котором WS-эхо собственного изменения не перезагружает список.
-    // Повторный тап продлевает окно, а не плодит параллельные таймеры.
+    // Окно, в котором WS-события не перезагружают список сразу: ответ мог бы
+    // откатить отметку. Повторный тап продлевает окно.
     isSelfUpdated = true;
     _selfUpdateTimer?.cancel();
     _selfUpdateTimer = Timer(const Duration(seconds: 2), () {
       isSelfUpdated = false;
+      final lid = list?.id;
+      if (!_refreshDeferred || lid == null) return;
+      _refreshDeferred = false;
+      unawaited(getConcreteList(lid: lid));
     });
     final cur = list;
     if (cur == null) return false;

@@ -70,10 +70,8 @@ class _ListPageState extends State<ListPage> {
     listStore = ListStore()..getConcreteList(lid: widget.listId);
     AnalyticsService.instance.logListOpened(widget.listId);
     _wsSub = AppWebsocket.instance.events.listen((event) {
-      // Чужие списки не трогаем; эхо собственного toggle уже применено
-      // оптимистично — повторно не грузим.
       if (event.lid != widget.listId) return;
-      if (listStore.isSelfUpdated == true) return;
+      if (listStore.deferRefresh()) return;
       _debouncer.call(_refresh);
     });
     // Очередь доехала до сервера (или отклонена) — сверяемся с сервером.

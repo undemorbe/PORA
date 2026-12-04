@@ -126,4 +126,20 @@ void main() {
     added.update(store.items);
     expect(added.names, isEmpty);
   });
+
+  test('family changes right after a toggle load once, later', () async {
+    expect(store.deferRefresh(), isFalse);
+    await store.toggleItemBought(itemId: 'milk');
+    shop.items = [...shop.items, itemJson('cheese', 'Сыр')];
+    final before = shop.loads;
+
+    expect(store.deferRefresh(), isTrue);
+    expect(store.deferRefresh(), isTrue);
+    expect(shop.loads, before);
+
+    await Future<void>.delayed(const Duration(milliseconds: 2300));
+    expect(shop.loads, before + 1);
+    expect(ids(store.toBuy), ['eggs', 'cheese']);
+    expect(store.deferRefresh(), isFalse);
+  });
 }
