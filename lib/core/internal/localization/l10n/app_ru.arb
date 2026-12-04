@@ -879,7 +879,7 @@
     "@deleteAccountTitle": {
         "description": "deleteAccountTitle"
     },
-    "deleteAccountBody": "Профиль, личные списки и статистика будут удалены безвозвратно. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Действие нельзя отменить.",
+    "deleteAccountBody": "Профиль, личные списки и статистика будут удалены безвозвратно. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Действие нельзя отменить. Автопродление подписки Google Play будет отключено.",
     "@deleteAccountBody": {
         "description": "deleteAccountBody"
     },
@@ -1030,5 +1030,39 @@
     "homeWidgetEmpty": "Списков пока нет",
     "@homeWidgetEmpty": {
         "description": "Home screen widget without lists"
-    }
+    },
+    "premiumTitle": "Pora Premium",
+    "premiumHeadline": "Больше помощи с покупками",
+    "premiumActive": "Premium подключён",
+    "premiumSettingsSubtitle": "AI Pora и списки без ограничений",
+    "premiumFeatureAi": "AI Pora",
+    "premiumFeatureAiSub": "Чат и персональные советы",
+    "premiumFeatureLists": "Списки без ограничений",
+    "premiumListsUsage": "Использовано бесплатных списков: {used} из {limit}",
+    "premiumFeatureRecipes": "Умный импорт рецептов",
+    "premiumFeatureRecipesSub": "AI приводит в порядок и переводит ингредиенты",
+    "premiumSubscribe": "Оформить подписку",
+    "premiumTryFree": "Попробовать бесплатно",
+    "premiumTrial": "Пробный период: {period}",
+    "premiumTerms": "{price}. Подписка продлевается автоматически, пока вы не отмените её в Google Play.",
+    "premiumTermsTrial": "Пробный период: {trial}, затем {price}. Подписка продлевается автоматически. Если отменить её в Google Play до конца пробного периода, деньги не спишутся.",
+    "premiumRestore": "Восстановить покупки",
+    "premiumManage": "Управлять в Google Play",
+    "premiumRenewsOn": "Продлится {date}",
+    "premiumActiveUntil": "Действует до {date}",
+    "premiumPaymentProblem": "Проблема с оплатой",
+    "premiumPaymentProblemSub": "Обновите способ оплаты в Google Play, чтобы сохранить Premium",
+    "premiumUnavailable": "На этом устройстве оформить подписку пока нельзя",
+    "premiumPlansFailed": "Не удалось загрузить цены из Google Play",
+    "premiumNoticeActivated": "Premium подключён. Спасибо!",
+    "premiumNoticePending": "Платёж обрабатывается. Premium включится после оплаты",
+    "premiumNoticeDelayed": "Пока не удалось подтвердить покупку. Premium включится, когда восстановится связь",
+    "premiumNoticeOtherAccount": "Эта подписка привязана к другому аккаунту Pora",
+    "premiumNoticeNothing": "Действующая подписка не найдена",
+    "premiumNoticeFailed": "Покупка не удалась. Попробуйте ещё раз",
+    "aiLimitReached": "На сегодня лимит запросов к AI Pora исчерпан. Возвращайтесь завтра",
+    "aiPremiumRequired": "AI Pora доступен по подписке Premium",
+    "periodDays": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
+    "periodMonths": "{count, plural, one{месяц} few{{count} месяца} many{{count} месяцев} other{{count} месяца}}",
+    "periodYears": "{count, plural, one{год} few{{count} года} many{{count} лет} other{{count} года}}"
 }

@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
@@ -50,6 +51,11 @@ class _CreateGroupSheetState extends State<_CreateGroupSheet> {
       _busy = true;
       _failed = false;
     });
+    // Лимит проверяем здесь, а не перед шторкой: вход по коду бесплатный.
+    if (!await ensureCanCreateList(context)) {
+      if (mounted) setState(() => _busy = false);
+      return;
+    }
     final ok = await widget.store.createGroup(name: name, shared: _shared);
     if (!mounted) return;
     if (ok) {

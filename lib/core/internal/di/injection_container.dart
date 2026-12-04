@@ -1,3 +1,10 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:pora/core/features/predictions_ai/data/datasource/pora_ai_client.dart';
+import 'package:pora/core/features/subscription/data/service/subscription_service.dart';
+import 'package:pora/core/features/subscription/domain/repository/subscription_repository.dart';
+import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/features/brief/data/datasource/brief_remote.dart';
 import 'package:pora/core/features/brief/data/services/brief_service.dart';
 import 'package:pora/core/features/brief/domain/repository/brief_repository.dart';
@@ -51,7 +58,7 @@ class InjectionContainer {
     _getIt.registerLazySingleton<ApiClient>(() => ApiClient(_getIt<Dio>()));
     _getIt.registerLazySingleton<IUriLauncher>(() => UriLauncherImpl());
 
-    //! AI (OpenRouter — ключ и модели через AiConfig: prefs переопределяют .env)
+    //! AI: через сервер Pora либо со своим ключом OpenRouter (AiConfig)
     _getIt.registerLazySingleton<AiConfigPrefs>(
       () => AiConfigPrefs(db: _getIt<ILocalDB<dynamic>>()),
     );
@@ -83,18 +90,24 @@ class InjectionContainer {
           },
         ),
       );
-      return OpenRouterApiClient(dio);
+      return PoraAiClient(
+        config: config,
+        api: _getIt<ApiClient>(),
+        direct: OpenRouterApiClient(dio),
+      );
     });
     _getIt.registerLazySingleton<AiRemote>(
       () => AiRemoteImpl(
         client: _getIt<OpenRouterApiClient>(),
         modelResolver: () => _getIt<AiConfig>().poraModel,
+        hasAccess: () => _getIt<SubscriptionStore>().hasPremium(),
       ),
     );
     _getIt.registerLazySingleton<AiRemote>(
       () => AiRemoteImpl(
         client: _getIt<OpenRouterApiClient>(),
         modelResolver: () => _getIt<AiConfig>().tipsModel,
+        hasAccess: () => _getIt<SubscriptionStore>().hasPremium(),
       ),
       instanceName: 'tips',
     );
@@ -408,6 +421,20 @@ class InjectionContainer {
     //! Groups store — singleton чтобы recipe-import и другие фичи могли
     //! читать список групп/личных списков без пересоздания store'а.
     _getIt.registerLazySingleton<GroupsStore>(() => GroupsStore()..load());
+
+    //! Subscription — singleton: покупки приходят в течение всего запуска.
+    _getIt.registerLazySingleton<SubscriptionRepository>(
+      () => SubscriptionService(apiClient: _getIt<ApiClient>()),
+    );
+    _getIt.registerLazySingleton<SubscriptionStore>(
+      () => SubscriptionStore(
+        repository: _getIt<SubscriptionRepository>(),
+        // Подписка продаётся только в Google Play.
+        billing: defaultTargetPlatform == TargetPlatform.android
+            ? InAppPurchase.instance
+            : null,
+      ),
+    );
 
     //! Support messaging
     _getIt.registerLazySingleton<SupportRemote>(

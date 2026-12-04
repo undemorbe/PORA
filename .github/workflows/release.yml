@@ -82,7 +82,6 @@ jobs:
       - name: Prepare secrets (.env, google-services.json, keystore)
         env:
           DOT_ENV: ${{ secrets.DOT_ENV }}
-          EMBED_AI_KEY: ${{ vars.EMBED_AI_KEY }}
           API_URL: ${{ vars.API_URL }}
           WS_URL: ${{ vars.WS_URL }}
           AI_API_URL: ${{ vars.AI_API_URL }}

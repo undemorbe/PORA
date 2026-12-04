@@ -1,8 +1,6 @@
-import 'dart:convert';
-
 import 'package:get_it/get_it.dart';
-import 'package:pora/core/features/families/domain/usecase/create_family.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';
+import 'package:pora/core/features/lists/domain/create_shared_list.dart';
 import 'package:pora/core/features/lists/domain/usecase/create_list.dart';
 import 'package:pora/core/features/add_item/domain/add_item_defaults.dart';
 import 'package:pora/core/features/recipe/domain/entity/recipe.dart';
@@ -19,20 +17,7 @@ class RecipeCreator {
   /// Возвращает lid или null.
   static Future<String?> createShared(RecipeEntity recipe) async {
     if (recipe.ingredients.isEmpty) return null;
-    final famRes = await GetIt.I<CreateFamilyUseCase>().call(
-      name: recipe.title,
-    );
-    if (famRes.isLeft) return null;
-    String? fid;
-    try {
-      fid = (jsonDecode(famRes.right) as Map<String, dynamic>)['id'] as String?;
-    } catch (_) {}
-    if (fid == null) return null;
-
-    final listRes = await GetIt.I<CreateListUseCase>().call(
-      name: recipe.title,
-      fid: fid,
-    );
+    final listRes = await createSharedList(recipe.title);
     if (listRes.isLeft) return null;
 
     // create-list сразу отдаёт id; GroupsStore обновится по WS-событию семьи.

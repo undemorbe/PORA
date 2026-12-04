@@ -19,6 +19,7 @@ import 'package:pora/core/features/item_detail/domain/usecase/update_item.dart';
 import 'package:pora/core/features/lists/domain/usecase/get_list_data.dart';
 import 'package:pora/core/internal/localization/l10n/generated/app_localizations.dart';
 import 'package:pora/core/internal/cache/list_cache_patcher.dart';
+import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/themes_colors/app_themes.dart';
 
 import 'fake_repositories.dart';
@@ -65,6 +66,11 @@ class _Router extends RootStackRouter {
       path: '/',
       initial: true,
       builder: (_, _) => screen,
+    ),
+    NamedRouteDef(
+      name: PremiumRoute.name,
+      path: '/premium',
+      builder: (_, _) => const Scaffold(body: Text('premium-screen')),
     ),
   ];
 }

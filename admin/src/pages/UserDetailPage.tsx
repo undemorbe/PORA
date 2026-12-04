@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { adminApi } from '../api/endpoints';
 import { ChartCard } from '../components/ChartCard';
 import { KpiTile } from '../components/KpiTile';
+import { PremiumCard } from '../components/PremiumCard';
 import { formatDateTime } from '../lib/format';
 import { EVENT_LABELS } from '../lib/labels';
 import { contactLine, displayName } from '../lib/users';
@@ -40,6 +41,8 @@ export function UserDetailPage() {
           </>
         )}
       </ChartCard>
+
+      {id !== '' && <PremiumCard userId={id} />}
 
       <ChartCard
         title="Последние 100 событий"

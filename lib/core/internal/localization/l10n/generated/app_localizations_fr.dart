@@ -917,7 +917,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible.';
+      'Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement Google Play sera désactivé.';
 
   @override
   String get deleteAccountFailed =>
@@ -1113,4 +1113,150 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeWidgetEmpty => 'Aucune liste pour le moment';
+
+  @override
+  String get premiumTitle => 'Pora Premium';
+
+  @override
+  String get premiumHeadline => 'Plus d’aide pour vos courses';
+
+  @override
+  String get premiumActive => 'Premium est actif';
+
+  @override
+  String get premiumSettingsSubtitle => 'AI Pora et listes illimitées';
+
+  @override
+  String get premiumFeatureAi => 'AI Pora';
+
+  @override
+  String get premiumFeatureAiSub => 'Chat et conseils personnalisés';
+
+  @override
+  String get premiumFeatureLists => 'Listes illimitées';
+
+  @override
+  String premiumListsUsage(int used, int limit) {
+    return '$used listes gratuites utilisées sur $limit';
+  }
+
+  @override
+  String get premiumFeatureRecipes => 'Import intelligent de recettes';
+
+  @override
+  String get premiumFeatureRecipesSub =>
+      'L’IA nettoie et traduit les ingrédients';
+
+  @override
+  String get premiumSubscribe => 'S’abonner';
+
+  @override
+  String get premiumTryFree => 'Essayer gratuitement';
+
+  @override
+  String premiumTrial(String period) {
+    return 'Essai gratuit : $period';
+  }
+
+  @override
+  String premiumTerms(String price) {
+    return '$price. L’abonnement est renouvelé automatiquement jusqu’à son annulation dans Google Play.';
+  }
+
+  @override
+  String premiumTermsTrial(String trial, String price) {
+    return 'Essai gratuit : $trial, puis $price. L’abonnement est renouvelé automatiquement. Annulez dans Google Play avant la fin de l’essai pour ne pas être débité.';
+  }
+
+  @override
+  String get premiumRestore => 'Restaurer les achats';
+
+  @override
+  String get premiumManage => 'Gérer dans Google Play';
+
+  @override
+  String premiumRenewsOn(String date) {
+    return 'Renouvellement le $date';
+  }
+
+  @override
+  String premiumActiveUntil(String date) {
+    return 'Actif jusqu’au $date';
+  }
+
+  @override
+  String get premiumPaymentProblem => 'Problème de paiement';
+
+  @override
+  String get premiumPaymentProblemSub =>
+      'Mettez à jour votre moyen de paiement dans Google Play pour garder Premium';
+
+  @override
+  String get premiumUnavailable =>
+      'Les abonnements ne sont pas encore disponibles sur cet appareil';
+
+  @override
+  String get premiumPlansFailed =>
+      'Impossible de charger les prix depuis Google Play';
+
+  @override
+  String get premiumNoticeActivated => 'Premium est activé. Merci !';
+
+  @override
+  String get premiumNoticePending =>
+      'Le paiement est en cours. Premium sera activé ensuite';
+
+  @override
+  String get premiumNoticeDelayed =>
+      'Achat pas encore confirmé. Premium sera activé au retour de la connexion';
+
+  @override
+  String get premiumNoticeOtherAccount =>
+      'Cet abonnement est lié à un autre compte Pora';
+
+  @override
+  String get premiumNoticeNothing => 'Aucun abonnement actif trouvé';
+
+  @override
+  String get premiumNoticeFailed => 'L’achat n’a pas abouti. Réessayez';
+
+  @override
+  String get aiLimitReached =>
+      'Limite quotidienne d’AI Pora atteinte. Revenez demain';
+
+  @override
+  String get aiPremiumRequired => 'AI Pora est disponible avec Premium';
+
+  @override
+  String periodDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours',
+      one: 'jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mois',
+      one: 'mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: 'an',
+    );
+    return '$_temp0';
+  }
 }

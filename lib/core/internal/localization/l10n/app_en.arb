@@ -1146,7 +1146,7 @@
     "@deleteAccountTitle": {
         "description": "deleteAccountTitle"
     },
-    "deleteAccountBody": "Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone.",
+    "deleteAccountBody": "Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Google Play subscription renewal will be turned off.",
     "@deleteAccountBody": {
         "description": "deleteAccountBody"
     },
@@ -1326,5 +1326,108 @@
     "homeWidgetEmpty": "No lists yet",
     "@homeWidgetEmpty": {
         "description": "Home screen widget without lists"
+    },
+    "premiumTitle": "Pora Premium",
+    "premiumHeadline": "More help with your shopping",
+    "premiumActive": "Premium is active",
+    "premiumSettingsSubtitle": "AI Pora and unlimited lists",
+    "premiumFeatureAi": "AI Pora",
+    "premiumFeatureAiSub": "Chat and personal tips",
+    "premiumFeatureLists": "Unlimited lists",
+    "premiumListsUsage": "{used} of {limit} free lists used",
+    "@premiumListsUsage": {
+        "placeholders": {
+            "used": {
+                "type": "int"
+            },
+            "limit": {
+                "type": "int"
+            }
+        }
+    },
+    "premiumFeatureRecipes": "Smart recipe import",
+    "premiumFeatureRecipesSub": "AI cleans up and translates the ingredients",
+    "premiumSubscribe": "Subscribe",
+    "premiumTryFree": "Try for free",
+    "premiumTrial": "Free trial: {period}",
+    "@premiumTrial": {
+        "placeholders": {
+            "period": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumTerms": "{price}. The subscription renews automatically until you cancel it in Google Play.",
+    "@premiumTerms": {
+        "placeholders": {
+            "price": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumTermsTrial": "Free trial: {trial}, then {price}. The subscription renews automatically. Cancel in Google Play before the trial ends and you won’t be charged.",
+    "@premiumTermsTrial": {
+        "placeholders": {
+            "trial": {
+                "type": "String"
+            },
+            "price": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumRestore": "Restore purchases",
+    "premiumManage": "Manage in Google Play",
+    "premiumRenewsOn": "Renews on {date}",
+    "@premiumRenewsOn": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumActiveUntil": "Active until {date}",
+    "@premiumActiveUntil": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumPaymentProblem": "Payment problem",
+    "premiumPaymentProblemSub": "Update your payment method in Google Play to keep Premium",
+    "premiumUnavailable": "Subscriptions aren’t available on this device yet",
+    "premiumPlansFailed": "Couldn’t load prices from Google Play",
+    "premiumNoticeActivated": "Premium is on. Enjoy!",
+    "premiumNoticePending": "Payment is being processed. Premium will turn on after it goes through",
+    "premiumNoticeDelayed": "Couldn’t confirm the purchase yet. Premium will turn on once the connection is back",
+    "premiumNoticeOtherAccount": "This subscription is linked to another Pora account",
+    "premiumNoticeNothing": "No active subscription found",
+    "premiumNoticeFailed": "The purchase didn’t go through. Try again",
+    "aiLimitReached": "You’ve reached today’s AI Pora limit. Come back tomorrow",
+    "aiPremiumRequired": "AI Pora is available with Premium",
+    "periodDays": "{count, plural, =1{day} other{{count} days}}",
+    "@periodDays": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "periodMonths": "{count, plural, =1{month} other{{count} months}}",
+    "@periodMonths": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "periodYears": "{count, plural, =1{year} other{{count} years}}",
+    "@periodYears": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
     }
 }

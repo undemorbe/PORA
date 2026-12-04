@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/tip_topics_editor.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/notifications/device_token_sync.dart';
@@ -40,7 +41,12 @@ class AdvancedSettingsPage extends StatelessWidget {
                   label: l.aiConfigRow,
                   subtitle: l.aiConfigRowSubtitle,
                   trailing: const PoraChevron(),
-                  onTap: () => context.router.push(const AiConfigRoute()),
+                  onTap: () async {
+                    if (await ensurePremium(context, source: 'ai_config') &&
+                        context.mounted) {
+                      await context.router.push(const AiConfigRoute());
+                    }
+                  },
                 ),
                 if (kDebugMode) ...[
                   PoraSettingRow(

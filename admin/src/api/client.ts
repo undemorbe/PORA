@@ -14,7 +14,7 @@ export class ApiError extends Error {
 type Query = Record<string, string | number | undefined>;
 
 interface RequestOptions {
-  method?: 'GET' | 'POST';
+  method?: 'GET' | 'POST' | 'DELETE';
   query?: Query;
   body?: unknown;
   /** false — публичный вызов: без токена и без refresh. */

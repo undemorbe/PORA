@@ -903,7 +903,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone.';
+      'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Google Play subscription renewal will be turned off.';
 
   @override
   String get deleteAccountFailed =>
@@ -1095,4 +1095,149 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeWidgetEmpty => 'No lists yet';
+
+  @override
+  String get premiumTitle => 'Pora Premium';
+
+  @override
+  String get premiumHeadline => 'More help with your shopping';
+
+  @override
+  String get premiumActive => 'Premium is active';
+
+  @override
+  String get premiumSettingsSubtitle => 'AI Pora and unlimited lists';
+
+  @override
+  String get premiumFeatureAi => 'AI Pora';
+
+  @override
+  String get premiumFeatureAiSub => 'Chat and personal tips';
+
+  @override
+  String get premiumFeatureLists => 'Unlimited lists';
+
+  @override
+  String premiumListsUsage(int used, int limit) {
+    return '$used of $limit free lists used';
+  }
+
+  @override
+  String get premiumFeatureRecipes => 'Smart recipe import';
+
+  @override
+  String get premiumFeatureRecipesSub =>
+      'AI cleans up and translates the ingredients';
+
+  @override
+  String get premiumSubscribe => 'Subscribe';
+
+  @override
+  String get premiumTryFree => 'Try for free';
+
+  @override
+  String premiumTrial(String period) {
+    return 'Free trial: $period';
+  }
+
+  @override
+  String premiumTerms(String price) {
+    return '$price. The subscription renews automatically until you cancel it in Google Play.';
+  }
+
+  @override
+  String premiumTermsTrial(String trial, String price) {
+    return 'Free trial: $trial, then $price. The subscription renews automatically. Cancel in Google Play before the trial ends and you won’t be charged.';
+  }
+
+  @override
+  String get premiumRestore => 'Restore purchases';
+
+  @override
+  String get premiumManage => 'Manage in Google Play';
+
+  @override
+  String premiumRenewsOn(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String premiumActiveUntil(String date) {
+    return 'Active until $date';
+  }
+
+  @override
+  String get premiumPaymentProblem => 'Payment problem';
+
+  @override
+  String get premiumPaymentProblemSub =>
+      'Update your payment method in Google Play to keep Premium';
+
+  @override
+  String get premiumUnavailable =>
+      'Subscriptions aren’t available on this device yet';
+
+  @override
+  String get premiumPlansFailed => 'Couldn’t load prices from Google Play';
+
+  @override
+  String get premiumNoticeActivated => 'Premium is on. Enjoy!';
+
+  @override
+  String get premiumNoticePending =>
+      'Payment is being processed. Premium will turn on after it goes through';
+
+  @override
+  String get premiumNoticeDelayed =>
+      'Couldn’t confirm the purchase yet. Premium will turn on once the connection is back';
+
+  @override
+  String get premiumNoticeOtherAccount =>
+      'This subscription is linked to another Pora account';
+
+  @override
+  String get premiumNoticeNothing => 'No active subscription found';
+
+  @override
+  String get premiumNoticeFailed => 'The purchase didn’t go through. Try again';
+
+  @override
+  String get aiLimitReached =>
+      'You’ve reached today’s AI Pora limit. Come back tomorrow';
+
+  @override
+  String get aiPremiumRequired => 'AI Pora is available with Premium';
+
+  @override
+  String periodDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: 'day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: 'month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: 'year',
+    );
+    return '$_temp0';
+  }
 }

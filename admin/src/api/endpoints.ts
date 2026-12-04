@@ -11,6 +11,7 @@ import type {
   AdminSections,
   AdminSeries,
   AdminTopProducts,
+  AdminSubscription,
   AdminUserDetail,
   AdminUsersPage,
   TokensResponse,
@@ -21,6 +22,8 @@ export interface Period {
   to: string;
   tz: string;
 }
+
+const subscriptionPath = (id: string) => `/api/admin/users/${encodeURIComponent(id)}/subscription`;
 
 export const adminApi = {
   sendOtp: (email: string) =>
@@ -53,6 +56,11 @@ export const adminApi = {
 
   users: (q: string, page: number) => apiFetch<AdminUsersPage>('/api/admin/users', { query: { q, page } }),
   user: (id: string) => apiFetch<AdminUserDetail>(`/api/admin/users/${encodeURIComponent(id)}`),
+
+  subscription: (id: string) => apiFetch<AdminSubscription>(subscriptionPath(id)),
+  grantPremium: (id: string, days: number) =>
+    apiFetch<AdminSubscription>(subscriptionPath(id), { method: 'POST', body: { days } }),
+  revokePremium: (id: string) => apiFetch<AdminSubscription>(subscriptionPath(id), { method: 'DELETE' }),
 
   push: (title: string, body: string) =>
     apiFetch<void>('/api/admin/push', { method: 'POST', body: { title, body } }),

@@ -13,7 +13,6 @@ void main() {
   setUp(() {
     dotenv.loadFromString(
       envString:
-          'AI_API_KEY=ENV_KEY\n'
           'AI_MODEL=ENV_MODEL\n'
           'AI_CHAT_MODEL=ENV_CHAT\n'
           'AI_TIP_MODEL=ENV_TIP\n',
@@ -23,12 +22,12 @@ void main() {
     config = AiConfig(prefs);
   });
 
-  test('no user key → everything from .env', () async {
+  test('no user key → the server picks the model', () async {
     await config.reload();
     expect(config.hasCustomKey, isFalse);
-    expect(config.apiKey, 'ENV_KEY');
-    expect(config.poraModel, 'ENV_CHAT');
-    expect(config.tipsModel, 'ENV_TIP');
+    expect(config.apiKey, isEmpty);
+    expect(config.poraModel, 'pora-chat');
+    expect(config.tipsModel, 'pora-tips');
     expect(config.isCustom, isFalse);
   });
 
@@ -51,13 +50,13 @@ void main() {
     expect(config.tipsModel, 'T');
   });
 
-  test('reset restores env defaults', () async {
+  test('reset restores server defaults', () async {
     await prefs.save(apiKey: 'K', poraModel: 'P', tipsModel: 'T');
     await config.reload();
     await prefs.reset();
     await config.reload();
     expect(config.hasCustomKey, isFalse);
-    expect(config.apiKey, 'ENV_KEY');
-    expect(config.poraModel, 'ENV_CHAT');
+    expect(config.apiKey, isEmpty);
+    expect(config.poraModel, 'pora-chat');
   });
 }

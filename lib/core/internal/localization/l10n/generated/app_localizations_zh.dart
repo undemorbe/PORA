@@ -867,7 +867,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      '你的个人资料、个人清单和使用数据将被永久删除。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。此操作无法撤销。';
+      '你的个人资料、个人清单和使用数据将被永久删除。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。此操作无法撤销。Google Play 订阅的自动续订将被关闭。';
 
   @override
   String get deleteAccountFailed => '无法删除账户。请检查网络连接后重试。';
@@ -1054,4 +1054,141 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeWidgetEmpty => '暂无清单';
+
+  @override
+  String get premiumTitle => 'Pora Premium';
+
+  @override
+  String get premiumHeadline => '让购物更轻松';
+
+  @override
+  String get premiumActive => 'Premium 已开通';
+
+  @override
+  String get premiumSettingsSubtitle => 'AI Pora 与无限清单';
+
+  @override
+  String get premiumFeatureAi => 'AI Pora';
+
+  @override
+  String get premiumFeatureAiSub => '聊天与个性化建议';
+
+  @override
+  String get premiumFeatureLists => '无限清单';
+
+  @override
+  String premiumListsUsage(int used, int limit) {
+    return '已使用 $used/$limit 个免费清单';
+  }
+
+  @override
+  String get premiumFeatureRecipes => '智能导入食谱';
+
+  @override
+  String get premiumFeatureRecipesSub => 'AI 整理并翻译配料';
+
+  @override
+  String get premiumSubscribe => '订阅';
+
+  @override
+  String get premiumTryFree => '免费试用';
+
+  @override
+  String premiumTrial(String period) {
+    return '免费试用：$period';
+  }
+
+  @override
+  String premiumTerms(String price) {
+    return '$price。订阅会自动续订，直到你在 Google Play 中取消。';
+  }
+
+  @override
+  String premiumTermsTrial(String trial, String price) {
+    return '免费试用：$trial，之后 $price。订阅会自动续订。在试用结束前于 Google Play 取消则不会扣费。';
+  }
+
+  @override
+  String get premiumRestore => '恢复购买';
+
+  @override
+  String get premiumManage => '在 Google Play 中管理';
+
+  @override
+  String premiumRenewsOn(String date) {
+    return '将于 $date 续订';
+  }
+
+  @override
+  String premiumActiveUntil(String date) {
+    return '有效期至 $date';
+  }
+
+  @override
+  String get premiumPaymentProblem => '付款出现问题';
+
+  @override
+  String get premiumPaymentProblemSub => '请在 Google Play 更新付款方式以保留 Premium';
+
+  @override
+  String get premiumUnavailable => '此设备暂不支持订阅';
+
+  @override
+  String get premiumPlansFailed => '无法从 Google Play 加载价格';
+
+  @override
+  String get premiumNoticeActivated => 'Premium 已开通，谢谢！';
+
+  @override
+  String get premiumNoticePending => '付款处理中，完成后将开通 Premium';
+
+  @override
+  String get premiumNoticeDelayed => '暂时无法确认购买，连接恢复后将开通 Premium';
+
+  @override
+  String get premiumNoticeOtherAccount => '此订阅已关联其他 Pora 账户';
+
+  @override
+  String get premiumNoticeNothing => '未找到有效订阅';
+
+  @override
+  String get premiumNoticeFailed => '购买未成功，请重试';
+
+  @override
+  String get aiLimitReached => '今日 AI Pora 使用次数已达上限，请明天再来';
+
+  @override
+  String get aiPremiumRequired => 'AI Pora 需要 Premium 订阅';
+
+  @override
+  String periodDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个月',
+      one: '月',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 年',
+      one: '年',
+    );
+    return '$_temp0';
+  }
 }

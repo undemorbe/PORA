@@ -13,6 +13,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:mobx/mobx.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 import 'package:pora/core/internal/analytics/backend/api_analytics_sender.dart';
 import 'package:pora/core/internal/analytics/backend/backend_event_sink.dart';
@@ -101,6 +102,7 @@ class AppBootstrap {
       } finally {
         _bindOutboxToConnectivity(container);
       }
+      container.getIt<SubscriptionStore>().start(container.getIt<AuthState>());
       unawaited(_initPlatformIntegrations(container));
 
       Logger.talker.info('AppBootstrap ready in ${sw.elapsedMilliseconds}ms');

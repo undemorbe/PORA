@@ -16,6 +16,7 @@ import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/screen/groups_screen.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
 import 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
 import 'package:pora/core/features/item_detail/presentation/screen/item_detail_screen.dart';
 import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
@@ -25,6 +26,8 @@ import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
 import 'package:pora/core/features/notifications/presentation/store/notifications_store.dart';
 import 'package:pora/core/features/settings/presentation/screen/settings_screen.dart';
+import 'package:pora/core/features/subscription/presentation/screen/premium_screen.dart';
+import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
 import 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
 import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
@@ -38,6 +41,7 @@ import 'package:pora/core/internal/theme/store/theme_store.dart';
 
 import '../helpers/fake_local_db.dart';
 import '../helpers/fake_repositories.dart';
+import '../helpers/fake_subscription.dart';
 import '../helpers/pora_harness.dart';
 
 class _Groups extends GroupsStore {
@@ -46,8 +50,16 @@ class _Groups extends GroupsStore {
     currentUserId = 'u-1';
   }
 
+  final created = <String>[];
+
   @override
   Future<void> load() async {}
+
+  @override
+  Future<bool> createGroup({required String name, required bool shared}) async {
+    created.add(name);
+    return true;
+  }
 }
 
 class _Users implements UserRepository {
@@ -65,6 +77,7 @@ class _Users implements UserRepository {
 void main() {
   late Directory tmp;
   late FakeShop shop;
+  late FakeSubscriptionRepository premium;
 
   setUpAll(() async {
     dotenv.loadFromString(envString: 'API_URL=http://localhost');
@@ -102,7 +115,11 @@ void main() {
         ),
       ),
     );
+    premium = FakeSubscriptionRepository();
     GetIt.I
+      ..registerSingleton(
+        SubscriptionStore(repository: premium, billing: FakeBilling()),
+      )
       ..registerSingleton<GroupsStore>(
         _Groups([
           group('l-1', 'Продукты', [
@@ -142,6 +159,7 @@ void main() {
     'item': () => const ItemDetailPage(itemId: '1'),
     'auth': () => const AuthPage(),
     'settings': () => const SettingsPage(),
+    'premium': () => const PremiumPage(),
     'otp': () => OTPConfirmationPage(
       authStore: AuthStore(),
       destination: 'anya@example.com',
@@ -219,6 +237,36 @@ void main() {
     expect(calls, ['toggle', 'edit', 'edit']);
     expect(find.text('2 л'), findsOneWidget);
   });
+
+  for (final (used, opensPremium) in [(4, false), (5, true)]) {
+    testWidgets('new list with $used of 5 free lists used', (t) async {
+      premium.statusResult = Right(subscription(used: used));
+      final groups = GetIt.I<GroupsStore>() as _Groups;
+      await pumpScreen(
+        t,
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showCreateGroupSheet(context, store: groups),
+            child: const Text('open'),
+          ),
+        ),
+      );
+      await t.tap(find.text('open'));
+      await t.pumpAndSettle();
+      // Вход по коду доступен и при исчерпанном лимите.
+      expect(find.text('У меня есть код приглашения'), findsOne);
+
+      await t.enterText(find.byType(TextField), 'Дача');
+      await t.tap(find.text('Создать'));
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      expect(
+        find.text('premium-screen'),
+        opensPremium ? findsOne : findsNothing,
+      );
+      expect(groups.created, opensPremium ? isEmpty : ['Дача']);
+    });
+  }
 
   for (final (mode, scale, size) in [
     ('light', 1.0, const Size(390, 844)),

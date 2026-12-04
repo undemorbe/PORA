@@ -2,6 +2,8 @@ import 'package:mobx/mobx.dart';
 import 'package:pora/core/features/predictions_ai/domain/entity/ai_message.dart';
 import 'package:pora/core/features/predictions_ai/domain/usecase/chat_with_pora.dart';
 import 'package:pora/core/features/predictions_ai/domain/prompt/ai_context.dart';
+import 'package:pora/core/internal/errors/api_error_code.dart';
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 
 part 'ai_chat_store.g.dart';
@@ -20,6 +22,9 @@ abstract class _AiChatStoreBase with Store {
 
   @observable
   String? errorMessage;
+
+  /// Код ошибки сервера — чтобы показать понятный текст.
+  ApiErrorCode? errorCode;
 
   @computed
   bool get isEmpty => history.isEmpty;
@@ -85,6 +90,8 @@ abstract class _AiChatStoreBase with Store {
     if (content.isNotEmpty) {
       history.add(AiMessage.assistant(content));
     } else {
+      final failure = res.isLeft ? res.left : null;
+      errorCode = failure is ApiFailure ? failure.code : null;
       errorMessage = res.isLeft ? res.left.message : null;
       errorMessage ??= 'Empty response';
     }

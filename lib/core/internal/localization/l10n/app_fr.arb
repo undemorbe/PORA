@@ -879,7 +879,7 @@
     "@deleteAccountTitle": {
         "description": "deleteAccountTitle"
     },
-    "deleteAccountBody": "Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible.",
+    "deleteAccountBody": "Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement Google Play sera désactivé.",
     "@deleteAccountBody": {
         "description": "deleteAccountBody"
     },
@@ -1030,5 +1030,39 @@
     "homeWidgetEmpty": "Aucune liste pour le moment",
     "@homeWidgetEmpty": {
         "description": "Home screen widget without lists"
-    }
+    },
+    "premiumTitle": "Pora Premium",
+    "premiumHeadline": "Plus d’aide pour vos courses",
+    "premiumActive": "Premium est actif",
+    "premiumSettingsSubtitle": "AI Pora et listes illimitées",
+    "premiumFeatureAi": "AI Pora",
+    "premiumFeatureAiSub": "Chat et conseils personnalisés",
+    "premiumFeatureLists": "Listes illimitées",
+    "premiumListsUsage": "{used} listes gratuites utilisées sur {limit}",
+    "premiumFeatureRecipes": "Import intelligent de recettes",
+    "premiumFeatureRecipesSub": "L’IA nettoie et traduit les ingrédients",
+    "premiumSubscribe": "S’abonner",
+    "premiumTryFree": "Essayer gratuitement",
+    "premiumTrial": "Essai gratuit : {period}",
+    "premiumTerms": "{price}. L’abonnement est renouvelé automatiquement jusqu’à son annulation dans Google Play.",
+    "premiumTermsTrial": "Essai gratuit : {trial}, puis {price}. L’abonnement est renouvelé automatiquement. Annulez dans Google Play avant la fin de l’essai pour ne pas être débité.",
+    "premiumRestore": "Restaurer les achats",
+    "premiumManage": "Gérer dans Google Play",
+    "premiumRenewsOn": "Renouvellement le {date}",
+    "premiumActiveUntil": "Actif jusqu’au {date}",
+    "premiumPaymentProblem": "Problème de paiement",
+    "premiumPaymentProblemSub": "Mettez à jour votre moyen de paiement dans Google Play pour garder Premium",
+    "premiumUnavailable": "Les abonnements ne sont pas encore disponibles sur cet appareil",
+    "premiumPlansFailed": "Impossible de charger les prix depuis Google Play",
+    "premiumNoticeActivated": "Premium est activé. Merci !",
+    "premiumNoticePending": "Le paiement est en cours. Premium sera activé ensuite",
+    "premiumNoticeDelayed": "Achat pas encore confirmé. Premium sera activé au retour de la connexion",
+    "premiumNoticeOtherAccount": "Cet abonnement est lié à un autre compte Pora",
+    "premiumNoticeNothing": "Aucun abonnement actif trouvé",
+    "premiumNoticeFailed": "L’achat n’a pas abouti. Réessayez",
+    "aiLimitReached": "Limite quotidienne d’AI Pora atteinte. Revenez demain",
+    "aiPremiumRequired": "AI Pora est disponible avec Premium",
+    "periodDays": "{count, plural, =1{jour} other{{count} jours}}",
+    "periodMonths": "{count, plural, =1{mois} other{{count} mois}}",
+    "periodYears": "{count, plural, =1{an} other{{count} ans}}"
 }

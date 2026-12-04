@@ -45,6 +45,15 @@ class ApiFailure extends Failure {
   List<Object?> get props => [message, code, statusCode];
 }
 
+/// 402 — нужна подписка: для самой функции или чтобы снять лимит.
+class PremiumRequiredFailure extends ApiFailure {
+  const PremiumRequiredFailure({
+    super.code = ApiErrorCode.premiumRequired,
+    super.message = 'Premium required',
+    super.statusCode = 402,
+  });
+}
+
 /// 404 — ресурс не найден. Подтип [ApiFailure], поэтому `is ApiFailure`
 /// и ветвление по `code` продолжают работать.
 class NotFoundFailure extends ApiFailure {
@@ -69,9 +78,10 @@ class ConflictFailure extends ApiFailure {
 class RateLimitFailure extends ApiFailure {
   const RateLimitFailure({
     required super.message,
+    super.code = ApiErrorCode.unknown,
     this.retryAfterSeconds,
     super.statusCode = 429,
-  }) : super(code: ApiErrorCode.unknown);
+  });
 
   final int? retryAfterSeconds;
 
