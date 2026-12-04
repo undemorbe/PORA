@@ -73,3 +73,5 @@ android/.bundle/
 android/fastlane/report.xml
 android/fastlane/README.md
 android/app/upload-keystore.jks
+# Widget Preview related
+.widget_preview/

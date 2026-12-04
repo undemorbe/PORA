@@ -17,16 +17,34 @@ the Go API in `backend/`.
 
 ## Tech Stack
 
-- Flutter with Dart SDK `^3.12.2`.
+Mobile app:
+
+- Flutter `3.50.1` (pinned in CI) with Dart SDK `^3.13.0`.
 - `auto_route` for generated navigation.
 - `mobx` and `flutter_mobx` for state management.
 - `get_it` for dependency injection.
-- `dio` and `retrofit` for HTTP clients.
+- `dio` and `retrofit` for HTTP clients, `web_socket_channel` for real-time
+  updates.
+- `json_serializable` for JSON models.
 - `flutter_secure_storage` for token storage.
-- `hive` and `hive_flutter` for local storage.
+- `hive` and `hive_flutter` for local storage, `connectivity_plus` for network
+  status.
+- Firebase Cloud Messaging, Crashlytics and Analytics;
+  `flutter_local_notifications` for local notifications.
+- `home_widget`, `quick_actions`, `receive_sharing_intent` and `dynamic_color`
+  for platform integrations.
+- `recipe_scraper` for recipe import.
 - `flutter_dotenv` for runtime environment configuration.
-- `flutter_gen-l10n` ARB localization.
+- `flutter gen-l10n` ARB localization.
 - `talker_flutter` for logging and route observation.
+
+Admin analytics site (`admin/`):
+
+- React 18, TypeScript and Vite.
+- `react-router-dom`, `@tanstack/react-query` and Recharts.
+- Vitest and Testing Library for tests.
+
+CI/CD: GitHub Actions and fastlane (Android releases).
 
 ## Project Layout
 
