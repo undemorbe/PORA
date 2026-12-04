@@ -132,6 +132,16 @@ export interface AdminEvent {
   'occurred-at': string;
 }
 
+export interface AdminSubscription {
+  premium: boolean;
+  state: string;
+  provider?: string;
+  'auto-renewing': boolean;
+  'expires-at'?: string;
+  'lists-used': number;
+  'lists-limit': number | null;
+}
+
 export interface AdminUserDetail {
   user: AdminUserRow;
   events: AdminEvent[];

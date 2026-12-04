@@ -13,6 +13,8 @@ import 'package:pora/core/features/recipe/domain/recipe_creator.dart';
 import 'package:pora/core/features/recipe/presentation/widgets/recipe_target_sheet.dart';
 import 'package:pora/core/features/settings/domain/entity/message_entity.dart';
 import 'package:pora/core/features/settings/domain/usecase/send_support_msg.dart';
+import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
+import 'package:pora/core/internal/errors/api_error_code.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/chat_message_bubble.dart';
@@ -148,6 +150,10 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
       recipeTitle: recipe.title,
     );
     if (choice == null || !mounted) return;
+    if (choice.kind != RecipeTargetKind.existing &&
+        (!await ensureCanCreateList(context) || !mounted)) {
+      return;
+    }
     String? outcome;
     switch (choice.kind) {
       case RecipeTargetKind.createShared:
@@ -193,6 +199,13 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
           : context.l10n.chatReportFailed,
     );
   }
+
+  /// Ожидаемые отказы объясняем на языке пользователя.
+  String? _errorText(ApiErrorCode? code) => switch (code) {
+    ApiErrorCode.aiLimitReached => context.l10n.aiLimitReached,
+    ApiErrorCode.premiumRequired => context.l10n.aiPremiumRequired,
+    _ => null,
+  };
 
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -276,7 +289,8 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              _store.errorMessage!,
+                              _errorText(_store.errorCode) ??
+                                  _store.errorMessage!,
                               style: PoraText.small.copyWith(
                                 color: PoraColors.danger,
                               ),
@@ -323,9 +337,12 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
 Future<void> openPoraChatSheet(
   BuildContext context, {
   Object heroTag = PoraHeroTags.poraAvatarFab,
-}) {
+}) async {
+  if (!await ensurePremium(context, source: 'ai_chat') || !context.mounted) {
+    return;
+  }
   AnalyticsService.instance.logAiChatOpened();
-  return showModalBottomSheet<void>(
+  await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,

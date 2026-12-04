@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pora/core/internal/errors/api_error_code.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/errors/failure_mapper.dart';
 
@@ -69,6 +70,23 @@ void main() {
       );
       expect(f, isA<RateLimitFailure>());
       expect((f as RateLimitFailure).retryAfterSeconds, 45);
+    });
+
+    test('402 → PremiumRequiredFailure with the backend code', () {
+      final f = FailureMapper.map(
+        _dio(
+          DioExceptionType.badResponse,
+          status: 402,
+          body: <String, dynamic>{
+            'code': 'LIST_LIMIT_REACHED',
+            'message': 'limit',
+          },
+        ),
+      );
+      expect(f, isA<PremiumRequiredFailure>());
+      expect((f as PremiumRequiredFailure).code, ApiErrorCode.listLimitReached);
+      expect(f.message, 'limit');
+      expect(f.isConnectivity, isFalse);
     });
 
     test('500 → ApiFailure (generic)', () {

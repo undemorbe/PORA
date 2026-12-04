@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
@@ -11,6 +12,7 @@ Future<bool> showCreateGroupSheet(
   BuildContext context, {
   required GroupsStore store,
 }) async {
+  if (!await ensureCanCreateList(context) || !context.mounted) return false;
   final result = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,

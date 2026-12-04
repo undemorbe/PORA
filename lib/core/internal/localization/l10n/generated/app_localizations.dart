@@ -2465,7 +2465,7 @@ abstract class AppLocalizations {
   /// deleteAccountBody
   ///
   /// In en, this message translates to:
-  /// **'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone.'**
+  /// **'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Google Play subscription renewal will be turned off.'**
   String get deleteAccountBody;
 
   /// deleteAccountFailed
@@ -2653,6 +2653,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, one{bought {days} day ago} other{bought {days} days ago}}'**
   String predictionBoughtDaysAgo(int days);
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pora Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'More help with your shopping'**
+  String get premiumHeadline;
+
+  /// No description provided for @premiumActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is active'**
+  String get premiumActive;
+
+  /// No description provided for @premiumSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Pora and unlimited lists'**
+  String get premiumSettingsSubtitle;
+
+  /// No description provided for @premiumFeatureAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Pora'**
+  String get premiumFeatureAi;
+
+  /// No description provided for @premiumFeatureAiSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat and personal tips'**
+  String get premiumFeatureAiSub;
+
+  /// No description provided for @premiumFeatureLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited lists'**
+  String get premiumFeatureLists;
+
+  /// No description provided for @premiumListsUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit} free lists used'**
+  String premiumListsUsage(int used, int limit);
+
+  /// No description provided for @premiumFeatureRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart recipe import'**
+  String get premiumFeatureRecipes;
+
+  /// No description provided for @premiumFeatureRecipesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'AI cleans up and translates the ingredients'**
+  String get premiumFeatureRecipesSub;
+
+  /// No description provided for @premiumSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get premiumSubscribe;
+
+  /// No description provided for @premiumTryFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Try for free'**
+  String get premiumTryFree;
+
+  /// No description provided for @premiumTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial: {period}'**
+  String premiumTrial(String period);
+
+  /// No description provided for @premiumTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}. The subscription renews automatically until you cancel it in Google Play.'**
+  String premiumTerms(String price);
+
+  /// No description provided for @premiumTermsTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial: {trial}, then {price}. The subscription renews automatically. Cancel in Google Play before the trial ends and you won’t be charged.'**
+  String premiumTermsTrial(String trial, String price);
+
+  /// No description provided for @premiumRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get premiumRestore;
+
+  /// No description provided for @premiumManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage in Google Play'**
+  String get premiumManage;
+
+  /// No description provided for @premiumRenewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String premiumRenewsOn(String date);
+
+  /// No description provided for @premiumActiveUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Active until {date}'**
+  String premiumActiveUntil(String date);
+
+  /// No description provided for @premiumPaymentProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment problem'**
+  String get premiumPaymentProblem;
+
+  /// No description provided for @premiumPaymentProblemSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your payment method in Google Play to keep Premium'**
+  String get premiumPaymentProblemSub;
+
+  /// No description provided for @premiumUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions aren’t available on this device yet'**
+  String get premiumUnavailable;
+
+  /// No description provided for @premiumPlansFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load prices from Google Play'**
+  String get premiumPlansFailed;
+
+  /// No description provided for @premiumNoticeActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is on. Enjoy!'**
+  String get premiumNoticeActivated;
+
+  /// No description provided for @premiumNoticePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment is being processed. Premium will turn on after it goes through'**
+  String get premiumNoticePending;
+
+  /// No description provided for @premiumNoticeDelayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t confirm the purchase yet. Premium will turn on once the connection is back'**
+  String get premiumNoticeDelayed;
+
+  /// No description provided for @premiumNoticeOtherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription is linked to another Pora account'**
+  String get premiumNoticeOtherAccount;
+
+  /// No description provided for @premiumNoticeNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription found'**
+  String get premiumNoticeNothing;
+
+  /// No description provided for @premiumNoticeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase didn’t go through. Try again'**
+  String get premiumNoticeFailed;
+
+  /// No description provided for @aiLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve reached today’s AI Pora limit. Come back tomorrow'**
+  String get aiLimitReached;
+
+  /// No description provided for @aiPremiumRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Pora is available with Premium'**
+  String get aiPremiumRequired;
+
+  /// No description provided for @periodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{{count} days}}'**
+  String periodDays(int count);
+
+  /// No description provided for @periodMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{month} other{{count} months}}'**
+  String periodMonths(int count);
+
+  /// No description provided for @periodYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{year} other{{count} years}}'**
+  String periodYears(int count);
 }
 
 class _AppLocalizationsDelegate

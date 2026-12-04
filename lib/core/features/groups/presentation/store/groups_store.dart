@@ -1,16 +1,15 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/internal/platform/home_widget_service.dart';
 import 'package:pora/core/features/families/data/models/member_model.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
-import 'package:pora/core/features/families/domain/usecase/create_family.dart';
 import 'package:pora/core/features/families/domain/usecase/delete_family.dart';
 import 'package:pora/core/features/families/domain/usecase/leave_family.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/domain/usecase/get_user_groups.dart';
+import 'package:pora/core/features/lists/domain/create_shared_list.dart';
 import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
 import 'package:pora/core/features/lists/domain/usecase/create_list.dart';
 import 'package:pora/core/features/lists/domain/usecase/delete_list.dart';
@@ -225,30 +224,13 @@ abstract class _GroupsStoreBase with Store {
   Future<bool> createGroup({required String name, required bool shared}) async {
     isLoading = true;
     try {
-      if (shared) {
-        final famRes = await GetIt.I<CreateFamilyUseCase>().call(name: name);
-        if (famRes.isLeft) {
-          isLoading = false;
-          errorMessage = famRes.left.message;
-          return false;
-        }
-        final fid = jsonDecode(famRes.right) as Map<String, dynamic>;
-        final listRes = await GetIt.I<CreateListUseCase>().call(
-          name: name,
-          fid: fid['id'],
-        );
-        if (listRes.isLeft) {
-          isLoading = false;
-          errorMessage = listRes.left.message;
-          return false;
-        }
-      } else {
-        final res = await GetIt.I<CreateListUseCase>().call(name: name);
-        if (res.isLeft) {
-          isLoading = false;
-          errorMessage = res.left.message;
-          return false;
-        }
+      final res = shared
+          ? await createSharedList(name)
+          : await GetIt.I<CreateListUseCase>().call(name: name);
+      if (res.isLeft) {
+        isLoading = false;
+        errorMessage = res.left.message;
+        return false;
       }
       await load();
       return true;

@@ -52,6 +52,9 @@ class FailureMapper {
         message = (err['message'] as String?) ?? message;
       } else if (err is String) {
         message = err;
+      } else if (body['code'] is String) {
+        codeRaw = body['code'] as String;
+        message = (body['message'] as String?) ?? message;
       }
     }
 
@@ -60,12 +63,15 @@ class FailureMapper {
     // Специализированные подтипы для well-known статусов — сохраняют
     // `is ApiFailure` + `code`, но позволяют точечное ветвление в UI.
     switch (status) {
+      case 402:
+        return PremiumRequiredFailure(code: code, message: message);
       case 404:
         return NotFoundFailure(code: code, message: message);
       case 409:
         return ConflictFailure(code: code, message: message);
       case 429:
         return RateLimitFailure(
+          code: code,
           message: message,
           retryAfterSeconds: _retryAfter(e),
         );

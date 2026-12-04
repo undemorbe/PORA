@@ -7,6 +7,7 @@ import 'package:pora/core/features/auth_and_validation/presentation/controller/p
 import 'package:pora/core/features/settings/presentation/store/settings_store.dart';
 import 'package:pora/core/features/settings/presentation/widgets/delete_account_dialog.dart';
 import 'package:pora/core/features/settings/presentation/widgets/support_message_bottom_bar.dart';
+import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/internal/di/export.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/features/settings/presentation/widgets/profile_card.dart';
@@ -91,6 +92,30 @@ class _SettingsPageState extends State<SettingsPage> {
                     },
                   );
                 },
+              ),
+              const SizedBox(height: PoraSpacing.xl),
+
+              PoraRowsCard(
+                children: [
+                  Observer(
+                    builder: (_) {
+                      final status = GetIt.I<SubscriptionStore>().status;
+                      return PoraSettingRow(
+                        icon: PhosphorIconsRegular.crown,
+                        label: context.l10n.premiumTitle,
+                        subtitle: status == null
+                            ? null
+                            : status.premium
+                            ? context.l10n.premiumActive
+                            : context.l10n.premiumSettingsSubtitle,
+                        trailing: PoraSettingRow.chevron,
+                        onTap: () => context.router.push(
+                          PremiumRoute(source: 'settings'),
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ),
               const SizedBox(height: PoraSpacing.xl),
 

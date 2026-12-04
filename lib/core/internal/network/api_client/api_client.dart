@@ -13,9 +13,11 @@ import 'package:pora/core/features/lists/data/models/products/product_model.dart
 import 'package:pora/core/features/insights/data/models/login_times_model.dart';
 import 'package:pora/core/features/insights/data/models/popular_product_model.dart';
 import 'package:pora/core/features/insights/data/models/user_products_model.dart';
+import 'package:pora/core/features/predictions_ai/data/models/ai_completion_model.dart';
+import 'package:pora/core/features/subscription/data/models/subscription_model.dart';
 import 'package:pora/core/features/user/data/models/user/user_model.dart';
 import 'package:pora/core/features/user/data/models/user/user_update_model.dart';
-import 'package:retrofit/dio.dart' show Extra;
+import 'package:retrofit/dio.dart' show DioOptions, Extra;
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
@@ -159,6 +161,23 @@ abstract class ApiClient {
   Future<void> markItemBought({
     @Path('iid') required String itemId,
     @Body() required Map<String, dynamic> body,
+  });
+
+  //! Subscription
+  @GET('/subscription')
+  Future<SubscriptionModel> getSubscription();
+
+  @POST('/subscription/google/verify')
+  Future<SubscriptionModel> verifyGooglePurchase({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  //! AI
+  /// Запрос к модели через сервер: ключ провайдера в приложение не попадает.
+  @POST('/ai/chat/completions')
+  Future<AiCompletionModel> aiChat({
+    @Body() required Map<String, dynamic> body,
+    @DioOptions() Options? options,
   });
 
   @POST('/help/message')

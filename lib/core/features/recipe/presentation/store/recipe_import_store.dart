@@ -1,8 +1,6 @@
-import 'dart:convert';
-
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
-import 'package:pora/core/features/families/domain/usecase/create_family.dart';
+import 'package:pora/core/features/lists/domain/create_shared_list.dart';
 import 'package:pora/core/features/lists/domain/usecase/create_list.dart';
 import 'package:pora/core/features/recipe/domain/entity/recipe.dart';
 import 'package:pora/core/features/recipe/domain/recipe_creator.dart';
@@ -149,39 +147,17 @@ abstract class _RecipeImportStoreBase with Store {
     isLoading = true;
     errorMessage = null;
 
-    // 1. createFamily.
-    final famRes = await GetIt.I<CreateFamilyUseCase>().call(name: r.title);
-    if (famRes.isLeft) {
-      isLoading = false;
-      errorMessage = famRes.left.message;
-      return null;
-    }
-    String? fid;
-    try {
-      final decoded = jsonDecode(famRes.right) as Map<String, dynamic>;
-      fid = decoded['id'] as String?;
-    } catch (_) {}
-    if (fid == null) {
-      isLoading = false;
-      errorMessage = 'Family id missing';
-      return null;
-    }
-
-    // 2. createList(name, fid).
-    final listRes = await GetIt.I<CreateListUseCase>().call(
-      name: r.title,
-      fid: fid,
-    );
+    final listRes = await createSharedList(r.title);
     if (listRes.isLeft) {
       isLoading = false;
       errorMessage = listRes.left.message;
       return null;
     }
 
-    // 3. create-list сразу отдаёт id; GroupsStore обновится по WS-событию.
+    // create-list сразу отдаёт id; GroupsStore обновится по WS-событию.
     final newLid = listRes.right;
 
-    // 4. Добавляем ингредиенты.
+    // Добавляем ингредиенты.
     final errs = await addRecipeToExistingList(newLid);
     if (errs.isNotEmpty) {
       errorMessage = errs.first;

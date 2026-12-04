@@ -14,6 +14,9 @@ export const EVENT_LABELS: Record<string, string> = {
   recipe_import: 'Импорт рецепта',
   support_message_sent: 'Поддержка',
   view_mode_changed: 'Режим отображения',
+  paywall_viewed: 'Экран подписки',
+  subscription_started: 'Подписка началась',
+  subscription_expired: 'Подписка закончилась',
 };
 
 export const FUNNEL_LABELS: Record<string, string> = {
@@ -28,6 +31,17 @@ export const FEATURE_LABELS: Record<string, string> = {
   ai_chat: 'AI-чат',
   recipes: 'Импорт рецептов',
   families: 'Семьи',
+};
+
+export const SUBSCRIPTION_LABELS: Record<string, string> = {
+  none: 'нет',
+  active: 'действует',
+  grace_period: 'не прошла оплата, доступ пока есть',
+  canceled: 'отменена, действует до конца периода',
+  on_hold: 'не прошла оплата, доступа нет',
+  paused: 'приостановлена',
+  pending: 'ждёт оплаты',
+  expired: 'закончилась',
 };
 
 export const PLATFORM_LABELS: Record<string, string> = {

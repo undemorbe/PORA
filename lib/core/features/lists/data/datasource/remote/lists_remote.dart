@@ -2,6 +2,7 @@ import 'package:pora/core/features/lists/domain/entity/lists/lists.dart';
 import 'package:pora/core/features/lists/domain/entity/lists/lists_array.dart';
 import 'package:pora/core/internal/di/export.dart';
 import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_mapper.dart';
 import 'package:pora/core/internal/errors/success.dart';
 import 'package:pora/core/internal/extensions/either.dart';
 
@@ -38,8 +39,8 @@ class ListsRemoteImpl implements ListsRemote {
         return Left(const ServerFailure('create-list: no id in response'));
       }
       return Right(id);
-    } on Exception catch (e) {
-      return Left(NetworkFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/pora_chat_sheet.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/tip_topics_editor.dart';
+import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/internal/widgets/fade_slide_in.dart';
 import 'package:get_it/get_it.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
@@ -211,7 +212,12 @@ class _AdvancedSettingsPageState extends State<AdvancedSettingsPage> {
                         ),
                       ),
                       trailing: const Icon(PhosphorIconsRegular.caretRight),
-                      onTap: () => context.router.push(const AiConfigRoute()),
+                      onTap: () async {
+                        if (await ensurePremium(context, source: 'ai_config') &&
+                            context.mounted) {
+                          context.router.push(const AiConfigRoute());
+                        }
+                      },
                     ),
                   ],
                 ),

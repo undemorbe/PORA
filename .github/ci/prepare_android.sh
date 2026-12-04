@@ -13,9 +13,8 @@
 #   DOT_ENV                   полный .env (raw или base64). Иначе собирается
 #                             из API_URL, WS_URL, AI_API_URL, AI_CHAT_MODEL,
 #                             AI_TIP_MODEL, AI_RECIPE_SCRAPPER_URL, PRIVACY_POLICY_URL.
-#   EMBED_AI_KEY=true         оставить AI_API_KEY в .env. По умолчанию ключ
-#                             вырезается: .env пакуется в APK как asset и из
-#                             публичного релиза достаётся распаковкой архива.
+#                             AI_API_KEY вырезается всегда: .env пакуется в APK
+#                             как asset, а запросы к AI идут через сервер.
 #   GOOGLE_SERVICES_JSON      google-services.json (raw или base64).
 #   ANDROID_KEYSTORE_BASE64   upload keystore (.jks) в base64.
 #   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
@@ -59,9 +58,7 @@ write_env() {
     done
   fi
 
-  if [[ "${EMBED_AI_KEY:-false}" != "true" ]]; then
-    sed -i.bak '/^AI_API_KEY=/d' .env.tmp && rm -f .env.tmp.bak
-  fi
+  sed -i.bak '/^AI_API_KEY=/d' .env.tmp && rm -f .env.tmp.bak
   mv .env.tmp .env
 
   if [[ "$MODE" != "release" ]]; then
@@ -76,7 +73,7 @@ write_env() {
     grep -qE "^${key}=.+" .env || missing+=("$key")
   done
   ((${#missing[@]} == 0)) || fail ".env: missing required keys: ${missing[*]}"
-  echo ".env: $(grep -c '=' .env) keys written (AI_API_KEY embedded: ${EMBED_AI_KEY:-false})"
+  echo ".env: $(grep -c '=' .env) keys written"
 }
 
 write_google_services() {

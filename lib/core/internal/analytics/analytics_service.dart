@@ -207,6 +207,12 @@ class AnalyticsService {
   Future<void> logAiConfigSaved({required bool custom}) =>
       _log('ai_config_saved', {'custom': custom.toString()});
 
+  /// Экран подписки показан; [source] — что к нему привело.
+  Future<void> logPaywallViewed({required String source}) {
+    _backend.track('paywall_viewed', {'source': source});
+    return _log('paywall_viewed', {'source': source});
+  }
+
   Future<void> logViewModeChanged({required bool grid}) {
     _backend.track('view_mode_changed', {'grid': grid});
     return _log('home_view_mode', {'grid': grid.toString()});
