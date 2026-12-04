@@ -9,6 +9,7 @@ import 'package:pora/core/features/insights/presentation/store/statistics_store.
 import 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';
 import 'package:pora/core/features/lists/presentation/widgets/list_picker_sheet.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
+import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/ai_tip_of_day_card.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/pora_chat_sheet.dart';
@@ -111,6 +112,11 @@ class _PredictionsPageState extends State<PredictionsPage> {
                 FilledButton(
                   onPressed: () => openPoraChatSheet(context),
                   child: Text(l.aiCtaTitle),
+                ),
+                const SizedBox(height: PoraSpacing.md),
+                PoraOutlineButton(
+                  label: l.weekMenuTitle,
+                  onPressed: () => context.router.push(const WeekMenuRoute()),
                 ),
               ],
             ),

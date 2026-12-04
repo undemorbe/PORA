@@ -24,6 +24,42 @@ mixin _$AiChatStore on _AiChatStoreBase, Store {
     name: '_AiChatStoreBase.canRetry',
   )).value;
 
+  late final _$proposalsAtom = Atom(
+    name: '_AiChatStoreBase.proposals',
+    context: context,
+  );
+
+  @override
+  ObservableMap<int, List<ListAction>> get proposals {
+    _$proposalsAtom.reportRead();
+    return super.proposals;
+  }
+
+  @override
+  set proposals(ObservableMap<int, List<ListAction>> value) {
+    _$proposalsAtom.reportWrite(value, super.proposals, () {
+      super.proposals = value;
+    });
+  }
+
+  late final _$isApplyingAtom = Atom(
+    name: '_AiChatStoreBase.isApplying',
+    context: context,
+  );
+
+  @override
+  bool get isApplying {
+    _$isApplyingAtom.reportRead();
+    return super.isApplying;
+  }
+
+  @override
+  set isApplying(bool value) {
+    _$isApplyingAtom.reportWrite(value, super.isApplying, () {
+      super.isApplying = value;
+    });
+  }
+
   late final _$historyAtom = Atom(
     name: '_AiChatStoreBase.history',
     context: context,
@@ -140,6 +176,16 @@ mixin _$AiChatStore on _AiChatStoreBase, Store {
     );
   }
 
+  late final _$applyProposalAsyncAction = AsyncAction(
+    '_AiChatStoreBase.applyProposal',
+    context: context,
+  );
+
+  @override
+  Future<bool> applyProposal(int index) {
+    return _$applyProposalAsyncAction.run(() => super.applyProposal(index));
+  }
+
   late final _$_AiChatStoreBaseActionController = ActionController(
     name: '_AiChatStoreBase',
     context: context,
@@ -160,6 +206,8 @@ mixin _$AiChatStore on _AiChatStoreBase, Store {
   @override
   String toString() {
     return '''
+proposals: ${proposals},
+isApplying: ${isApplying},
 history: ${history},
 isBusy: ${isBusy},
 errorMessage: ${errorMessage},

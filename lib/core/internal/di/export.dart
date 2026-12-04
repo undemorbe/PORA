@@ -82,7 +82,11 @@ export 'package:pora/core/features/predictions_ai/data/datasource/ai_remote_impl
 export 'package:pora/core/features/predictions_ai/data/datasource/openrouter_api_client.dart';
 export 'package:pora/core/features/predictions_ai/data/service/ai_service.dart';
 export 'package:pora/core/features/predictions_ai/domain/repository/ai_repository.dart';
+export 'package:pora/core/features/predictions_ai/domain/lists/apply_list_actions.dart';
+export 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
 export 'package:pora/core/features/predictions_ai/domain/usecase/chat_with_pora.dart';
+export 'package:pora/core/features/week_menu/domain/generate_week_menu.dart';
+export 'package:pora/core/features/week_menu/presentation/store/week_menu_store.dart';
 export 'package:pora/core/features/predictions_ai/domain/usecase/generate_tip.dart';
 export 'package:pora/core/features/predictions_ai/data/prefs/tip_topics_prefs.dart';
 export 'package:pora/core/features/predictions_ai/presentation/store/ai_chat_store.dart';

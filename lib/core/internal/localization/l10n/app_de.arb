@@ -1069,5 +1069,68 @@
     "aiPremiumRequired": "AI Pora ist mit Premium verfügbar",
     "periodDays": "{count, plural, =1{Tag} other{{count} Tage}}",
     "periodMonths": "{count, plural, =1{Monat} other{{count} Monate}}",
-    "periodYears": "{count, plural, =1{Jahr} other{{count} Jahre}}"
+    "periodYears": "{count, plural, =1{Jahr} other{{count} Jahre}}",
+    "weekMenuTitle": "Wochenmenü",
+    "weekMenuCuisine": "Küche",
+    "weekMenuCuisineHint": "Beliebig",
+    "weekMenuWishes": "Wünsche",
+    "weekMenuWishesHint": "Zum Beispiel ohne Fisch, schnell",
+    "weekMenuPeople": "Portionen",
+    "weekMenuGenerate": "Menü erstellen",
+    "weekMenuContinue": "Fortsetzen",
+    "weekMenuFailed": "Das Menü ist nicht vollständig. Versuchen Sie fortzufahren.",
+    "weekMenuPortion": "Portion {size}",
+    "@weekMenuPortion": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "weekMenuToBuy": "Einkaufen",
+    "weekMenuHave": "Schon gekauft oder auf einer Liste",
+    "weekMenuDishes": "{count, plural, =1{1 Gericht} other{{count} Gerichte}}",
+    "@weekMenuDishes": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "mealBreakfast": "Frühstück",
+    "mealLunch": "Mittagessen",
+    "mealDinner": "Abendessen",
+    "listActionsApply": "Anwenden",
+    "listActionsCreate": "Neue Liste: {name}",
+    "@listActionsCreate": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsBought": "Gekauft: {name}",
+    "@listActionsBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsNotBought": "Erneut kaufen: {name}",
+    "@listActionsNotBought": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "listActionsDelete": "Löschen: {name}",
+    "@listActionsDelete": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    }
 }

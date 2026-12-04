@@ -2245,6 +2245,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{year} other{{count} years}}'**
   String periodYears(int count);
+
+  /// No description provided for @weekMenuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly menu'**
+  String get weekMenuTitle;
+
+  /// No description provided for @weekMenuCuisine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuisine'**
+  String get weekMenuCuisine;
+
+  /// No description provided for @weekMenuCuisineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get weekMenuCuisineHint;
+
+  /// No description provided for @weekMenuWishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get weekMenuWishes;
+
+  /// No description provided for @weekMenuWishesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, no fish, quick'**
+  String get weekMenuWishesHint;
+
+  /// No description provided for @weekMenuPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings'**
+  String get weekMenuPeople;
+
+  /// No description provided for @weekMenuGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create menu'**
+  String get weekMenuGenerate;
+
+  /// No description provided for @weekMenuContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get weekMenuContinue;
+
+  /// No description provided for @weekMenuFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The menu is not complete. Try to continue.'**
+  String get weekMenuFailed;
+
+  /// No description provided for @weekMenuPortion.
+  ///
+  /// In en, this message translates to:
+  /// **'Portion {size}'**
+  String weekMenuPortion(String size);
+
+  /// No description provided for @weekMenuToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy'**
+  String get weekMenuToBuy;
+
+  /// No description provided for @weekMenuHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Already bought or on a list'**
+  String get weekMenuHave;
+
+  /// No description provided for @weekMenuDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 dish} other{{count} dishes}}'**
+  String weekMenuDishes(int count);
+
+  /// No description provided for @mealBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get mealBreakfast;
+
+  /// No description provided for @mealLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get mealLunch;
+
+  /// No description provided for @mealDinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner'**
+  String get mealDinner;
+
+  /// No description provided for @listActionsApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get listActionsApply;
+
+  /// No description provided for @listActionsCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'New list: {name}'**
+  String listActionsCreate(String name);
+
+  /// No description provided for @listActionsBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought: {name}'**
+  String listActionsBought(String name);
+
+  /// No description provided for @listActionsNotBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy again: {name}'**
+  String listActionsNotBought(String name);
+
+  /// No description provided for @listActionsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete: {name}'**
+  String listActionsDelete(String name);
 }
 
 class _AppLocalizationsDelegate

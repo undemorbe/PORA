@@ -45,6 +45,7 @@ class FakeShop implements ItemsRepository, ListsRepository {
 
   List<Map<String, dynamic>> items;
   final failing = <String>{};
+  final created = <String>[];
   final updates = <String, Object?>{};
 
   @override
@@ -90,6 +91,23 @@ class FakeShop implements ItemsRepository, ListsRepository {
     required int? remindEveryDays,
   }) async {
     updates.addAll({'quantity': quantity, 'remind': remindEveryDays});
+    return Right(const ServerSuccess());
+  }
+
+  @override
+  Future<Either<Failure, String>> createList({
+    required String name,
+    String? fid,
+  }) async {
+    if (failing.contains(name)) return Left(const NetworkFailure());
+    created.add(name);
+    return Right('l-new');
+  }
+
+  @override
+  Future<Either<Failure, Success>> deleteItem({required String itemId}) async {
+    if (failing.contains(itemId)) return Left(const NetworkFailure());
+    items = items.where((i) => i['id'] != itemId).toList();
     return Right(const ServerSuccess());
   }
 
