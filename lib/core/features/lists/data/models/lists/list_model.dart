@@ -9,7 +9,14 @@ class ListModel extends ListEntity {
   });
 
   factory ListModel.fromJson(Map<String, dynamic> json) {
-    final raw = json['sections'] as List?;
+    // В обзоре списков `sections` содержит только срочные товары, а полный
+    // краткий набор лежит в `items`.
+    final items = json['items'];
+    final raw = items is List
+        ? [
+            {'name': '', 'items': items},
+          ]
+        : json['sections'] as List?;
     return ListModel(
       id: json['id'] as String,
       name: json['name'] as String,

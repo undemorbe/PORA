@@ -13,12 +13,16 @@ class PoraMessage extends StatelessWidget {
     this.subtitle,
     this.actionLabel,
     this.onAction,
+    this.secondaryLabel,
+    this.onSecondary,
   });
 
   final String title;
   final String? subtitle;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final String? secondaryLabel;
+  final VoidCallback? onSecondary;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +53,10 @@ class PoraMessage extends StatelessWidget {
               ),
               child: Text(actionLabel!),
             ),
+          ],
+          if (secondaryLabel != null) ...[
+            const SizedBox(height: PoraSpacing.sm),
+            TextButton(onPressed: onSecondary, child: Text(secondaryLabel!)),
           ],
         ],
       ),

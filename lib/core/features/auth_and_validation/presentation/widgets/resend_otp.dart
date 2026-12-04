@@ -57,7 +57,7 @@ class _ResendOtpState extends State<ResendOtp> {
   Widget build(BuildContext context) {
     if (_isTapped) {
       return Text(
-        '${context.l10n.sendAgainAfter} $_secondsRemain',
+        context.l10n.sendAgainAfter(_secondsRemain),
         style: PoraText.body.copyWith(color: context.colors.primaryDark),
       );
     } else {}

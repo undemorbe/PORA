@@ -3,9 +3,13 @@
     "@language": {
         "description": "language"
     },
-    "sendAgainAfter": "Renvoyer dans...",
+    "sendAgainAfter": "Renvoyer dans {seconds} s",
     "@sendAgainAfter": {
-        "description": "The sign in with other methods title"
+        "placeholders": {
+            "seconds": {
+                "type": "int"
+            }
+        }
     },
     "authPrivatePolicy": "En continuant, vous acceptez les\nConditions d’utilisation et la Politique de confidentialité",
     "@authPrivatePolicy": {
@@ -194,7 +198,7 @@
     "@recipeIngredients": {
         "description": "recipeIngredients"
     },
-    "recipeAddToListCta": "Ajouter {count} produit(s) à la liste",
+    "recipeAddToListCta": "Ajouter à la liste : {count}",
     "@recipeAddToListCta": {
         "description": "Add the selected recipe products to the list",
         "placeholders": {
@@ -352,7 +356,7 @@
     "@denied": {
         "description": "denied"
     },
-    "requestPermission": "Demander",
+    "requestPermission": "Autoriser",
     "@requestPermission": {
         "description": "requestPermission"
     },
@@ -509,6 +513,7 @@
     "@supportMessageBottomSheetUnderButtonText": {
         "description": "supportMessageBottomSheetUnderButtonText"
     },
+    "predictionsNothingSoon": "Rien à racheter. Un produit apparaîtra ici quand il sera temps de le racheter.",
     "predictionsSectionSoon": "Bientôt épuisé",
     "@predictionsSectionSoon": {
         "description": "section title"

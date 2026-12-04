@@ -120,21 +120,10 @@ class _PredictionsPageState extends State<PredictionsPage> {
     );
   }
 
-  List<PopularProductEntity> get _soonProducts {
-    final products =
-        _store.popularProducts
-            .where((product) => !_dismissed.contains(product.name))
-            .where((product) => product.currentDay > 0)
-            .toList()
-          ..sort((a, b) => b.currentDay.compareTo(a.currentDay));
-    if (products.isEmpty) {
-      return _store.popularProducts
-          .where((product) => !_dismissed.contains(product.name))
-          .take(3)
-          .toList();
-    }
-    return products.take(3).toList();
-  }
+  List<PopularProductEntity> get _soonProducts => _store.dueSoon
+      .where((product) => !_dismissed.contains(product.name))
+      .take(3)
+      .toList();
 
   void _dismiss(String name) {
     setState(() => _dismissed.add(name));

@@ -123,19 +123,23 @@ class _RecipeImportPageState extends State<RecipeImportPage> {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                PoraSpacing.screen,
-                0,
-                PoraSpacing.screen,
-                PoraSpacing.xxl,
-              ),
-              child: Observer(
-                builder: (context) => PoraPrimaryButton(
-                  label: context.l10n.recipeAddToListCta(store.selectedCount),
-                  onPressed: store.rows.isEmpty ? null : _apply,
-                ),
-              ),
+            Observer(
+              builder: (context) => store.rows.isEmpty
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        PoraSpacing.screen,
+                        0,
+                        PoraSpacing.screen,
+                        PoraSpacing.xxl,
+                      ),
+                      child: PoraPrimaryButton(
+                        label: context.l10n.recipeAddToListCta(
+                          store.selectedCount,
+                        ),
+                        onPressed: store.selectedCount == 0 ? null : _apply,
+                      ),
+                    ),
             ),
           ],
         ),

@@ -24,6 +24,7 @@ import 'package:pora/core/features/lists/presentation/screen/concrete_list_scree
 import 'package:pora/core/features/lists/presentation/screen/shop_mode_screen.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
+import 'package:pora/core/features/lists/presentation/widgets/quick_add_bar.dart';
 import 'package:pora/core/features/notifications/presentation/store/notifications_store.dart';
 import 'package:pora/core/features/settings/presentation/screen/settings_screen.dart';
 import 'package:pora/core/features/subscription/presentation/screen/premium_screen.dart';
@@ -38,6 +39,9 @@ import 'package:pora/core/internal/network/connectivity/connectivity_store.dart'
 import 'package:pora/core/internal/offline/outbox.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
 import 'package:pora/core/internal/theme/store/theme_store.dart';
+import 'package:pora/core/internal/widgets/pora_buttons.dart';
+import 'package:pora/core/internal/widgets/pora_snackbar.dart';
+import 'package:pora/core/features/recipe/presentation/screen/recipe_import_screen.dart';
 
 import '../helpers/fake_local_db.dart';
 import '../helpers/fake_repositories.dart';
@@ -56,9 +60,12 @@ class _Groups extends GroupsStore {
   Future<void> load() async {}
 
   @override
-  Future<bool> createGroup({required String name, required bool shared}) async {
+  Future<String?> createGroup({
+    required String name,
+    required bool shared,
+  }) async {
     created.add(name);
-    return true;
+    return 'l-new';
   }
 }
 
@@ -267,6 +274,74 @@ void main() {
       expect(groups.created, opensPremium ? isEmpty : ['Дача']);
     });
   }
+
+  testWidgets('shop mode: the big button stays in place', (t) async {
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (_) async => null,
+    );
+    final store = await loadedStore(t);
+    await pumpScreen(t, ShopModePage(store: store));
+    final place = t.getCenter(find.text('Взято'));
+    for (var left = store.toBuy.length; left > 0; left--) {
+      await t.tapAt(place);
+      await t.pump();
+      expect(store.toBuy, hasLength(left - 1));
+    }
+    await t.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('quick add: keyboard closes on tap outside, stays on +', (
+    t,
+  ) async {
+    await pumpScreen(
+      t,
+      Scaffold(
+        body: const Text('outside'),
+        bottomNavigationBar: QuickAddBar(onSubmit: (_) async => ''),
+      ),
+    );
+    await t.enterText(find.byType(TextField), 'Молоко');
+    await t.tap(find.byType(IconButton));
+    await t.pumpAndSettle();
+    expect(t.testTextInput.isVisible, isTrue);
+    await t.tap(find.text('outside'));
+    await t.pumpAndSettle();
+    expect(t.testTextInput.isVisible, isFalse);
+  });
+
+  testWidgets('list: messages and keyboard do not cover the input', (t) async {
+    await loadedStore(t);
+    await pumpScreen(t, const ListPage(listId: 'l-1', listName: 'Продукты'));
+    final input = find.byType(QuickAddBar);
+
+    PoraSnackbar.show(t.element(input), message: 'Сохранено');
+    await t.pumpAndSettle();
+    expect(
+      t.getRect(find.text('Сохранено')).bottom,
+      lessThanOrEqualTo(t.getRect(input).top),
+    );
+
+    t.view.viewInsets = FakeViewPadding(bottom: 300 * t.view.devicePixelRatio);
+    addTearDown(t.view.resetViewInsets);
+    await t.pumpAndSettle();
+    final screen = t.view.physicalSize.height / t.view.devicePixelRatio;
+    expect(t.getRect(input).bottom, lessThanOrEqualTo(screen - 300));
+  });
+
+  testWidgets('recipe import: no add button before a recipe is parsed', (
+    t,
+  ) async {
+    await pumpScreen(t, const RecipeImportPage(lid: 'l-1'));
+    expect(find.text('Разобрать'), findsOne);
+    expect(find.byType(PoraPrimaryButton), findsNothing);
+  });
+
+  testWidgets('home without lists offers an invite code', (t) async {
+    GetIt.I<GroupsStore>().groups.clear();
+    await pumpScreen(t, const GroupsPage());
+    expect(find.text('У меня есть код приглашения'), findsOne);
+  });
 
   for (final (mode, scale, size) in [
     ('light', 1.0, const Size(390, 844)),

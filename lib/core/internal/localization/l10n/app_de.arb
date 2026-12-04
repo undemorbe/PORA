@@ -4,9 +4,13 @@
         "description": "language"
     },
     "listsEmptyTitle": "Sie haben noch keine Listen",
-    "sendAgainAfter": "Erneut senden in ...",
+    "sendAgainAfter": "Erneut senden in {seconds} s",
     "@sendAgainAfter": {
-        "description": "The sign in with other methods title"
+        "placeholders": {
+            "seconds": {
+                "type": "int"
+            }
+        }
     },
     "authPrivatePolicy": "Wenn du fortfährst, stimmst du den\nNutzungsbedingungen und der Datenschutzerklärung zu",
     "@authPrivatePolicy": {
@@ -194,7 +198,7 @@
     "@recipeIngredients": {
         "description": "recipeIngredients"
     },
-    "recipeAddToListCta": "{count} Produkt zur Liste hinzufügen",
+    "recipeAddToListCta": "Zur Liste hinzufügen: {count}",
     "@recipeAddToListCta": {
         "description": "Add the selected recipe products to the list",
         "placeholders": {
@@ -352,7 +356,7 @@
     "@denied": {
         "description": "denied"
     },
-    "requestPermission": "Anfragen",
+    "requestPermission": "Erlauben",
     "@requestPermission": {
         "description": "requestPermission"
     },
@@ -509,6 +513,7 @@
     "@supportMessageBottomSheetUnderButtonText": {
         "description": "supportMessageBottomSheetUnderButtonText"
     },
+    "predictionsNothingSoon": "Alles da. Wenn ein Produkt nachgekauft werden muss, erscheint es hier.",
     "predictionsSectionSoon": "Running out bald",
     "@predictionsSectionSoon": {
         "description": "section title"

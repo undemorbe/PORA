@@ -13,7 +13,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get language => 'Язык';
 
   @override
-  String get sendAgainAfter => 'Отправить еще раз через...';
+  String sendAgainAfter(int seconds) {
+    return 'Отправить ещё раз через $seconds с';
+  }
 
   @override
   String get authPrivatePolicy =>
@@ -167,7 +169,7 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     final String countString = countNumberFormat.format(count);
 
-    return 'Добавить $countString продукта в список';
+    return 'Добавить в список: $countString';
   }
 
   @override
@@ -299,7 +301,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get denied => 'Запрещено';
 
   @override
-  String get requestPermission => 'Запросить';
+  String get requestPermission => 'Разрешить';
 
   @override
   String get askBeforeDelete => 'Спрашивать перед удалением';
@@ -417,6 +419,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get supportMessageBottomSheetUnderButtonText =>
       'Мы ответим как можно скорее на вашу почту Gmail или прямо в приложении!';
+
+  @override
+  String get predictionsNothingSoon =>
+      'Сейчас всё есть. Когда продукт пора будет купить снова, он появится здесь.';
 
   @override
   String get predictionsSectionSoon => 'Скоро закончится';

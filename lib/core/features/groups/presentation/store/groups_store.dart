@@ -226,8 +226,12 @@ abstract class _GroupsStoreBase with Store {
 
   /// Создать группу. Личная → просто createList(fid: null).
   /// Общая → createFamily(name) → createList(name, fid).
+  /// Возвращает id списка, `null` — не получилось.
   @action
-  Future<bool> createGroup({required String name, required bool shared}) async {
+  Future<String?> createGroup({
+    required String name,
+    required bool shared,
+  }) async {
     isLoading = true;
     try {
       final res = shared
@@ -236,15 +240,15 @@ abstract class _GroupsStoreBase with Store {
       if (res.isLeft) {
         isLoading = false;
         errorMessage = res.left.message;
-        return false;
+        return null;
       }
       await load();
-      return true;
+      return res.right;
     } catch (e, s) {
       Logger.talker.error('createGroup failed', e, s);
       isLoading = false;
       errorMessage = e.toString();
-      return false;
+      return null;
     }
   }
 

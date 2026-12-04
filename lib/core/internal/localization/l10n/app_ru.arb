@@ -3,9 +3,13 @@
     "@language": {
         "description": "language"
     },
-    "sendAgainAfter": "Отправить еще раз через...",
+    "sendAgainAfter": "Отправить ещё раз через {seconds} с",
     "@sendAgainAfter": {
-        "description": "The sign in with other methods title"
+        "placeholders": {
+            "seconds": {
+                "type": "int"
+            }
+        }
     },
     "userCreateProfileNameRequired": "Может все-же скажете имя?",
     "@userCreateProfileNameRequired": {
@@ -201,7 +205,7 @@
     "@recipeIngredients": {
         "description": "recipeIngredients"
     },
-    "recipeAddToListCta": "Добавить {count} продукта в список",
+    "recipeAddToListCta": "Добавить в список: {count}",
     "@recipeAddToListCta": {
         "description": "Add the selected recipe products to the list",
         "placeholders": {
@@ -355,7 +359,7 @@
     "@denied": {
         "description": "denied"
     },
-    "requestPermission": "Запросить",
+    "requestPermission": "Разрешить",
     "@requestPermission": {
         "description": "requestPermission"
     },
@@ -508,6 +512,7 @@
     "@supportMessageBottomSheetUnderButtonText": {
         "description": "supportMessageBottomSheetUnderButtonText"
     },
+    "predictionsNothingSoon": "Сейчас всё есть. Когда продукт пора будет купить снова, он появится здесь.",
     "predictionsSectionSoon": "Скоро закончится",
     "@predictionsSectionSoon": {
         "description": "section title"

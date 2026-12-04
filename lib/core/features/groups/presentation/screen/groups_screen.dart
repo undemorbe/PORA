@@ -95,6 +95,13 @@ class _GroupsPageState extends State<GroupsPage> {
     if (mounted) unawaited(store.load());
   }
 
+  /// Новый список сразу открываем: его создают, чтобы вписать товары.
+  Future<void> _create() async {
+    final id = await showCreateGroupSheet(context, store: store);
+    final group = store.groups.where((g) => g.list.id == id).firstOrNull;
+    if (group != null && mounted) await _open(group);
+  }
+
   /// Подтверждение → действие стора → снекбар при ошибке. 403 с
   /// [forbiddenMessage] — сервер не считает пользователя владельцем.
   Future<void> _confirmGroupAction(
@@ -184,7 +191,6 @@ class _GroupsPageState extends State<GroupsPage> {
 
   Widget _grid(BuildContext context) {
     final l = context.l10n;
-    void create() => showCreateGroupSheet(context, store: store);
     if (store.groups.isEmpty) {
       final Widget child;
       if (store.isLoading) {
@@ -202,7 +208,10 @@ class _GroupsPageState extends State<GroupsPage> {
         child = PoraMessage(
           title: l.listsEmptyTitle,
           actionLabel: l.newList,
-          onAction: create,
+          onAction: _create,
+          secondaryLabel: l.haveInviteCode,
+          onSecondary: () =>
+              context.router.push(InvitationConnectRoute(linkCode: '')),
         );
       }
       return SliverToBoxAdapter(child: child);
@@ -226,7 +235,7 @@ class _GroupsPageState extends State<GroupsPage> {
           ),
           itemCount: groups.length + 1,
           itemBuilder: (context, i) => i == groups.length
-              ? NewListTile(onTap: create)
+              ? NewListTile(onTap: _create)
               : _tile(context, groups[i], me),
         );
       },

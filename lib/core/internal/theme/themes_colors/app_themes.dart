@@ -109,7 +109,8 @@ abstract class PoraTheme {
         shape: const RoundedRectangleBorder(borderRadius: PoraRadii.tile),
       ),
       popupMenuTheme: PopupMenuThemeData(
-        color: c.bg,
+        // Тень на тёмном фоне не видна — меню отделяет цвет.
+        color: brightness == Brightness.dark ? c.surfaceAlt : c.bg,
         surfaceTintColor: Colors.transparent,
         textStyle: PoraText.body.copyWith(color: c.ink),
         shape: const RoundedRectangleBorder(borderRadius: PoraRadii.button),

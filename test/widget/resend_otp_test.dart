@@ -28,7 +28,7 @@ void main() {
     final l10n = AppLocalizations.of(tester.element(find.byType(ResendOtp)))!;
 
     expect(find.text(l10n.otpResend), findsNothing);
-    expect(find.textContaining(l10n.sendAgainAfter), findsOneWidget);
+    expect(find.text(l10n.sendAgainAfter(30)), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 31));
     expect(find.text(l10n.otpResend), findsOneWidget);

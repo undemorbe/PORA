@@ -75,32 +75,36 @@ class _QuickAddBarState extends State<QuickAddBar> {
               textInputAction: TextInputAction.done,
               // Не закрывать клавиатуру по «Готово».
               onEditingComplete: () {},
+              // Иначе клавиатура всплывёт снова при возврате с другого экрана.
+              onTapOutside: (_) => _focus.unfocus(),
               onSubmitted: (_) => _submit(),
               decoration: InputDecoration(hintText: context.l10n.quickAddHint),
             ),
           ),
           const SizedBox(width: PoraSpacing.sm),
-          SizedBox.square(
-            dimension: 52,
-            child: IconButton.filled(
-              onPressed: _submit,
-              tooltip: context.l10n.listAdd,
-              style: IconButton.styleFrom(
-                backgroundColor: c.primary,
-                foregroundColor: c.onPrimary,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: PoraRadii.input,
+          TextFieldTapRegion(
+            child: SizedBox.square(
+              dimension: 52,
+              child: IconButton.filled(
+                onPressed: _submit,
+                tooltip: context.l10n.listAdd,
+                style: IconButton.styleFrom(
+                  backgroundColor: c.primary,
+                  foregroundColor: c.onPrimary,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: PoraRadii.input,
+                  ),
                 ),
+                icon: _busy
+                    ? SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: c.onPrimary,
+                        ),
+                      )
+                    : const Icon(PhosphorIconsBold.plus, size: 22),
               ),
-              icon: _busy
-                  ? SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: c.onPrimary,
-                      ),
-                    )
-                  : const Icon(PhosphorIconsBold.plus, size: 22),
             ),
           ),
         ],

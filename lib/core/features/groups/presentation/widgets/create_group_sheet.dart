@@ -10,19 +10,27 @@ import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 
 /// Новый список: название и «общий / только мой». Отсюда же — вход по коду.
-Future<void> showCreateGroupSheet(
+/// Возвращает id созданного списка.
+Future<String?> showCreateGroupSheet(
   BuildContext context, {
   required GroupsStore store,
 }) async {
-  if (!await ConnectivityGuard.checkWrite(context) || !context.mounted) return;
+  if (!await ConnectivityGuard.checkWrite(context) || !context.mounted) {
+    return null;
+  }
   final router = context.router;
-  final join = await showModalBottomSheet<bool>(
+  final result = await showModalBottomSheet<_SheetResult>(
     context: context,
     isScrollControlled: true,
     builder: (_) => _CreateGroupSheet(store: store),
   );
-  if (join == true) await router.push(InvitationConnectRoute(linkCode: ''));
+  if (result?.join ?? false) {
+    await router.push(InvitationConnectRoute(linkCode: ''));
+  }
+  return result?.listId;
 }
+
+typedef _SheetResult = ({String? listId, bool join});
 
 class _CreateGroupSheet extends StatefulWidget {
   const _CreateGroupSheet({required this.store});
@@ -56,10 +64,10 @@ class _CreateGroupSheetState extends State<_CreateGroupSheet> {
       if (mounted) setState(() => _busy = false);
       return;
     }
-    final ok = await widget.store.createGroup(name: name, shared: _shared);
+    final listId = await widget.store.createGroup(name: name, shared: _shared);
     if (!mounted) return;
-    if (ok) {
-      Navigator.of(context).pop();
+    if (listId != null) {
+      Navigator.of(context).pop<_SheetResult>((listId: listId, join: false));
     } else {
       setState(() {
         _busy = false;
@@ -120,7 +128,11 @@ class _CreateGroupSheetState extends State<_CreateGroupSheet> {
                   : Text(l.familiesCreate),
             ),
             TextButton(
-              onPressed: _busy ? null : () => Navigator.of(context).pop(true),
+              onPressed: _busy
+                  ? null
+                  : () =>
+                        Navigator.of(context)
+                            .pop<_SheetResult>((listId: null, join: true)),
               child: Text(l.haveInviteCode),
             ),
           ],

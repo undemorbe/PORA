@@ -4,9 +4,13 @@
         "description": "language"
     },
     "listsEmptyTitle": "你还没有任何清单",
-    "sendAgainAfter": "重新发送倒计时",
+    "sendAgainAfter": "{seconds} 秒后可重新发送",
     "@sendAgainAfter": {
-        "description": "The sign in with other methods title"
+        "placeholders": {
+            "seconds": {
+                "type": "int"
+            }
+        }
     },
     "authPrivatePolicy": "继续即表示你同意\n《服务条款》和《隐私政策》",
     "@authPrivatePolicy": {
@@ -194,7 +198,7 @@
     "@recipeIngredients": {
         "description": "recipeIngredients"
     },
-    "recipeAddToListCta": "添加 {count} 个商品到清单",
+    "recipeAddToListCta": "添加到清单：{count}",
     "@recipeAddToListCta": {
         "description": "Add the selected recipe products to the list",
         "placeholders": {
@@ -352,7 +356,7 @@
     "@denied": {
         "description": "denied"
     },
-    "requestPermission": "请求权限",
+    "requestPermission": "允许",
     "@requestPermission": {
         "description": "requestPermission"
     },
@@ -509,6 +513,7 @@
     "@supportMessageBottomSheetUnderButtonText": {
         "description": "supportMessageBottomSheetUnderButtonText"
     },
+    "predictionsNothingSoon": "目前什么都不缺。需要再次购买的商品会显示在这里。",
     "predictionsSectionSoon": "即将用完",
     "@predictionsSectionSoon": {
         "description": "section title"

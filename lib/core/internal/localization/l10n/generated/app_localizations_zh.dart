@@ -13,7 +13,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get language => '语言';
 
   @override
-  String get sendAgainAfter => '重新发送倒计时';
+  String sendAgainAfter(int seconds) {
+    return '$seconds 秒后可重新发送';
+  }
 
   @override
   String get authPrivatePolicy => '继续即表示你同意\n《服务条款》和《隐私政策》';
@@ -164,7 +166,7 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     final String countString = countNumberFormat.format(count);
 
-    return '添加 $countString 个商品到清单';
+    return '添加到清单：$countString';
   }
 
   @override
@@ -287,7 +289,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get denied => '已拒绝';
 
   @override
-  String get requestPermission => '请求权限';
+  String get requestPermission => '允许';
 
   @override
   String get askBeforeDelete => '删除前询问';
@@ -402,6 +404,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get supportMessageBottomSheetUnderButtonText => '我们会尽快通过邮件或应用内消息回复你！';
+
+  @override
+  String get predictionsNothingSoon => '目前什么都不缺。需要再次购买的商品会显示在这里。';
 
   @override
   String get predictionsSectionSoon => '即将用完';

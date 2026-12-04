@@ -204,28 +204,44 @@ class _ListPageState extends State<ListPage> {
                   ),
                 ),
               ),
-              if (_searchOpen)
-                Padding(
-                  padding: const EdgeInsets.all(PoraSpacing.sm),
-                  child: TextField(
-                    autofocus: true,
-                    onChanged: listStore.setQuery,
-                    decoration: InputDecoration(
-                      hintText: l.searchHint,
-                      prefixIcon: const Icon(
-                        PhosphorIconsRegular.magnifyingGlass,
-                      ),
-                      suffixIcon: IconButton(
-                        onPressed: _closeSearch,
-                        tooltip: l.cancel,
-                        icon: const Icon(PhosphorIconsRegular.x),
-                      ),
-                    ),
-                  ),
-                )
-              else
-                QuickAddBar(onSubmit: _add),
             ],
+          ),
+        ),
+      ),
+      // Не в body: иначе снекбар закрывает поле ввода.
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: SafeArea(
+          top: false,
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: contentMaxWidthFor(context.screenWidth),
+              ),
+              child: _searchOpen
+                  ? Padding(
+                      padding: const EdgeInsets.all(PoraSpacing.sm),
+                      child: TextField(
+                        autofocus: true,
+                        onChanged: listStore.setQuery,
+                        decoration: InputDecoration(
+                          hintText: l.searchHint,
+                          prefixIcon: const Icon(
+                            PhosphorIconsRegular.magnifyingGlass,
+                          ),
+                          suffixIcon: IconButton(
+                            onPressed: _closeSearch,
+                            tooltip: l.cancel,
+                            icon: const Icon(PhosphorIconsRegular.x),
+                          ),
+                        ),
+                      ),
+                    )
+                  : QuickAddBar(onSubmit: _add),
+            ),
           ),
         ),
       ),

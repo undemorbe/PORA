@@ -1,9 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
-import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/context_colors.dart';
 
 /// Поле ссылки на рецепт + кнопка «Разобрать».
 class RecipeLinkField extends StatelessWidget {
@@ -20,67 +17,29 @@ class RecipeLinkField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: PoraRadii.input,
-        border: Border.all(color: context.colors.border),
-      ),
-      child: Row(
-        children: [
-          PhosphorIcon(
-            PhosphorIconsRegular.link,
-            size: 16,
-            color: context.colors.textSubtle,
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: controller,
+            keyboardType: TextInputType.url,
+            textInputAction: TextInputAction.go,
+            autocorrect: false,
+            onSubmitted: (_) => onParse(),
+            decoration: const InputDecoration(hintText: 'https://…'),
           ),
-          const SizedBox(width: PoraSpacing.md),
-          Expanded(
-            child: TextField(
-              controller: controller,
-              keyboardType: TextInputType.url,
-              textInputAction: TextInputAction.go,
-              autocorrect: false,
-              onSubmitted: (_) => onParse(),
-              style: PoraText.body.copyWith(color: context.colors.textMuted),
-              decoration: const InputDecoration(
-                hintText: 'https://…',
-                isCollapsed: true,
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(vertical: 8),
-              ),
-            ),
-          ),
-          GestureDetector(
-            onTap: busy ? null : onParse,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: busy ? context.colors.textMuted : context.colors.primary,
-                borderRadius: PoraRadii.md,
-              ),
-              child: busy
-                  ? SizedBox(
-                      width: 14,
-                      height: 14,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: context.colors.onPrimary,
-                      ),
-                    )
-                  : Text(
-                      context.l10n.recipeParseButton,
-                      style: PoraText.micro.copyWith(
-                        fontSize: 13,
-                        color: context.colors.onPrimary,
-                      ),
-                    ),
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(width: PoraSpacing.sm),
+        FilledButton(
+          onPressed: busy ? null : onParse,
+          child: busy
+              ? const SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(context.l10n.recipeParseButton),
+        ),
+      ],
     );
   }
 }

@@ -110,11 +110,11 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get language;
 
-  /// The sign in with other methods title
+  /// No description provided for @sendAgainAfter.
   ///
   /// In en, this message translates to:
-  /// **'Send again in...'**
-  String get sendAgainAfter;
+  /// **'Send again in {seconds} s'**
+  String sendAgainAfter(int seconds);
 
   /// The private policy link text
   ///
@@ -389,7 +389,7 @@ abstract class AppLocalizations {
   /// Add the selected recipe products to the list
   ///
   /// In en, this message translates to:
-  /// **'Add {count} product to list'**
+  /// **'Add to list: {count}'**
   String recipeAddToListCta(int count);
 
   /// recipeParseButton
@@ -587,7 +587,7 @@ abstract class AppLocalizations {
   /// requestPermission
   ///
   /// In en, this message translates to:
-  /// **'Request'**
+  /// **'Allow'**
   String get requestPermission;
 
   /// askBeforeDelete
@@ -811,6 +811,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We will answer as soon as possible, and mail to your gmail or inapp!'**
   String get supportMessageBottomSheetUnderButtonText;
+
+  /// No description provided for @predictionsNothingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to restock. When it is time to buy a product again, it will show up here.'**
+  String get predictionsNothingSoon;
 
   /// section title
   ///

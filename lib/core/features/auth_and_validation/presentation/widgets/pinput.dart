@@ -79,6 +79,7 @@ class _PinputRoundedWithCustomCursorState
       key: _formKey,
       child: Pinput(
         length: _length,
+        autofocus: true,
         controller: widget.controller,
         focusNode: _focusNode,
         defaultPinTheme: defaultPinTheme,

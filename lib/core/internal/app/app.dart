@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:pora/core/internal/analytics/analytics_observer.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
@@ -18,6 +19,17 @@ import 'package:pora/core/internal/theme/themes_colors/app_themes.dart';
 import 'package:pora/core/internal/theme/store/theme_store.dart';
 import 'package:pora/core/internal/widgets/app_messenger.dart';
 import 'package:talker_flutter/talker_flutter.dart';
+
+/// Иконки статус-бара, видимые на фоне темы.
+SystemUiOverlayStyle statusBarStyle(Brightness theme) =>
+    (theme == Brightness.dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark)
+        .copyWith(
+          statusBarColor: Colors.transparent,
+          systemNavigationBarColor: Colors.transparent,
+          systemNavigationBarContrastEnforced: false,
+        );
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key, required this.injectionContainer});
@@ -36,7 +48,13 @@ class MainApp extends StatelessWidget {
         // (talker_flutter, flutter_markdown_plus).
         builder: (context, child) =>
             // ignore: deprecated_member_use
-            MaterialUiCompatibilityBridge(child: child!),
+            MaterialUiCompatibilityBridge(
+              // Экран со своим стилем (режим «В магазине») перекрывает его.
+              child: AnnotatedRegion(
+                value: statusBarStyle(Theme.of(context).brightness),
+                child: child!,
+              ),
+            ),
         scaffoldMessengerKey: appMessengerKey,
         //!Routing
         routerConfig: router.config(

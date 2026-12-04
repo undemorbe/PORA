@@ -3,9 +3,13 @@
     "@language": {
         "description": "language"
     },
-    "sendAgainAfter": "Send again in...",
+    "sendAgainAfter": "Send again in {seconds} s",
     "@sendAgainAfter": {
-        "description": "The sign in with other methods title"
+        "placeholders": {
+            "seconds": {
+                "type": "int"
+            }
+        }
     },
     "authPrivatePolicy": "By continuing, you agree to the\nTerms and Privacy Policy",
     "@authPrivatePolicy": {
@@ -193,7 +197,7 @@
     "@recipeIngredients": {
         "description": "recipeIngredients"
     },
-    "recipeAddToListCta": "Add {count} product to list",
+    "recipeAddToListCta": "Add to list: {count}",
     "@recipeAddToListCta": {
         "description": "Add the selected recipe products to the list",
         "placeholders": {
@@ -351,7 +355,7 @@
     "@denied": {
         "description": "denied"
     },
-    "requestPermission": "Request",
+    "requestPermission": "Allow",
     "@requestPermission": {
         "description": "requestPermission"
     },
@@ -508,6 +512,7 @@
     "@supportMessageBottomSheetUnderButtonText": {
         "description": "supportMessageBottomSheetUnderButtonText"
     },
+    "predictionsNothingSoon": "Nothing to restock. When it is time to buy a product again, it will show up here.",
     "predictionsSectionSoon": "Running out soon",
     "@predictionsSectionSoon": {
         "description": "section title"

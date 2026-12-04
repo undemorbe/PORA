@@ -32,7 +32,7 @@ class SoonProducts extends StatelessWidget {
     }
     if (products.isEmpty) {
       return Text(
-        errorMessage ?? context.l10n.insightsEmpty,
+        errorMessage ?? context.l10n.predictionsNothingSoon,
         style: PoraText.body.copyWith(color: context.colors.textMuted),
       );
     }
@@ -126,6 +126,9 @@ class _SoonRow extends StatelessWidget {
           IconButton.filled(
             onPressed: onAdd,
             tooltip: l.predictionsAddToList,
+            style: IconButton.styleFrom(
+              foregroundColor: context.colors.onPrimary,
+            ),
             icon: const Icon(PhosphorIconsBold.plus, size: 20),
           ),
         ],

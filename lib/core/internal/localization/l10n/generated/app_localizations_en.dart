@@ -13,7 +13,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
-  String get sendAgainAfter => 'Send again in...';
+  String sendAgainAfter(int seconds) {
+    return 'Send again in $seconds s';
+  }
 
   @override
   String get authPrivatePolicy =>
@@ -168,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     final String countString = countNumberFormat.format(count);
 
-    return 'Add $countString product to list';
+    return 'Add to list: $countString';
   }
 
   @override
@@ -294,7 +296,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get denied => 'Denied';
 
   @override
-  String get requestPermission => 'Request';
+  String get requestPermission => 'Allow';
 
   @override
   String get askBeforeDelete => 'Ask before deleting';
@@ -411,6 +413,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supportMessageBottomSheetUnderButtonText =>
       'We will answer as soon as possible, and mail to your gmail or inapp!';
+
+  @override
+  String get predictionsNothingSoon =>
+      'Nothing to restock. When it is time to buy a product again, it will show up here.';
 
   @override
   String get predictionsSectionSoon => 'Running out soon';

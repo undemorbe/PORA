@@ -114,15 +114,20 @@ class _ShopModePageState extends State<ShopModePage> {
                             ? () => context.router.maybePop()
                             : () => _take(current),
                       ),
-                      if (current != null && next != null) ...[
-                        const SizedBox(height: PoraSpacing.sm),
-                        _ShopButton(
-                          label: l.shopLater(next.name),
+                      const SizedBox(height: PoraSpacing.sm),
+                      // Место держим всегда: иначе на последнем товаре под
+                      // палец вместо «Взято» приезжает «Вернуть».
+                      Visibility.maintain(
+                        visible: next != null,
+                        child: _ShopButton(
+                          label: l.shopLater(next?.name ?? ''),
                           primary: false,
-                          onPressed: () =>
-                              setState(() => _queue.postpone(current.id)),
+                          onPressed: current == null || next == null
+                              ? null
+                              : () =>
+                                    setState(() => _queue.postpone(current.id)),
                         ),
-                      ],
+                      ),
                     ],
                   );
                 },
@@ -212,7 +217,7 @@ class _ShopButton extends StatelessWidget {
   });
 
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool primary;
 
   @override

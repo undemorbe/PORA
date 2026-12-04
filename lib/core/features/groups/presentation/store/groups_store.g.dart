@@ -125,7 +125,7 @@ mixin _$GroupsStore on _GroupsStoreBase, Store {
   );
 
   @override
-  Future<bool> createGroup({required String name, required bool shared}) {
+  Future<String?> createGroup({required String name, required bool shared}) {
     return _$createGroupAsyncAction.run(
       () => super.createGroup(name: name, shared: shared),
     );
