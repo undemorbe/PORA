@@ -21,22 +21,18 @@ class SectionSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: 9,
-      runSpacing: 9,
+      spacing: 8,
+      runSpacing: 8,
       children: [
-        for (final (emoji, name) in AddItemDefaults.sections)
+        for (final name in AddItemDefaults.sections)
           PoraChip(
             // На backend уходит каноническое name, на чипе — перевод.
             label: context.l10n.sectionName(name),
-            leading: emoji,
-            dense: true,
             selected: name == value,
             onTap: () => onChanged(name),
           ),
         PoraChip(
           label: isCustom ? value : context.l10n.customValue,
-          leading: '✏️',
-          dense: true,
           selected: isCustom,
           onTap: () async {
             final v = await showCustomValueDialog(

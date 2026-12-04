@@ -8,7 +8,6 @@ import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/press_scale.dart';
 
 /// Полный редактор списка тем совета — для встраивания в advanced settings.
@@ -63,7 +62,7 @@ class _TipTopicsEditorState extends State<TipTopicsEditor> {
                 const SizedBox(height: PoraSpacing.sm),
                 Text(
                   l.tipTopicsEmpty,
-                  style: PoraText.small.copyWith(color: PoraColors.danger),
+                  style: PoraText.small.copyWith(color: context.colors.danger),
                 ),
               ],
               const SizedBox(height: PoraSpacing.md),
@@ -154,10 +153,10 @@ class _ToggleChip extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: active ? PoraColors.primary : c.surfaceAlt,
+          color: active ? context.colors.primary : c.surfaceAlt,
           borderRadius: PoraRadii.pill,
           border: Border.all(
-            color: active ? PoraColors.primary : c.border,
+            color: active ? context.colors.primary : c.border,
             width: 1,
           ),
         ),
@@ -195,10 +194,10 @@ class _RemovableChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: PoraColors.primary.withValues(alpha: 0.12),
+        color: context.colors.primary.withValues(alpha: 0.12),
         borderRadius: PoraRadii.pill,
         border: Border.all(
-          color: PoraColors.primary.withValues(alpha: 0.4),
+          color: context.colors.primary.withValues(alpha: 0.4),
           width: 1,
         ),
       ),
@@ -216,10 +215,10 @@ class _RemovableChip extends StatelessWidget {
           GestureDetector(
             onTap: onRemove,
             behavior: HitTestBehavior.opaque,
-            child: const Icon(
+            child: Icon(
               PhosphorIconsRegular.x,
               size: 14,
-              color: PoraColors.primary,
+              color: context.colors.primary,
             ),
           ),
         ],
@@ -241,8 +240,8 @@ class _AddBtn extends StatelessWidget {
         width: 40,
         height: 40,
         alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          color: PoraColors.primary,
+        decoration: BoxDecoration(
+          color: context.colors.primary,
           shape: BoxShape.circle,
         ),
         child: const Icon(

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 class CategoryBar {
   const CategoryBar({required this.name, required this.share});
@@ -63,7 +62,7 @@ class _Row extends StatelessWidget {
                 value: v,
                 minHeight: 4,
                 backgroundColor: c.surfaceAlt,
-                color: PoraColors.primary,
+                color: context.colors.primary,
               ),
             ),
           ),

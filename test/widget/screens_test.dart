@@ -1,0 +1,256 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:hive/hive.dart';
+import 'package:pora/core/features/invitation/presentation/screen/connection_to_other/household_connection_screen.dart';
+import 'package:pora/core/features/user/presentation/screens/user_create_profile_screen.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_screen.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_otp_confirm.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart';
+import 'package:pora/core/features/predictions_ai/presentation/widgets/soon_products.dart';
+import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
+import 'package:pora/core/features/groups/domain/entity/group.dart';
+import 'package:pora/core/features/groups/presentation/screen/groups_screen.dart';
+import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
+import 'package:pora/core/features/item_detail/presentation/screen/item_detail_screen.dart';
+import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
+import 'package:pora/core/features/lists/presentation/screen/concrete_list_screen.dart';
+import 'package:pora/core/features/lists/presentation/screen/shop_mode_screen.dart';
+import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
+import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
+import 'package:pora/core/features/notifications/presentation/store/notifications_store.dart';
+import 'package:pora/core/features/settings/presentation/screen/settings_screen.dart';
+import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
+import 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
+import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/extensions/either.dart';
+import 'package:pora/core/internal/localization/store/localization_store.dart';
+import 'package:pora/core/internal/network/connectivity/connectivity_store.dart';
+import 'package:pora/core/internal/offline/outbox.dart';
+import 'package:pora/core/internal/offline/outbox_replayer.dart';
+import 'package:pora/core/internal/theme/store/theme_store.dart';
+
+import '../helpers/fake_local_db.dart';
+import '../helpers/fake_repositories.dart';
+import '../helpers/pora_harness.dart';
+
+class _Groups extends GroupsStore {
+  _Groups(List<GroupEntity> data) {
+    groups.addAll(data);
+    currentUserId = 'u-1';
+  }
+
+  @override
+  Future<void> load() async {}
+}
+
+class _Users implements UserRepository {
+  @override
+  Future<Either<Failure, UserEntity>> getUser() async => Right(
+    const UserEntity(id: 'u-1', name: 'Аня', email: 'anya@example.com'),
+  );
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// Главные экраны на телефоне 320×640: без переполнений с обычным и крупным
+/// шрифтом, в обеих темах. `PORA_SHOTS=каталог` сохраняет их в PNG.
+void main() {
+  late Directory tmp;
+  late FakeShop shop;
+
+  setUpAll(() async {
+    dotenv.loadFromString(envString: 'API_URL=http://localhost');
+    await loadPoraFonts();
+  });
+
+  setUp(() {
+    tmp = Directory.systemTemp.createTempSync('pora_screens');
+    Hive.init(tmp.path);
+    shop = FakeShop([
+      itemJson('1', 'Молоко', quantity: 2, unit: 'л'),
+      itemJson('2', 'Хлеб бородинский нарезанный', urgent: true),
+      itemJson('3', 'Яйца', quantity: 10),
+      itemJson('4', 'Бананы', quantity: 1, unit: 'кг'),
+      itemJson('5', 'Сыр', quantity: 300, unit: 'г'),
+      itemJson('6', 'Томатный сок'),
+      itemJson('7', 'Лампочка'),
+      itemJson('8', 'Кофе', checked: true),
+      itemJson('9', 'Помидоры', checked: true),
+    ]);
+    registerShop(shop);
+    GroupEntity group(
+      String id,
+      String name,
+      List<String> items, {
+      String? f,
+    }) => GroupEntity(
+      familyId: f,
+      ownerId: 'u-1',
+      list: ListModel.fromJson(
+        listJson(
+          [for (final i in items) itemJson('$id-$i', i)],
+          id: id,
+          name: name,
+        ),
+      ),
+    );
+    GetIt.I
+      ..registerSingleton<GroupsStore>(
+        _Groups([
+          group('l-1', 'Продукты', [
+            'Молоко',
+            'Хлеб',
+            'Яйца',
+            'Бананы',
+          ], f: 'f'),
+          group('l-2', 'Дача', ['Картошка', 'Вода']),
+          group('l-3', 'Очень длинное название списка', ['Мыло']),
+          group('l-4', 'Аптека', []),
+        ]),
+      )
+      ..registerSingleton<ConnectivityStore>(ConnectivityStore())
+      ..registerSingleton<OutboxReplayer>(OutboxReplayer(outbox: Outbox()))
+      ..registerSingleton<NotificationsStore>(NotificationsStore())
+      ..registerSingleton<ThemeStore>(ThemeStore())
+      ..registerSingleton<LocalizationStore>(LocalizationStore())
+      ..registerSingleton(ItemDetailsPrefs(db: FakeLocalDB()))
+      ..registerFactory(() => GetUserUseCase(_Users()));
+  });
+
+  tearDown(() async {
+    await GetIt.I.reset();
+    tmp.deleteSync(recursive: true);
+  });
+
+  Future<ListStore> loadedStore(WidgetTester tester) async {
+    final store = ListStore();
+    await tester.runAsync(() => store.getConcreteList(lid: 'l-1'));
+    return store;
+  }
+
+  final screens = <String, Widget Function()>{
+    'home': () => const GroupsPage(),
+    'list': () => const ListPage(listId: 'l-1', listName: 'Продукты'),
+    'item': () => const ItemDetailPage(itemId: '1'),
+    'auth': () => const AuthPage(),
+    'settings': () => const SettingsPage(),
+    'otp': () => OTPConfirmationPage(
+      authStore: AuthStore(),
+      destination: 'anya@example.com',
+    ),
+    'name': () => const UserCreateProfilePage(),
+    'join': () => const InvitationConnectPage(linkCode: ''),
+    'soon': () => Scaffold(
+      body: SoonProducts(
+        products: const [
+          PopularProductEntity(
+            name: 'Молоко',
+            quantity: 12,
+            howOftenEnds: 4,
+            currentDay: 0.9,
+          ),
+          PopularProductEntity(
+            name: 'Корм для кошки',
+            quantity: 4,
+            howOftenEnds: 0,
+            currentDay: 0,
+          ),
+        ],
+        isLoading: false,
+        errorMessage: null,
+        onDismiss: (_) {},
+        onAdd: (_) {},
+      ),
+    ),
+  };
+
+  for (final MapEntry(key: name, value: build) in screens.entries) {
+    for (final (mode, scale, dark, size) in [
+      ('light', 1.0, false, const Size(390, 844)),
+      ('dark', 1.0, true, const Size(390, 844)),
+      ('large', 1.6, false, const Size(320, 640)),
+    ]) {
+      testWidgets('$name fits: $mode', (tester) async {
+        await pumpScreen(
+          tester,
+          build(),
+          size: size,
+          textScale: scale,
+          dark: dark,
+        );
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 150)),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+        await shot(tester, '$name-$mode');
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  testWidgets('tile: tap buys, long press and dots open the card', (t) async {
+    final calls = <String>[];
+    final store = await loadedStore(t);
+    await pumpScreen(
+      t,
+      Center(
+        child: SizedBox(
+          width: 110,
+          height: 160,
+          child: ProductTile(
+            product: store.toBuy.first,
+            onToggle: () => calls.add('toggle'),
+            onEdit: () => calls.add('edit'),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('Молоко'));
+    await t.longPress(find.text('Молоко'));
+    await t.tap(find.byType(IconButton));
+    expect(calls, ['toggle', 'edit', 'edit']);
+    expect(find.text('2 л'), findsOneWidget);
+  });
+
+  for (final (mode, scale, size) in [
+    ('light', 1.0, const Size(390, 844)),
+    ('large', 1.6, const Size(320, 640)),
+  ]) {
+    testWidgets('shop mode: take, undo, postpone ($mode)', (t) async {
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (_) async => null,
+      );
+      final store = await loadedStore(t);
+      await pumpScreen(
+        t,
+        ShopModePage(store: store),
+        size: size,
+        textScale: scale,
+      );
+      await shot(t, 'shop-$mode');
+      expect(find.text('Молоко'), findsOneWidget);
+
+      await t.tap(find.text('Взято'));
+      await t.pump();
+      expect(store.toBuy.first.id, '2');
+      await t.tap(find.text('Вернуть: Молоко'));
+      await t.pump();
+      expect(store.toBuy.first.id, '1');
+
+      await t.tap(find.textContaining('Позже'));
+      await t.pump();
+      expect(find.text('Хлеб бородинский нарезанный'), findsOneWidget);
+      expect(t.takeException(), isNull);
+      await t.pump(const Duration(seconds: 3));
+    });
+  }
+}

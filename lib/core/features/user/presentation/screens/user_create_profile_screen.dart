@@ -1,7 +1,9 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get_it/get_it.dart';
-import 'package:pora/core/features/onboarding/presentation/widgets/onboarding_progress_header.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_layout.dart';
 import 'package:pora/core/features/user/presentation/store/user_profile_store.dart';
 import 'package:pora/core/features/user/presentation/widgets/profile_photo_picker.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
@@ -9,145 +11,96 @@ import 'package:pora/core/internal/notifications/device_token_sync.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/router/guard/auth_state.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
-import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
-import 'package:pora/core/internal/widgets/pora_snackbar.dart';
-import 'package:pora/core/internal/widgets/screen_back_header.dart';
 
+/// Имя и фото: последний шаг регистрации, он же — правка профиля.
 @RoutePage()
 class UserCreateProfilePage extends StatefulWidget {
-  const UserCreateProfilePage({super.key, this.isUpdating = false});
+  const UserCreateProfilePage({
+    super.key,
+    this.isUpdating = false,
+    this.initialName = '',
+  });
+
   final bool isUpdating;
+  final String initialName;
+
   @override
   State<UserCreateProfilePage> createState() => _UserCreateProfilePageState();
 }
 
 class _UserCreateProfilePageState extends State<UserCreateProfilePage> {
-  final UserProfileStore userStore = UserProfileStore();
-  final TextEditingController nameController = TextEditingController();
-
-  Future<void> _finish() async {
-    await userStore.pushUserInformation(name: nameController.text);
-    GetIt.I<AuthState>().setAuthenticated();
-    await syncDeviceToken();
-  }
+  final _store = UserProfileStore();
+  late final _name = TextEditingController(text: widget.initialName);
+  bool _busy = false;
+  bool _nameMissing = false;
 
   @override
   void dispose() {
-    nameController.dispose();
+    _name.dispose();
     super.dispose();
+  }
+
+  Future<void> _save({bool skip = false}) async {
+    if (_busy) return;
+    final name = _name.text.trim();
+    if (name.isEmpty && !skip) {
+      setState(() => _nameMissing = true);
+      return;
+    }
+    setState(() => _busy = true);
+    await _store.pushUserInformation(name: skip ? '' : name);
+    if (!mounted) return;
+    if (widget.isUpdating) {
+      await context.router.maybePop();
+      return;
+    }
+    GetIt.I<AuthState>().setAuthenticated();
+    unawaited(syncDeviceToken());
+    await context.router.replaceAll([const MainShellRoute()]);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: PoraSpacing.screen),
-              child: ScreenBackHeader(title: context.l10n.profileNameUpdate),
-            ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(
-                  PoraSpacing.screen,
-                  PoraSpacing.sm,
-                  PoraSpacing.screen,
-                  PoraSpacing.sm,
-                ),
-                children: [
-                  widget.isUpdating
-                      ? const SizedBox.shrink()
-                      : const OnboardingProgressHeader(step: 3),
-                  const SizedBox(height: 28),
-                  Text(
-                    context.l10n.userCreateProfileTitle,
-                    style: PoraText.display,
-                  ),
-                  const SizedBox(height: PoraSpacing.md),
-                  Text(
-                    context.l10n.userCreateProfileSubtitle,
-                    style: PoraText.subtitle,
-                  ),
-                  const SizedBox(height: PoraSpacing.xxl),
-                  // avatar
-                  Center(
-                    child: ProfilePhotoPickerUserCreation(
-                      onTap: () async {
-                        await userStore.setProfileImage();
-                      },
-                      userProfileStore: userStore,
-                    ),
-                  ),
-
-                  const SizedBox(height: PoraSpacing.xxl),
-                  TextField(
-                    textCapitalization: TextCapitalization.words,
-                    style: PoraText.bodyLarge.copyWith(fontSize: 18),
-                    decoration: InputDecoration(
-                      hintText: context.l10n.userCreateProfileNameHint,
-                    ),
-                    controller: nameController,
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                PoraSpacing.screen,
-                0,
-                PoraSpacing.screen,
-                PoraSpacing.xxl,
-              ),
-              child: Column(
-                children: [
-                  TextButton(
-                    onPressed: () async {
-                      if (widget.isUpdating) {
-                        context.router.pop();
-                      } else {
-                        await _finish();
-                        if (!context.mounted) return;
-                        context.router.push(const BriefRoute());
-                      }
-                    },
-                    child: Text(
-                      context.l10n.userCreateProfileSkip,
-                      style: PoraText.bodyLarge.copyWith(
-                        color: context.colors.textSubtle,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: PoraSpacing.sm),
-                  PoraPrimaryButton(
-                    label: widget.isUpdating
-                        ? context.l10n.update
-                        : context.l10n.userCreateProfileNext,
-                    onPressed: () async {
-                      if (context.mounted && nameController.text.isNotEmpty) {
-                        await _finish();
-                        if (!context.mounted) return;
-                        if (widget.isUpdating) {
-                          context.router.pop();
-                        } else {
-                          context.router.push(const BriefRoute());
-                        }
-                      } else {
-                        PoraSnackbar.show(
-                          context,
-                          message: context.l10n.userCreateProfileNameRequired,
-                        );
-                      }
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+    final l = context.l10n;
+    return AuthLayout(
+      title: l.userCreateProfileTitle,
+      subtitle: l.userCreateProfileSubtitle,
+      action: PoraPrimaryButton(
+        isLoading: _busy,
+        label: widget.isUpdating ? l.save : l.userCreateProfileNext,
+        onPressed: _save,
       ),
+      footer: widget.isUpdating
+          ? null
+          : TextButton(
+              onPressed: () => _save(skip: true),
+              child: Text(l.userCreateProfileSkip),
+            ),
+      children: [
+        Center(
+          child: ProfilePhotoPickerUserCreation(
+            onTap: _store.setProfileImage,
+            userProfileStore: _store,
+          ),
+        ),
+        const SizedBox(height: PoraSpacing.xxl),
+        TextField(
+          controller: _name,
+          textCapitalization: TextCapitalization.words,
+          textInputAction: TextInputAction.done,
+          maxLength: 60,
+          onChanged: (_) {
+            if (_nameMissing) setState(() => _nameMissing = false);
+          },
+          onSubmitted: (_) => _save(),
+          decoration: InputDecoration(
+            hintText: l.userCreateProfileNameHint,
+            counterText: '',
+            errorText: _nameMissing ? l.userCreateProfileNameRequired : null,
+          ),
+        ),
+      ],
     );
   }
 }

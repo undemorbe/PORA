@@ -1,0 +1,110 @@
+import 'package:pora/core/features/item_detail/domain/repository/items_repository.dart';
+import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
+import 'package:pora/core/features/lists/domain/entity/lists/lists.dart';
+import 'package:pora/core/features/lists/domain/entity/products/product.dart';
+import 'package:pora/core/features/lists/domain/repository/lists_repository.dart';
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/success.dart';
+import 'package:pora/core/internal/extensions/either.dart';
+
+Map<String, dynamic> itemJson(
+  String id,
+  String name, {
+  int quantity = 1,
+  String unit = 'шт',
+  bool checked = false,
+  bool urgent = false,
+  int? remind,
+}) => {
+  'id': id,
+  'name': name,
+  'section': 'Молочное',
+  'quantity': quantity,
+  'unit': unit,
+  'priority': 1,
+  'urgent': urgent,
+  'checked': checked,
+  'remind-every-days': remind,
+};
+
+Map<String, dynamic> listJson(
+  List<Map<String, dynamic>> items, {
+  String id = 'l-1',
+  String name = 'Продукты',
+}) => {
+  'id': id,
+  'name': name,
+  'sections': [
+    {'name': 'Молочное', 'items': items},
+  ],
+};
+
+/// Список и товары в памяти; [failing] — имена и id, запись которых падает.
+class FakeShop implements ItemsRepository, ListsRepository {
+  FakeShop(this.items);
+
+  List<Map<String, dynamic>> items;
+  final failing = <String>{};
+  final updates = <String, Object?>{};
+
+  @override
+  Future<Either<Failure, ListEntity>> getList({required String lid}) async =>
+      Right(ListModel.fromJson(listJson(items, id: lid)));
+
+  @override
+  Future<Either<Failure, ProductEntity>> getItem({
+    required String itemId,
+  }) async => Right(
+    ListModel.fromJson(listJson(items)).sections
+        .expand((s) => s.items)
+        .firstWhere((p) => p.id == itemId),
+  );
+
+  @override
+  Future<Either<Failure, String>> addItem({
+    required String listId,
+    required String name,
+    required String section,
+    required int quantity,
+    required String unit,
+    required int priority,
+    required bool urgent,
+    required int? remindEveryDays,
+  }) async {
+    if (failing.contains(name)) return Left(const NetworkFailure());
+    final id = 'new-${items.length}';
+    items = [...items, itemJson(id, name, quantity: quantity, unit: unit)];
+    return Right(id);
+  }
+
+  @override
+  Future<Either<Failure, Success>> updateItem({
+    required String itemId,
+    required String name,
+    required String section,
+    required int quantity,
+    required String unit,
+    required int priority,
+    required bool urgent,
+    required bool checked,
+    required int? remindEveryDays,
+  }) async {
+    updates.addAll({'quantity': quantity, 'remind': remindEveryDays});
+    return Right(const ServerSuccess());
+  }
+
+  @override
+  Future<Either<Failure, Success>> markBought({
+    required String itemId,
+    required bool checked,
+  }) async {
+    if (failing.contains(itemId)) return Left(const NetworkFailure());
+    items = [
+      for (final i in items) i['id'] == itemId ? {...i, 'checked': checked} : i,
+    ];
+    return Right(const ServerSuccess());
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}

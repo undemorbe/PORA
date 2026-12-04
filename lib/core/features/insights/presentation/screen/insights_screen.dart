@@ -21,7 +21,6 @@ import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/widgets/fade_slide_in.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
 import 'package:pora/core/internal/widgets/section_label.dart';
 
@@ -56,12 +55,6 @@ class _InsightsPageState extends State<InsightsPage> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    var step = 0;
-    // Каскад появления: каждая следующая секция чуть позже.
-    Widget fade(Widget child) => FadeSlideIn(
-      delay: Duration(milliseconds: 40 + 40 * step++),
-      child: child,
-    );
     const gap = SizedBox(height: PoraSpacing.lg);
     const sectionGap = SizedBox(height: PoraSpacing.xl);
 
@@ -78,107 +71,76 @@ class _InsightsPageState extends State<InsightsPage> {
                 PoraSpacing.xxl,
               ),
               children: [
-                fade(
-                  InsightsHeader(
-                    title: l.insightsTitle,
-                    onBack: () => context.router.maybePop(),
+                InsightsHeader(
+                  title: l.insightsTitle,
+                  onBack: () => context.router.maybePop(),
+                ),
+                gap,
+                Observer(
+                  builder: (_) => PeriodSwitch(
+                    periods: insightsPeriods,
+                    value: _store.period,
+                    onChanged: _setPeriod,
                   ),
                 ),
                 gap,
-                fade(
-                  Observer(
-                    builder: (_) => PeriodSwitch(
-                      periods: insightsPeriods,
-                      value: _store.period,
-                      onChanged: _setPeriod,
-                    ),
-                  ),
-                ),
-                gap,
-                fade(
-                  Observer(
-                    builder: (_) => StreakCard(
-                      days: _store.usage.currentStreak,
-                      best: _store.usage.bestStreak,
-                    ),
+                Observer(
+                  builder: (_) => StreakCard(
+                    days: _store.usage.currentStreak,
+                    best: _store.usage.bestStreak,
                   ),
                 ),
                 const SizedBox(height: PoraSpacing.md),
-                fade(
-                  Observer(
-                    builder: (_) => InsightsKpiGrid(summary: _store.usage),
-                  ),
+                Observer(
+                  builder: (_) => InsightsKpiGrid(summary: _store.usage),
                 ),
                 gap,
-                fade(
-                  Observer(
-                    builder: (_) => ActivityChart(points: _store.usage.series),
-                  ),
+                Observer(
+                  builder: (_) => ActivityChart(points: _store.usage.series),
                 ),
                 gap,
-                fade(
-                  Observer(builder: (_) => RhythmCard(summary: _store.usage)),
-                ),
+                Observer(builder: (_) => RhythmCard(summary: _store.usage)),
                 gap,
-                fade(
-                  Observer(
-                    builder: (_) =>
-                        WeeklyHeatmap(activity: _store.usage.activityByDay),
-                  ),
+                Observer(
+                  builder: (_) =>
+                      WeeklyHeatmap(activity: _store.usage.activityByDay),
                 ),
-                fade(
-                  Observer(
-                    builder: (_) => DueSoonSection(items: _store.dueSoon),
-                  ),
+                Observer(builder: (_) => DueSoonSection(items: _store.dueSoon)),
+                Observer(
+                  builder: (_) => ChampionSection(champion: _store.champion),
                 ),
-                fade(
-                  Observer(
-                    builder: (_) => ChampionSection(champion: _store.champion),
-                  ),
+                Observer(
+                  builder: (_) => TopBoughtSection(top: _store.usage.topBought),
                 ),
-                fade(
-                  Observer(
-                    builder: (_) =>
-                        TopBoughtSection(top: _store.usage.topBought),
-                  ),
+                Observer(
+                  builder: (_) =>
+                      CategoriesSection(categories: _store.categories),
                 ),
-                fade(
-                  Observer(
-                    builder: (_) =>
-                        CategoriesSection(categories: _store.categories),
+                sectionGap,
+                SectionLabel(l.insightsEngagementTitle),
+                Observer(
+                  builder: (_) => EngagementSection(
+                    summary: _store.usage,
+                    uniqueProducts: _store.uniqueProducts,
+                    remindersCount: _store.remindersCount,
+                    urgentCount: _store.urgentCount,
                   ),
                 ),
                 sectionGap,
-                fade(SectionLabel(l.insightsEngagementTitle)),
-                fade(
-                  Observer(
-                    builder: (_) => EngagementSection(
-                      summary: _store.usage,
-                      uniqueProducts: _store.uniqueProducts,
-                      remindersCount: _store.remindersCount,
-                      urgentCount: _store.urgentCount,
-                    ),
+                SectionLabel(l.insightsPopular),
+                Observer(
+                  builder: (_) => PopularSection(
+                    products: _store.popularProducts.toList(),
+                    isLoading: _store.isPopularLoading,
+                    errorMessage: _store.popularError,
                   ),
                 ),
                 sectionGap,
-                fade(SectionLabel(l.insightsPopular)),
-                fade(
-                  Observer(
-                    builder: (_) => PopularSection(
-                      products: _store.popularProducts.toList(),
-                      isLoading: _store.isPopularLoading,
-                      errorMessage: _store.popularError,
-                    ),
-                  ),
-                ),
-                sectionGap,
-                fade(
-                  Text(
-                    l.insightsLocalNote,
-                    textAlign: TextAlign.center,
-                    style: PoraText.micro.copyWith(
-                      color: context.colors.textSubtle,
-                    ),
+                Text(
+                  l.insightsLocalNote,
+                  textAlign: TextAlign.center,
+                  style: PoraText.micro.copyWith(
+                    color: context.colors.textSubtle,
                   ),
                 ),
               ],

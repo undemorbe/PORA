@@ -1,0 +1,236 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/catalog/domain/product_catalog.dart';
+import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/lists/domain/entity/products/product.dart';
+import 'package:pora/core/features/lists/domain/shop_queue.dart';
+import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
+import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
+import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/theme/constant/additional_constants.dart';
+import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
+import 'package:pora/core/internal/widgets/pora_snackbar.dart';
+
+/// Режим «В магазине»: один товар на экране и одна большая кнопка.
+/// Делит [ListStore] с экраном списка — тот под ним и держит обновления.
+@RoutePage()
+class ShopModePage extends StatefulWidget {
+  const ShopModePage({super.key, required this.store});
+
+  final ListStore store;
+
+  @override
+  State<ShopModePage> createState() => _ShopModePageState();
+}
+
+class _ShopModePageState extends State<ShopModePage> {
+  final _queue = ShopQueue();
+  ProductEntity? _lastTaken;
+
+  Future<void> _take(ProductEntity p) async {
+    HapticFeedback.mediumImpact();
+    setState(() => _lastTaken = p);
+    if (await widget.store.toggleItemBought(itemId: p.id) || !mounted) return;
+    if (_lastTaken?.id == p.id) setState(() => _lastTaken = null);
+    _showFailure();
+  }
+
+  Future<void> _undo(ProductEntity p) async {
+    setState(() => _lastTaken = null);
+    if (await widget.store.toggleItemBought(itemId: p.id) || !mounted) return;
+    _showFailure();
+  }
+
+  void _showFailure() => PoraSnackbar.show(
+    context,
+    message: context.l10n.changeFailed,
+    type: PoraSnackType.failure,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: PoraShopColors.bg,
+        body: SafeArea(
+          child: DefaultTextStyle.merge(
+            style: const TextStyle(color: PoraShopColors.text),
+            child: Padding(
+              padding: const EdgeInsets.all(PoraSpacing.lg),
+              child: Observer(
+                builder: (context) {
+                  final order = _queue.order(widget.store.toBuy);
+                  final current = order.firstOrNull;
+                  final next = order.length > 1 ? order[1] : null;
+                  final taken = _lastTaken;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              current == null ? '' : l.itemsLeft(order.length),
+                              style: PoraText.heading,
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () => context.router.maybePop(),
+                            tooltip: l.shopBack,
+                            color: PoraShopColors.text,
+                            iconSize: 28,
+                            icon: const Icon(PhosphorIconsBold.x),
+                          ),
+                        ],
+                      ),
+                      Expanded(
+                        child: current == null
+                            ? _Done(title: l.allBought)
+                            : _Current(product: current),
+                      ),
+                      if (taken != null)
+                        TextButton(
+                          onPressed: () => _undo(taken),
+                          style: TextButton.styleFrom(
+                            foregroundColor: PoraShopColors.text,
+                            minimumSize: const Size.fromHeight(48),
+                          ),
+                          child: Text(
+                            l.shopUndo(taken.name),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      const SizedBox(height: PoraSpacing.sm),
+                      _ShopButton(
+                        label: current == null ? l.shopBack : l.shopTaken,
+                        onPressed: current == null
+                            ? () => context.router.maybePop()
+                            : () => _take(current),
+                      ),
+                      if (current != null && next != null) ...[
+                        const SizedBox(height: PoraSpacing.sm),
+                        _ShopButton(
+                          label: l.shopLater(next.name),
+                          primary: false,
+                          onPressed: () =>
+                              setState(() => _queue.postpone(current.id)),
+                        ),
+                      ],
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Current extends StatelessWidget {
+  const _Current({required this.product});
+
+  final ProductEntity product;
+
+  @override
+  Widget build(BuildContext context) {
+    final amount = amountLabel(context, product);
+    return Center(
+      child: SingleChildScrollView(
+        child: Semantics(
+          liveRegion: true,
+          child: Column(
+            children: [
+              ProductArt(ProductCatalog.match(product.name), size: 168),
+              const SizedBox(height: PoraSpacing.xl),
+              Text(
+                product.name,
+                textAlign: TextAlign.center,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: PoraText.display.copyWith(fontSize: 42, height: 1.05),
+              ),
+              if (amount != null) ...[
+                const SizedBox(height: PoraSpacing.sm),
+                Text(
+                  amount,
+                  style: PoraText.title.copyWith(fontWeight: FontWeight.w500),
+                ),
+              ],
+              if (product.urgent) ...[
+                const SizedBox(height: PoraSpacing.sm),
+                Text(
+                  context.l10n.listUrgent,
+                  style: PoraText.heading.copyWith(
+                    color: PoraShopColors.action,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Done extends StatelessWidget {
+  const _Done({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const ProductArt(ProductCatalog.fallback, size: 168),
+        const SizedBox(height: PoraSpacing.xl),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: PoraText.display.copyWith(fontSize: 42, height: 1.05),
+        ),
+      ],
+    );
+  }
+}
+
+class _ShopButton extends StatelessWidget {
+  const _ShopButton({
+    required this.label,
+    required this.onPressed,
+    this.primary = true,
+  });
+
+  final String label;
+  final VoidCallback onPressed;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: primary
+            ? PoraShopColors.action
+            : PoraShopColors.bgDark,
+        foregroundColor: primary
+            ? PoraShopColors.onAction
+            : PoraShopColors.text,
+        minimumSize: Size.fromHeight(primary ? 76 : 52),
+        shape: const StadiumBorder(),
+        textStyle: primary ? PoraText.title : PoraText.button,
+      ),
+      child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+    );
+  }
+}

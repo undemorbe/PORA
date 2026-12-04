@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 
-/// Скруглённая карточка-поверхность с мягкой тенью.
-/// [onTap] — если задан, оборачивается в `Material + InkWell` (ripple).
+/// Плоская карточка-поверхность. С [onTap] — нажимается целиком.
 class PoraCard extends StatelessWidget {
   const PoraCard({
     super.key,
@@ -11,42 +10,24 @@ class PoraCard extends StatelessWidget {
     this.padding = EdgeInsets.zero,
     this.radius = PoraRadii.card,
     this.color,
-    this.imageUrl,
     this.onTap,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
   final BorderRadius radius;
-  final String? imageUrl;
   final Color? color;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final bg = color ?? Theme.of(context).colorScheme.surface;
-    final decorated = Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: radius,
-        boxShadow: PoraShadows.card,
-        image: imageUrl != null
-            ? DecorationImage(image: NetworkImage(imageUrl!), fit: BoxFit.cover)
-            : null,
-      ),
-      child: child,
-    );
-    if (onTap == null) return decorated;
     return Material(
-      color: Colors.transparent,
+      color: color ?? context.colors.surface,
       borderRadius: radius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        splashColor: PoraColors.primaryTint,
-        highlightColor: PoraColors.primaryTint.withValues(alpha: 0.3),
-        child: decorated,
+        child: Padding(padding: padding, child: child),
       ),
     );
   }

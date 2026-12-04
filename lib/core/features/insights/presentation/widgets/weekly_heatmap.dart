@@ -209,7 +209,7 @@ class _Cell extends StatelessWidget {
             : WeeklyHeatmap.levelColor(intensity),
         borderRadius: BorderRadius.circular(6),
         border: isToday
-            ? Border.all(color: PoraColors.primaryDark, width: 1.5)
+            ? Border.all(color: context.colors.primaryDark, width: 1.5)
             : isFuture
             ? Border.all(color: empty)
             : null,

@@ -1,32 +1,55 @@
-// -----------------------------------------------------------------------------
-//  THEME
-// -----------------------------------------------------------------------------
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
+import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/themes_colors/dark_colors/app_colors_dark.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
-import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 
 abstract class PoraTheme {
-  static ThemeData get light {
-    const scheme = ColorScheme(
-      brightness: Brightness.light,
-      primary: PoraColors.primary,
-      onPrimary: PoraColors.inkInverse,
-      secondary: PoraColors.sage,
-      onSecondary: PoraColors.inkInverse,
-      error: PoraColors.danger,
-      onError: PoraColors.inkInverse,
-      surface: PoraColors.surface,
-      onSurface: PoraColors.ink,
+  static final ThemeData light = _build(
+    Brightness.light,
+    AppColors.light,
+    toggleOff: PoraColors.toggleOff,
+  );
+
+  static final ThemeData dark = _build(
+    Brightness.dark,
+    AppColors.dark,
+    toggleOff: PoraColorsDark.toggleOff,
+  );
+
+  static ThemeData _build(
+    Brightness brightness,
+    AppColors c, {
+    required Color toggleOff,
+  }) {
+    final scheme = ColorScheme(
+      brightness: brightness,
+      primary: c.primary,
+      onPrimary: c.onPrimary,
+      secondary: c.primary,
+      onSecondary: c.onPrimary,
+      error: c.danger,
+      onError: c.onPrimary,
+      surface: c.bg,
+      onSurface: c.ink,
+      onSurfaceVariant: c.textMuted,
+      surfaceContainerHighest: c.surface,
+      outline: c.border,
     );
+    const buttonShape = RoundedRectangleBorder(borderRadius: PoraRadii.button);
+    const buttonSize = Size.fromHeight(PoraSizes.buttonHeight);
+    OutlineInputBorder field(BorderSide side) =>
+        OutlineInputBorder(borderRadius: PoraRadii.input, borderSide: side);
 
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
       fontFamily: kPoraFontFamily,
-      scaffoldBackgroundColor: PoraColors.cream,
+      scaffoldBackgroundColor: c.bg,
       colorScheme: scheme,
-      dividerColor: PoraColors.divider,
+      dividerColor: c.divider,
+      cardColor: c.surface,
       textTheme: TextTheme(
         displaySmall: PoraText.display,
         headlineMedium: PoraText.title,
@@ -37,113 +60,84 @@ abstract class PoraTheme {
         bodySmall: PoraText.caption,
         labelLarge: PoraText.button,
         labelSmall: PoraText.overline,
-      ),
+      ).apply(bodyColor: c.ink, displayColor: c.ink),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: PoraColors.primary,
-          foregroundColor: PoraColors.inkInverse,
-          minimumSize: const Size.fromHeight(PoraSizes.buttonHeight),
+          backgroundColor: c.primary,
+          foregroundColor: c.onPrimary,
+          minimumSize: buttonSize,
           elevation: 0,
           textStyle: PoraText.button,
-          shape: const RoundedRectangleBorder(borderRadius: PoraRadii.button),
+          shape: buttonShape,
         ),
       ),
-      inputDecorationTheme: const InputDecorationTheme(
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: c.surface,
+          foregroundColor: c.ink,
+          minimumSize: buttonSize,
+          side: BorderSide.none,
+          textStyle: PoraText.button,
+          shape: buttonShape,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: c.primary,
+          textStyle: PoraText.button,
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: PoraColors.surface,
-        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        border: OutlineInputBorder(
-          borderRadius: PoraRadii.input,
-          borderSide: BorderSide(color: PoraColors.border),
+        fillColor: c.surfaceAlt,
+        hintStyle: PoraText.body.copyWith(color: c.textSubtle),
+        contentPadding: const EdgeInsets.all(16),
+        border: field(BorderSide.none),
+        enabledBorder: field(BorderSide.none),
+        focusedBorder: field(BorderSide(color: c.primary, width: 2)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: c.bg,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: PoraRadii.tileR),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: PoraRadii.input,
-          borderSide: BorderSide(color: PoraColors.border),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: c.bg,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(borderRadius: PoraRadii.tile),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: c.bg,
+        surfaceTintColor: Colors.transparent,
+        textStyle: PoraText.body.copyWith(color: c.ink),
+        shape: const RoundedRectangleBorder(borderRadius: PoraRadii.button),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: c.bg,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        height: 64,
+        indicatorColor: Colors.transparent,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (s) => IconThemeData(
+            size: 26,
+            color: s.contains(WidgetState.selected) ? c.primary : c.textMuted,
+          ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: PoraRadii.input,
-          borderSide: BorderSide(color: PoraColors.primary, width: 1.5),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (s) => PoraText.small.copyWith(
+            fontWeight: FontWeight.w500,
+            color: s.contains(WidgetState.selected) ? c.primary : c.textMuted,
+          ),
         ),
       ),
       switchTheme: SwitchThemeData(
-        thumbColor: const WidgetStatePropertyAll(PoraColors.surface),
+        thumbColor: const WidgetStatePropertyAll(Colors.white),
+        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
         trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected)
-              ? PoraColors.primary
-              : PoraColors.toggleOff,
-        ),
-      ),
-    );
-  }
-
-  static ThemeData get dark {
-    const scheme = ColorScheme(
-      brightness: Brightness.dark,
-      primary: PoraColorsDark.primary,
-      onPrimary: PoraColorsDark.inkInverse,
-      secondary: PoraColorsDark.sage,
-      onSecondary: PoraColorsDark.inkInverse,
-      error: PoraColorsDark.danger,
-      onError: PoraColorsDark.inkInverse,
-      surface: PoraColorsDark.surface,
-      onSurface: PoraColorsDark.ink,
-    );
-
-    // Типографику берём общую, но перекрашиваем под тёмный фон.
-    final tt = TextTheme(
-      displaySmall: PoraText.display.copyWith(color: PoraColorsDark.ink),
-      headlineMedium: PoraText.title.copyWith(color: PoraColorsDark.ink),
-      titleLarge: PoraText.heading.copyWith(color: PoraColorsDark.ink),
-      titleMedium: PoraText.navTitle.copyWith(color: PoraColorsDark.ink),
-      bodyLarge: PoraText.bodyLarge.copyWith(color: PoraColorsDark.ink),
-      bodyMedium: PoraText.body.copyWith(color: PoraColorsDark.ink),
-      bodySmall: PoraText.caption.copyWith(color: PoraColorsDark.textSubtle),
-      labelLarge: PoraText.button,
-      labelSmall: PoraText.overline.copyWith(color: PoraColorsDark.textSubtle),
-    );
-
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      fontFamily: kPoraFontFamily,
-      scaffoldBackgroundColor: PoraColorsDark.bg,
-      colorScheme: scheme,
-      dividerColor: PoraColorsDark.divider,
-      textTheme: tt,
-      cardColor: PoraColorsDark.surface,
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: PoraColorsDark.primary,
-          foregroundColor: PoraColorsDark.inkInverse,
-          minimumSize: const Size.fromHeight(PoraSizes.buttonHeight),
-          elevation: 0,
-          textStyle: PoraText.button,
-          shape: const RoundedRectangleBorder(borderRadius: PoraRadii.button),
-        ),
-      ),
-      inputDecorationTheme: const InputDecorationTheme(
-        filled: true,
-        fillColor: PoraColorsDark.surfaceAlt,
-        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        border: OutlineInputBorder(
-          borderRadius: PoraRadii.input,
-          borderSide: BorderSide(color: PoraColorsDark.border),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: PoraRadii.input,
-          borderSide: BorderSide(color: PoraColorsDark.border),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: PoraRadii.input,
-          borderSide: BorderSide(color: PoraColorsDark.primary, width: 1.5),
-        ),
-      ),
-      switchTheme: SwitchThemeData(
-        thumbColor: const WidgetStatePropertyAll(Color(0xFFF3ECE1)),
-        trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected)
-              ? PoraColorsDark.primary
-              : PoraColorsDark.toggleOff,
+          (s) => s.contains(WidgetState.selected) ? c.primary : toggleOff,
         ),
       ),
     );

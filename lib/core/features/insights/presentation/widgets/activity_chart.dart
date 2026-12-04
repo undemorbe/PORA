@@ -39,10 +39,10 @@ class ActivityChart extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const _LegendSwatch(color: _addedColor),
-          const SizedBox(width: 4),
+          SizedBox(width: 4),
           Text(l.insightsKpiAdded, style: _legendStyle(c)),
-          const SizedBox(width: PoraSpacing.sm),
-          const _LegendSwatch(color: PoraColors.primary),
+          SizedBox(width: PoraSpacing.sm),
+          _LegendSwatch(color: context.colors.primary),
           const SizedBox(width: 4),
           Text(l.insightsKpiBought, style: _legendStyle(c)),
         ],
@@ -120,7 +120,7 @@ class _BarPair extends StatelessWidget {
         children: [
           Expanded(child: _bar(point.added, ActivityChart._addedColor, track)),
           const SizedBox(width: 1),
-          Expanded(child: _bar(point.bought, PoraColors.primary, track)),
+          Expanded(child: _bar(point.bought, context.colors.primary, track)),
         ],
       ),
     );

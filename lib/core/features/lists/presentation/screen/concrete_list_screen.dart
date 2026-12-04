@@ -2,31 +2,38 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
+import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
+import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
+import 'package:pora/core/features/lists/presentation/widgets/quick_add_bar.dart';
+import 'package:pora/core/internal/analytics/analytics_service.dart';
+import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/network/websocket/app_websocket.dart';
 import 'package:pora/core/internal/network/websocket/debouncer.dart';
 import 'package:pora/core/internal/network/websocket/model/ws_data_model.dart';
-import 'package:pora/core/features/lists/presentation/widgets/add_list_button.dart';
-import 'package:pora/core/features/lists/presentation/widgets/list_header.dart';
-import 'package:pora/core/features/lists/presentation/widgets/list_search_field.dart';
-import 'package:pora/core/features/lists/presentation/widgets/section_builder.dart';
+import 'package:pora/core/internal/offline/outbox_replayer.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
-import 'package:pora/core/internal/extensions/l10n_extension.dart';
-import 'package:pora/core/internal/analytics/analytics_service.dart';
-import 'package:pora/core/internal/offline/outbox_replayer.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
+import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
+import 'package:pora/core/internal/widgets/offline_note.dart';
+import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
+import 'package:pora/core/internal/widgets/responsive.dart';
 
-/// Concrete list screen.
+/// Экран списка: плитки товаров, строка добавления, кнопка «В магазин».
 ///
-/// `listId` — единственный обязательный аргумент. `listName`/`members`
-/// опциональны: если не переданы (deeplink, тап из уведомления) —
-/// подтягиваются из ответа `/lists/{lid}` (name из entity, members
-/// собираются из `product.addedBy`).
+/// `listId` — единственный обязательный аргумент. Остальное при открытии по
+/// ссылке или из уведомления берётся из ответа сервера и [GroupsStore].
 @RoutePage()
 class ListPage extends StatefulWidget {
   const ListPage({
@@ -46,10 +53,11 @@ class ListPage extends StatefulWidget {
   State<ListPage> createState() => _ListPageState();
 }
 
+enum _ListAction { search, recipe, members, invite }
+
 class _ListPageState extends State<ListPage> {
   late final ListStore listStore;
   bool _searchOpen = false;
-  final _searchController = TextEditingController();
   StreamSubscription<WsDataModel>? _wsSub;
   final _debouncer = Debouncer();
   StreamSubscription<FlushOutcome>? _syncSub;
@@ -82,11 +90,8 @@ class _ListPageState extends State<ListPage> {
     });
   }
 
-  Future<void> _refresh() => listStore.getConcreteList(lid: widget.listId);
-
   @override
   void dispose() {
-    _searchController.dispose();
     _wsSub?.cancel();
     _debouncer.cancel();
     _syncSub?.cancel();
@@ -94,102 +99,303 @@ class _ListPageState extends State<ListPage> {
     super.dispose();
   }
 
-  void _toggleSearch() {
-    setState(() {
-      _searchOpen = !_searchOpen;
-      if (!_searchOpen) {
-        _searchController.clear();
-        listStore.clearQuery();
-      }
-    });
+  Future<void> _refresh() => listStore.getConcreteList(lid: widget.listId);
+
+  /// Семья списка — для приглашения. У личного списка её нет.
+  String? get _familyId => GetIt.I<GroupsStore>().groups
+      .where((g) => g.list.id == widget.listId)
+      .firstOrNull
+      ?.familyId;
+
+  List<MemberEntity> get _members => widget.members?.isNotEmpty == true
+      ? widget.members!
+      : listStore.derivedMembers;
+
+  Future<void> _toggle(ProductEntity p) async {
+    HapticFeedback.selectionClick();
+    final ok = await listStore.toggleItemBought(itemId: p.id);
+    if (!ok && mounted) {
+      PoraSnackbar.show(
+        context,
+        message: context.l10n.changeFailed,
+        type: PoraSnackType.failure,
+      );
+    }
+  }
+
+  Future<void> _edit(ProductEntity p) async {
+    await context.router.push(ItemDetailRoute(itemId: p.id));
+    if (mounted) await _refresh();
+  }
+
+  Future<String> _add(String input) async {
+    if (!await ConnectivityGuard.checkWrite(context)) return input;
+    final failed = await listStore.quickAdd(lid: widget.listId, input: input);
+    if (failed.isNotEmpty && mounted) {
+      PoraSnackbar.show(
+        context,
+        message: context.l10n.quickAddFailed,
+        type: PoraSnackType.failure,
+      );
+    }
+    return failed.map((i) => i.source).join(', ');
+  }
+
+  void _closeSearch() {
+    setState(() => _searchOpen = false);
+    listStore.clearQuery();
+  }
+
+  Future<void> _onAction(_ListAction action) async {
+    switch (action) {
+      case _ListAction.search:
+        setState(() => _searchOpen = true);
+      case _ListAction.recipe:
+        await context.router.push(RecipeImportRoute(lid: widget.listId));
+        // Импорт мог добавить часть товаров даже с ошибками.
+        if (mounted) await _refresh();
+      case _ListAction.members:
+        await context.router.push(
+          MembersRoute(members: _members, ownerId: widget.ownerId),
+        );
+      case _ListAction.invite:
+        final fid = _familyId;
+        if (fid != null) await context.router.push(InviteRoute(familyId: fid));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: AddListButton(
-        onTap: () async {
-          final added = await context.router.push<bool>(
-            AddItemRoute(lid: widget.listId),
-          );
-          // WS-эхо может не прийти (переподключение, своё событие) —
-          // после успешного добавления перечитываем список сами.
-          if (added == true && mounted) await _refresh();
-        },
-      ),
       body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator.adaptive(
-          onRefresh: () => listStore.getConcreteList(lid: widget.listId),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(
-              PoraSpacing.screen,
-              PoraSpacing.sm,
-              PoraSpacing.screen,
-              100,
-            ),
+        child: AdaptiveContainer(
+          child: Column(
             children: [
-              Observer(
-                builder: (context) {
-                  final title = widget.listName ?? listStore.list?.name ?? '';
-                  final members = widget.members?.isNotEmpty == true
-                      ? widget.members!
-                      : listStore.derivedMembers;
-                  return ListHeader(
-                    title: title,
-                    subtitle: members.length == 1
-                        ? "${context.l10n.onlyYou} · ${context.l10n.productsCount(listStore.productsAmount)}"
-                        : "${context.l10n.peopleCount(members.length)} · ${context.l10n.productsCount(listStore.productsAmount)}",
-                    members: members,
-                    onBack: () => context.router.maybePop(),
-                    onSearch: _toggleSearch,
-                    onRecipe: () async {
-                      await context.router.push(
-                        RecipeImportRoute(lid: widget.listId),
-                      );
-                      // Импорт мог добавить часть товаров даже с ошибками —
-                      // перечитываем без оглядки на результат.
-                      if (mounted) await _refresh();
-                    },
-                    onNotifications: () =>
-                        context.router.push(const NotificationsRoute()),
-                    onMembersTap: members.isEmpty
-                        ? null
-                        : () => context.router.push(
-                            MembersRoute(
-                              members: members,
-                              ownerId: widget.ownerId,
-                            ),
-                          ),
-                  );
-                },
-              ),
-              AnimatedSize(
-                duration: const Duration(milliseconds: 180),
-                curve: Curves.easeOut,
-                alignment: Alignment.topCenter,
-                child: _searchOpen
-                    ? Padding(
-                        padding: const EdgeInsets.only(top: PoraSpacing.md),
-                        child: ListSearchField(
-                          controller: _searchController,
-                          onChanged: listStore.setQuery,
-                          onClose: _toggleSearch,
+              _topBar(context),
+              Expanded(
+                child: RefreshIndicator.adaptive(
+                  onRefresh: _refresh,
+                  child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    slivers: [
+                      SliverPadding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: PoraSpacing.lg,
                         ),
-                      )
-                    : const SizedBox.shrink(),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            children: [_header(context), const OfflineNote()],
+                          ),
+                        ),
+                      ),
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(
+                          PoraSpacing.lg,
+                          0,
+                          PoraSpacing.lg,
+                          PoraSpacing.lg,
+                        ),
+                        sliver: Observer(builder: _tiles),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-              const SizedBox(height: PoraSpacing.xl),
-              SectionBuilder(
-                listStore: listStore,
-                isPreview: false,
-                lid: widget.listId,
-              ),
+              if (_searchOpen)
+                Padding(
+                  padding: const EdgeInsets.all(PoraSpacing.sm),
+                  child: TextField(
+                    autofocus: true,
+                    onChanged: listStore.setQuery,
+                    decoration: InputDecoration(
+                      hintText: l.searchHint,
+                      prefixIcon: const Icon(
+                        PhosphorIconsRegular.magnifyingGlass,
+                      ),
+                      suffixIcon: IconButton(
+                        onPressed: _closeSearch,
+                        tooltip: l.cancel,
+                        icon: const Icon(PhosphorIconsRegular.x),
+                      ),
+                    ),
+                  ),
+                )
+              else
+                QuickAddBar(onSubmit: _add),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _topBar(BuildContext context) {
+    final l = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: PoraSpacing.xs),
+      child: Row(
+        children: [
+          IconButton(
+            onPressed: () => context.router.maybePop(),
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            icon: const Icon(PhosphorIconsRegular.caretLeft, size: 26),
+          ),
+          const Spacer(),
+          PopupMenuButton<_ListAction>(
+            onSelected: _onAction,
+            tooltip: l.more,
+            icon: const Icon(PhosphorIconsBold.dotsThree, size: 28),
+            itemBuilder: (_) => [
+              _item(
+                _ListAction.search,
+                PhosphorIconsRegular.magnifyingGlass,
+                l.search,
+              ),
+              _item(
+                _ListAction.recipe,
+                PhosphorIconsRegular.cookingPot,
+                l.addFromRecipe,
+              ),
+              if (_members.isNotEmpty)
+                _item(
+                  _ListAction.members,
+                  PhosphorIconsRegular.users,
+                  l.membersScreenTitle,
+                ),
+              if (_familyId != null)
+                _item(
+                  _ListAction.invite,
+                  PhosphorIconsRegular.userPlus,
+                  l.settingsInvitePill,
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  PopupMenuItem<_ListAction> _item(
+    _ListAction value,
+    IconData icon,
+    String label,
+  ) => PopupMenuItem(
+    value: value,
+    child: Row(
+      children: [
+        Icon(icon, size: 22),
+        const SizedBox(width: PoraSpacing.md),
+        Text(label),
+      ],
+    ),
+  );
+
+  Widget _header(BuildContext context) {
+    final l = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: PoraSpacing.lg),
+      child: Observer(
+        builder: (context) {
+          final left = listStore.toBuy.length;
+          final hasItems = listStore.list?.sections.isNotEmpty ?? false;
+          final title = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                widget.listName ?? listStore.list?.name ?? '',
+                style: PoraText.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              if (hasItems)
+                Text(
+                  left == 0 ? l.allBought : l.itemsLeft(left),
+                  style: PoraText.subtitle.copyWith(
+                    color: context.colors.textMuted,
+                  ),
+                ),
+            ],
+          );
+          final shop = ElevatedButton.icon(
+            onPressed: () =>
+                context.router.push(ShopModeRoute(store: listStore)),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: PoraShopColors.bg,
+              foregroundColor: PoraShopColors.text,
+              minimumSize: const Size(0, 48),
+            ),
+            icon: const Icon(PhosphorIconsBold.shoppingCart, size: 20),
+            label: Text(l.shopMode),
+          );
+          // Крупный системный шрифт — кнопке нет места рядом с названием.
+          if (MediaQuery.textScalerOf(context).scale(1) > 1.25) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                title,
+                if (left > 0) ...[const SizedBox(height: PoraSpacing.sm), shop],
+              ],
+            );
+          }
+          return Row(
+            children: [
+              Expanded(child: title),
+              if (left > 0) ...[const SizedBox(width: PoraSpacing.md), shop],
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _tiles(BuildContext context) {
+    final l = context.l10n;
+    final tiles = listStore.tiles;
+    if (tiles.isEmpty) {
+      final Widget child;
+      if (listStore.isLoading && listStore.list == null) {
+        child = const Padding(
+          padding: EdgeInsets.all(56),
+          child: Center(child: CircularProgressIndicator.adaptive()),
+        );
+      } else if (listStore.list == null) {
+        child = PoraMessage(
+          title: l.errorDuringLoading,
+          actionLabel: l.retry,
+          onAction: _refresh,
+        );
+      } else if (listStore.query.trim().isNotEmpty) {
+        child = PoraMessage(title: l.searchNothingFound);
+      } else {
+        child = PoraMessage(
+          title: l.listNoProductsTitle,
+          subtitle: l.listNoProductsSubtitle,
+        );
+      }
+      return SliverToBoxAdapter(child: child);
+    }
+    // Крупный системный шрифт — плитка растёт вместе с подписью.
+    final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
+    return SliverGrid.builder(
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 150,
+        mainAxisExtent: 100 + 60 * scale,
+        mainAxisSpacing: PoraSpacing.sm,
+        crossAxisSpacing: PoraSpacing.sm,
+      ),
+      itemCount: tiles.length,
+      itemBuilder: (_, i) {
+        final p = tiles[i];
+        return ProductTile(
+          key: ValueKey(p.id),
+          product: p,
+          onToggle: () => _toggle(p),
+          onEdit: () => _edit(p),
+        );
+      },
     );
   }
 }

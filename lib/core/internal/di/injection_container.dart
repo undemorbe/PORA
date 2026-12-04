@@ -2,9 +2,6 @@ import 'package:pora/core/features/brief/data/datasource/brief_remote.dart';
 import 'package:pora/core/features/brief/data/services/brief_service.dart';
 import 'package:pora/core/features/brief/domain/repository/brief_repository.dart';
 import 'package:pora/core/features/brief/domain/usecases/get_brief.dart';
-import 'package:pora/core/features/brief/domain/usecases/post_brief.dart';
-import 'package:pora/core/features/brief/presentation/controller/brief_store.dart';
-import 'package:pora/core/features/groups/data/home_view_prefs.dart';
 import 'package:pora/core/features/predictions_ai/data/config/ai_config.dart';
 import 'package:pora/core/features/predictions_ai/data/prefs/ai_config_prefs.dart';
 import 'package:pora/core/internal/cache/list_cache_patcher.dart';
@@ -46,7 +43,6 @@ class InjectionContainer {
     _getIt.registerSingleton<AuthState>(AuthState());
     _getIt.registerSingleton<AppRouter>(AppRouter(_getIt<AuthState>()));
     _getIt.registerSingleton<ThemeStore>(ThemeStore());
-    _getIt.registerSingleton<SelectedFamilyStore>(SelectedFamilyStore());
     _getIt.registerSingleton<ConnectivityStore>(ConnectivityStore());
     _getIt.registerLazySingleton<TokensSecureStore>(() => TokensSecureStore());
 
@@ -198,9 +194,6 @@ class InjectionContainer {
     _getIt.registerFactory<GetBriefUseCase>(
       () => GetBriefUseCase(briefRepository: _getIt<BriefRepository>()),
     );
-    _getIt.registerFactory<PostBriefUseCase>(
-      () => PostBriefUseCase(briefRepository: _getIt<BriefRepository>()),
-    );
 
     //! Auth(otp) feature
     _getIt.registerFactory<SendOtpUseCase>(
@@ -208,18 +201,6 @@ class InjectionContainer {
     );
     _getIt.registerFactory<VerifyOtpUseCase>(
       () => VerifyOtpUseCase(authRepository: _getIt<AuthRepository>()),
-    );
-
-    //! Onboarding feature
-    _getIt.registerFactory<IsSawedOnboardingUseCase>(
-      () => IsSawedOnboardingUseCase(
-        onboardingRepository: _getIt<OnboardingRepository>(),
-      ),
-    );
-    _getIt.registerFactory<UpdateIsSawedOnboardingUseCase>(
-      () => UpdateIsSawedOnboardingUseCase(
-        onboardingRepository: _getIt<OnboardingRepository>(),
-      ),
     );
 
     //! Families
@@ -333,18 +314,6 @@ class InjectionContainer {
       () => AuthService(authRemote: _getIt<AuthRemote>()),
     );
 
-    //! ONBOARDING feature
-    _getIt.registerLazySingleton<OnboardingLocalDataSourceImpl>(
-      () => OnboardingLocalDataSourceImpl(iLocalDB: _getIt<ILocalDB>()),
-    );
-    _getIt.registerLazySingleton<OnboardingRepository>(
-      () => OnboardingService(
-        onboardingLocaleDataSource: _getIt<OnboardingLocalDataSourceImpl>(),
-      ),
-    );
-    //! Brief feature
-    _getIt.registerLazySingleton<BriefStore>(() => BriefStore());
-
     //! Families
     _getIt.registerLazySingleton<FamilyRemoteDataSource>(
       () => FamilyRemoteDataSourceImpl(apiClient: _getIt<ApiClient>()),
@@ -429,9 +398,6 @@ class InjectionContainer {
     _getIt.registerLazySingleton<ItemDetailsPrefs>(
       () => ItemDetailsPrefs(db: _getIt<ILocalDB<dynamic>>()),
     );
-    _getIt.registerLazySingleton<TutorialPrefs>(
-      () => TutorialPrefs(_getIt<ILocalDB<dynamic>>()),
-    );
 
     //! Notifications store — singleton, чтобы bell на groups и NotificationsPage
     //! видели один и тот же live-стейт unreadCount.
@@ -442,9 +408,6 @@ class InjectionContainer {
     //! Groups store — singleton чтобы recipe-import и другие фичи могли
     //! читать список групп/личных списков без пересоздания store'а.
     _getIt.registerLazySingleton<GroupsStore>(() => GroupsStore()..load());
-    _getIt.registerLazySingleton<HomeViewPrefs>(
-      () => HomeViewPrefs(_getIt<ILocalDB<dynamic>>()),
-    );
 
     //! Support messaging
     _getIt.registerLazySingleton<SupportRemote>(

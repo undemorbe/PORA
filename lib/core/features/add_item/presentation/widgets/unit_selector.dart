@@ -29,14 +29,11 @@ class UnitSelector extends StatelessWidget {
           PoraChip(
             // На backend уходит каноническое u, на чипе — перевод.
             label: context.l10n.unitName(u),
-            dense: true,
             selected: u == value,
             onTap: () => onChanged(u),
           ),
         PoraChip(
           label: isCustom ? value : context.l10n.customValue,
-          leading: '✏️',
-          dense: true,
           selected: isCustom,
           onTap: () async {
             final v = await showCustomValueDialog(

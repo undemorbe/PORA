@@ -141,6 +141,7 @@ mixin _$ItemDetailsStore on _ItemDetailsStoreBase, Store {
     int? priority,
     bool? urgent,
     int? remindEveryDays,
+    bool clearRemind = false,
   }) {
     return _$saveAsyncAction.run(
       () => super.save(
@@ -151,6 +152,7 @@ mixin _$ItemDetailsStore on _ItemDetailsStoreBase, Store {
         priority: priority,
         urgent: urgent,
         remindEveryDays: remindEveryDays,
+        clearRemind: clearRemind,
       ),
     );
   }

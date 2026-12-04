@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 /// «Streak» — сколько дней подряд юзер пользуется Pora + личный рекорд.
 class StreakCard extends StatelessWidget {
@@ -19,10 +19,10 @@ class StreakCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(PoraSpacing.lg),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [PoraColors.primary, PoraColors.primaryDark],
+          colors: [context.colors.primary, context.colors.primaryDark],
         ),
         borderRadius: BorderRadius.circular(20),
       ),

@@ -24,6 +24,7 @@ class _PatchedProduct extends ProductEntity {
     int? priority,
     bool? urgent,
     int? remindEveryDay,
+    bool clearRemind = false,
   }) : super(
          name: name ?? src.name,
          id: src.id,
@@ -33,7 +34,9 @@ class _PatchedProduct extends ProductEntity {
          priority: priority ?? src.priority,
          urgent: urgent ?? src.urgent,
          checked: checked ?? src.checked,
-         remindEveryDay: remindEveryDay ?? src.remindEveryDay,
+         remindEveryDay: clearRemind
+             ? null
+             : remindEveryDay ?? src.remindEveryDay,
          addedBy: src.addedBy,
        );
 }
@@ -83,7 +86,7 @@ abstract class _ItemDetailsStoreBase with Store {
   }
 
   /// PUT /items/{iid}. `null` в любом параметре — оставить текущее
-  /// значение (в том числе напоминание); `checked` всегда уходит текущий,
+  /// значение, напоминание убирает только [clearRemind]; `checked` всегда уходит текущий,
   /// чтобы правка не сняла отметку «куплено».
   @action
   Future<bool> save({
@@ -94,6 +97,7 @@ abstract class _ItemDetailsStoreBase with Store {
     int? priority,
     bool? urgent,
     int? remindEveryDays,
+    bool clearRemind = false,
   }) async {
     final current = item;
     if (current == null) return false;
@@ -106,6 +110,7 @@ abstract class _ItemDetailsStoreBase with Store {
       priority: priority,
       urgent: urgent,
       remindEveryDay: remindEveryDays,
+      clearRemind: clearRemind,
     );
     isLoading = true;
     final res = await GetIt.I<UpdateItemUseCase>().call(

@@ -1,59 +1,49 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-import 'package:pora/core/internal/theme/constant/additional_constants.dart';
-import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
+import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 
-/// Счётчик количества: − N + .
+/// «− 2 +». Недоступную сторону передавайте как null.
 class QuantityStepper extends StatelessWidget {
   const QuantityStepper({
     super.key,
-    required this.value,
+    required this.label,
     this.onDecrement,
     this.onIncrement,
   });
 
-  final int value;
+  final String label;
   final VoidCallback? onDecrement;
   final VoidCallback? onIncrement;
 
   @override
   Widget build(BuildContext context) {
+    final style = IconButton.styleFrom(
+      backgroundColor: context.colors.surfaceAlt,
+      fixedSize: const Size.square(48),
+    );
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _btn(context, PhosphorIconsBold.minus, onDecrement),
-        const SizedBox(width: PoraSpacing.lg),
-        Text(
-          '$value',
-          style: TextStyle(
-            fontFamily: kPoraFontFamily,
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: context.colors.ink,
+        IconButton(
+          onPressed: onDecrement,
+          style: style,
+          icon: const Icon(PhosphorIconsBold.minus, size: 18),
+        ),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 72),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: PoraText.heading,
           ),
         ),
-        const SizedBox(width: PoraSpacing.lg),
-        _btn(context, PhosphorIconsBold.plus, onIncrement),
-      ],
-    );
-  }
-
-  Widget _btn(BuildContext context, IconData icon, VoidCallback? onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 38,
-        height: 38,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: context.colors.surface,
-          borderRadius: PoraRadii.sm,
-          border: Border.all(color: context.colors.border),
+        IconButton(
+          onPressed: onIncrement,
+          style: style,
+          icon: const Icon(PhosphorIconsBold.plus, size: 18),
         ),
-        child: PhosphorIcon(icon, size: 17, color: PoraColors.primaryDark),
-      ),
+      ],
     );
   }
 }

@@ -110,12 +110,6 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get language;
 
-  /// onlyYou
-  ///
-  /// In en, this message translates to:
-  /// **'Only you'**
-  String get onlyYou;
-
   /// The sign in with other methods title
   ///
   /// In en, this message translates to:
@@ -131,25 +125,19 @@ abstract class AppLocalizations {
   /// authTitle
   ///
   /// In en, this message translates to:
-  /// **'Almost there'**
+  /// **'Sign in'**
   String get authTitle;
 
   /// authSubtitle
   ///
   /// In en, this message translates to:
-  /// **'Enter your phone number or email — we\'ll send you a sign-in code.'**
+  /// **'Enter your phone or email and we\'ll send a code.'**
   String get authSubtitle;
-
-  /// authSubtitle2
-  ///
-  /// In en, this message translates to:
-  /// **'Start typing — we\'ll detect whether it\'s a phone number or email.'**
-  String get authSubtitle2;
 
   /// authJoinButton
   ///
   /// In en, this message translates to:
-  /// **'Join'**
+  /// **'Get a code'**
   String get authJoinButton;
 
   /// userCreateProfileNameRequired
@@ -173,26 +161,20 @@ abstract class AppLocalizations {
   /// Invalid phone on auth screen
   ///
   /// In en, this message translates to:
-  /// **'We\'ll send code onto {isPhone, select, true{Telegram!} false{email!} other{destination you wrote}}'**
+  /// **'We\'ll send the code {isPhone, select, true{to Telegram} false{by email} other{to that address}}'**
   String authPhoneSendOtp(String isPhone);
 
   /// otpTitle
   ///
   /// In en, this message translates to:
-  /// **'Almost there!'**
+  /// **'Enter the code'**
   String get otpTitle;
 
   /// otpEnterCodeSentTo
   ///
   /// In en, this message translates to:
-  /// **'Enter the code sent to '**
+  /// **'Sent to'**
   String get otpEnterCodeSentTo;
-
-  /// otpResendQuestion
-  ///
-  /// In en, this message translates to:
-  /// **'Didn\'t receive the code?'**
-  String get otpResendQuestion;
 
   /// otpResend
   ///
@@ -203,7 +185,7 @@ abstract class AppLocalizations {
   /// otpVerifyButton
   ///
   /// In en, this message translates to:
-  /// **'Verify code'**
+  /// **'Sign in'**
   String get otpVerifyButton;
 
   /// otpValidationLength
@@ -230,126 +212,6 @@ abstract class AppLocalizations {
   /// **'Sign in with phone'**
   String get authSwitchToPhone;
 
-  /// No description provided for @onboardingStep.
-  ///
-  /// In en, this message translates to:
-  /// **'Step {step} of {total}'**
-  String onboardingStep(int step, int total);
-
-  /// onboardingSlide1Title
-  ///
-  /// In en, this message translates to:
-  /// **'Recipe → list\nin seconds'**
-  String get onboardingSlide1Title;
-
-  /// onboardingSlide1Body
-  ///
-  /// In en, this message translates to:
-  /// **'Drop a recipe link — Pora collects the ingredients and removes what you already have.'**
-  String get onboardingSlide1Body;
-
-  /// onboardingSlide2Title
-  ///
-  /// In en, this message translates to:
-  /// **'One list\nfor two'**
-  String get onboardingSlide2Title;
-
-  /// onboardingSlide2Body
-  ///
-  /// In en, this message translates to:
-  /// **'Add things together — you can see who added what. Your partner can pick up what you need on the way home.'**
-  String get onboardingSlide2Body;
-
-  /// onboardingSlide3Title
-  ///
-  /// In en, this message translates to:
-  /// **'Pora knows\nwhen it\'s time'**
-  String get onboardingSlide3Title;
-
-  /// onboardingSlide3Body
-  ///
-  /// In en, this message translates to:
-  /// **'Based on your purchases, Pora predicts what will run out soon and reminds you to add it to your list.'**
-  String get onboardingSlide3Body;
-
-  /// onboardingSkip
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get onboardingSkip;
-
-  /// onboardingStart
-  ///
-  /// In en, this message translates to:
-  /// **'Start'**
-  String get onboardingStart;
-
-  /// onboardingNext
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get onboardingNext;
-
-  /// splashTagline
-  ///
-  /// In en, this message translates to:
-  /// **'The list that remembers for you'**
-  String get splashTagline;
-
-  /// briefTitle
-  ///
-  /// In en, this message translates to:
-  /// **'What do you often run out of?'**
-  String get briefTitle;
-
-  /// briefDeletionTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to delete this product?'**
-  String get briefDeletionTitle;
-
-  /// briefAddYourOwn
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get briefAddYourOwn;
-
-  /// briefInputProduct
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a product or category'**
-  String get briefInputProduct;
-
-  /// briefInputEmoji
-  ///
-  /// In en, this message translates to:
-  /// **'Enter an emoji/icon for the product'**
-  String get briefInputEmoji;
-
-  /// briefAlreadyContains
-  ///
-  /// In en, this message translates to:
-  /// **'This product is already selected'**
-  String get briefAlreadyContains;
-
-  /// briefSubtitle
-  ///
-  /// In en, this message translates to:
-  /// **'Select products — Pora will remind you at the right time. You can skip this.'**
-  String get briefSubtitle;
-
-  /// briefSkip
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get briefSkip;
-
-  /// briefNext
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get briefNext;
-
   /// listUrgent
   ///
   /// In en, this message translates to:
@@ -374,30 +236,6 @@ abstract class AppLocalizations {
   /// **'No thanks'**
   String get predictionsDismiss;
 
-  /// itemDetailAddedBy
-  ///
-  /// In en, this message translates to:
-  /// **'Added by'**
-  String get itemDetailAddedBy;
-
-  /// itemDetailQuantity
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity'**
-  String get itemDetailQuantity;
-
-  /// itemDetailUrgent
-  ///
-  /// In en, this message translates to:
-  /// **'Urgent'**
-  String get itemDetailUrgent;
-
-  /// itemDetailRemind
-  ///
-  /// In en, this message translates to:
-  /// **'Remind me'**
-  String get itemDetailRemind;
-
   /// itemDetailMarkBought
   ///
   /// In en, this message translates to:
@@ -409,24 +247,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove from list'**
   String get itemDetailDelete;
-
-  /// addItemQuantity
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity'**
-  String get addItemQuantity;
-
-  /// settingsTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get settingsTitle;
-
-  /// settingsAppSection
-  ///
-  /// In en, this message translates to:
-  /// **'App'**
-  String get settingsAppSection;
 
   /// settingsNotifications
   ///
@@ -461,19 +281,13 @@ abstract class AppLocalizations {
   /// householdInviteTitle
   ///
   /// In en, this message translates to:
-  /// **'Invite your partner'**
+  /// **'Invite to the list'**
   String get householdInviteTitle;
-
-  /// householdCookTogether
-  ///
-  /// In en, this message translates to:
-  /// **'Cook together'**
-  String get householdCookTogether;
 
   /// householdInviteDescription
   ///
   /// In en, this message translates to:
-  /// **'Pora works better for two. Invite your partner — your list and reminders will be shared.'**
+  /// **'Send the link. Anyone who opens it can add and tick off items.'**
   String get householdInviteDescription;
 
   /// householdShareLink
@@ -481,36 +295,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share link'**
   String get householdShareLink;
-
-  /// householdShowQr
-  ///
-  /// In en, this message translates to:
-  /// **'Show QR code'**
-  String get householdShowQr;
-
-  /// householdConnectToFamily
-  ///
-  /// In en, this message translates to:
-  /// **'Join a family'**
-  String get householdConnectToFamily;
-
-  /// householdInviteDescriptionWhenConnecting
-  ///
-  /// In en, this message translates to:
-  /// **'We detected an invite code, but you can enter it yourself if we got it wrong'**
-  String get householdInviteDescriptionWhenConnecting;
-
-  /// householdGotInvited
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ve been invited to a family'**
-  String get householdGotInvited;
-
-  /// householdDoLater
-  ///
-  /// In en, this message translates to:
-  /// **'I\'ll do it later'**
-  String get householdDoLater;
 
   /// householdCopyCode
   ///
@@ -542,12 +326,6 @@ abstract class AppLocalizations {
   /// **'Read all'**
   String get notificationsReadAll;
 
-  /// notificationsAddToListPill
-  ///
-  /// In en, this message translates to:
-  /// **'＋ Add to list'**
-  String get notificationsAddToListPill;
-
   /// userCreateProfileTitle
   ///
   /// In en, this message translates to:
@@ -557,7 +335,7 @@ abstract class AppLocalizations {
   /// userCreateProfileSubtitle
   ///
   /// In en, this message translates to:
-  /// **'Add a name and photo — your partner will see them in the shared list.'**
+  /// **'People you share lists with will see it.'**
   String get userCreateProfileSubtitle;
 
   /// userCreateProfileNameHint
@@ -575,7 +353,7 @@ abstract class AppLocalizations {
   /// userCreateProfileNext
   ///
   /// In en, this message translates to:
-  /// **'Next'**
+  /// **'Done'**
   String get userCreateProfileNext;
 
   /// searchHint
@@ -623,7 +401,7 @@ abstract class AppLocalizations {
   /// navList
   ///
   /// In en, this message translates to:
-  /// **'List'**
+  /// **'Lists'**
   String get navList;
 
   /// navPora
@@ -637,36 +415,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get navProfile;
-
-  /// familiesTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Families'**
-  String get familiesTitle;
-
-  /// familiesSubtitle
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a family to open its list'**
-  String get familiesSubtitle;
-
-  /// familiesCreateDialog
-  ///
-  /// In en, this message translates to:
-  /// **'What should we call the family?'**
-  String get familiesCreateDialog;
-
-  /// tryToUpdate
-  ///
-  /// In en, this message translates to:
-  /// **'Try refreshing'**
-  String get tryToUpdate;
-
-  /// listsYour
-  ///
-  /// In en, this message translates to:
-  /// **'Your personal list'**
-  String get listsYour;
 
   /// Members count in the list header
   ///
@@ -704,29 +452,11 @@ abstract class AppLocalizations {
   /// **'Nothing urgent'**
   String get familiesNoUrgent;
 
-  /// welcomeBackTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome back!'**
-  String get welcomeBackTitle;
-
-  /// welcomeBackSubtitle
-  ///
-  /// In en, this message translates to:
-  /// **'One second, opening your list…'**
-  String get welcomeBackSubtitle;
-
   /// errorDuringLoading
   ///
   /// In en, this message translates to:
   /// **'Error while loading'**
   String get errorDuringLoading;
-
-  /// nameOfFamily
-  ///
-  /// In en, this message translates to:
-  /// **'Family name'**
-  String get familyName;
 
   /// createButton
   ///
@@ -739,24 +469,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join'**
   String get familiesConnect;
-
-  /// showAll
-  ///
-  /// In en, this message translates to:
-  /// **'Show all'**
-  String get showAll;
-
-  /// priorityLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Priority'**
-  String get priorityLabel;
-
-  /// everyDay
-  ///
-  /// In en, this message translates to:
-  /// **'Every day'**
-  String get everyDay;
 
   /// newList
   ///
@@ -775,12 +487,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
-
-  /// quantityLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Qty'**
-  String get quantityLabel;
 
   /// personal
   ///
@@ -839,13 +545,13 @@ abstract class AppLocalizations {
   /// advancedSettings
   ///
   /// In en, this message translates to:
-  /// **'Advanced settings'**
+  /// **'Pora assistant'**
   String get advancedSettings;
 
   /// appearance
   ///
   /// In en, this message translates to:
-  /// **'Appearance'**
+  /// **'Theme'**
   String get appearance;
 
   /// themeLight
@@ -866,12 +572,6 @@ abstract class AppLocalizations {
   /// **'System'**
   String get themeSystem;
 
-  /// notificationsPermission
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications permission'**
-  String get notificationsPermission;
-
   /// granted
   ///
   /// In en, this message translates to:
@@ -884,28 +584,16 @@ abstract class AppLocalizations {
   /// **'Denied'**
   String get denied;
 
-  /// notDetermined
-  ///
-  /// In en, this message translates to:
-  /// **'Not requested'**
-  String get notDetermined;
-
   /// requestPermission
   ///
   /// In en, this message translates to:
   /// **'Request'**
   String get requestPermission;
 
-  /// confirmations
-  ///
-  /// In en, this message translates to:
-  /// **'Confirmations'**
-  String get confirmations;
-
   /// askBeforeDelete
   ///
   /// In en, this message translates to:
-  /// **'Ask before deletion'**
+  /// **'Ask before deleting'**
   String get askBeforeDelete;
 
   /// about
@@ -974,12 +662,6 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get done;
 
-  /// errorGeneric
-  ///
-  /// In en, this message translates to:
-  /// **'Error'**
-  String get errorGeneric;
-
   /// pushToken
   ///
   /// In en, this message translates to:
@@ -991,24 +673,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sync'**
   String get resync;
-
-  /// tokenSynced
-  ///
-  /// In en, this message translates to:
-  /// **'Token synced'**
-  String get tokenSynced;
-
-  /// deleteListTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Delete list?'**
-  String get deleteListTitle;
-
-  /// deleteListBody placeholder
-  ///
-  /// In en, this message translates to:
-  /// **'List “{listName}” and all its items will be deleted. This cannot be undone.'**
-  String deleteListBody(String listName);
 
   /// membersScreenTitle
   ///
@@ -1027,12 +691,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member'**
   String get member;
-
-  /// addProduct
-  ///
-  /// In en, this message translates to:
-  /// **'Add product'**
-  String get addProduct;
 
   /// productName
   ///
@@ -1112,40 +770,16 @@ abstract class AppLocalizations {
   /// **'Almost there…'**
   String get splashLoadingSlow;
 
-  /// splashLoadingVerySlow
-  ///
-  /// In en, this message translates to:
-  /// **'Still loading… checking connection'**
-  String get splashLoadingVerySlow;
-
-  /// profileNameUpdate
-  ///
-  /// In en, this message translates to:
-  /// **'Profile updating'**
-  String get profileNameUpdate;
-
-  /// briefSnackBar
-  ///
-  /// In en, this message translates to:
-  /// **'Maybe you forgot to select any products?'**
-  String get briefSnackBar;
-
   /// noInternet
   ///
   /// In en, this message translates to:
   /// **'No internet connection'**
   String get noInternet;
 
-  /// noInternetButLoadYouLocally
-  ///
-  /// In en, this message translates to:
-  /// **'No internet connection, but we will load you locally'**
-  String get noInternetButLoadYouLocally;
-
   /// groupDeletionTitle
   ///
   /// In en, this message translates to:
-  /// **'Are you sure want to delete group?'**
+  /// **'Delete this list? It disappears for everyone.'**
   String get groupDeletionTitle;
 
   /// retry
@@ -1153,294 +787,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
-
-  /// groupsTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Your groups'**
-  String get groupsTitle;
-
-  /// groupsSubtitle
-  ///
-  /// In en, this message translates to:
-  /// **'A list is a group. Invite people — they\'ll see the list.'**
-  String get groupsSubtitle;
-
-  /// groupCreate
-  ///
-  /// In en, this message translates to:
-  /// **'Create group'**
-  String get groupCreate;
-
-  /// groupConnect
-  ///
-  /// In en, this message translates to:
-  /// **'Join'**
-  String get groupConnect;
-
-  /// groupNameHint
-  ///
-  /// In en, this message translates to:
-  /// **'Group name'**
-  String get groupNameHint;
-
-  /// groupPersonal
-  ///
-  /// In en, this message translates to:
-  /// **'Personal'**
-  String get groupPersonal;
-
-  /// groupShared
-  ///
-  /// In en, this message translates to:
-  /// **'Shared'**
-  String get groupShared;
-
-  /// tutorialTitle
-  ///
-  /// In en, this message translates to:
-  /// **'How it works'**
-  String get tutorialTitle;
-
-  /// tutorialSkip
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get tutorialSkip;
-
-  /// tutorialNext
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get tutorialNext;
-
-  /// tutorialDone
-  ///
-  /// In en, this message translates to:
-  /// **'Start'**
-  String get tutorialDone;
-
-  /// tutorialInviteTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Invite your people'**
-  String get tutorialInviteTitle;
-
-  /// tutorialInviteBody
-  ///
-  /// In en, this message translates to:
-  /// **'Swipe a group right → Invite. Your partner sees the same list.'**
-  String get tutorialInviteBody;
-
-  /// tutorialAddTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Add a product'**
-  String get tutorialAddTitle;
-
-  /// tutorialAddBody
-  ///
-  /// In en, this message translates to:
-  /// **'Tap + at the bottom of the list. Name, qty, section, priority — done.'**
-  String get tutorialAddBody;
-
-  /// tutorialEditTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Edit and check off'**
-  String get tutorialEditTitle;
-
-  /// tutorialEditBody
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the checkbox — bought. Tap the row — details and edits.'**
-  String get tutorialEditBody;
-
-  /// tutorialDeleteTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get tutorialDeleteTitle;
-
-  /// tutorialDeleteBody
-  ///
-  /// In en, this message translates to:
-  /// **'Swipe a product left → Delete. Confirmation can be turned off.'**
-  String get tutorialDeleteBody;
-
-  /// tutorialAiTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Import a recipe'**
-  String get tutorialAiTitle;
-
-  /// tutorialAiBody
-  ///
-  /// In en, this message translates to:
-  /// **'Paste a recipe URL, tap Parse. Ingredients drop into the list, duplicates marked.'**
-  String get tutorialAiBody;
-
-  /// tutorialSettingsTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Everything in reach'**
-  String get tutorialSettingsTitle;
-
-  /// tutorialSettingsBody
-  ///
-  /// In en, this message translates to:
-  /// **'Theme, language, notifications, confirmations — Profile → Advanced settings.'**
-  String get tutorialSettingsBody;
-
-  /// showTutorial
-  ///
-  /// In en, this message translates to:
-  /// **'Show tutorial'**
-  String get showTutorial;
-
-  /// sample group name in invite animation
-  ///
-  /// In en, this message translates to:
-  /// **'Family'**
-  String get tutorialSampleGroupFamily;
-
-  /// sample product
-  ///
-  /// In en, this message translates to:
-  /// **'Milk'**
-  String get tutorialSampleMilk;
-
-  /// sample product
-  ///
-  /// In en, this message translates to:
-  /// **'Bread'**
-  String get tutorialSampleBread;
-
-  /// sample product added in add animation
-  ///
-  /// In en, this message translates to:
-  /// **'Avocado'**
-  String get tutorialSampleAvocado;
-
-  /// sample product with qty
-  ///
-  /// In en, this message translates to:
-  /// **'Milk 2×1L'**
-  String get tutorialSampleMilkQty;
-
-  /// sample product
-  ///
-  /// In en, this message translates to:
-  /// **'Coffee'**
-  String get tutorialSampleCoffee;
-
-  /// sample product deleted
-  ///
-  /// In en, this message translates to:
-  /// **'Cola'**
-  String get tutorialSampleCola;
-
-  /// sample recipe url shown in AI import animation
-  ///
-  /// In en, this message translates to:
-  /// **'recipe.example/pasta'**
-  String get tutorialSampleRecipeUrl;
-
-  /// sample recipe ingredient
-  ///
-  /// In en, this message translates to:
-  /// **'Spaghetti 400 g'**
-  String get tutorialSampleIngredient1;
-
-  /// sample recipe ingredient
-  ///
-  /// In en, this message translates to:
-  /// **'Tomatoes 500 g'**
-  String get tutorialSampleIngredient2;
-
-  /// sample recipe ingredient
-  ///
-  /// In en, this message translates to:
-  /// **'Garlic 3 cloves'**
-  String get tutorialSampleIngredient3;
-
-  /// toggle label in settings animation
-  ///
-  /// In en, this message translates to:
-  /// **'Theme'**
-  String get tutorialSampleToggleTheme;
-
-  /// toggle label in settings animation
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications'**
-  String get tutorialSampleToggleNotif;
-
-  /// toggle label in settings animation
-  ///
-  /// In en, this message translates to:
-  /// **'Confirmation'**
-  String get tutorialSampleToggleConfirm;
-
-  /// tutorialConnectTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Join by code'**
-  String get tutorialConnectTitle;
-
-  /// tutorialConnectBody
-  ///
-  /// In en, this message translates to:
-  /// **'Partner sends a link or code. Paste it — you\'re in the shared list.'**
-  String get tutorialConnectBody;
-
-  /// tutorialNotifyTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Ping «need it now»'**
-  String get tutorialNotifyTitle;
-
-  /// tutorialNotifyBody
-  ///
-  /// In en, this message translates to:
-  /// **'Tap «!» on a product — your partner gets a push «buy it now». No calls needed.'**
-  String get tutorialNotifyBody;
-
-  /// tutorialOutroTitle
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ll figure out the rest'**
-  String get tutorialOutroTitle;
-
-  /// tutorialOutroBody
-  ///
-  /// In en, this message translates to:
-  /// **'Tap, swipe, mess up — the app forgives almost anything.'**
-  String get tutorialOutroBody;
-
-  /// sample invite code in connect animation
-  ///
-  /// In en, this message translates to:
-  /// **'PORA-4F72'**
-  String get tutorialSampleInviteCode;
-
-  /// sample partner name in notify push preview
-  ///
-  /// In en, this message translates to:
-  /// **'Anna'**
-  String get tutorialSamplePushSender;
-
-  /// sample push body in notify animation
-  ///
-  /// In en, this message translates to:
-  /// **'Need milk, urgent'**
-  String get tutorialSamplePushBody;
-
-  /// sample chat message text before the invite link
-  ///
-  /// In en, this message translates to:
-  /// **'Join the list'**
-  String get tutorialSampleInviteMessage;
 
   /// Email support
   ///
@@ -1466,59 +812,17 @@ abstract class AppLocalizations {
   /// **'We will answer as soon as possible, and mail to your gmail or inapp!'**
   String get supportMessageBottomSheetUnderButtonText;
 
-  /// Allergen toggle label
-  ///
-  /// In en, this message translates to:
-  /// **'Allergen'**
-  String get allergen;
-
-  /// predictions main greeting
-  ///
-  /// In en, this message translates to:
-  /// **'Your day with PORA'**
-  String get predictionsGreeting;
-
-  /// predictions greeting subtitle
-  ///
-  /// In en, this message translates to:
-  /// **'Smart hints from your purchases'**
-  String get predictionsGreetingSub;
-
   /// section title
   ///
   /// In en, this message translates to:
   /// **'Running out soon'**
   String get predictionsSectionSoon;
 
-  /// section title
-  ///
-  /// In en, this message translates to:
-  /// **'AI suggests'**
-  String get predictionsSectionAiSuggests;
-
   /// refresh action
   ///
   /// In en, this message translates to:
   /// **'Refresh'**
   String get refresh;
-
-  /// kpi label
-  ///
-  /// In en, this message translates to:
-  /// **'products'**
-  String get kpiWeek;
-
-  /// kpi label
-  ///
-  /// In en, this message translates to:
-  /// **'bought often'**
-  String get kpiRecipes;
-
-  /// kpi label
-  ///
-  /// In en, this message translates to:
-  /// **'running out'**
-  String get kpiDaysToRun;
 
   /// fallback tip
   ///
@@ -1583,7 +887,7 @@ abstract class AppLocalizations {
   /// kicker
   ///
   /// In en, this message translates to:
-  /// **'TIP OF THE DAY'**
+  /// **'Tip of the day'**
   String get aiTipOfDayLabel;
 
   /// default topic passed to tip prompt
@@ -1595,38 +899,8 @@ abstract class AppLocalizations {
   /// CTA title
   ///
   /// In en, this message translates to:
-  /// **'Ask PORA'**
+  /// **'Ask the assistant'**
   String get aiCtaTitle;
-
-  /// CTA subtitle
-  ///
-  /// In en, this message translates to:
-  /// **'recipes · swaps · tips'**
-  String get aiCtaSubtitle;
-
-  /// chat sheet title
-  ///
-  /// In en, this message translates to:
-  /// **'PORA'**
-  String get chatSheetTitle;
-
-  /// chat sheet subtitle
-  ///
-  /// In en, this message translates to:
-  /// **'ask about food, groceries, substitutions'**
-  String get chatSheetSubtitle;
-
-  /// chat empty state title
-  ///
-  /// In en, this message translates to:
-  /// **'Start a conversation'**
-  String get chatEmptyTitle;
-
-  /// chat empty state examples label
-  ///
-  /// In en, this message translates to:
-  /// **'Example questions:'**
-  String get chatEmptyExamplesLabel;
 
   /// sample question
   ///
@@ -1835,7 +1109,7 @@ abstract class AppLocalizations {
   /// insightsChampionKicker
   ///
   /// In en, this message translates to:
-  /// **'YOUR TOP PRODUCT'**
+  /// **'You buy this most'**
   String get insightsChampionKicker;
 
   /// insightsChampionSubtitle
@@ -1880,36 +1154,6 @@ abstract class AppLocalizations {
   /// **'No data yet — start adding products'**
   String get insightsEmpty;
 
-  /// filter chip
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get notificationsFilterAll;
-
-  /// filter chip
-  ///
-  /// In en, this message translates to:
-  /// **'Urgent'**
-  String get notificationsFilterUrgent;
-
-  /// filter chip
-  ///
-  /// In en, this message translates to:
-  /// **'Predictions'**
-  String get notificationsFilterPrediction;
-
-  /// filter chip
-  ///
-  /// In en, this message translates to:
-  /// **'Promo'**
-  String get notificationsFilterPromo;
-
-  /// filter chip
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get notificationsFilterOther;
-
   /// menu action
   ///
   /// In en, this message translates to:
@@ -1946,12 +1190,6 @@ abstract class AppLocalizations {
   /// **'New notifications will appear here'**
   String get notificationsEmptyBody;
 
-  /// recipe cta
-  ///
-  /// In en, this message translates to:
-  /// **'Where to add this recipe?'**
-  String get recipeCreateListCta;
-
   /// snackbar when write attempted offline
   ///
   /// In en, this message translates to:
@@ -1973,7 +1211,7 @@ abstract class AppLocalizations {
   /// top banner when cached data shown
   ///
   /// In en, this message translates to:
-  /// **'Offline — showing cached data'**
+  /// **'Offline. Showing the last saved list.'**
   String get offlineReadBanner;
 
   /// chat bubble cta
@@ -1987,18 +1225,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You don\'t have any lists yet'**
   String get listsEmptyTitle;
-
-  /// Maybe you should create a new one?
-  ///
-  /// In en, this message translates to:
-  /// **'Maybe you should create a new one?'**
-  String get listsEmptySubtitle;
-
-  /// aiModelSettingsSection
-  ///
-  /// In en, this message translates to:
-  /// **'Pora-AI model'**
-  String get aiModelSettingsSection;
 
   /// aiConfigRow
   ///
@@ -2498,34 +1724,28 @@ abstract class AppLocalizations {
   /// **'Pora AI can make mistakes. Check important information.'**
   String get aiDisclaimer;
 
-  /// groupLeave
-  ///
-  /// In en, this message translates to:
-  /// **'Leave'**
-  String get groupLeave;
-
   /// groupLeaveTitle
   ///
   /// In en, this message translates to:
-  /// **'Leave this group? Its list stays with the other members.'**
+  /// **'Leave this list? Others keep it.'**
   String get groupLeaveTitle;
 
   /// groupDeleteOwnerOnly
   ///
   /// In en, this message translates to:
-  /// **'Only the group owner can delete it'**
+  /// **'Only the owner can delete this list'**
   String get groupDeleteOwnerOnly;
 
   /// groupDeleteFailed
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t delete the group. Try again.'**
+  /// **'Couldn\'t delete the list. Try again.'**
   String get groupDeleteFailed;
 
   /// groupLeaveFailed
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t leave the group. Try again.'**
+  /// **'Couldn\'t leave the list. Try again.'**
   String get groupLeaveFailed;
 
   /// Empty state title of a list without products
@@ -2537,7 +1757,7 @@ abstract class AppLocalizations {
   /// Empty state subtitle of a list without products
   ///
   /// In en, this message translates to:
-  /// **'Tap “Add” to put the first one on the list'**
+  /// **'Type what to buy below'**
   String get listNoProductsSubtitle;
 
   /// Display label of stored unit 'шт'
@@ -2618,18 +1838,6 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get sectionOther;
 
-  /// Product runs out daily (prediction card)
-  ///
-  /// In en, this message translates to:
-  /// **'~every day'**
-  String get predictionEveryDay;
-
-  /// How often a product runs out, in days (prediction card); 1 day uses predictionEveryDay
-  ///
-  /// In en, this message translates to:
-  /// **'{days, plural, other{~every {days} days}}'**
-  String predictionEvery(int days);
-
   /// Prediction card meta when the cycle length is unknown
   ///
   /// In en, this message translates to:
@@ -2653,6 +1861,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, one{bought {days} day ago} other{bought {days} days ago}}'**
   String predictionBoughtDaysAgo(int days);
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists'**
+  String get homeTitle;
+
+  /// No description provided for @itemsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String itemsLeft(int count);
+
+  /// No description provided for @allBought.
+  ///
+  /// In en, this message translates to:
+  /// **'All bought'**
+  String get allBought;
+
+  /// No description provided for @listEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get listEmpty;
+
+  /// No description provided for @haveInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'I have an invite code'**
+  String get haveInviteCode;
+
+  /// No description provided for @sharedList.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared list'**
+  String get sharedList;
+
+  /// No description provided for @sharedListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can invite other people'**
+  String get sharedListHint;
+
+  /// No description provided for @quickAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk 2 l, bread'**
+  String get quickAddHint;
+
+  /// No description provided for @quickAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add it. Try again'**
+  String get quickAddFailed;
+
+  /// No description provided for @changeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Try again'**
+  String get changeFailed;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @editItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit: {name}'**
+  String editItem(String name);
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @addFromRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from a recipe'**
+  String get addFromRecipe;
+
+  /// No description provided for @deleteList.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete list'**
+  String get deleteList;
+
+  /// No description provided for @leaveList.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave list'**
+  String get leaveList;
+
+  /// No description provided for @shopMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shopMode;
+
+  /// No description provided for @shopTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get shopTaken;
+
+  /// No description provided for @shopLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later, {name} first'**
+  String shopLater(String name);
+
+  /// No description provided for @shopUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo: {name}'**
+  String shopUndo(String name);
+
+  /// No description provided for @shopBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the list'**
+  String get shopBack;
+
+  /// No description provided for @joinListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get joinListTitle;
+
+  /// No description provided for @joinListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The person inviting you finds it in the list menu under “Invite”.'**
+  String get joinListHint;
+
+  /// No description provided for @joinListFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn\'t work. Check it and try again.'**
+  String get joinListFailed;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your lists'**
+  String get loadFailed;
+
+  /// No description provided for @otpInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn\'t work. Check it and try again'**
+  String get otpInvalid;
+
+  /// No description provided for @itemRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get itemRemind;
+
+  /// No description provided for @notifyAboutItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind others'**
+  String get notifyAboutItem;
 
   /// Home screen widget without lists
   ///

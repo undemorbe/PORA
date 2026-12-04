@@ -1,15 +1,14 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/catalog/domain/product_catalog.dart';
+import 'package:pora/core/features/catalog/presentation/product_art.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
-import 'package:pora/core/features/predictions_ai/domain/entity/prediction.dart';
-import 'package:pora/core/features/predictions_ai/presentation/widgets/prediction_card.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
-import 'package:pora/core/internal/widgets/fade_slide_in.dart';
 
-/// Список «скоро закончится» — карточки-предсказания с dismiss.
+/// «Скоро закончится»: картинка, когда брали, кнопка «В список».
 class SoonProducts extends StatelessWidget {
   const SoonProducts({
     super.key,
@@ -32,60 +31,22 @@ class SoonProducts extends StatelessWidget {
       return const Center(child: CircularProgressIndicator.adaptive());
     }
     if (products.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: PoraSpacing.md),
-        child: Text(
-          errorMessage ?? context.l10n.insightsEmpty,
-          textAlign: TextAlign.center,
-          style: PoraText.small.copyWith(color: context.colors.textSubtle),
-        ),
+      return Text(
+        errorMessage ?? context.l10n.insightsEmpty,
+        style: PoraText.body.copyWith(color: context.colors.textMuted),
       );
     }
-    return AnimatedSize(
-      duration: const Duration(milliseconds: 260),
-      curve: Curves.easeOutCubic,
-      alignment: Alignment.topCenter,
-      child: Column(
-        children: [
-          for (var index = 0; index < products.length; index++)
-            FadeSlideIn(
-              key: ValueKey(products[index].name),
-              delay: Duration(milliseconds: index * 80),
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: PoraSpacing.md),
-                child: PredictionCard(
-                  prediction: _prediction(context, products[index]),
-                  tileColor: _tileColor(index),
-                  onAdd: () => onAdd(products[index]),
-                  onDismiss: () => onDismiss(products[index].name),
-                ),
-              ),
-            ),
-        ],
-      ),
+    return Column(
+      children: [
+        for (final p in products)
+          _SoonRow(
+            key: ValueKey(p.name),
+            product: p,
+            onAdd: () => onAdd(p),
+            onDismiss: () => onDismiss(p.name),
+          ),
+      ],
     );
-  }
-
-  PredictionEntity _prediction(
-    BuildContext context,
-    PopularProductEntity product,
-  ) {
-    final l10n = context.l10n;
-    final cycle = product.howOftenEnds;
-    final every = cycle <= 0
-        ? l10n.predictionBoughtRegularly
-        : cycle == 1
-        ? l10n.predictionEveryDay
-        : l10n.predictionEvery(cycle);
-    final days = daysSinceBought(product);
-    final meta = days == null
-        ? every
-        : '$every · ${switch (days) {
-            0 => l10n.predictionBoughtToday,
-            1 => l10n.predictionBoughtYesterday,
-            _ => l10n.predictionBoughtDaysAgo(days),
-          }}';
-    return PredictionEntity(emoji: '🛒', name: product.name, meta: meta);
   }
 
   /// Дней с последней покупки. `currentDay` с сервера — доля прошедшего
@@ -96,13 +57,79 @@ class SoonProducts extends StatelessWidget {
     if (product.howOftenEnds <= 0 || product.currentDay < 0) return null;
     return (product.currentDay * product.howOftenEnds).floor();
   }
+}
 
-  Color _tileColor(int index) {
-    const colors = [
-      PoraColors.sandSoft,
-      PoraColors.sandMocha,
-      PoraColors.sandWheat,
-    ];
-    return colors[index % colors.length];
+class _SoonRow extends StatelessWidget {
+  const _SoonRow({
+    super.key,
+    required this.product,
+    required this.onAdd,
+    required this.onDismiss,
+  });
+
+  final PopularProductEntity product;
+  final VoidCallback onAdd;
+  final VoidCallback onDismiss;
+
+  String _meta(BuildContext context) {
+    final l = context.l10n;
+    return switch (SoonProducts.daysSinceBought(product)) {
+      null => l.predictionBoughtRegularly,
+      0 => l.predictionBoughtToday,
+      1 => l.predictionBoughtYesterday,
+      final days => l.predictionBoughtDaysAgo(days),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final kind = ProductCatalog.match(product.name);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: PoraSpacing.md),
+      child: Row(
+        children: [
+          Container(
+            width: 64,
+            height: 64,
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: productTint(context, kind),
+              borderRadius: PoraRadii.card,
+            ),
+            child: ProductArt(kind, size: 48),
+          ),
+          const SizedBox(width: PoraSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(product.name, style: PoraText.bodyLarge),
+                Text(
+                  _meta(context),
+                  style: PoraText.small.copyWith(
+                    color: context.colors.textMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: onDismiss,
+            tooltip: l.predictionsDismiss,
+            icon: Icon(
+              PhosphorIconsRegular.x,
+              size: 20,
+              color: context.colors.textMuted,
+            ),
+          ),
+          IconButton.filled(
+            onPressed: onAdd,
+            tooltip: l.predictionsAddToList,
+            icon: const Icon(PhosphorIconsBold.plus, size: 20),
+          ),
+        ],
+      ),
+    );
   }
 }

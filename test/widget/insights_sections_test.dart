@@ -55,7 +55,7 @@ void main() {
     );
     expect(find.byType(SizedBox), findsWidgets);
     expect(find.text('Хлеб'), findsNothing);
-    expect(find.text('ПОРА ДОКУПИТЬ'), findsNothing);
+    expect(find.text('Пора докупить'), findsNothing);
   });
 
   testWidgets('champion and top bought render names', (tester) async {
@@ -150,9 +150,9 @@ void main() {
       ),
     );
     expect(find.text('добавлено'), findsOneWidget);
-    expect(find.text('ЗА ВСЁ ВРЕМЯ'), findsOneWidget);
+    expect(find.text('За всё время'), findsOneWidget);
     expect(find.text('17'), findsOneWidget);
-    expect(find.text('ПОРА ДОКУПИТЬ'), findsOneWidget);
+    expect(find.text('Пора докупить'), findsOneWidget);
     expect(find.text('Кофе'), findsOneWidget);
   });
 }

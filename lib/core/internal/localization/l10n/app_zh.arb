@@ -3,12 +3,7 @@
     "@language": {
         "description": "language"
     },
-    "onlyYou": "仅你",
-    "@onlyYou": {
-        "description": "onlyYou"
-    },
     "listsEmptyTitle": "你还没有任何清单",
-    "listsEmptySubtitle": "要不要创建一个新的？",
     "sendAgainAfter": "重新发送倒计时",
     "@sendAgainAfter": {
         "description": "The sign in with other methods title"
@@ -17,19 +12,15 @@
     "@authPrivatePolicy": {
         "description": "The private policy link text"
     },
-    "authTitle": "快完成了",
+    "authTitle": "登录",
     "@authTitle": {
         "description": "authTitle"
     },
-    "authSubtitle": "输入你的手机号或邮箱，我们会发送登录验证码。",
+    "authSubtitle": "输入手机号或邮箱，我们会发送验证码。",
     "@authSubtitle": {
         "description": "authSubtitle"
     },
-    "authSubtitle2": "直接输入即可，我们会自动识别是手机号还是邮箱。",
-    "@authSubtitle2": {
-        "description": "authSubtitle2"
-    },
-    "authJoinButton": "加入",
+    "authJoinButton": "获取验证码",
     "@authJoinButton": {
         "description": "authJoinButton"
     },
@@ -45,7 +36,7 @@
     "@authErrorInvalidPhone": {
         "description": "Invalid phone on auth screen"
     },
-    "authPhoneSendOtp": "我们会将验证码发送到{isPhone, select, true{Telegram！} false{邮箱！} other{你填写的地址}}",
+    "authPhoneSendOtp": "验证码将发送到{isPhone, select, true{Telegram} false{邮箱} other{该地址}}",
     "@authPhoneSendOtp": {
         "description": "Invalid phone on auth screen",
         "placeholders": {
@@ -55,23 +46,19 @@
             }
         }
     },
-    "otpTitle": "快完成了！",
+    "otpTitle": "输入验证码",
     "@otpTitle": {
         "description": "otpTitle"
     },
-    "otpEnterCodeSentTo": "请输入验证码，已发送至 ",
+    "otpEnterCodeSentTo": "已发送至",
     "@otpEnterCodeSentTo": {
         "description": "otpEnterCodeSentTo"
-    },
-    "otpResendQuestion": "没有收到验证码？",
-    "@otpResendQuestion": {
-        "description": "otpResendQuestion"
     },
     "otpResend": "重新发送",
     "@otpResend": {
         "description": "otpResend"
     },
-    "otpVerifyButton": "验证",
+    "otpVerifyButton": "登录",
     "@otpVerifyButton": {
         "description": "otpVerifyButton"
     },
@@ -91,93 +78,6 @@
     "@authSwitchToPhone": {
         "description": "authSwitchToPhone"
     },
-    "onboardingStep": "第 {step} 步，共 {total} 步",
-    "@onboardingStep": {
-        "placeholders": {
-            "step": {
-                "type": "int"
-            },
-            "total": {
-                "type": "int"
-            }
-        }
-    },
-    "onboardingSlide1Title": "食谱 → 清单\n只需几秒",
-    "@onboardingSlide1Title": {
-        "description": "onboardingSlide1Title"
-    },
-    "onboardingSlide1Body": "粘贴食谱链接，Pora 会整理所需食材，并去掉你已经有的东西。",
-    "@onboardingSlide1Body": {
-        "description": "onboardingSlide1Body"
-    },
-    "onboardingSlide2Title": "一份清单\n两人共享",
-    "@onboardingSlide2Title": {
-        "description": "onboardingSlide2Title"
-    },
-    "onboardingSlide2Body": "一起添加商品，谁加了什么一目了然。你的伴侣可以在回家路上顺手买齐。",
-    "@onboardingSlide2Body": {
-        "description": "onboardingSlide2Body"
-    },
-    "onboardingSlide3Title": "Pora 知道\n什么时候该买",
-    "@onboardingSlide3Title": {
-        "description": "onboardingSlide3Title"
-    },
-    "onboardingSlide3Body": "Pora 会根据你的购买记录预测哪些东西快用完了，并提醒你把它们加入清单。",
-    "@onboardingSlide3Body": {
-        "description": "onboardingSlide3Body"
-    },
-    "onboardingSkip": "跳过",
-    "@onboardingSkip": {
-        "description": "onboardingSkip"
-    },
-    "onboardingStart": "开始",
-    "@onboardingStart": {
-        "description": "onboardingStart"
-    },
-    "onboardingNext": "下一步",
-    "@onboardingNext": {
-        "description": "onboardingNext"
-    },
-    "splashTagline": "替你记住一切的清单",
-    "@splashTagline": {
-        "description": "splashTagline"
-    },
-    "briefTitle": "你经常用完哪些东西？",
-    "@briefTitle": {
-        "description": "briefTitle"
-    },
-    "briefDeletionTitle": "确定要删除这个商品吗？",
-    "@briefDeletionTitle": {
-        "description": "briefDeletionTitle"
-    },
-    "briefAddYourOwn": "添加",
-    "@briefAddYourOwn": {
-        "description": "briefAddYourOwn"
-    },
-    "briefInputProduct": "输入商品或类别",
-    "@briefInputProduct": {
-        "description": "briefInputProduct"
-    },
-    "briefInputEmoji": "为商品输入一个表情或图标",
-    "@briefInputEmoji": {
-        "description": "briefInputEmoji"
-    },
-    "briefAlreadyContains": "该商品已选择",
-    "@briefAlreadyContains": {
-        "description": "briefAlreadyContains"
-    },
-    "briefSubtitle": "选择商品，Pora 会在合适的时候提醒你。也可以跳过这一步。",
-    "@briefSubtitle": {
-        "description": "briefSubtitle"
-    },
-    "briefSkip": "跳过",
-    "@briefSkip": {
-        "description": "briefSkip"
-    },
-    "briefNext": "下一步",
-    "@briefNext": {
-        "description": "briefNext"
-    },
     "listUrgent": "紧急",
     "@listUrgent": {
         "description": "listUrgent"
@@ -194,22 +94,6 @@
     "@predictionsDismiss": {
         "description": "predictionsDismiss"
     },
-    "itemDetailAddedBy": "添加者",
-    "@itemDetailAddedBy": {
-        "description": "itemDetailAddedBy"
-    },
-    "itemDetailQuantity": "数量",
-    "@itemDetailQuantity": {
-        "description": "itemDetailQuantity"
-    },
-    "itemDetailUrgent": "紧急",
-    "@itemDetailUrgent": {
-        "description": "itemDetailUrgent"
-    },
-    "itemDetailRemind": "提醒我",
-    "@itemDetailRemind": {
-        "description": "itemDetailRemind"
-    },
     "itemDetailMarkBought": "标记为已购买",
     "@itemDetailMarkBought": {
         "description": "itemDetailMarkBought"
@@ -217,18 +101,6 @@
     "itemDetailDelete": "从清单中移除",
     "@itemDetailDelete": {
         "description": "itemDetailDelete"
-    },
-    "addItemQuantity": "数量",
-    "@addItemQuantity": {
-        "description": "addItemQuantity"
-    },
-    "settingsTitle": "设置",
-    "@settingsTitle": {
-        "description": "settingsTitle"
-    },
-    "settingsAppSection": "应用",
-    "@settingsAppSection": {
-        "description": "settingsAppSection"
     },
     "settingsNotifications": "通知",
     "@settingsNotifications": {
@@ -250,41 +122,17 @@
     "@settingsInvitePill": {
         "description": "settingsInvitePill"
     },
-    "householdInviteTitle": "邀请你的伴侣",
+    "householdInviteTitle": "邀请加入清单",
     "@householdInviteTitle": {
         "description": "householdInviteTitle"
     },
-    "householdCookTogether": "一起做饭",
-    "@householdCookTogether": {
-        "description": "householdCookTogether"
-    },
-    "householdInviteDescription": "两个人用 Pora 更方便。邀请你的伴侣，一起共享清单和提醒。",
+    "householdInviteDescription": "发送链接。打开链接的人可以添加和勾选商品。",
     "@householdInviteDescription": {
         "description": "householdInviteDescription"
     },
     "householdShareLink": "分享链接",
     "@householdShareLink": {
         "description": "householdShareLink"
-    },
-    "householdShowQr": "显示二维码",
-    "@householdShowQr": {
-        "description": "householdShowQr"
-    },
-    "householdConnectToFamily": "加入家庭",
-    "@householdConnectToFamily": {
-        "description": "householdConnectToFamily"
-    },
-    "householdInviteDescriptionWhenConnecting": "我们检测到了邀请码，如果识别有误，你也可以手动输入",
-    "@householdInviteDescriptionWhenConnecting": {
-        "description": "householdInviteDescriptionWhenConnecting"
-    },
-    "householdGotInvited": "你已被邀请加入一个家庭",
-    "@householdGotInvited": {
-        "description": "householdGotInvited"
-    },
-    "householdDoLater": "我稍后再做",
-    "@householdDoLater": {
-        "description": "householdDoLater"
     },
     "householdCopyCode": "已复制到剪贴板！",
     "@householdCopyCode": {
@@ -306,15 +154,11 @@
     "@notificationsReadAll": {
         "description": "notificationsReadAll"
     },
-    "notificationsAddToListPill": "＋ 加入清单",
-    "@notificationsAddToListPill": {
-        "description": "notificationsAddToListPill"
-    },
     "userCreateProfileTitle": "你叫什么名字？",
     "@userCreateProfileTitle": {
         "description": "userCreateProfileTitle"
     },
-    "userCreateProfileSubtitle": "添加名字和照片，你的伴侣会在共享清单中看到。",
+    "userCreateProfileSubtitle": "与你共享清单的人会看到。",
     "@userCreateProfileSubtitle": {
         "description": "userCreateProfileSubtitle"
     },
@@ -326,7 +170,7 @@
     "@userCreateProfileSkip": {
         "description": "userCreateProfileSkip"
     },
-    "userCreateProfileNext": "下一步",
+    "userCreateProfileNext": "完成",
     "@userCreateProfileNext": {
         "description": "userCreateProfileNext"
     },
@@ -376,26 +220,6 @@
     "@navProfile": {
         "description": "navProfile"
     },
-    "familiesTitle": "家庭",
-    "@familiesTitle": {
-        "description": "familiesTitle"
-    },
-    "familiesSubtitle": "选择一个家庭以打开它的清单",
-    "@familiesSubtitle": {
-        "description": "familiesSubtitle"
-    },
-    "familiesCreateDialog": "给家庭起个什么名字？",
-    "@familiesCreateDialog": {
-        "description": "familiesCreateDialog"
-    },
-    "tryToUpdate": "尝试刷新",
-    "@tryToUpdate": {
-        "description": "tryToUpdate"
-    },
-    "listsYour": "你的个人清单",
-    "@listsYour": {
-        "description": "listsYour"
-    },
     "peopleCount": "{count, plural, other{{count} 人}}",
     "@peopleCount": {
         "description": "Members count in the list header",
@@ -435,21 +259,9 @@
     "@familiesNoUrgent": {
         "description": "familiesNoUrgent"
     },
-    "welcomeBackTitle": "欢迎回来！",
-    "@welcomeBackTitle": {
-        "description": "welcomeBackTitle"
-    },
-    "welcomeBackSubtitle": "稍等，正在打开你的清单…",
-    "@welcomeBackSubtitle": {
-        "description": "welcomeBackSubtitle"
-    },
     "errorDuringLoading": "加载时出错",
     "@errorDuringLoading": {
         "description": "errorDuringLoading"
-    },
-    "familyName": "家庭名称",
-    "@familyName": {
-        "description": "nameOfFamily"
     },
     "familiesCreate": "创建",
     "@familiesCreate": {
@@ -458,18 +270,6 @@
     "familiesConnect": "加入",
     "@familiesConnect": {
         "description": "connectButton"
-    },
-    "showAll": "查看全部",
-    "@showAll": {
-        "description": "showAll"
-    },
-    "priorityLabel": "优先级",
-    "@priorityLabel": {
-        "description": "priorityLabel"
-    },
-    "everyDay": "每天",
-    "@everyDay": {
-        "description": "everyDay"
     },
     "newList": "新清单",
     "@newList": {
@@ -482,10 +282,6 @@
     "cancel": "取消",
     "@cancel": {
         "description": "cancel"
-    },
-    "quantityLabel": "数量",
-    "@quantityLabel": {
-        "description": "quantityLabel"
     },
     "personal": "个人",
     "@personal": {
@@ -528,11 +324,11 @@
     "@notifySent": {
         "description": "notifySent"
     },
-    "advancedSettings": "高级设置",
+    "advancedSettings": "Pora 助手",
     "@advancedSettings": {
         "description": "advancedSettings"
     },
-    "appearance": "外观",
+    "appearance": "主题",
     "@appearance": {
         "description": "appearance"
     },
@@ -548,10 +344,6 @@
     "@themeSystem": {
         "description": "themeSystem"
     },
-    "notificationsPermission": "通知权限",
-    "@notificationsPermission": {
-        "description": "notificationsPermission"
-    },
     "granted": "已允许",
     "@granted": {
         "description": "granted"
@@ -560,17 +352,9 @@
     "@denied": {
         "description": "denied"
     },
-    "notDetermined": "未请求",
-    "@notDetermined": {
-        "description": "notDetermined"
-    },
     "requestPermission": "请求权限",
     "@requestPermission": {
         "description": "requestPermission"
-    },
-    "confirmations": "确认",
-    "@confirmations": {
-        "description": "confirmations"
     },
     "askBeforeDelete": "删除前询问",
     "@askBeforeDelete": {
@@ -620,10 +404,6 @@
     "@done": {
         "description": "done"
     },
-    "errorGeneric": "错误",
-    "@errorGeneric": {
-        "description": "errorGeneric"
-    },
     "pushToken": "推送令牌",
     "@pushToken": {
         "description": "pushToken"
@@ -631,23 +411,6 @@
     "resync": "同步",
     "@resync": {
         "description": "resync"
-    },
-    "tokenSynced": "令牌已同步",
-    "@tokenSynced": {
-        "description": "tokenSynced"
-    },
-    "deleteListTitle": "删除清单？",
-    "@deleteListTitle": {
-        "description": "deleteListTitle"
-    },
-    "deleteListBody": "清单“{listName}”及其中的所有商品都将被删除。此操作无法撤销。",
-    "@deleteListBody": {
-        "description": "deleteListBody placeholder",
-        "placeholders": {
-            "listName": {
-                "type": "String"
-            }
-        }
     },
     "membersScreenTitle": "成员",
     "@membersScreenTitle": {
@@ -660,10 +423,6 @@
     "member": "成员",
     "@member": {
         "description": "member"
-    },
-    "addProduct": "添加商品",
-    "@addProduct": {
-        "description": "addProduct"
     },
     "productName": "名称",
     "@productName": {
@@ -722,225 +481,17 @@
     "@splashLoadingSlow": {
         "description": "splashLoadingSlow"
     },
-    "splashLoadingVerySlow": "仍在加载…正在检查连接",
-    "@splashLoadingVerySlow": {
-        "description": "splashLoadingVerySlow"
-    },
-    "profileNameUpdate": "正在更新资料",
-    "@profileNameUpdate": {
-        "description": "profileNameUpdate"
-    },
-    "briefSnackBar": "是不是忘了选择商品？",
-    "@briefSnackBar": {
-        "description": "briefSnackBar"
-    },
     "noInternet": "无网络连接",
     "@noInternet": {
         "description": "noInternet"
     },
-    "noInternetButLoadYouLocally": "无网络连接，将为你加载本地数据",
     "@groupDeletionTitle": {
         "description": "groupDeletionTitle"
     },
-    "groupDeletionTitle": "确定要删除该群组吗？",
-    "@noInternetButLoadYouLocally": {
-        "description": "noInternetButLoadYouLocally"
-    },
+    "groupDeletionTitle": "删除清单？所有成员都将看不到它。",
     "retry": "重试",
     "@retry": {
         "description": "retry"
-    },
-    "groupsTitle": "你的群组",
-    "@groupsTitle": {
-        "description": "groupsTitle"
-    },
-    "groupsSubtitle": "一个清单就是一个群组。邀请他人后，他们就能看到这个清单。",
-    "@groupsSubtitle": {
-        "description": "groupsSubtitle"
-    },
-    "groupCreate": "创建群组",
-    "@groupCreate": {
-        "description": "groupCreate"
-    },
-    "groupConnect": "加入",
-    "@groupConnect": {
-        "description": "groupConnect"
-    },
-    "groupNameHint": "群组名称",
-    "@groupNameHint": {
-        "description": "groupNameHint"
-    },
-    "groupPersonal": "个人",
-    "@groupPersonal": {
-        "description": "groupPersonal"
-    },
-    "groupShared": "共享",
-    "@groupShared": {
-        "description": "groupShared"
-    },
-    "tutorialTitle": "使用方法",
-    "@tutorialTitle": {
-        "description": "tutorialTitle"
-    },
-    "tutorialSkip": "跳过",
-    "@tutorialSkip": {
-        "description": "tutorialSkip"
-    },
-    "tutorialNext": "下一步",
-    "@tutorialNext": {
-        "description": "tutorialNext"
-    },
-    "tutorialDone": "开始",
-    "@tutorialDone": {
-        "description": "tutorialDone"
-    },
-    "tutorialInviteTitle": "邀请你的家人",
-    "@tutorialInviteTitle": {
-        "description": "tutorialInviteTitle"
-    },
-    "tutorialInviteBody": "将群组向右滑动 → 邀请。你的伴侣会看到同一份清单。",
-    "@tutorialInviteBody": {
-        "description": "tutorialInviteBody"
-    },
-    "tutorialAddTitle": "添加商品",
-    "@tutorialAddTitle": {
-        "description": "tutorialAddTitle"
-    },
-    "tutorialAddBody": "点击清单底部的 +，填写名称、数量、分类、优先级，就完成了。",
-    "@tutorialAddBody": {
-        "description": "tutorialAddBody"
-    },
-    "tutorialEditTitle": "编辑与勾选",
-    "@tutorialEditTitle": {
-        "description": "tutorialEditTitle"
-    },
-    "tutorialEditBody": "点击复选框表示已购买；点击该行可查看详情和编辑。",
-    "@tutorialEditBody": {
-        "description": "tutorialEditBody"
-    },
-    "tutorialDeleteTitle": "删除",
-    "@tutorialDeleteTitle": {
-        "description": "tutorialDeleteTitle"
-    },
-    "tutorialDeleteBody": "将商品向左滑动 → 删除。删除确认可以关闭。",
-    "@tutorialDeleteBody": {
-        "description": "tutorialDeleteBody"
-    },
-    "tutorialAiTitle": "导入食谱",
-    "@tutorialAiTitle": {
-        "description": "tutorialAiTitle"
-    },
-    "tutorialAiBody": "粘贴食谱链接，点击“解析”。食材会加入清单，重复项会被标记。",
-    "@tutorialAiBody": {
-        "description": "tutorialAiBody"
-    },
-    "tutorialSettingsTitle": "一切触手可及",
-    "@tutorialSettingsTitle": {
-        "description": "tutorialSettingsTitle"
-    },
-    "tutorialSettingsBody": "主题、语言、通知、确认，都在 个人资料 → 高级设置 中。",
-    "@tutorialSettingsBody": {
-        "description": "tutorialSettingsBody"
-    },
-    "showTutorial": "查看教程",
-    "@showTutorial": {
-        "description": "showTutorial"
-    },
-    "tutorialSampleGroupFamily": "家庭",
-    "@tutorialSampleGroupFamily": {
-        "description": "sample group name in invite animation"
-    },
-    "tutorialSampleMilk": "牛奶",
-    "@tutorialSampleMilk": {
-        "description": "sample product"
-    },
-    "tutorialSampleBread": "面包",
-    "@tutorialSampleBread": {
-        "description": "sample product"
-    },
-    "tutorialSampleAvocado": "牛油果",
-    "@tutorialSampleAvocado": {
-        "description": "sample product added in add animation"
-    },
-    "tutorialSampleMilkQty": "牛奶 2×1L",
-    "@tutorialSampleMilkQty": {
-        "description": "sample product with qty"
-    },
-    "tutorialSampleCoffee": "咖啡",
-    "@tutorialSampleCoffee": {
-        "description": "sample product"
-    },
-    "tutorialSampleCola": "可乐",
-    "@tutorialSampleCola": {
-        "description": "sample product deleted"
-    },
-    "tutorialSampleRecipeUrl": "recipe.example/pasta",
-    "@tutorialSampleRecipeUrl": {
-        "description": "sample recipe url shown in AI import animation"
-    },
-    "tutorialSampleIngredient1": "意大利面 400 克",
-    "@tutorialSampleIngredient1": {
-        "description": "sample recipe ingredient"
-    },
-    "tutorialSampleIngredient2": "番茄 500 克",
-    "@tutorialSampleIngredient2": {
-        "description": "sample recipe ingredient"
-    },
-    "tutorialSampleIngredient3": "大蒜 3 瓣",
-    "@tutorialSampleIngredient3": {
-        "description": "sample recipe ingredient"
-    },
-    "tutorialSampleToggleTheme": "主题",
-    "@tutorialSampleToggleTheme": {
-        "description": "toggle label in settings animation"
-    },
-    "tutorialSampleToggleNotif": "通知",
-    "@tutorialSampleToggleNotif": {
-        "description": "toggle label in settings animation"
-    },
-    "tutorialSampleToggleConfirm": "确认",
-    "@tutorialSampleToggleConfirm": {
-        "description": "toggle label in settings animation"
-    },
-    "tutorialConnectTitle": "通过邀请码加入",
-    "@tutorialConnectTitle": {
-        "description": "tutorialConnectTitle"
-    },
-    "tutorialConnectBody": "伴侣发来链接或邀请码，粘贴后你就加入共享清单了。",
-    "@tutorialConnectBody": {
-        "description": "tutorialConnectBody"
-    },
-    "tutorialNotifyTitle": "提醒「现在需要」",
-    "@tutorialNotifyTitle": {
-        "description": "tutorialNotifyTitle"
-    },
-    "tutorialNotifyBody": "在商品上点击「!」，你的伴侣会收到「马上买」的推送，不用再打电话。",
-    "@tutorialNotifyBody": {
-        "description": "tutorialNotifyBody"
-    },
-    "tutorialOutroTitle": "剩下的你自己就能搞定",
-    "@tutorialOutroTitle": {
-        "description": "tutorialOutroTitle"
-    },
-    "tutorialOutroBody": "随便点、随便滑，弄错也没关系，应用几乎都能包容。",
-    "@tutorialOutroBody": {
-        "description": "tutorialOutroBody"
-    },
-    "tutorialSampleInviteCode": "PORA-4F72",
-    "@tutorialSampleInviteCode": {
-        "description": "sample invite code in connect animation"
-    },
-    "tutorialSamplePushSender": "安娜",
-    "@tutorialSamplePushSender": {
-        "description": "sample partner name in notify push preview"
-    },
-    "tutorialSamplePushBody": "急需牛奶",
-    "@tutorialSamplePushBody": {
-        "description": "sample push body in notify animation"
-    },
-    "tutorialSampleInviteMessage": "加入清单吧",
-    "@tutorialSampleInviteMessage": {
-        "description": "sample chat message text before the invite link"
     },
     "supportMessage": "联系客服",
     "@supportMessage": {
@@ -958,41 +509,13 @@
     "@supportMessageBottomSheetUnderButtonText": {
         "description": "supportMessageBottomSheetUnderButtonText"
     },
-    "allergen": "过敏原",
-    "@allergen": {
-        "description": "Allergen toggle label"
-    },
-    "predictionsGreeting": "你与 PORA 的一天",
-    "@predictionsGreeting": {
-        "description": "predictions main greeting"
-    },
-    "predictionsGreetingSub": "根据你的购买记录生成的智能提示",
-    "@predictionsGreetingSub": {
-        "description": "predictions greeting subtitle"
-    },
     "predictionsSectionSoon": "即将用完",
     "@predictionsSectionSoon": {
-        "description": "section title"
-    },
-    "predictionsSectionAiSuggests": "AI 推荐",
-    "@predictionsSectionAiSuggests": {
         "description": "section title"
     },
     "refresh": "刷新",
     "@refresh": {
         "description": "refresh action"
-    },
-    "kpiWeek": "商品",
-    "@kpiWeek": {
-        "description": "kpi label"
-    },
-    "kpiRecipes": "常买",
-    "@kpiRecipes": {
-        "description": "kpi label"
-    },
-    "kpiDaysToRun": "快用完",
-    "@kpiDaysToRun": {
-        "description": "kpi label"
     },
     "fallbackTip1": "像插花一样保存香草：插进一杯水里，再用袋子罩住，可保鲜 2 周。",
     "@fallbackTip1": {
@@ -1034,7 +557,7 @@
     "@fallbackTip10": {
         "description": "fallback tip"
     },
-    "aiTipOfDayLabel": "每日小贴士",
+    "aiTipOfDayLabel": "今日提示",
     "@aiTipOfDayLabel": {
         "description": "kicker"
     },
@@ -1042,29 +565,9 @@
     "@aiTipOfDayTopic": {
         "description": "default topic passed to tip prompt"
     },
-    "aiCtaTitle": "询问 PORA",
+    "aiCtaTitle": "问问助手",
     "@aiCtaTitle": {
         "description": "CTA title"
-    },
-    "aiCtaSubtitle": "食谱 · 食材替代 · 小贴士",
-    "@aiCtaSubtitle": {
-        "description": "CTA subtitle"
-    },
-    "chatSheetTitle": "PORA",
-    "@chatSheetTitle": {
-        "description": "chat sheet title"
-    },
-    "chatSheetSubtitle": "询问食物、采购和替代方案",
-    "@chatSheetSubtitle": {
-        "description": "chat sheet subtitle"
-    },
-    "chatEmptyTitle": "开始对话",
-    "@chatEmptyTitle": {
-        "description": "chat empty state title"
-    },
-    "chatEmptyExamplesLabel": "示例问题：",
-    "@chatEmptyExamplesLabel": {
-        "description": "chat empty state examples label"
     },
     "chatSample1": "鸡肉和米饭能做什么菜？",
     "@chatSample1": {
@@ -1202,7 +705,7 @@
     "@tipTopicsEmpty": {
         "description": "warning when no topics selected"
     },
-    "insightsChampionKicker": "你的最爱",
+    "insightsChampionKicker": "最常购买",
     "@insightsChampionKicker": {
         "description": "champion card kicker"
     },
@@ -1249,26 +752,6 @@
     "@insightsEmpty": {
         "description": "empty state on insights"
     },
-    "notificationsFilterAll": "全部",
-    "@notificationsFilterAll": {
-        "description": "filter chip"
-    },
-    "notificationsFilterUrgent": "紧急",
-    "@notificationsFilterUrgent": {
-        "description": "filter chip"
-    },
-    "notificationsFilterPrediction": "预测",
-    "@notificationsFilterPrediction": {
-        "description": "filter chip"
-    },
-    "notificationsFilterPromo": "促销",
-    "@notificationsFilterPromo": {
-        "description": "filter chip"
-    },
-    "notificationsFilterOther": "其他",
-    "@notificationsFilterOther": {
-        "description": "filter chip"
-    },
     "notificationsClearAll": "全部清除",
     "@notificationsClearAll": {
         "description": "menu action"
@@ -1293,10 +776,6 @@
     "@notificationsEmptyBody": {
         "description": "empty state body"
     },
-    "recipeCreateListCta": "要把这个食谱添加到哪里？",
-    "@recipeCreateListCta": {
-        "description": "recipe cta"
-    },
     "offlineWriteBlocked": "无网络，此更改不会保存",
     "@offlineWriteBlocked": {
         "description": "snackbar when write attempted offline"
@@ -1309,7 +788,7 @@
     "@offlineSyncDropped": {
         "description": "snackbar when queued offline changes were rejected by the server"
     },
-    "offlineReadBanner": "离线 — 正在显示缓存数据",
+    "offlineReadBanner": "离线。显示上次保存的清单。",
     "@offlineReadBanner": {
         "description": "top banner when cached data shown"
     },
@@ -1317,7 +796,6 @@
     "@chatImportRecipeCta": {
         "description": "chat bubble cta"
     },
-    "aiModelSettingsSection": "Pora-AI 模型",
     "aiConfigRow": "自定义 Pora-AI 模型",
     "aiConfigRowSubtitle": "使用你自己的 OpenRouter 密钥和模型",
     "aiConfigTitle": "Pora-AI 模型",
@@ -1425,16 +903,15 @@
     "@aiDisclaimer": {
         "description": "aiDisclaimer"
     },
-    "groupLeave": "退出",
-    "groupLeaveTitle": "退出此群组？清单将保留给其他成员。",
-    "groupDeleteOwnerOnly": "只有群组所有者可以删除它",
-    "groupDeleteFailed": "无法删除群组，请重试。",
-    "groupLeaveFailed": "无法退出群组，请重试。",
+    "groupLeaveTitle": "退出清单？其他成员会保留它。",
+    "groupDeleteOwnerOnly": "只有所有者可以删除此清单",
+    "groupDeleteFailed": "无法删除清单，请重试。",
+    "groupLeaveFailed": "无法退出清单，请重试。",
     "listNoProductsTitle": "还没有商品",
     "@listNoProductsTitle": {
         "description": "Empty state title of a list without products"
     },
-    "listNoProductsSubtitle": "点击“添加”，把第一件商品加入清单",
+    "listNoProductsSubtitle": "在下方输入要买的东西",
     "@listNoProductsSubtitle": {
         "description": "Empty state subtitle of a list without products"
     },
@@ -1490,12 +967,66 @@
     "@sectionOther": {
         "description": "Display label of server section 'Прочее' (items without a section)"
     },
-    "predictionEveryDay": "~每天",
-    "predictionEvery": "{days, plural, other{~每{days}天}}",
     "predictionBoughtRegularly": "经常购买",
     "predictionBoughtToday": "今天买过",
     "predictionBoughtYesterday": "昨天买过",
     "predictionBoughtDaysAgo": "{days, plural, other{{days}天前买过}}",
+    "homeTitle": "清单",
+    "itemsLeft": "还剩 {count} 件",
+    "@itemsLeft": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "allBought": "全部买好了",
+    "listEmpty": "空",
+    "haveInviteCode": "我有邀请码",
+    "sharedList": "共享清单",
+    "sharedListHint": "可以邀请其他人",
+    "quickAddHint": "牛奶 2 升，面包",
+    "quickAddFailed": "添加失败，请重试",
+    "changeFailed": "保存失败，请重试",
+    "more": "更多",
+    "editItem": "编辑：{name}",
+    "@editItem": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "search": "搜索",
+    "addFromRecipe": "从食谱添加",
+    "deleteList": "删除清单",
+    "leaveList": "退出清单",
+    "shopMode": "去购物",
+    "shopTaken": "拿到了",
+    "shopLater": "稍后，先拿{name}",
+    "@shopLater": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "shopUndo": "撤回：{name}",
+    "@shopUndo": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "shopBack": "返回清单",
+    "joinListTitle": "邀请码",
+    "joinListHint": "邀请你的人可在清单菜单的“邀请”中找到。",
+    "joinListFailed": "邀请码无效，请检查后重试。",
+    "loadFailed": "无法加载清单",
+    "otpInvalid": "验证码错误，请检查后重试",
+    "itemRemind": "提醒我",
+    "notifyAboutItem": "提醒其他人",
     "homeWidgetEmpty": "暂无清单",
     "@homeWidgetEmpty": {
         "description": "Home screen widget without lists"

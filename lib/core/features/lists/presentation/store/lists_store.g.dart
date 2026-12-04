@@ -9,20 +9,21 @@ part of 'lists_store.dart';
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
 mixin _$ListStore on _ListStoreBase, Store {
-  Computed<int>? _$productsAmountComputed;
+  Computed<List<ProductEntity>>? _$toBuyComputed;
 
   @override
-  int get productsAmount => (_$productsAmountComputed ??= Computed<int>(
-    () => super.productsAmount,
-    name: '_ListStoreBase.productsAmount',
-  )).value;
-  Computed<List<ListSectionEntity>>? _$filteredSectionsComputed;
+  List<ProductEntity> get toBuy =>
+      (_$toBuyComputed ??= Computed<List<ProductEntity>>(
+        () => super.toBuy,
+        name: '_ListStoreBase.toBuy',
+      )).value;
+  Computed<List<ProductEntity>>? _$tilesComputed;
 
   @override
-  List<ListSectionEntity> get filteredSections =>
-      (_$filteredSectionsComputed ??= Computed<List<ListSectionEntity>>(
-        () => super.filteredSections,
-        name: '_ListStoreBase.filteredSections',
+  List<ProductEntity> get tiles =>
+      (_$tilesComputed ??= Computed<List<ProductEntity>>(
+        () => super.tiles,
+        name: '_ListStoreBase.tiles',
       )).value;
   Computed<List<MemberEntity>>? _$derivedMembersComputed;
 
@@ -156,24 +157,6 @@ mixin _$ListStore on _ListStoreBase, Store {
     });
   }
 
-  late final _$listsWithPreviewAtom = Atom(
-    name: '_ListStoreBase.listsWithPreview',
-    context: context,
-  );
-
-  @override
-  ListsArrayEntity? get listsWithPreview {
-    _$listsWithPreviewAtom.reportRead();
-    return super.listsWithPreview;
-  }
-
-  @override
-  set listsWithPreview(ListsArrayEntity? value) {
-    _$listsWithPreviewAtom.reportWrite(value, super.listsWithPreview, () {
-      super.listsWithPreview = value;
-    });
-  }
-
   late final _$queryAtom = Atom(name: '_ListStoreBase.query', context: context);
 
   @override
@@ -201,18 +184,6 @@ mixin _$ListStore on _ListStoreBase, Store {
     );
   }
 
-  late final _$getFamilyListsAsyncAction = AsyncAction(
-    '_ListStoreBase.getFamilyLists',
-    context: context,
-  );
-
-  @override
-  Future<void> getFamilyLists({required String fid}) {
-    return _$getFamilyListsAsyncAction.run(
-      () => super.getFamilyLists(fid: fid),
-    );
-  }
-
   late final _$toggleItemBoughtAsyncAction = AsyncAction(
     '_ListStoreBase.toggleItemBought',
     context: context,
@@ -225,46 +196,19 @@ mixin _$ListStore on _ListStoreBase, Store {
     );
   }
 
-  late final _$deleteItemAsyncAction = AsyncAction(
-    '_ListStoreBase.deleteItem',
+  late final _$quickAddAsyncAction = AsyncAction(
+    '_ListStoreBase.quickAdd',
     context: context,
   );
 
   @override
-  Future<void> deleteItem({required String itemId}) {
-    return _$deleteItemAsyncAction.run(() => super.deleteItem(itemId: itemId));
-  }
-
-  late final _$deleteListAsyncAction = AsyncAction(
-    '_ListStoreBase.deleteList',
-    context: context,
-  );
-
-  @override
-  Future<void> deleteList({required String lid}) {
-    return _$deleteListAsyncAction.run(() => super.deleteList(lid: lid));
-  }
-
-  late final _$createListAsyncAction = AsyncAction(
-    '_ListStoreBase.createList',
-    context: context,
-  );
-
-  @override
-  Future<void> createList({required String name, String? fid}) {
-    return _$createListAsyncAction.run(
-      () => super.createList(name: name, fid: fid),
+  Future<List<QuickAddItem>> quickAdd({
+    required String lid,
+    required String input,
+  }) {
+    return _$quickAddAsyncAction.run(
+      () => super.quickAdd(lid: lid, input: input),
     );
-  }
-
-  late final _$loadPersonalListsAsyncAction = AsyncAction(
-    '_ListStoreBase.loadPersonalLists',
-    context: context,
-  );
-
-  @override
-  Future<void> loadPersonalLists() {
-    return _$loadPersonalListsAsyncAction.run(() => super.loadPersonalLists());
   }
 
   late final _$_ListStoreBaseActionController = ActionController(
@@ -318,10 +262,9 @@ errorMessage: ${errorMessage},
 isSelfUpdated: ${isSelfUpdated},
 usingCache: ${usingCache},
 lastWriteQueued: ${lastWriteQueued},
-listsWithPreview: ${listsWithPreview},
 query: ${query},
-productsAmount: ${productsAmount},
-filteredSections: ${filteredSections},
+toBuy: ${toBuy},
+tiles: ${tiles},
 derivedMembers: ${derivedMembers}
     ''';
   }

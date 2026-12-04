@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 
 /// Подтверждение безвозвратного удаления аккаунта (требование Google Play:
 /// удаление должно быть доступно внутри приложения).
@@ -28,7 +27,7 @@ Future<bool> confirmDeleteAccount(BuildContext context) async {
             child: Text(l.cancel),
           ),
           TextButton(
-            style: TextButton.styleFrom(foregroundColor: PoraColors.danger),
+            style: TextButton.styleFrom(foregroundColor: context.colors.danger),
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(l.delete),
           ),

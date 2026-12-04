@@ -39,7 +39,7 @@ class StatCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: PoraText.title.copyWith(
                     fontSize: 22,
-                    color: PoraColors.primaryDark,
+                    color: context.colors.primaryDark,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -72,7 +72,7 @@ class _Delta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final up = value > 0;
-    final color = up ? PoraColors.success : PoraColors.danger;
+    final color = up ? PoraColors.success : context.colors.danger;
     final shown = value.abs() > 999 ? '999+' : '${value.abs()}';
     return Text(
       '${up ? '↑' : '↓'}$shown%',

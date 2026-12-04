@@ -2,7 +2,14 @@ import 'dart:async';
 
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart'
-    show TargetPlatform, defaultTargetPlatform, kDebugMode, visibleForTesting;
+    show
+        LicenseEntryWithLineBreaks,
+        LicenseRegistry,
+        TargetPlatform,
+        defaultTargetPlatform,
+        kDebugMode,
+        visibleForTesting;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:mobx/mobx.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -68,6 +75,11 @@ class AppBootstrap {
 
   Future<void> _run(InjectionContainer container) async {
     final sw = Stopwatch()..start();
+    // Лицензия шрифта — в «О Pora» → лицензии.
+    LicenseRegistry.addLicense(() async* {
+      final text = await rootBundle.loadString('assets/fonts/OFL.txt');
+      yield LicenseEntryWithLineBreaks(const ['Rubik'], text);
+    });
     try {
       unawaited(container.getIt<ConnectivityStore>().init());
       // Локальная статистика пользования: сессии + история для Insights.

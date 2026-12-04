@@ -1,10 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/features/recipe/presentation/store/recipe_import_store.dart';
 import 'package:pora/core/features/recipe/presentation/widgets/ingredient_row.dart';
 import 'package:pora/core/features/recipe/presentation/widgets/recipe_link_field.dart';
-import 'package:pora/core/features/recipe/presentation/widgets/recipe_preview_card.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
@@ -37,8 +37,6 @@ class _RecipeImportPageState extends State<RecipeImportPage> {
   void initState() {
     super.initState();
     store = RecipeImportStore(lid: widget.lid);
-    // Share-to-app: если рецепт «пошарили» в PORA извне, URL ждёт в холдере —
-    // префиллим поле, чтобы пользователю осталось только импортировать.
     final shared = SharedContentHolder.instance.consume();
     if (shared != null && shared.isNotEmpty) {
       urlController.text = shared;
@@ -72,44 +70,6 @@ class _RecipeImportPageState extends State<RecipeImportPage> {
     }
   }
 
-  // Future<void> _pickTargetAndCreate() async {
-  //   if (!await ConnectivityGuard.checkWrite(context)) return;
-  //   final r = store.recipe;
-  //   if (r == null) return;
-  //   if (!context.mounted) return;
-  //   final choice = await showRecipeTargetSheet(context, recipeTitle: r.title);
-  //   if (choice == null || !mounted) return;
-
-  //   String? outcome;
-  //   switch (choice.kind) {
-  //     case RecipeTargetKind.createShared:
-  //       outcome = await store.createSharedGroupFromRecipe();
-  //       break;
-  //     case RecipeTargetKind.createPersonal:
-  //       outcome = await store.createListFromRecipe();
-  //       break;
-  //     case RecipeTargetKind.existing:
-  //       final errs = await store.addRecipeToExistingList(choice.existingLid!);
-  //       if (errs.isNotEmpty) {
-  //         outcome = null;
-  //       } else {
-  //         outcome = choice.existingLid;
-  //       }
-  //       break;
-  //   }
-
-  //   if (!mounted) return;
-  //   if (outcome == null) {
-  //     PoraSnackbar.show(
-  //       context,
-  //       message: store.errorMessage ?? context.l10n.commonError,
-  //     );
-  //     return;
-  //   }
-  //   PoraSnackbar.show(context, message: context.l10n.done);
-  //   Navigator.of(context).maybePop();
-  // }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -141,23 +101,8 @@ class _RecipeImportPageState extends State<RecipeImportPage> {
                     if (store.recipe == null && !store.isLoading)
                       const _EmptyHint()
                     else if (store.recipe != null) ...[
-                      RecipePreviewCard(
-                        emoji: store.recipe!.foodEmoji ?? '🍽️',
-                        title: store.recipe!.title,
-                        meta: [
-                          if (store.recipe?.servings != null)
-                            store.recipe!.servings!,
-                          '${store.rows.length} ${context.l10n.recipeIngredients.toLowerCase()}',
-                        ].join(' · '),
-                        found: '${store.selectedCount}/${store.rows.length}',
-                      ),
+                      Text(store.recipe!.title, style: PoraText.title),
                       const SizedBox(height: PoraSpacing.md),
-                      //! Rethink
-                      // _CreateListCta(
-                      //   title: store.recipe!.title,
-                      //   onTap: _pickTargetAndCreate,
-                      // ),
-
                       SectionLabel(context.l10n.recipeIngredients),
                       PoraRowsCard(
                         children: [
@@ -204,73 +149,6 @@ class _RecipeImportPageState extends State<RecipeImportPage> {
   }
 }
 
-/// CTA-плашка «Создать список "TITLE"» — создаёт новый personal list
-/// с именем рецепта и заливает туда все ингредиенты.
-// class _CreateListCta extends StatelessWidget {
-//   const _CreateListCta({required this.title, required this.onTap});
-//   final String title;
-//   final VoidCallback onTap;
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return PressScale(
-//       onTap: onTap,
-//       child: Container(
-//         padding: const EdgeInsets.symmetric(
-//           horizontal: PoraSpacing.md,
-//           vertical: 12,
-//         ),
-//         decoration: BoxDecoration(
-//           color: PoraColors.primary.withValues(alpha: 0.12),
-//           borderRadius: BorderRadius.circular(14),
-//           border: Border.all(
-//             color: PoraColors.primary.withValues(alpha: 0.4),
-//             width: 1,
-//           ),
-//         ),
-//         child: Row(
-//           children: [
-//             const Icon(
-//               Icons.add_shopping_cart_rounded,
-//               color: PoraColors.primary,
-//               size: 20,
-//             ),
-//             const SizedBox(width: 10),
-//             Expanded(
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   Text(
-//                     context.l10n.recipeCreateListCta,
-//                     style: PoraText.itemTitle.copyWith(
-//                       color: PoraColors.primaryDark,
-//                       fontWeight: FontWeight.w700,
-//                     ),
-//                   ),
-//                   const SizedBox(height: 2),
-//                   Text(
-//                     '«$title»',
-//                     style: PoraText.small.copyWith(
-//                       color: PoraColors.primaryDark,
-//                     ),
-//                     maxLines: 1,
-//                     overflow: TextOverflow.ellipsis,
-//                   ),
-//                 ],
-//               ),
-//             ),
-//             const Icon(
-//               Icons.arrow_forward_ios_rounded,
-//               color: PoraColors.primary,
-//               size: 14,
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 class _EmptyHint extends StatelessWidget {
   const _EmptyHint();
 
@@ -281,7 +159,7 @@ class _EmptyHint extends StatelessWidget {
       child: Center(
         child: Text(
           context.l10n.recipeEmptyHint,
-          style: PoraText.subtitle,
+          style: PoraText.subtitle.copyWith(color: context.colors.textMuted),
           textAlign: TextAlign.center,
         ),
       ),

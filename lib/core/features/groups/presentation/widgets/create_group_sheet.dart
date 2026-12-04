@@ -1,26 +1,26 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
+import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
-import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
-import 'package:pora/core/internal/widgets/pora_chip.dart';
+import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 
-Future<bool> showCreateGroupSheet(
+/// Новый список: название и «общий / только мой». Отсюда же — вход по коду.
+Future<void> showCreateGroupSheet(
   BuildContext context, {
   required GroupsStore store,
 }) async {
-  final result = await showModalBottomSheet<bool>(
+  if (!await ConnectivityGuard.checkWrite(context) || !context.mounted) return;
+  final router = context.router;
+  final join = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: context.colors.surface,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-    ),
     builder: (_) => _CreateGroupSheet(store: store),
   );
-  return result ?? false;
+  if (join == true) await router.push(InvitationConnectRoute(linkCode: ''));
 }
 
 class _CreateGroupSheet extends StatefulWidget {
@@ -35,6 +35,7 @@ class _CreateGroupSheetState extends State<_CreateGroupSheet> {
   final _controller = TextEditingController();
   bool _shared = true;
   bool _busy = false;
+  bool _failed = false;
 
   @override
   void dispose() {
@@ -45,84 +46,76 @@ class _CreateGroupSheetState extends State<_CreateGroupSheet> {
   Future<void> _submit() async {
     final name = _controller.text.trim();
     if (name.isEmpty || _busy) return;
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
     final ok = await widget.store.createGroup(name: name, shared: _shared);
     if (!mounted) return;
-    Navigator.of(context).pop(ok);
+    if (ok) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() {
+        _busy = false;
+        _failed = true;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final insets = MediaQuery.of(context).viewInsets;
-    return Padding(
-      padding: EdgeInsets.only(bottom: insets.bottom),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          PoraSpacing.screen,
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
           PoraSpacing.xl,
-          PoraSpacing.screen,
           PoraSpacing.xl,
+          PoraSpacing.xl,
+          PoraSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.groupCreate, style: PoraText.title),
+            Text(l.newList, style: PoraText.heading),
             const SizedBox(height: PoraSpacing.lg),
             TextField(
               controller: _controller,
               autofocus: true,
+              maxLength: 60,
               textCapitalization: TextCapitalization.sentences,
               onSubmitted: (_) => _submit(),
-              decoration: InputDecoration(hintText: l.groupNameHint),
+              decoration: InputDecoration(
+                hintText: l.listNamePlaceholder,
+                counterText: '',
+                errorText: _failed ? l.changeFailed : null,
+              ),
             ),
-            const SizedBox(height: PoraSpacing.lg),
-            Row(
-              children: [
-                PoraChip(
-                  label: l.groupShared,
-                  dense: true,
-                  selected: _shared,
-                  onTap: () => setState(() => _shared = true),
+            SwitchListTile(
+              value: _shared,
+              onChanged: (v) => setState(() => _shared = v),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.sharedList, style: PoraText.bodyLarge),
+              subtitle: Text(
+                l.sharedListHint,
+                style: PoraText.caption.copyWith(
+                  color: context.colors.textMuted,
                 ),
-                const SizedBox(width: PoraSpacing.sm),
-                PoraChip(
-                  label: l.groupPersonal,
-                  dense: true,
-                  selected: !_shared,
-                  onTap: () => setState(() => _shared = false),
-                ),
-              ],
+              ),
             ),
-            const SizedBox(height: PoraSpacing.xl),
-            Row(
-              children: [
-                Expanded(
-                  child: TextButton(
-                    onPressed: _busy
-                        ? null
-                        : () => Navigator.of(context).pop(false),
-                    child: Text(l.cancel),
-                  ),
-                ),
-                const SizedBox(width: PoraSpacing.md),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: _busy ? null : _submit,
-                    child: _busy
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: PoraColors.inkInverse,
-                            ),
-                          )
-                        : Text(l.groupCreate, textAlign: .center),
-                  ),
-                ),
-              ],
+            const SizedBox(height: PoraSpacing.sm),
+            ElevatedButton(
+              onPressed: _busy ? null : _submit,
+              child: _busy
+                  ? const SizedBox.square(
+                      dimension: 22,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l.familiesCreate),
+            ),
+            TextButton(
+              onPressed: _busy ? null : () => Navigator.of(context).pop(true),
+              child: Text(l.haveInviteCode),
             ),
           ],
         ),

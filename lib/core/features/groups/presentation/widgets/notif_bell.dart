@@ -3,11 +3,10 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/notifications/presentation/store/notifications_store.dart';
-import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
-import 'package:pora/core/internal/widgets/pora_circle_icon_button.dart';
+import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/theme/context_colors.dart';
 
-/// Колокольчик с live-badge непрочитанных — открывает `NotificationsRoute`.
-/// Читает shared `NotificationsStore` из DI (одна инстанция на приложение).
+/// Колокольчик со счётчиком непрочитанных.
 class NotifBell extends StatelessWidget {
   const NotifBell({super.key, required this.onTap});
 
@@ -16,14 +15,22 @@ class NotifBell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = GetIt.I<NotificationsStore>();
+    final c = context.colors;
     return Observer(
-      builder: (_) => PoraCircleIconButton(
-        icon: PhosphorIconsRegular.bell,
-        iconColor: PoraColors.primary,
-        badgeCount: store.unreadCount,
-        glass: true,
-        onTap: onTap,
-      ),
+      builder: (_) {
+        final count = store.unreadCount;
+        return IconButton(
+          onPressed: onTap,
+          tooltip: context.l10n.notificationsTitle,
+          icon: Badge(
+            isLabelVisible: count > 0,
+            backgroundColor: c.primary,
+            textColor: c.onPrimary,
+            label: Text(count > 9 ? '9+' : '$count'),
+            child: const Icon(PhosphorIconsRegular.bell, size: 26),
+          ),
+        );
+      },
     );
   }
 }
