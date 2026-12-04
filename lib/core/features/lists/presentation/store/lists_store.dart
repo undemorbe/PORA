@@ -55,13 +55,14 @@ abstract class _ListStoreBase with Store {
   @observable
   String query = '';
 
-  Iterable<ProductEntity> get _items =>
+  /// Все товары списка, включая купленные.
+  Iterable<ProductEntity> get items =>
       list?.sections.expand((s) => s.items) ?? const [];
 
   /// Что осталось купить, в порядке разделов магазина.
   @computed
   List<ProductEntity> get toBuy => [
-    for (final p in _items)
+    for (final p in items)
       if (!p.checked) p,
   ];
 
@@ -69,7 +70,7 @@ abstract class _ListStoreBase with Store {
   @computed
   List<ProductEntity> get tiles {
     final q = query.trim().toLowerCase();
-    final found = _items.where((p) => p.name.toLowerCase().contains(q));
+    final found = items.where((p) => p.name.toLowerCase().contains(q));
     return [
       ...found.where((p) => !p.checked),
       ...found.where((p) => p.checked),

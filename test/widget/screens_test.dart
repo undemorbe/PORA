@@ -426,4 +426,24 @@ void main() {
       expect(find.text(message), findsOne);
     });
   }
+
+  testWidgets('shop mode: shows what the family has just added', (t) async {
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (_) async => null,
+    );
+    final store = await loadedStore(t);
+    await pumpScreen(t, ShopModePage(store: store), textScale: 1.6);
+
+    shop.items = [...shop.items, itemJson('10', 'Сметана')];
+    await t.runAsync(() => store.getConcreteList(lid: 'l-1'));
+    await t.pump();
+    expect(find.text('Добавили: Сметана'), findsOne);
+    expect(t.takeException(), isNull);
+
+    await t.tap(find.text('Взято'));
+    await t.pump();
+    expect(find.textContaining('Добавили'), findsNothing);
+    await t.pump(const Duration(seconds: 3));
+  });
 }
