@@ -1038,6 +1038,55 @@
             }
         }
     },
+    "itemSetsAdd": "Добавить набор",
+    "itemSetsSave": "Сохранить как набор",
+    "itemSetsTitle": "Наборы",
+    "itemSetsMine": "Мои наборы",
+    "itemSetsBuiltin": "Готовые наборы",
+    "itemSetsPersonal": "Личный",
+    "itemSetsAlready": "Уже в списке",
+    "itemSetsAddCount": "Добавить {count}",
+    "@itemSetsAddCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsAdded": "Добавлено товаров: {count}",
+    "@itemSetsAdded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsName": "Название",
+    "itemSetsItems": "Товары через запятую",
+    "itemSetsSaveAction": "Сохранить",
+    "itemSetsEdit": "Изменить",
+    "itemSetsDelete": "Удалить",
+    "itemSetsDeleteConfirm": "Удалить набор «{name}»?",
+    "@itemSetsDeleteConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "itemSetsLimit": "Наборов уже 50: удалите ненужные",
+    "itemSetsSaved": "Набор сохранён",
+    "itemSetsEmpty": "Своих наборов пока нет",
+    "setBbqName": "Шашлыки",
+    "setBbqItems": "Мясо 1 кг, Лук 500 г, Уголь 1 уп, Кетчуп, Лаваш, Овощи",
+    "setBreakfastName": "Завтраки на неделю",
+    "setBreakfastItems": "Яйца 10 шт, Молоко 2 л, Хлеб, Сыр, Творог, Фрукты",
+    "setCleaningName": "Уборка",
+    "setCleaningItems": "Средство для посуды, Губки 1 уп, Мусорные пакеты 1 уп, Бумажные полотенца, Средство для пола",
+    "setBakingName": "Выпечка",
+    "setBakingItems": "Мука 1 кг, Сахар 1 кг, Яйца 10 шт, Масло сливочное, Разрыхлитель",
+    "setTripName": "В дорогу",
+    "setTripItems": "Вода 2 л, Бутерброды, Фрукты, Влажные салфетки, Перекус",
     "joinListTitle": "Код приглашения",
     "joinListHint": "Его показывает тот, кто приглашает: в меню списка, «Пригласить».",
     "joinListFailed": "Код не подошёл. Проверьте его и попробуйте ещё раз.",

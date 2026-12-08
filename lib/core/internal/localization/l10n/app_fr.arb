@@ -1038,6 +1038,55 @@
             }
         }
     },
+    "itemSetsAdd": "Ajouter un ensemble",
+    "itemSetsSave": "Enregistrer comme ensemble",
+    "itemSetsTitle": "Ensembles",
+    "itemSetsMine": "Mes ensembles",
+    "itemSetsBuiltin": "Ensembles prêts",
+    "itemSetsPersonal": "Personnel",
+    "itemSetsAlready": "Déjà dans la liste",
+    "itemSetsAddCount": "Ajouter {count}",
+    "@itemSetsAddCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsAdded": "Articles ajoutés : {count}",
+    "@itemSetsAdded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsName": "Nom",
+    "itemSetsItems": "Articles séparés par des virgules",
+    "itemSetsSaveAction": "Enregistrer",
+    "itemSetsEdit": "Modifier",
+    "itemSetsDelete": "Supprimer",
+    "itemSetsDeleteConfirm": "Supprimer l’ensemble « {name} » ?",
+    "@itemSetsDeleteConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "itemSetsLimit": "Vous avez déjà 50 ensembles : supprimez ceux qui ne servent plus",
+    "itemSetsSaved": "Ensemble enregistré",
+    "itemSetsEmpty": "Pas encore d’ensembles à vous",
+    "setBbqName": "Barbecue",
+    "setBbqItems": "Viande 1 kg, Oignons 500 g, Charbon 1 pack, Ketchup, Galettes, Légumes",
+    "setBreakfastName": "Petits-déjeuners de la semaine",
+    "setBreakfastItems": "Œufs 10 pcs, Lait 2 l, Pain, Fromage, Fromage blanc, Fruits",
+    "setCleaningName": "Ménage",
+    "setCleaningItems": "Liquide vaisselle, Éponges 1 pack, Sacs poubelle 1 pack, Essuie-tout, Nettoyant sol",
+    "setBakingName": "Pâtisserie",
+    "setBakingItems": "Farine 1 kg, Sucre 1 kg, Œufs 10 pcs, Beurre, Levure chimique",
+    "setTripName": "Pour la route",
+    "setTripItems": "Eau 2 l, Sandwichs, Fruits, Lingettes, En-cas",
     "joinListTitle": "Code d’invitation",
     "joinListHint": "La personne qui vous invite le trouve dans le menu de la liste, « Inviter ».",
     "joinListFailed": "Ce code ne fonctionne pas. Vérifiez-le et réessayez.",

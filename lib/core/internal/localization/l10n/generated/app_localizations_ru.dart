@@ -1113,6 +1113,101 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get itemSetsAdd => 'Добавить набор';
+
+  @override
+  String get itemSetsSave => 'Сохранить как набор';
+
+  @override
+  String get itemSetsTitle => 'Наборы';
+
+  @override
+  String get itemSetsMine => 'Мои наборы';
+
+  @override
+  String get itemSetsBuiltin => 'Готовые наборы';
+
+  @override
+  String get itemSetsPersonal => 'Личный';
+
+  @override
+  String get itemSetsAlready => 'Уже в списке';
+
+  @override
+  String itemSetsAddCount(int count) {
+    return 'Добавить $count';
+  }
+
+  @override
+  String itemSetsAdded(int count) {
+    return 'Добавлено товаров: $count';
+  }
+
+  @override
+  String get itemSetsName => 'Название';
+
+  @override
+  String get itemSetsItems => 'Товары через запятую';
+
+  @override
+  String get itemSetsSaveAction => 'Сохранить';
+
+  @override
+  String get itemSetsEdit => 'Изменить';
+
+  @override
+  String get itemSetsDelete => 'Удалить';
+
+  @override
+  String itemSetsDeleteConfirm(String name) {
+    return 'Удалить набор «$name»?';
+  }
+
+  @override
+  String get itemSetsLimit => 'Наборов уже 50: удалите ненужные';
+
+  @override
+  String get itemSetsSaved => 'Набор сохранён';
+
+  @override
+  String get itemSetsEmpty => 'Своих наборов пока нет';
+
+  @override
+  String get setBbqName => 'Шашлыки';
+
+  @override
+  String get setBbqItems =>
+      'Мясо 1 кг, Лук 500 г, Уголь 1 уп, Кетчуп, Лаваш, Овощи';
+
+  @override
+  String get setBreakfastName => 'Завтраки на неделю';
+
+  @override
+  String get setBreakfastItems =>
+      'Яйца 10 шт, Молоко 2 л, Хлеб, Сыр, Творог, Фрукты';
+
+  @override
+  String get setCleaningName => 'Уборка';
+
+  @override
+  String get setCleaningItems =>
+      'Средство для посуды, Губки 1 уп, Мусорные пакеты 1 уп, Бумажные полотенца, Средство для пола';
+
+  @override
+  String get setBakingName => 'Выпечка';
+
+  @override
+  String get setBakingItems =>
+      'Мука 1 кг, Сахар 1 кг, Яйца 10 шт, Масло сливочное, Разрыхлитель';
+
+  @override
+  String get setTripName => 'В дорогу';
+
+  @override
+  String get setTripItems =>
+      'Вода 2 л, Бутерброды, Фрукты, Влажные салфетки, Перекус';
+
+  @override
   String get joinListTitle => 'Код приглашения';
 
   @override
