@@ -1177,6 +1177,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemSetsEmpty => 'Pas encore d’ensembles à vous';
 
   @override
+  String get itemSetsLoadFailed => 'Impossible de charger vos ensembles';
+
+  @override
   String get setBbqName => 'Barbecue';
 
   @override

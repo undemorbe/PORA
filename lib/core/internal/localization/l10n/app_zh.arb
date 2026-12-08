@@ -1077,6 +1077,7 @@
     "itemSetsLimit": "组合已有 50 个：请删除不需要的",
     "itemSetsSaved": "组合已保存",
     "itemSetsEmpty": "还没有自己的组合",
+    "itemSetsLoadFailed": "无法加载组合",
     "setBbqName": "烧烤",
     "setBbqItems": "肉 1 公斤, 洋葱 500 克, 木炭 1 包, 番茄酱, 饼, 蔬菜",
     "setBreakfastName": "一周早餐",

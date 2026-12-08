@@ -1373,6 +1373,7 @@
     "itemSetsLimit": "You already have 50 sets: delete the ones you don’t need",
     "itemSetsSaved": "Set saved",
     "itemSetsEmpty": "No sets of your own yet",
+    "itemSetsLoadFailed": "Couldn’t load your sets",
     "setBbqName": "Barbecue",
     "setBbqItems": "Meat 1 kg, Onions 500 g, Charcoal 1 pack, Ketchup, Flatbread, Vegetables",
     "setBreakfastName": "Breakfasts for the week",

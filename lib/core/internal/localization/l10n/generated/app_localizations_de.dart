@@ -1179,6 +1179,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemSetsEmpty => 'Noch keine eigenen Sets';
 
   @override
+  String get itemSetsLoadFailed => 'Sets konnten nicht geladen werden';
+
+  @override
   String get setBbqName => 'Grillen';
 
   @override

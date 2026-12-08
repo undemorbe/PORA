@@ -1173,6 +1173,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get itemSetsEmpty => 'Своих наборов пока нет';
 
   @override
+  String get itemSetsLoadFailed => 'Не удалось загрузить наборы';
+
+  @override
   String get setBbqName => 'Шашлыки';
 
   @override

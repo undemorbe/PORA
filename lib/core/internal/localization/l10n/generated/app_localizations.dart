@@ -2138,6 +2138,12 @@ abstract class AppLocalizations {
   /// **'No sets of your own yet'**
   String get itemSetsEmpty;
 
+  /// No description provided for @itemSetsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your sets'**
+  String get itemSetsLoadFailed;
+
   /// No description provided for @setBbqName.
   ///
   /// In en, this message translates to:

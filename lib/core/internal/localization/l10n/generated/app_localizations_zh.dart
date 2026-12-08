@@ -1117,6 +1117,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get itemSetsEmpty => '还没有自己的组合';
 
   @override
+  String get itemSetsLoadFailed => '无法加载组合';
+
+  @override
   String get setBbqName => '烧烤';
 
   @override

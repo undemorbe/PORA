@@ -1158,6 +1158,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemSetsEmpty => 'No sets of your own yet';
 
   @override
+  String get itemSetsLoadFailed => 'Couldn’t load your sets';
+
+  @override
   String get setBbqName => 'Barbecue';
 
   @override

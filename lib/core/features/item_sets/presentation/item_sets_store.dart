@@ -12,10 +12,24 @@ part 'item_sets_store.g.dart';
 
 class ItemSetsStore = _ItemSetsStoreBase with _$ItemSetsStore;
 
+/// Хранилище снимка наборов; по умолчанию [HiveJsonCache].
+class ItemSetsCache {
+  const ItemSetsCache();
+
+  Future<void> put(String key, Object value) => HiveJsonCache.put(key, value);
+  Future<dynamic> read(String key) => HiveJsonCache.read(key);
+}
+
 abstract class _ItemSetsStoreBase with Store {
-  _ItemSetsStoreBase({required this.remote});
+  _ItemSetsStoreBase({
+    required this.remote,
+    // Передаётся через `ItemSetsStore(...)` — анализатор этого не видит.
+    // ignore: unused_element_parameter
+    this.cache = const ItemSetsCache(),
+  });
 
   final ItemSetsRemote remote;
+  final ItemSetsCache cache;
 
   static const cacheKey = 'item-sets-v1';
 
@@ -41,7 +55,7 @@ abstract class _ItemSetsStoreBase with Store {
     if (res.isRight) {
       own = res.right;
       usingCache = false;
-      await HiveJsonCache.put(cacheKey, [for (final s in own) s.toJson()]);
+      await cache.put(cacheKey, [for (final s in own) s.toJson()]);
     } else if (canServeCache(res.left) && await _readCache()) {
       usingCache = true;
     } else {
@@ -54,7 +68,7 @@ abstract class _ItemSetsStoreBase with Store {
   }
 
   Future<bool> _readCache() async {
-    final cached = await HiveJsonCache.read(cacheKey);
+    final cached = await cache.read(cacheKey);
     if (cached is! List) return false;
     try {
       own = [

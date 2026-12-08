@@ -1077,6 +1077,7 @@
     "itemSetsLimit": "Vous avez déjà 50 ensembles : supprimez ceux qui ne servent plus",
     "itemSetsSaved": "Ensemble enregistré",
     "itemSetsEmpty": "Pas encore d’ensembles à vous",
+    "itemSetsLoadFailed": "Impossible de charger vos ensembles",
     "setBbqName": "Barbecue",
     "setBbqItems": "Viande 1 kg, Oignons 500 g, Charbon 1 pack, Ketchup, Galettes, Légumes",
     "setBreakfastName": "Petits-déjeuners de la semaine",

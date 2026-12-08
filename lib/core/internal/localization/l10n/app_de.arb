@@ -1077,6 +1077,7 @@
     "itemSetsLimit": "Du hast schon 50 Sets: lösche nicht benötigte",
     "itemSetsSaved": "Set gespeichert",
     "itemSetsEmpty": "Noch keine eigenen Sets",
+    "itemSetsLoadFailed": "Sets konnten nicht geladen werden",
     "setBbqName": "Grillen",
     "setBbqItems": "Fleisch 1 kg, Zwiebeln 500 g, Grillkohle 1 pack, Ketchup, Fladenbrot, Gemüse",
     "setBreakfastName": "Frühstück für die Woche",

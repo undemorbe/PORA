@@ -9,6 +9,8 @@ import 'package:mobx/mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/item_sets/domain/item_set.dart';
+import 'package:pora/core/features/item_sets/presentation/item_sets_sheet.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 import 'package:pora/core/features/lists/presentation/widgets/call_family_button.dart';
@@ -54,7 +56,7 @@ class ListPage extends StatefulWidget {
   State<ListPage> createState() => _ListPageState();
 }
 
-enum _ListAction { search, recipe, members, invite }
+enum _ListAction { search, recipe, sets, saveSet, members, invite }
 
 class _ListPageState extends State<ListPage> {
   late final ListStore listStore;
@@ -161,6 +163,18 @@ class _ListPageState extends State<ListPage> {
         await context.router.push(RecipeImportRoute(lid: widget.listId));
         // Импорт мог добавить часть товаров даже с ошибками.
         if (mounted) await _refresh();
+      case _ListAction.sets:
+        await showItemSetsSheet(
+          context,
+          listId: widget.listId,
+          listStore: listStore,
+        );
+      case _ListAction.saveSet:
+        await showItemSetEditor(
+          context,
+          familyId: _familyId,
+          initial: ItemSetLine.fromProducts(listStore.items),
+        );
       case _ListAction.members:
         await context.router.push(
           MembersRoute(members: _members, ownerId: widget.ownerId),
@@ -282,6 +296,17 @@ class _ListPageState extends State<ListPage> {
                 PhosphorIconsRegular.cookingPot,
                 l.addFromRecipe,
               ),
+              _item(
+                _ListAction.sets,
+                PhosphorIconsRegular.stack,
+                l.itemSetsAdd,
+              ),
+              if (listStore.toBuy.isNotEmpty)
+                _item(
+                  _ListAction.saveSet,
+                  PhosphorIconsRegular.floppyDisk,
+                  l.itemSetsSave,
+                ),
               if (_members.isNotEmpty)
                 _item(
                   _ListAction.members,

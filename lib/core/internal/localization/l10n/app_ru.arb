@@ -1077,6 +1077,7 @@
     "itemSetsLimit": "Наборов уже 50: удалите ненужные",
     "itemSetsSaved": "Набор сохранён",
     "itemSetsEmpty": "Своих наборов пока нет",
+    "itemSetsLoadFailed": "Не удалось загрузить наборы",
     "setBbqName": "Шашлыки",
     "setBbqItems": "Мясо 1 кг, Лук 500 г, Уголь 1 уп, Кетчуп, Лаваш, Овощи",
     "setBreakfastName": "Завтраки на неделю",

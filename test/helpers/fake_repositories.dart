@@ -1,5 +1,6 @@
 import 'package:pora/core/features/item_sets/data/item_sets_remote.dart';
 import 'package:pora/core/features/item_sets/domain/item_set.dart';
+import 'package:pora/core/features/item_sets/presentation/item_sets_store.dart';
 import 'package:pora/core/features/item_detail/domain/repository/items_repository.dart';
 import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
 import 'package:pora/core/features/lists/domain/entity/lists/lists.dart';
@@ -205,4 +206,15 @@ class FakeItemSets implements ItemSetsRemote {
     if (failure == null) added.add((listId, lines));
     return _or(const ServerSuccess());
   }
+}
+
+/// Кэш наборов в памяти: Hive в тестовом времени виджет-тестов зависает.
+class MemoryItemSetsCache implements ItemSetsCache {
+  final data = <String, Object>{};
+
+  @override
+  Future<void> put(String key, Object value) async => data[key] = value;
+
+  @override
+  Future<dynamic> read(String key) async => data[key];
 }
