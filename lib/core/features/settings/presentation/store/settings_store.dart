@@ -117,6 +117,7 @@ abstract class _SettingsStoreBase with Store {
     await tokensStore.clearTokens();
     // Чистим весь offline-cache — новый юзер не должен видеть чужие снапшоты.
     await HiveJsonCache.clear();
+    if (GetIt.I.isRegistered<ItemSetsStore>()) GetIt.I<ItemSetsStore>().reset();
     await UsageTracker.instance.clear();
     GetIt.I<AuthState>().setUnauthenticated();
     // После смены статуса: поздняя загрузка групп виджет уже не заполнит.
