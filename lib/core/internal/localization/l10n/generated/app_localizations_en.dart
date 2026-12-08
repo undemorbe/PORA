@@ -1097,6 +1097,104 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get itemSetsAdd => 'Add a set';
+
+  @override
+  String get itemSetsSave => 'Save as a set';
+
+  @override
+  String get itemSetsTitle => 'Sets';
+
+  @override
+  String get itemSetsMine => 'My sets';
+
+  @override
+  String get itemSetsBuiltin => 'Ready-made sets';
+
+  @override
+  String get itemSetsPersonal => 'Personal';
+
+  @override
+  String get itemSetsAlready => 'Already in the list';
+
+  @override
+  String itemSetsAddCount(int count) {
+    return 'Add $count';
+  }
+
+  @override
+  String itemSetsAdded(int count) {
+    return 'Items added: $count';
+  }
+
+  @override
+  String get itemSetsName => 'Name';
+
+  @override
+  String get itemSetsItems => 'Items, separated by commas';
+
+  @override
+  String get itemSetsSaveAction => 'Save';
+
+  @override
+  String get itemSetsEdit => 'Edit';
+
+  @override
+  String get itemSetsDelete => 'Delete';
+
+  @override
+  String itemSetsDeleteConfirm(String name) {
+    return 'Delete the set “$name”?';
+  }
+
+  @override
+  String get itemSetsLimit =>
+      'You already have 50 sets: delete the ones you don’t need';
+
+  @override
+  String get itemSetsSaved => 'Set saved';
+
+  @override
+  String get itemSetsEmpty => 'No sets of your own yet';
+
+  @override
+  String get itemSetsLoadFailed => 'Couldn’t load your sets';
+
+  @override
+  String get setBbqName => 'Barbecue';
+
+  @override
+  String get setBbqItems =>
+      'Meat 1 kg, Onions 500 g, Charcoal 1 pack, Ketchup, Flatbread, Vegetables';
+
+  @override
+  String get setBreakfastName => 'Breakfasts for the week';
+
+  @override
+  String get setBreakfastItems =>
+      'Eggs 10 pcs, Milk 2 l, Bread, Cheese, Cottage cheese, Fruit';
+
+  @override
+  String get setCleaningName => 'Cleaning';
+
+  @override
+  String get setCleaningItems =>
+      'Dish soap, Sponges 1 pack, Bin bags 1 pack, Paper towels, Floor cleaner';
+
+  @override
+  String get setBakingName => 'Baking';
+
+  @override
+  String get setBakingItems =>
+      'Flour 1 kg, Sugar 1 kg, Eggs 10 pcs, Butter, Baking powder';
+
+  @override
+  String get setTripName => 'For the road';
+
+  @override
+  String get setTripItems => 'Water 2 l, Sandwiches, Fruit, Wet wipes, Snacks';
+
+  @override
   String get joinListTitle => 'Invite code';
 
   @override

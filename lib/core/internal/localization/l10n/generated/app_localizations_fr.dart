@@ -1116,6 +1116,104 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get itemSetsAdd => 'Ajouter un ensemble';
+
+  @override
+  String get itemSetsSave => 'Enregistrer comme ensemble';
+
+  @override
+  String get itemSetsTitle => 'Ensembles';
+
+  @override
+  String get itemSetsMine => 'Mes ensembles';
+
+  @override
+  String get itemSetsBuiltin => 'Ensembles prêts';
+
+  @override
+  String get itemSetsPersonal => 'Personnel';
+
+  @override
+  String get itemSetsAlready => 'Déjà dans la liste';
+
+  @override
+  String itemSetsAddCount(int count) {
+    return 'Ajouter $count';
+  }
+
+  @override
+  String itemSetsAdded(int count) {
+    return 'Articles ajoutés : $count';
+  }
+
+  @override
+  String get itemSetsName => 'Nom';
+
+  @override
+  String get itemSetsItems => 'Articles séparés par des virgules';
+
+  @override
+  String get itemSetsSaveAction => 'Enregistrer';
+
+  @override
+  String get itemSetsEdit => 'Modifier';
+
+  @override
+  String get itemSetsDelete => 'Supprimer';
+
+  @override
+  String itemSetsDeleteConfirm(String name) {
+    return 'Supprimer l’ensemble « $name » ?';
+  }
+
+  @override
+  String get itemSetsLimit =>
+      'Vous avez déjà 50 ensembles : supprimez ceux qui ne servent plus';
+
+  @override
+  String get itemSetsSaved => 'Ensemble enregistré';
+
+  @override
+  String get itemSetsEmpty => 'Pas encore d’ensembles à vous';
+
+  @override
+  String get itemSetsLoadFailed => 'Impossible de charger vos ensembles';
+
+  @override
+  String get setBbqName => 'Barbecue';
+
+  @override
+  String get setBbqItems =>
+      'Viande 1 kg, Oignons 500 g, Charbon 1 pack, Ketchup, Galettes, Légumes';
+
+  @override
+  String get setBreakfastName => 'Petits-déjeuners de la semaine';
+
+  @override
+  String get setBreakfastItems =>
+      'Œufs 10 pcs, Lait 2 l, Pain, Fromage, Fromage blanc, Fruits';
+
+  @override
+  String get setCleaningName => 'Ménage';
+
+  @override
+  String get setCleaningItems =>
+      'Liquide vaisselle, Éponges 1 pack, Sacs poubelle 1 pack, Essuie-tout, Nettoyant sol';
+
+  @override
+  String get setBakingName => 'Pâtisserie';
+
+  @override
+  String get setBakingItems =>
+      'Farine 1 kg, Sucre 1 kg, Œufs 10 pcs, Beurre, Levure chimique';
+
+  @override
+  String get setTripName => 'Pour la route';
+
+  @override
+  String get setTripItems => 'Eau 2 l, Sandwichs, Fruits, Lingettes, En-cas';
+
+  @override
   String get joinListTitle => 'Code d’invitation';
 
   @override

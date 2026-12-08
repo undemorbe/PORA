@@ -133,7 +133,12 @@ abstract class ApiClient {
     @Body() required Map<String, dynamic> body,
   });
 
-  //TODO Add more than 1 add to list. /lists/{lid}/items
+  /// Несколько товаров одним запросом; сервер принимает от 1 до 100.
+  @POST('/lists/{lid}/items')
+  Future<void> addItems({
+    @Path('lid') required String listId,
+    @Body() required Map<String, dynamic> body,
+  });
 
   @DELETE('/lists/{lid}')
   Future<void> deleteList({@Path('lid') required String listId});
@@ -141,6 +146,24 @@ abstract class ApiClient {
   /// Ответ: `{"notified": 2}`. `dynamic` — по той же причине, что у [createList].
   @POST('/lists/{lid}/shopping-trip')
   Future<dynamic> startShoppingTrip({@Path('lid') required String listId});
+
+  //! Item sets
+  /// Ответ: `{"sets": [...]}`.
+  @GET('/item-sets')
+  Future<dynamic> getItemSets();
+
+  /// Ответ: `{"id": "..."}`.
+  @POST('/item-sets')
+  Future<dynamic> createItemSet({@Body() required Map<String, dynamic> body});
+
+  @PUT('/item-sets/{id}')
+  Future<void> updateItemSet({
+    @Path('id') required String id,
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @DELETE('/item-sets/{id}')
+  Future<void> deleteItemSet({@Path('id') required String id});
 
   //! Items
   @GET('/items/{iid}')

@@ -395,6 +395,14 @@ class InjectionContainer {
       () => ListsService(listsRemote: _getIt<ListsRemote>()),
     );
 
+    //! Item sets
+    _getIt.registerLazySingleton<ItemSetsRemote>(
+      () => ItemSetsRemoteImpl(apiClient: _getIt<ApiClient>()),
+    );
+    _getIt.registerLazySingleton<ItemSetsStore>(
+      () => ItemSetsStore(remote: _getIt<ItemSetsRemote>()),
+    );
+
     //! Recipe
     _getIt.registerLazySingleton<AiRecipeParser>(
       () => AiRecipeParser(ai: _getIt<AiRepository>()),

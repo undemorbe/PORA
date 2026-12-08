@@ -1057,6 +1057,99 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get itemSetsAdd => '添加组合';
+
+  @override
+  String get itemSetsSave => '保存为组合';
+
+  @override
+  String get itemSetsTitle => '组合';
+
+  @override
+  String get itemSetsMine => '我的组合';
+
+  @override
+  String get itemSetsBuiltin => '现成组合';
+
+  @override
+  String get itemSetsPersonal => '个人';
+
+  @override
+  String get itemSetsAlready => '已在清单中';
+
+  @override
+  String itemSetsAddCount(int count) {
+    return '添加 $count 项';
+  }
+
+  @override
+  String itemSetsAdded(int count) {
+    return '已添加：$count';
+  }
+
+  @override
+  String get itemSetsName => '名称';
+
+  @override
+  String get itemSetsItems => '商品，用逗号分隔';
+
+  @override
+  String get itemSetsSaveAction => '保存';
+
+  @override
+  String get itemSetsEdit => '编辑';
+
+  @override
+  String get itemSetsDelete => '删除';
+
+  @override
+  String itemSetsDeleteConfirm(String name) {
+    return '删除组合“$name”？';
+  }
+
+  @override
+  String get itemSetsLimit => '组合已有 50 个：请删除不需要的';
+
+  @override
+  String get itemSetsSaved => '组合已保存';
+
+  @override
+  String get itemSetsEmpty => '还没有自己的组合';
+
+  @override
+  String get itemSetsLoadFailed => '无法加载组合';
+
+  @override
+  String get setBbqName => '烧烤';
+
+  @override
+  String get setBbqItems => '肉 1 公斤, 洋葱 500 克, 木炭 1 包, 番茄酱, 饼, 蔬菜';
+
+  @override
+  String get setBreakfastName => '一周早餐';
+
+  @override
+  String get setBreakfastItems => '鸡蛋 10 个, 牛奶 2 升, 面包, 奶酪, 酸奶, 水果';
+
+  @override
+  String get setCleaningName => '打扫';
+
+  @override
+  String get setCleaningItems => '洗洁精, 海绵 1 包, 垃圾袋 1 包, 厨房纸, 地板清洁剂';
+
+  @override
+  String get setBakingName => '烘焙';
+
+  @override
+  String get setBakingItems => '面粉 1 公斤, 糖 1 公斤, 鸡蛋 10 个, 黄油, 泡打粉';
+
+  @override
+  String get setTripName => '出行';
+
+  @override
+  String get setTripItems => '水 2 升, 三明治, 水果, 湿巾, 零食';
+
+  @override
   String get joinListTitle => '邀请码';
 
   @override
