@@ -19,7 +19,15 @@ SMART REMINDERS
 PORA AI ASSISTANT
 • Ask for meal ideas, shopping tips or a list for a dinner party
 • Turn an answer into a shopping list with one tap
+• Weekly menu: AI plans the meals and what to buy for them
 • AI answers can contain mistakes — check important information. You can report any answer right in the chat.
+
+PORA PREMIUM
+Shared lists, shop mode, reminders and sync are free. A Premium subscription adds:
+• The Pora AI assistant and the weekly menu
+• Smart recipe import: AI tidies up and translates the ingredients
+• Unlimited lists (without a subscription the number of your own lists is limited)
+Premium belongs to your Pora account and turns on on any device after you sign in. You subscribe through Google Play and it renews automatically; cancel anytime in Google Play and Premium stays on until the end of the paid period.
 
 ALSO
 • Home screen widget and app shortcuts
