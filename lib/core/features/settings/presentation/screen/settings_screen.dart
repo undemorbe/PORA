@@ -167,8 +167,10 @@ class _SettingsPageState extends State<SettingsPage> {
                     label: l.supportMessage,
                     onTap: () => showSupportMessageSheet(
                       context,
-                      onSend: (text) =>
-                          settingsStore.sendSupportMessage(text: text),
+                      onSend: (kind, text) => settingsStore.sendSupportMessage(
+                        text: text,
+                        kind: kind,
+                      ),
                     ),
                   ),
                   PoraSettingRow(

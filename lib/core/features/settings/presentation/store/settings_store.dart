@@ -6,6 +6,7 @@ import 'package:mobx/mobx.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 import 'package:pora/core/internal/analytics/backend/backend_event_sink.dart';
 import 'package:pora/core/internal/analytics/usage/usage_tracker.dart';
+import 'package:pora/core/features/settings/domain/entity/feedback_kind.dart';
 import 'package:pora/core/features/settings/domain/entity/message_entity.dart';
 import 'package:pora/core/features/settings/domain/usecase/send_support_msg.dart';
 import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
@@ -130,13 +131,16 @@ abstract class _SettingsStoreBase with Store {
   /// Отправляет сообщение в поддержку. Возвращает `true` при успехе,
   /// `false` — пустой текст или ошибка отправки (UI покажет snackbar).
   @action
-  Future<bool> sendSupportMessage({required String text}) async {
+  Future<bool> sendSupportMessage({
+    required String text,
+    FeedbackKind kind = FeedbackKind.other,
+  }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return false;
     isSendingSupport = true;
     try {
       final res = await GetIt.I<SendSupportMsgUseCase>().call(
-        message: MessageEntity(title: 'User support request', message: trimmed),
+        message: MessageEntity(title: kind.emailTitle, message: trimmed),
       );
       if (res.isRight) {
         unawaited(AnalyticsService.instance.logSupportMessageSent());

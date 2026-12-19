@@ -154,9 +154,12 @@ mixin _$SettingsStore on _SettingsStoreBase, Store {
   );
 
   @override
-  Future<bool> sendSupportMessage({required String text}) {
+  Future<bool> sendSupportMessage({
+    required String text,
+    FeedbackKind kind = FeedbackKind.other,
+  }) {
     return _$sendSupportMessageAsyncAction.run(
-      () => super.sendSupportMessage(text: text),
+      () => super.sendSupportMessage(text: text, kind: kind),
     );
   }
 
