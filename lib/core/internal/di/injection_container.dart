@@ -440,6 +440,9 @@ class InjectionContainer {
     _getIt.registerLazySingleton<ItemDetailsPrefs>(
       () => ItemDetailsPrefs(db: _getIt<ILocalDB<dynamic>>()),
     );
+    _getIt.registerLazySingleton<HintTourPrefs>(
+      () => HintTourPrefs(_getIt<ILocalDB<dynamic>>()),
+    );
     _getIt.registerLazySingleton<ExitConfirmPrefs>(
       () => ExitConfirmPrefs(_getIt<ILocalDB<dynamic>>()),
     );

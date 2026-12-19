@@ -9,6 +9,9 @@ import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
 import 'package:pora/core/features/groups/presentation/widgets/group_tile.dart';
 import 'package:pora/core/features/groups/presentation/widgets/notif_bell.dart';
+import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
+import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
+import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
@@ -38,12 +41,17 @@ class _GroupsPageState extends State<GroupsPage> {
   StreamSubscription<WsDataModel>? _sub;
   final _debouncer = Debouncer();
 
+  //! Цели подсказок
+  final _newListKey = GlobalKey();
+  final _firstListKey = GlobalKey();
+  final _bellKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
     // Первый load уже запущен DI (`GroupsStore()..load()`) — повторный
     // вызов склеивается с ним и в сеть не идёт.
-    store.load();
+    store.load().then((_) => _showHints());
     _sub = AppWebsocket.instance.events.listen(_onWsEvent);
   }
 
@@ -52,6 +60,32 @@ class _GroupsPageState extends State<GroupsPage> {
     _sub?.cancel();
     _debouncer.cancel();
     super.dispose();
+  }
+
+  /// Подсказки — один раз, когда списки уже на экране.
+  void _showHints() {
+    if (!mounted || store.errorMessage != null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !context.routeData.isActive) return;
+      final l = context.l10n;
+      runHintTour(context, HintTour.home, [
+        CoachMarkStep(
+          target: _firstListKey,
+          title: l.hintHomeListTitle,
+          body: l.hintHomeListBody,
+        ),
+        CoachMarkStep(
+          target: _newListKey,
+          title: l.hintHomeNewListTitle,
+          body: l.hintHomeNewListBody,
+        ),
+        CoachMarkStep(
+          target: _bellKey,
+          title: l.hintHomeBellTitle,
+          body: l.hintHomeBellBody,
+        ),
+      ]);
+    });
   }
 
   /// Семьи, затронутые WS-событиями за окно debounce.
@@ -161,6 +195,7 @@ class _GroupsPageState extends State<GroupsPage> {
                           child: Text(l.homeTitle, style: PoraText.display),
                         ),
                         NotifBell(
+                          key: _bellKey,
                           onTap: () =>
                               context.router.push(const NotificationsRoute()),
                         ),
@@ -206,6 +241,7 @@ class _GroupsPageState extends State<GroupsPage> {
         );
       } else {
         child = PoraMessage(
+          key: _newListKey,
           title: l.listsEmptyTitle,
           actionLabel: l.newList,
           onAction: _create,
@@ -234,9 +270,17 @@ class _GroupsPageState extends State<GroupsPage> {
             crossAxisSpacing: gap,
           ),
           itemCount: groups.length + 1,
-          itemBuilder: (context, i) => i == groups.length
-              ? NewListTile(onTap: _create)
-              : _tile(context, groups[i], me),
+          itemBuilder: (context, i) => switch (i) {
+            _ when i == groups.length => NewListTile(
+              key: _newListKey,
+              onTap: _create,
+            ),
+            0 => KeyedSubtree(
+              key: _firstListKey,
+              child: _tile(context, groups[i], me),
+            ),
+            _ => _tile(context, groups[i], me),
+          },
         );
       },
     );

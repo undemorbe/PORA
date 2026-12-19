@@ -183,6 +183,12 @@ class _SettingsPageState extends State<SettingsPage> {
               PoraRowsCard(
                 children: [
                   PoraSettingRow(
+                    icon: PhosphorIconsRegular.question,
+                    label: l.helpTitle,
+                    trailing: const PoraChevron(),
+                    onTap: () => context.router.push(const HelpRoute()),
+                  ),
+                  PoraSettingRow(
                     icon: PhosphorIconsRegular.lifebuoy,
                     label: l.supportMessage,
                     onTap: () => showSupportMessageSheet(

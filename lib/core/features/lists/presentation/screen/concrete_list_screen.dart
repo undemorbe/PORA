@@ -27,6 +27,9 @@ import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/offline_note.dart';
+import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
+import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
+import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
@@ -64,10 +67,17 @@ class _ListPageState extends State<ListPage> {
   StreamSubscription<FlushOutcome>? _syncSub;
   ReactionDisposer? _queuedReaction;
 
+  //! Цели подсказок
+  final _addBarKey = GlobalKey();
+  final _firstTileKey = GlobalKey();
+  final _shopKey = GlobalKey();
+  final _moreKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
-    listStore = ListStore()..getConcreteList(lid: widget.listId);
+    listStore = ListStore();
+    listStore.getConcreteList(lid: widget.listId).then((_) => _showHints());
     AnalyticsService.instance.logListOpened(widget.listId);
     _wsSub = AppWebsocket.instance.events.listen((event) {
       if (event.lid != widget.listId) return;
@@ -99,6 +109,37 @@ class _ListPageState extends State<ListPage> {
   }
 
   Future<void> _refresh() => listStore.getConcreteList(lid: widget.listId);
+
+  /// Подсказки — один раз, после первой загрузки списка.
+  void _showHints() {
+    if (!mounted || listStore.list == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final l = context.l10n;
+      runHintTour(context, HintTour.list, [
+        CoachMarkStep(
+          target: _addBarKey,
+          title: l.hintListAddTitle,
+          body: l.hintListAddBody,
+        ),
+        CoachMarkStep(
+          target: _firstTileKey,
+          title: l.hintListTileTitle,
+          body: l.hintListTileBody,
+        ),
+        CoachMarkStep(
+          target: _shopKey,
+          title: l.hintListShopTitle,
+          body: l.hintListShopBody,
+        ),
+        CoachMarkStep(
+          target: _moreKey,
+          title: l.hintListMoreTitle,
+          body: l.hintListMoreBody,
+        ),
+      ]);
+    });
+  }
 
   /// Семья списка — для приглашения. У личного списка её нет.
   String? get _familyId => GetIt.I<GroupsStore>().groups
@@ -247,7 +288,7 @@ class _ListPageState extends State<ListPage> {
                         ),
                       ),
                     )
-                  : QuickAddBar(onSubmit: _add),
+                  : QuickAddBar(key: _addBarKey, onSubmit: _add),
             ),
           ),
         ),
@@ -268,6 +309,7 @@ class _ListPageState extends State<ListPage> {
           ),
           const Spacer(),
           PopupMenuButton<_ListAction>(
+            key: _moreKey,
             onSelected: _onAction,
             tooltip: l.more,
             icon: const Icon(PhosphorIconsBold.dotsThree, size: 28),
@@ -343,6 +385,7 @@ class _ListPageState extends State<ListPage> {
             ],
           );
           final shop = ElevatedButton.icon(
+            key: _shopKey,
             onPressed: () =>
                 context.router.push(ShopModeRoute(store: listStore)),
             style: ElevatedButton.styleFrom(
@@ -420,12 +463,13 @@ class _ListPageState extends State<ListPage> {
       itemCount: tiles.length,
       itemBuilder: (_, i) {
         final p = tiles[i];
-        return ProductTile(
+        final tile = ProductTile(
           key: ValueKey(p.id),
           product: p,
           onToggle: () => _toggle(p),
           onEdit: () => _edit(p),
         );
+        return i == 0 ? KeyedSubtree(key: _firstTileKey, child: tile) : tile;
       },
     );
   }

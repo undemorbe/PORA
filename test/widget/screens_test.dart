@@ -27,6 +27,8 @@ import 'package:pora/core/features/groups/presentation/screen/groups_screen.dart
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
 import 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
+import 'package:pora/core/features/onboarding/data/prefs/hint_tour_prefs.dart';
+import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
 import 'package:pora/core/features/item_detail/presentation/screen/item_detail_screen.dart';
 import 'package:pora/core/features/shell/data/exit_confirm_prefs.dart';
 import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
@@ -110,7 +112,7 @@ void main() {
     await loadPoraFonts();
   });
 
-  setUp(() {
+  setUp(() async {
     tmp = Directory.systemTemp.createTempSync('pora_screens');
     Hive.init(tmp.path);
     shop = FakeShop([
@@ -167,6 +169,7 @@ void main() {
       ..registerSingleton<LocalizationStore>(LocalizationStore())
       ..registerSingleton(ItemDetailsPrefs(db: FakeLocalDB()))
       ..registerSingleton(ExitConfirmPrefs(FakeLocalDB()))
+      ..registerSingleton(await _seenHints())
       ..registerFactory(() => GetUserUseCase(_Users()))
       ..registerFactory(
         () =>
@@ -511,4 +514,13 @@ void main() {
     expect(find.textContaining('Добавили'), findsNothing);
     await t.pump(const Duration(seconds: 3));
   });
+}
+
+/// Подсказки уже просмотрены: снимки экранов без затемнения.
+Future<HintTourPrefs> _seenHints() async {
+  final prefs = HintTourPrefs(FakeLocalDB());
+  for (final tour in HintTour.values) {
+    await prefs.markSeen(tour);
+  }
+  return prefs;
 }

@@ -84,6 +84,11 @@ class AppRouter extends RootStackRouter {
       guards: [_authGuard],
     ),
     AutoRoute(
+      page: HelpRoute.page,
+      path: "/${HelpRoute.name}",
+      guards: [_authGuard],
+    ),
+    AutoRoute(
       page: AiConfigRoute.page,
       path: "/${AiConfigRoute.name}",
       guards: [_authGuard],
