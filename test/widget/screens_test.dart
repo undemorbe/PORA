@@ -28,6 +28,7 @@ import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
 import 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
 import 'package:pora/core/features/item_detail/presentation/screen/item_detail_screen.dart';
+import 'package:pora/core/features/shell/data/exit_confirm_prefs.dart';
 import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
 import 'package:pora/core/features/lists/presentation/screen/concrete_list_screen.dart';
 import 'package:pora/core/features/lists/presentation/screen/shop_mode_screen.dart';
@@ -165,6 +166,7 @@ void main() {
       ..registerSingleton<ThemeStore>(ThemeStore())
       ..registerSingleton<LocalizationStore>(LocalizationStore())
       ..registerSingleton(ItemDetailsPrefs(db: FakeLocalDB()))
+      ..registerSingleton(ExitConfirmPrefs(FakeLocalDB()))
       ..registerFactory(() => GetUserUseCase(_Users()))
       ..registerFactory(
         () =>

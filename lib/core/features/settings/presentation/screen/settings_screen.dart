@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kReleaseMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -34,6 +35,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   final PrivacyStore privacyStore = PrivacyStore();
   bool _askBeforeDelete = true;
+  bool _askBeforeExit = true;
 
   @override
   void initState() {
@@ -41,6 +43,9 @@ class _SettingsPageState extends State<SettingsPage> {
     settingsStore = SettingsStore()..getUserMe();
     GetIt.I<ItemDetailsPrefs>().shouldSkipDeleteConfirm().then((skip) {
       if (mounted) setState(() => _askBeforeDelete = !skip);
+    });
+    GetIt.I<ExitConfirmPrefs>().isEnabled().then((ask) {
+      if (mounted) setState(() => _askBeforeExit = ask);
     });
   }
 
@@ -62,6 +67,11 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _setAskBeforeDelete(bool ask) async {
     setState(() => _askBeforeDelete = ask);
     await GetIt.I<ItemDetailsPrefs>().setSkipDeleteConfirm(!ask);
+  }
+
+  Future<void> _setAskBeforeExit(bool ask) async {
+    setState(() => _askBeforeExit = ask);
+    await GetIt.I<ExitConfirmPrefs>().setEnabled(ask);
   }
 
   Future<void> _about() async {
@@ -150,6 +160,16 @@ class _SettingsPageState extends State<SettingsPage> {
                       onChanged: _setAskBeforeDelete,
                     ),
                   ),
+                  // Кнопка «Назад» есть только на Android.
+                  if (defaultTargetPlatform == TargetPlatform.android)
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.signOut,
+                      label: l.askBeforeExit,
+                      trailing: Switch(
+                        value: _askBeforeExit,
+                        onChanged: _setAskBeforeExit,
+                      ),
+                    ),
                   PoraSettingRow(
                     icon: PhosphorIconsRegular.chatCircle,
                     label: l.advancedSettings,
