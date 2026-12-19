@@ -393,7 +393,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get retry => '重试';
 
   @override
-  String get supportMessage => '联系客服';
+  String get supportMessage => '反馈与支持';
 
   @override
   String get supportMessageBottomSheetTopDescription =>
@@ -687,6 +687,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get supportFailed => '发送失败。请检查网络后重试';
+
+  @override
+  String get feedbackKindProblem => '问题';
+
+  @override
+  String get feedbackKindIdea => '建议';
+
+  @override
+  String get feedbackKindOther => '其他';
+
+  @override
+  String get feedbackHintProblem => '请描述出了什么问题以及复现步骤……';
+
+  @override
+  String get feedbackHintIdea => '请描述你希望增加的功能……';
 
   @override
   String get supportSheetHint => '描述你的问题或反馈……';
@@ -1180,6 +1195,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumNoticeFailed => '购买未成功，请重试';
 
   @override
+  String get premiumFeatureWeekMenu => '一周菜单';
+
+  @override
+  String get premiumFeatureWeekMenuSub => 'AI 规划餐食并列出需要购买的食材';
+
+  @override
+  String get premiumFreeKept => '无需订阅也可使用家庭清单、购物模式和多设备同步。';
+
+  @override
+  String get premiumHowTitle => '订阅说明';
+
+  @override
+  String get premiumHowCancel => '随时取消';
+
+  @override
+  String get premiumHowCancelSub => '在 Google Play 中取消，Premium 可用至已付费周期结束';
+
+  @override
+  String get premiumHowAccount => '与 Pora 账户绑定';
+
+  @override
+  String get premiumHowAccountSub => '在新设备上登录，Premium 会自动开启';
+
+  @override
+  String get premiumHowPersonal => '仅限你的账户';
+
+  @override
+  String get premiumHowPersonalSub => '家人仍可免费使用共享清单';
+
+  @override
   String get aiLimitReached => '今日 AI Pora 使用次数已达上限，请明天再来';
 
   @override
@@ -1296,4 +1341,122 @@ class AppLocalizationsZh extends AppLocalizations {
   String listActionsDelete(String name) {
     return '删除：$name';
   }
+
+  @override
+  String get exitConfirmTitle => '退出 Pora？';
+
+  @override
+  String get exitConfirmAction => '退出';
+
+  @override
+  String get askBeforeExit => '退出前询问';
+
+  @override
+  String get hintsNext => '下一步';
+
+  @override
+  String get hintsDone => '知道了';
+
+  @override
+  String get hintsSkip => '跳过';
+
+  @override
+  String hintsStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get hintHomeNewListTitle => '创建清单';
+
+  @override
+  String get hintHomeNewListBody => '可以为日常采购、家居用品或聚会分别建清单，每个清单都能与家人共享。';
+
+  @override
+  String get hintHomeListTitle => '你的清单';
+
+  @override
+  String get hintHomeListBody => '点按即可打开。图片显示还需要买的东西。通过三点菜单可以邀请家人或删除清单。';
+
+  @override
+  String get hintHomeBellTitle => '通知';
+
+  @override
+  String get hintHomeBellBody => '关于清单和家人的提醒与动态都会汇集在这里。';
+
+  @override
+  String get hintListAddTitle => '添加商品';
+
+  @override
+  String get hintListAddBody => '输入要买的东西并按回车。多个商品用逗号分隔：牛奶 2 升，面包。';
+
+  @override
+  String get hintListTileTitle => '标记已购买';
+
+  @override
+  String get hintListTileBody => '商品放进购物车后点按一下，再点一次可撤销。长按可编辑商品。';
+
+  @override
+  String get hintListShopTitle => '在商店里';
+
+  @override
+  String get hintListShopBody => '每次只显示一件商品和一个大按钮，单手就能勾选。';
+
+  @override
+  String get hintListMoreTitle => '更多操作';
+
+  @override
+  String get hintListMoreBody => '搜索清单、从食谱添加商品或邀请家人。';
+
+  @override
+  String get helpTitle => '帮助';
+
+  @override
+  String get helpReplayHints => '重新显示提示';
+
+  @override
+  String get helpReplayHintsSubtitle => '在清单页面和清单内显示';
+
+  @override
+  String get helpReplayHintsDone => '下次打开清单时会显示提示';
+
+  @override
+  String get helpFaqTitle => '常见问题';
+
+  @override
+  String get helpFaqAddManyQ => '如何一次添加多件商品？';
+
+  @override
+  String get helpFaqAddManyA => '在一行里用逗号分隔输入，例如：牛奶 2 升，面包，鸡蛋 10。数量和单位会自动识别。';
+
+  @override
+  String get helpFaqBoughtQ => '如何把商品标记为已购买？';
+
+  @override
+  String get helpFaqBoughtA => '点按清单中的商品卡片，再点一次可撤销。要修改数量或其他信息，请长按卡片。';
+
+  @override
+  String get helpFaqShareQ => '如何与家人共享清单？';
+
+  @override
+  String get helpFaqShareA =>
+      '打开清单，点按三点菜单并选择“邀请”，把邀请码或链接发给家人。要加入别人的清单，请在清单页面点按“我有邀请码”。';
+
+  @override
+  String get helpFaqShopModeQ => '什么是购物模式？';
+
+  @override
+  String get helpFaqShopModeA =>
+      '专为逛店设计：屏幕上每次一件商品，配一个大按钮用来勾选。在清单内点按“去购物”按钮即可打开。';
+
+  @override
+  String get helpFaqPoraQ => 'Pora 标签页显示什么？';
+
+  @override
+  String get helpFaqPoraA => '根据你的购买频率，显示快要用完的商品。点一下就能把它们加入清单。';
+
+  @override
+  String get helpFaqDeleteAccountQ => '如何删除账户？';
+
+  @override
+  String get helpFaqDeleteAccountA => '打开“个人资料”标签页，点按底部的“删除账户”。';
 }

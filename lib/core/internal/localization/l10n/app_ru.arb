@@ -89,7 +89,7 @@
     "@listAdd": {
         "description": "listAdd"
     },
-    "supportMessage": "Написать письмо в поддержку",
+    "supportMessage": "Отзывы и поддержка",
     "@supportMessage": {
         "description": "Написать письмо в поддержку"
     },
@@ -822,6 +822,11 @@
     "supportEmptyError": "Сначала напишите сообщение",
     "supportSent": "Сообщение отправлено — скоро ответим",
     "supportFailed": "Не удалось отправить. Проверьте подключение и повторите",
+    "feedbackKindProblem": "Проблема",
+    "feedbackKindIdea": "Идея",
+    "feedbackKindOther": "Другое",
+    "feedbackHintProblem": "Опишите, что пошло не так и как это повторить...",
+    "feedbackHintIdea": "Опишите функцию, которую хотели бы видеть...",
     "supportSheetHint": "Опишите проблему или пожелание...",
     "shortcutAddItem": "Добавить товар",
     "importantReminderTitle": "Купи {product}",
@@ -1078,6 +1083,16 @@
     "premiumNoticeOtherAccount": "Эта подписка привязана к другому аккаунту Pora",
     "premiumNoticeNothing": "Действующая подписка не найдена",
     "premiumNoticeFailed": "Покупка не удалась. Попробуйте ещё раз",
+    "premiumFeatureWeekMenu": "Меню на неделю",
+    "premiumFeatureWeekMenuSub": "AI составит меню и список того, что купить",
+    "premiumFreeKept": "Без подписки остаются семейные списки, режим «В магазин» и синхронизация между устройствами.",
+    "premiumHowTitle": "Как устроена подписка",
+    "premiumHowCancel": "Отмена в любой момент",
+    "premiumHowCancelSub": "В Google Play. Premium работает до конца оплаченного периода",
+    "premiumHowAccount": "Привязана к аккаунту Pora",
+    "premiumHowAccountSub": "Войдите на новом устройстве — Premium включится сам",
+    "premiumHowPersonal": "Только для вашего аккаунта",
+    "premiumHowPersonalSub": "Семья по-прежнему бесплатно пользуется общими списками",
     "aiLimitReached": "На сегодня лимит запросов к AI Pora исчерпан. Возвращайтесь завтра",
     "aiPremiumRequired": "AI Pora доступен по подписке Premium",
     "periodDays": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
@@ -1145,5 +1160,52 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "exitConfirmTitle": "Выйти из Pora?",
+    "@exitConfirmTitle": {
+        "description": "exitConfirmTitle"
+    },
+    "exitConfirmAction": "Выйти",
+    "@exitConfirmAction": {
+        "description": "exitConfirmAction"
+    },
+    "askBeforeExit": "Спрашивать перед выходом",
+    "@askBeforeExit": {
+        "description": "askBeforeExit"
+    },
+    "hintsNext": "Дальше",
+    "hintsDone": "Понятно",
+    "hintsSkip": "Пропустить",
+    "hintsStep": "{current} / {total}",
+    "hintHomeNewListTitle": "Создайте список",
+    "hintHomeNewListBody": "Заведите отдельные списки для продуктов, дома или праздника. Любым можно поделиться с семьёй.",
+    "hintHomeListTitle": "Ваш список",
+    "hintHomeListBody": "Нажмите, чтобы открыть. Картинки показывают, что осталось купить. В меню с тремя точками можно позвать семью или удалить список.",
+    "hintHomeBellTitle": "Уведомления",
+    "hintHomeBellBody": "Здесь собираются напоминания и новости о ваших списках и семье.",
+    "hintListAddTitle": "Добавляйте товары",
+    "hintListAddBody": "Напишите, что купить, и нажмите Enter. Несколько товаров — через запятую: молоко 2 л, хлеб.",
+    "hintListTileTitle": "Отмечайте купленное",
+    "hintListTileBody": "Нажмите на товар, когда он в корзине, ещё раз — чтобы вернуть. Долгое нажатие — изменить товар.",
+    "hintListShopTitle": "В магазине",
+    "hintListShopBody": "Показывает по одному товару и одну большую кнопку — удобно отмечать одной рукой.",
+    "hintListMoreTitle": "Ещё действия",
+    "hintListMoreBody": "Поиск по списку, товары из рецепта и приглашение семьи.",
+    "helpTitle": "Помощь",
+    "helpReplayHints": "Показать подсказки снова",
+    "helpReplayHintsSubtitle": "На экране списков и внутри списка",
+    "helpReplayHintsDone": "Подсказки появятся, когда вы снова откроете списки",
+    "helpFaqTitle": "Вопросы и ответы",
+    "helpFaqAddManyQ": "Как добавить сразу несколько товаров?",
+    "helpFaqAddManyA": "Напишите их в одну строку через запятую, например: молоко 2 л, хлеб, яйца 10. Количество и единицы распознаются сами.",
+    "helpFaqBoughtQ": "Как отметить товар купленным?",
+    "helpFaqBoughtA": "Нажмите на его плитку в списке. Повторное нажатие вернёт товар. Чтобы изменить количество или другие детали, нажмите на плитку и подержите.",
+    "helpFaqShareQ": "Как поделиться списком с семьёй?",
+    "helpFaqShareA": "Откройте список, нажмите меню с тремя точками и выберите «Пригласить». Отправьте код или ссылку семье. Чтобы присоединиться к чужому списку, нажмите «У меня есть код приглашения» на экране списков.",
+    "helpFaqShopModeQ": "Что такое режим «В магазине»?",
+    "helpFaqShopModeA": "Экран для похода в магазин: один товар и одна большая кнопка, чтобы его отметить. Открывается кнопкой «В магазин» в списке.",
+    "helpFaqPoraQ": "Что показывает вкладка Pora?",
+    "helpFaqPoraA": "Товары, которые скоро закончатся, — по тому, как часто вы их покупаете. Любой можно добавить в список одним нажатием.",
+    "helpFaqDeleteAccountQ": "Как удалить аккаунт?",
+    "helpFaqDeleteAccountA": "Откройте вкладку «Профиль» и нажмите «Удалить аккаунт» внизу."
 }

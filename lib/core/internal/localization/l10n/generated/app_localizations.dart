@@ -788,10 +788,10 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retry;
 
-  /// Email support
+  /// Feedback and support entry
   ///
   /// In en, this message translates to:
-  /// **'Email support'**
+  /// **'Feedback & support'**
   String get supportMessage;
 
   /// Your message will be sent to the support team. Please provide as much detail as possible.
@@ -1357,6 +1357,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t send. Check your connection and try again'**
   String get supportFailed;
+
+  /// Feedback kind chip: problem
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get feedbackKindProblem;
+
+  /// Feedback kind chip: idea
+  ///
+  /// In en, this message translates to:
+  /// **'Idea'**
+  String get feedbackKindIdea;
+
+  /// Feedback kind chip: other
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get feedbackKindOther;
+
+  /// Feedback field hint for a problem report
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what went wrong and the steps to reproduce it...'**
+  String get feedbackHintProblem;
+
+  /// Feedback field hint for a feature idea
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the feature you would like to see...'**
+  String get feedbackHintIdea;
 
   /// supportSheetHint
   ///
@@ -2252,6 +2282,66 @@ abstract class AppLocalizations {
   /// **'The purchase didn’t go through. Try again'**
   String get premiumNoticeFailed;
 
+  /// No description provided for @premiumFeatureWeekMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly menu'**
+  String get premiumFeatureWeekMenu;
+
+  /// No description provided for @premiumFeatureWeekMenuSub.
+  ///
+  /// In en, this message translates to:
+  /// **'AI plans the meals and what to buy for them'**
+  String get premiumFeatureWeekMenuSub;
+
+  /// No description provided for @premiumFreeKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a subscription you keep shared family lists, shop mode and sync across devices.'**
+  String get premiumFreeKept;
+
+  /// No description provided for @premiumHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How the subscription works'**
+  String get premiumHowTitle;
+
+  /// No description provided for @premiumHowCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel anytime'**
+  String get premiumHowCancel;
+
+  /// No description provided for @premiumHowCancelSub.
+  ///
+  /// In en, this message translates to:
+  /// **'In Google Play. Premium stays on until the end of the paid period'**
+  String get premiumHowCancelSub;
+
+  /// No description provided for @premiumHowAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to your Pora account'**
+  String get premiumHowAccount;
+
+  /// No description provided for @premiumHowAccountSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in on a new device and Premium turns on by itself'**
+  String get premiumHowAccountSub;
+
+  /// No description provided for @premiumHowPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for your account'**
+  String get premiumHowPersonal;
+
+  /// No description provided for @premiumHowPersonalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family keeps using shared lists for free'**
+  String get premiumHowPersonalSub;
+
   /// No description provided for @aiLimitReached.
   ///
   /// In en, this message translates to:
@@ -2407,6 +2497,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete: {name}'**
   String listActionsDelete(String name);
+
+  /// exitConfirmTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Pora?'**
+  String get exitConfirmTitle;
+
+  /// exitConfirmAction
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get exitConfirmAction;
+
+  /// askBeforeExit
+  ///
+  /// In en, this message translates to:
+  /// **'Ask before exiting'**
+  String get askBeforeExit;
+
+  /// No description provided for @hintsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get hintsNext;
+
+  /// No description provided for @hintsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get hintsDone;
+
+  /// No description provided for @hintsSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get hintsSkip;
+
+  /// No description provided for @hintsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String hintsStep(int current, int total);
+
+  /// No description provided for @hintHomeNewListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a list'**
+  String get hintHomeNewListTitle;
+
+  /// No description provided for @hintHomeNewListBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep separate lists for groceries, the household or a party. You can share any of them with your family.'**
+  String get hintHomeNewListBody;
+
+  /// No description provided for @hintHomeListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your list'**
+  String get hintHomeListTitle;
+
+  /// No description provided for @hintHomeListBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open it. The pictures show what is left to buy. The three-dot menu lets you invite family or delete the list.'**
+  String get hintHomeListBody;
+
+  /// No description provided for @hintHomeBellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get hintHomeBellTitle;
+
+  /// No description provided for @hintHomeBellBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and news about your lists and family collect here.'**
+  String get hintHomeBellBody;
+
+  /// No description provided for @hintListAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add products'**
+  String get hintListAddTitle;
+
+  /// No description provided for @hintListAddBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what to buy and press Enter. Separate several products with commas: milk 2 l, bread.'**
+  String get hintListAddBody;
+
+  /// No description provided for @hintListTileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as bought'**
+  String get hintListTileTitle;
+
+  /// No description provided for @hintListTileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a product once it is in your cart, tap again to bring it back. Long-press to edit it.'**
+  String get hintListTileBody;
+
+  /// No description provided for @hintListShopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In the shop'**
+  String get hintListShopTitle;
+
+  /// No description provided for @hintListShopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows one product at a time with one big button, so you can tick things off with one hand.'**
+  String get hintListShopBody;
+
+  /// No description provided for @hintListMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get hintListMoreTitle;
+
+  /// No description provided for @hintListMoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the list, add products from a recipe or invite your family.'**
+  String get hintListMoreBody;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get helpTitle;
+
+  /// No description provided for @helpReplayHints.
+  ///
+  /// In en, this message translates to:
+  /// **'Show hints again'**
+  String get helpReplayHints;
+
+  /// No description provided for @helpReplayHintsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On the lists screen and inside a list'**
+  String get helpReplayHintsSubtitle;
+
+  /// No description provided for @helpReplayHintsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Hints will show the next time you open your lists'**
+  String get helpReplayHintsDone;
+
+  /// No description provided for @helpFaqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions and answers'**
+  String get helpFaqTitle;
+
+  /// No description provided for @helpFaqAddManyQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add several products at once?'**
+  String get helpFaqAddManyQ;
+
+  /// No description provided for @helpFaqAddManyA.
+  ///
+  /// In en, this message translates to:
+  /// **'Type them on one line separated by commas, for example: milk 2 l, bread, eggs 10. Quantities and units are picked up automatically.'**
+  String get helpFaqAddManyA;
+
+  /// No description provided for @helpFaqBoughtQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I mark a product as bought?'**
+  String get helpFaqBoughtQ;
+
+  /// No description provided for @helpFaqBoughtA.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap its tile in the list. Tap again to bring it back. To change the quantity or other details, long-press the tile.'**
+  String get helpFaqBoughtA;
+
+  /// No description provided for @helpFaqShareQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I share a list with my family?'**
+  String get helpFaqShareQ;
+
+  /// No description provided for @helpFaqShareA.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the list, tap the three-dot menu and choose Invite. Send the code or link to your family. To join someone else\'s list, tap \"I have an invite code\" on the lists screen.'**
+  String get helpFaqShareA;
+
+  /// No description provided for @helpFaqShopModeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the Shop mode?'**
+  String get helpFaqShopModeQ;
+
+  /// No description provided for @helpFaqShopModeA.
+  ///
+  /// In en, this message translates to:
+  /// **'A view for the store: one product on the screen and one big button to tick it off. Open it with the Shop button inside a list.'**
+  String get helpFaqShopModeA;
+
+  /// No description provided for @helpFaqPoraQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What does the Pora tab show?'**
+  String get helpFaqPoraQ;
+
+  /// No description provided for @helpFaqPoraA.
+  ///
+  /// In en, this message translates to:
+  /// **'Products that are running out soon, based on how often you buy them. Add any of them to a list in one tap.'**
+  String get helpFaqPoraA;
+
+  /// No description provided for @helpFaqDeleteAccountQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I delete my account?'**
+  String get helpFaqDeleteAccountQ;
+
+  /// No description provided for @helpFaqDeleteAccountA.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Profile tab and tap Delete account at the bottom.'**
+  String get helpFaqDeleteAccountA;
 }
 
 class _AppLocalizationsDelegate

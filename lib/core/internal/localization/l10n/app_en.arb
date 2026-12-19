@@ -496,9 +496,9 @@
     "@retry": {
         "description": "retry"
     },
-    "supportMessage": "Email support",
+    "supportMessage": "Feedback & support",
     "@supportMessage": {
-        "description": "Email support"
+        "description": "Feedback and support entry"
     },
     "supportMessageBottomSheetTopDescription": "Your message will be sent to the support team. Please provide as much detail as possible.",
     "@supportMessageBottomSheetTopDescription": {
@@ -893,6 +893,26 @@
     "supportFailed": "Couldn't send. Check your connection and try again",
     "@supportFailed": {
         "description": "supportFailed"
+    },
+    "feedbackKindProblem": "Problem",
+    "@feedbackKindProblem": {
+        "description": "Feedback kind chip: problem"
+    },
+    "feedbackKindIdea": "Idea",
+    "@feedbackKindIdea": {
+        "description": "Feedback kind chip: idea"
+    },
+    "feedbackKindOther": "Other",
+    "@feedbackKindOther": {
+        "description": "Feedback kind chip: other"
+    },
+    "feedbackHintProblem": "Describe what went wrong and the steps to reproduce it...",
+    "@feedbackHintProblem": {
+        "description": "Feedback field hint for a problem report"
+    },
+    "feedbackHintIdea": "Describe the feature you would like to see...",
+    "@feedbackHintIdea": {
+        "description": "Feedback field hint for a feature idea"
     },
     "supportSheetHint": "Describe your issue or feedback...",
     "@supportSheetHint": {
@@ -1422,6 +1442,16 @@
     "premiumNoticeOtherAccount": "This subscription is linked to another Pora account",
     "premiumNoticeNothing": "No active subscription found",
     "premiumNoticeFailed": "The purchase didn’t go through. Try again",
+    "premiumFeatureWeekMenu": "Weekly menu",
+    "premiumFeatureWeekMenuSub": "AI plans the meals and what to buy for them",
+    "premiumFreeKept": "Without a subscription you keep shared family lists, shop mode and sync across devices.",
+    "premiumHowTitle": "How the subscription works",
+    "premiumHowCancel": "Cancel anytime",
+    "premiumHowCancelSub": "In Google Play. Premium stays on until the end of the paid period",
+    "premiumHowAccount": "Linked to your Pora account",
+    "premiumHowAccountSub": "Sign in on a new device and Premium turns on by itself",
+    "premiumHowPersonal": "Just for your account",
+    "premiumHowPersonalSub": "Your family keeps using shared lists for free",
     "aiLimitReached": "You’ve reached today’s AI Pora limit. Come back tomorrow",
     "aiPremiumRequired": "AI Pora is available with Premium",
     "periodDays": "{count, plural, =1{day} other{{count} days}}",
@@ -1510,5 +1540,62 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "exitConfirmTitle": "Exit Pora?",
+    "@exitConfirmTitle": {
+        "description": "exitConfirmTitle"
+    },
+    "exitConfirmAction": "Exit",
+    "@exitConfirmAction": {
+        "description": "exitConfirmAction"
+    },
+    "askBeforeExit": "Ask before exiting",
+    "@askBeforeExit": {
+        "description": "askBeforeExit"
+    },
+    "hintsNext": "Next",
+    "hintsDone": "Got it",
+    "hintsSkip": "Skip",
+    "hintsStep": "{current} / {total}",
+    "@hintsStep": {
+        "placeholders": {
+            "current": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "hintHomeNewListTitle": "Create a list",
+    "hintHomeNewListBody": "Keep separate lists for groceries, the household or a party. You can share any of them with your family.",
+    "hintHomeListTitle": "Your list",
+    "hintHomeListBody": "Tap to open it. The pictures show what is left to buy. The three-dot menu lets you invite family or delete the list.",
+    "hintHomeBellTitle": "Notifications",
+    "hintHomeBellBody": "Reminders and news about your lists and family collect here.",
+    "hintListAddTitle": "Add products",
+    "hintListAddBody": "Type what to buy and press Enter. Separate several products with commas: milk 2 l, bread.",
+    "hintListTileTitle": "Mark as bought",
+    "hintListTileBody": "Tap a product once it is in your cart, tap again to bring it back. Long-press to edit it.",
+    "hintListShopTitle": "In the shop",
+    "hintListShopBody": "Shows one product at a time with one big button, so you can tick things off with one hand.",
+    "hintListMoreTitle": "More actions",
+    "hintListMoreBody": "Search the list, add products from a recipe or invite your family.",
+    "helpTitle": "Help",
+    "helpReplayHints": "Show hints again",
+    "helpReplayHintsSubtitle": "On the lists screen and inside a list",
+    "helpReplayHintsDone": "Hints will show the next time you open your lists",
+    "helpFaqTitle": "Questions and answers",
+    "helpFaqAddManyQ": "How do I add several products at once?",
+    "helpFaqAddManyA": "Type them on one line separated by commas, for example: milk 2 l, bread, eggs 10. Quantities and units are picked up automatically.",
+    "helpFaqBoughtQ": "How do I mark a product as bought?",
+    "helpFaqBoughtA": "Tap its tile in the list. Tap again to bring it back. To change the quantity or other details, long-press the tile.",
+    "helpFaqShareQ": "How do I share a list with my family?",
+    "helpFaqShareA": "Open the list, tap the three-dot menu and choose Invite. Send the code or link to your family. To join someone else's list, tap \"I have an invite code\" on the lists screen.",
+    "helpFaqShopModeQ": "What is the Shop mode?",
+    "helpFaqShopModeA": "A view for the store: one product on the screen and one big button to tick it off. Open it with the Shop button inside a list.",
+    "helpFaqPoraQ": "What does the Pora tab show?",
+    "helpFaqPoraA": "Products that are running out soon, based on how often you buy them. Add any of them to a list in one tap.",
+    "helpFaqDeleteAccountQ": "How do I delete my account?",
+    "helpFaqDeleteAccountA": "Open the Profile tab and tap Delete account at the bottom."
 }

@@ -403,7 +403,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get retry => 'Réessayer';
 
   @override
-  String get supportMessage => 'Contacter l’assistance';
+  String get supportMessage => 'Avis et assistance';
 
   @override
   String get supportMessageBottomSheetTopDescription =>
@@ -736,6 +736,23 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get supportFailed =>
       'Échec de l\'envoi. Vérifiez votre connexion et réessayez';
+
+  @override
+  String get feedbackKindProblem => 'Problème';
+
+  @override
+  String get feedbackKindIdea => 'Idée';
+
+  @override
+  String get feedbackKindOther => 'Autre';
+
+  @override
+  String get feedbackHintProblem =>
+      'Décrivez ce qui s’est mal passé et les étapes pour le reproduire...';
+
+  @override
+  String get feedbackHintIdea =>
+      'Décrivez la fonctionnalité que vous aimeriez avoir...';
 
   @override
   String get supportSheetHint => 'Décrivez votre problème ou votre avis...';
@@ -1248,6 +1265,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get premiumNoticeFailed => 'L’achat n’a pas abouti. Réessayez';
 
   @override
+  String get premiumFeatureWeekMenu => 'Menu de la semaine';
+
+  @override
+  String get premiumFeatureWeekMenuSub =>
+      'L’IA planifie les repas et ce qu’il faut acheter';
+
+  @override
+  String get premiumFreeKept =>
+      'Sans abonnement, vous gardez les listes familiales, le mode magasin et la synchronisation entre appareils.';
+
+  @override
+  String get premiumHowTitle => 'Comment fonctionne l’abonnement';
+
+  @override
+  String get premiumHowCancel => 'Résiliable à tout moment';
+
+  @override
+  String get premiumHowCancelSub =>
+      'Dans Google Play. Premium reste actif jusqu’à la fin de la période payée';
+
+  @override
+  String get premiumHowAccount => 'Lié à votre compte Pora';
+
+  @override
+  String get premiumHowAccountSub =>
+      'Connectez-vous sur un nouvel appareil : Premium s’active tout seul';
+
+  @override
+  String get premiumHowPersonal => 'Uniquement pour votre compte';
+
+  @override
+  String get premiumHowPersonalSub =>
+      'Votre famille continue d’utiliser les listes partagées gratuitement';
+
+  @override
   String get aiLimitReached =>
       'Limite quotidienne d’AI Pora atteinte. Revenez demain';
 
@@ -1367,4 +1419,136 @@ class AppLocalizationsFr extends AppLocalizations {
   String listActionsDelete(String name) {
     return 'Supprimer : $name';
   }
+
+  @override
+  String get exitConfirmTitle => 'Quitter Pora ?';
+
+  @override
+  String get exitConfirmAction => 'Quitter';
+
+  @override
+  String get askBeforeExit => 'Demander avant de quitter';
+
+  @override
+  String get hintsNext => 'Suivant';
+
+  @override
+  String get hintsDone => 'Compris';
+
+  @override
+  String get hintsSkip => 'Passer';
+
+  @override
+  String hintsStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get hintHomeNewListTitle => 'Créez une liste';
+
+  @override
+  String get hintHomeNewListBody =>
+      'Créez des listes séparées pour les courses, la maison ou une fête. Vous pouvez partager chacune avec votre famille.';
+
+  @override
+  String get hintHomeListTitle => 'Votre liste';
+
+  @override
+  String get hintHomeListBody =>
+      'Touchez pour l’ouvrir. Les images montrent ce qu’il reste à acheter. Le menu à trois points permet d’inviter la famille ou de supprimer la liste.';
+
+  @override
+  String get hintHomeBellTitle => 'Notifications';
+
+  @override
+  String get hintHomeBellBody =>
+      'Les rappels et les nouvelles de vos listes et de votre famille s’affichent ici.';
+
+  @override
+  String get hintListAddTitle => 'Ajoutez des produits';
+
+  @override
+  String get hintListAddBody =>
+      'Tapez ce qu’il faut acheter et appuyez sur Entrée. Séparez plusieurs produits par des virgules : lait 2 l, pain.';
+
+  @override
+  String get hintListTileTitle => 'Cochez ce qui est acheté';
+
+  @override
+  String get hintListTileBody =>
+      'Touchez un produit dès qu’il est dans le panier, touchez encore pour l’annuler. Appui long pour le modifier.';
+
+  @override
+  String get hintListShopTitle => 'Au magasin';
+
+  @override
+  String get hintListShopBody =>
+      'Affiche un produit à la fois avec un grand bouton, pour cocher d’une seule main.';
+
+  @override
+  String get hintListMoreTitle => 'Plus d’actions';
+
+  @override
+  String get hintListMoreBody =>
+      'Cherchez dans la liste, ajoutez les produits d’une recette ou invitez votre famille.';
+
+  @override
+  String get helpTitle => 'Aide';
+
+  @override
+  String get helpReplayHints => 'Revoir les astuces';
+
+  @override
+  String get helpReplayHintsSubtitle =>
+      'Sur l’écran des listes et dans une liste';
+
+  @override
+  String get helpReplayHintsDone =>
+      'Les astuces s’afficheront à la prochaine ouverture de vos listes';
+
+  @override
+  String get helpFaqTitle => 'Questions et réponses';
+
+  @override
+  String get helpFaqAddManyQ =>
+      'Comment ajouter plusieurs produits d’un coup ?';
+
+  @override
+  String get helpFaqAddManyA =>
+      'Écrivez-les sur une ligne, séparés par des virgules, par exemple : lait 2 l, pain, œufs 10. Les quantités et unités sont reconnues automatiquement.';
+
+  @override
+  String get helpFaqBoughtQ => 'Comment marquer un produit comme acheté ?';
+
+  @override
+  String get helpFaqBoughtA =>
+      'Touchez sa vignette dans la liste. Touchez encore pour l’annuler. Pour changer la quantité ou d’autres détails, appuyez longuement sur la vignette.';
+
+  @override
+  String get helpFaqShareQ => 'Comment partager une liste avec ma famille ?';
+
+  @override
+  String get helpFaqShareA =>
+      'Ouvrez la liste, touchez le menu à trois points et choisissez Inviter. Envoyez le code ou le lien à votre famille. Pour rejoindre la liste de quelqu’un, touchez « J’ai un code d’invitation » sur l’écran des listes.';
+
+  @override
+  String get helpFaqShopModeQ => 'Qu’est-ce que le mode magasin ?';
+
+  @override
+  String get helpFaqShopModeA =>
+      'Un écran pour le magasin : un produit à la fois et un grand bouton pour le cocher. Il s’ouvre avec le bouton Au magasin dans une liste.';
+
+  @override
+  String get helpFaqPoraQ => 'Que montre l’onglet Pora ?';
+
+  @override
+  String get helpFaqPoraA =>
+      'Les produits qui seront bientôt épuisés, selon la fréquence de vos achats. Ajoutez-les à une liste d’un seul geste.';
+
+  @override
+  String get helpFaqDeleteAccountQ => 'Comment supprimer mon compte ?';
+
+  @override
+  String get helpFaqDeleteAccountA =>
+      'Ouvrez l’onglet Profil et touchez Supprimer le compte en bas.';
 }

@@ -407,7 +407,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get retry => 'Обновить';
 
   @override
-  String get supportMessage => 'Написать письмо в поддержку';
+  String get supportMessage => 'Отзывы и поддержка';
 
   @override
   String get supportMessageBottomSheetTopDescription =>
@@ -734,6 +734,22 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get supportFailed =>
       'Не удалось отправить. Проверьте подключение и повторите';
+
+  @override
+  String get feedbackKindProblem => 'Проблема';
+
+  @override
+  String get feedbackKindIdea => 'Идея';
+
+  @override
+  String get feedbackKindOther => 'Другое';
+
+  @override
+  String get feedbackHintProblem =>
+      'Опишите, что пошло не так и как это повторить...';
+
+  @override
+  String get feedbackHintIdea => 'Опишите функцию, которую хотели бы видеть...';
 
   @override
   String get supportSheetHint => 'Опишите проблему или пожелание...';
@@ -1244,6 +1260,41 @@ class AppLocalizationsRu extends AppLocalizations {
   String get premiumNoticeFailed => 'Покупка не удалась. Попробуйте ещё раз';
 
   @override
+  String get premiumFeatureWeekMenu => 'Меню на неделю';
+
+  @override
+  String get premiumFeatureWeekMenuSub =>
+      'AI составит меню и список того, что купить';
+
+  @override
+  String get premiumFreeKept =>
+      'Без подписки остаются семейные списки, режим «В магазин» и синхронизация между устройствами.';
+
+  @override
+  String get premiumHowTitle => 'Как устроена подписка';
+
+  @override
+  String get premiumHowCancel => 'Отмена в любой момент';
+
+  @override
+  String get premiumHowCancelSub =>
+      'В Google Play. Premium работает до конца оплаченного периода';
+
+  @override
+  String get premiumHowAccount => 'Привязана к аккаунту Pora';
+
+  @override
+  String get premiumHowAccountSub =>
+      'Войдите на новом устройстве — Premium включится сам';
+
+  @override
+  String get premiumHowPersonal => 'Только для вашего аккаунта';
+
+  @override
+  String get premiumHowPersonalSub =>
+      'Семья по-прежнему бесплатно пользуется общими списками';
+
+  @override
   String get aiLimitReached =>
       'На сегодня лимит запросов к AI Pora исчерпан. Возвращайтесь завтра';
 
@@ -1371,4 +1422,134 @@ class AppLocalizationsRu extends AppLocalizations {
   String listActionsDelete(String name) {
     return 'Удалить: $name';
   }
+
+  @override
+  String get exitConfirmTitle => 'Выйти из Pora?';
+
+  @override
+  String get exitConfirmAction => 'Выйти';
+
+  @override
+  String get askBeforeExit => 'Спрашивать перед выходом';
+
+  @override
+  String get hintsNext => 'Дальше';
+
+  @override
+  String get hintsDone => 'Понятно';
+
+  @override
+  String get hintsSkip => 'Пропустить';
+
+  @override
+  String hintsStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get hintHomeNewListTitle => 'Создайте список';
+
+  @override
+  String get hintHomeNewListBody =>
+      'Заведите отдельные списки для продуктов, дома или праздника. Любым можно поделиться с семьёй.';
+
+  @override
+  String get hintHomeListTitle => 'Ваш список';
+
+  @override
+  String get hintHomeListBody =>
+      'Нажмите, чтобы открыть. Картинки показывают, что осталось купить. В меню с тремя точками можно позвать семью или удалить список.';
+
+  @override
+  String get hintHomeBellTitle => 'Уведомления';
+
+  @override
+  String get hintHomeBellBody =>
+      'Здесь собираются напоминания и новости о ваших списках и семье.';
+
+  @override
+  String get hintListAddTitle => 'Добавляйте товары';
+
+  @override
+  String get hintListAddBody =>
+      'Напишите, что купить, и нажмите Enter. Несколько товаров — через запятую: молоко 2 л, хлеб.';
+
+  @override
+  String get hintListTileTitle => 'Отмечайте купленное';
+
+  @override
+  String get hintListTileBody =>
+      'Нажмите на товар, когда он в корзине, ещё раз — чтобы вернуть. Долгое нажатие — изменить товар.';
+
+  @override
+  String get hintListShopTitle => 'В магазине';
+
+  @override
+  String get hintListShopBody =>
+      'Показывает по одному товару и одну большую кнопку — удобно отмечать одной рукой.';
+
+  @override
+  String get hintListMoreTitle => 'Ещё действия';
+
+  @override
+  String get hintListMoreBody =>
+      'Поиск по списку, товары из рецепта и приглашение семьи.';
+
+  @override
+  String get helpTitle => 'Помощь';
+
+  @override
+  String get helpReplayHints => 'Показать подсказки снова';
+
+  @override
+  String get helpReplayHintsSubtitle => 'На экране списков и внутри списка';
+
+  @override
+  String get helpReplayHintsDone =>
+      'Подсказки появятся, когда вы снова откроете списки';
+
+  @override
+  String get helpFaqTitle => 'Вопросы и ответы';
+
+  @override
+  String get helpFaqAddManyQ => 'Как добавить сразу несколько товаров?';
+
+  @override
+  String get helpFaqAddManyA =>
+      'Напишите их в одну строку через запятую, например: молоко 2 л, хлеб, яйца 10. Количество и единицы распознаются сами.';
+
+  @override
+  String get helpFaqBoughtQ => 'Как отметить товар купленным?';
+
+  @override
+  String get helpFaqBoughtA =>
+      'Нажмите на его плитку в списке. Повторное нажатие вернёт товар. Чтобы изменить количество или другие детали, нажмите на плитку и подержите.';
+
+  @override
+  String get helpFaqShareQ => 'Как поделиться списком с семьёй?';
+
+  @override
+  String get helpFaqShareA =>
+      'Откройте список, нажмите меню с тремя точками и выберите «Пригласить». Отправьте код или ссылку семье. Чтобы присоединиться к чужому списку, нажмите «У меня есть код приглашения» на экране списков.';
+
+  @override
+  String get helpFaqShopModeQ => 'Что такое режим «В магазине»?';
+
+  @override
+  String get helpFaqShopModeA =>
+      'Экран для похода в магазин: один товар и одна большая кнопка, чтобы его отметить. Открывается кнопкой «В магазин» в списке.';
+
+  @override
+  String get helpFaqPoraQ => 'Что показывает вкладка Pora?';
+
+  @override
+  String get helpFaqPoraA =>
+      'Товары, которые скоро закончатся, — по тому, как часто вы их покупаете. Любой можно добавить в список одним нажатием.';
+
+  @override
+  String get helpFaqDeleteAccountQ => 'Как удалить аккаунт?';
+
+  @override
+  String get helpFaqDeleteAccountA =>
+      'Откройте вкладку «Профиль» и нажмите «Удалить аккаунт» внизу.';
 }

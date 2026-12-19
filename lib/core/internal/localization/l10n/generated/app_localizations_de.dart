@@ -403,7 +403,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get retry => 'Erneut versuchen';
 
   @override
-  String get supportMessage => 'E-Mail-Support';
+  String get supportMessage => 'Feedback & Support';
 
   @override
   String get supportMessageBottomSheetTopDescription =>
@@ -736,6 +736,23 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get supportFailed =>
       'Senden fehlgeschlagen. Verbindung prüfen und erneut versuchen';
+
+  @override
+  String get feedbackKindProblem => 'Problem';
+
+  @override
+  String get feedbackKindIdea => 'Idee';
+
+  @override
+  String get feedbackKindOther => 'Sonstiges';
+
+  @override
+  String get feedbackHintProblem =>
+      'Beschreiben Sie, was schiefgelaufen ist und wie man es reproduziert...';
+
+  @override
+  String get feedbackHintIdea =>
+      'Beschreiben Sie die Funktion, die Sie sich wünschen...';
 
   @override
   String get supportSheetHint =>
@@ -1253,6 +1270,41 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Kauf hat nicht geklappt. Versuche es erneut';
 
   @override
+  String get premiumFeatureWeekMenu => 'Wochenmenü';
+
+  @override
+  String get premiumFeatureWeekMenuSub =>
+      'KI plant die Gerichte und was du dafür kaufen musst';
+
+  @override
+  String get premiumFreeKept =>
+      'Auch ohne Abo bleiben Familienlisten, Einkaufsmodus und Synchronisierung zwischen Geräten.';
+
+  @override
+  String get premiumHowTitle => 'So funktioniert das Abo';
+
+  @override
+  String get premiumHowCancel => 'Jederzeit kündbar';
+
+  @override
+  String get premiumHowCancelSub =>
+      'In Google Play. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv';
+
+  @override
+  String get premiumHowAccount => 'Mit deinem Pora-Konto verknüpft';
+
+  @override
+  String get premiumHowAccountSub =>
+      'Melde dich auf einem neuen Gerät an – Premium wird automatisch aktiviert';
+
+  @override
+  String get premiumHowPersonal => 'Nur für dein Konto';
+
+  @override
+  String get premiumHowPersonalSub =>
+      'Deine Familie nutzt gemeinsame Listen weiterhin kostenlos';
+
+  @override
   String get aiLimitReached =>
       'Das heutige Limit für AI Pora ist erreicht. Komm morgen wieder';
 
@@ -1373,4 +1425,136 @@ class AppLocalizationsDe extends AppLocalizations {
   String listActionsDelete(String name) {
     return 'Löschen: $name';
   }
+
+  @override
+  String get exitConfirmTitle => 'Pora beenden?';
+
+  @override
+  String get exitConfirmAction => 'Beenden';
+
+  @override
+  String get askBeforeExit => 'Vor dem Beenden fragen';
+
+  @override
+  String get hintsNext => 'Weiter';
+
+  @override
+  String get hintsDone => 'Verstanden';
+
+  @override
+  String get hintsSkip => 'Überspringen';
+
+  @override
+  String hintsStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get hintHomeNewListTitle => 'Liste anlegen';
+
+  @override
+  String get hintHomeNewListBody =>
+      'Lege eigene Listen für Lebensmittel, Haushalt oder eine Feier an. Jede kannst du mit deiner Familie teilen.';
+
+  @override
+  String get hintHomeListTitle => 'Deine Liste';
+
+  @override
+  String get hintHomeListBody =>
+      'Tippe zum Öffnen. Die Bilder zeigen, was noch zu kaufen ist. Über das Drei-Punkte-Menü lädst du die Familie ein oder löschst die Liste.';
+
+  @override
+  String get hintHomeBellTitle => 'Benachrichtigungen';
+
+  @override
+  String get hintHomeBellBody =>
+      'Hier sammeln sich Erinnerungen und Neuigkeiten zu deinen Listen und deiner Familie.';
+
+  @override
+  String get hintListAddTitle => 'Produkte hinzufügen';
+
+  @override
+  String get hintListAddBody =>
+      'Schreib, was du kaufen willst, und drück Enter. Mehrere Produkte trennst du mit Kommas: Milch 2 l, Brot.';
+
+  @override
+  String get hintListTileTitle => 'Als gekauft markieren';
+
+  @override
+  String get hintListTileBody =>
+      'Tippe auf ein Produkt, sobald es im Wagen liegt, noch einmal, um es zurückzuholen. Lange drücken zum Bearbeiten.';
+
+  @override
+  String get hintListShopTitle => 'Im Laden';
+
+  @override
+  String get hintListShopBody =>
+      'Zeigt immer ein Produkt und einen großen Knopf, damit du mit einer Hand abhaken kannst.';
+
+  @override
+  String get hintListMoreTitle => 'Weitere Aktionen';
+
+  @override
+  String get hintListMoreBody =>
+      'Liste durchsuchen, Produkte aus einem Rezept hinzufügen oder die Familie einladen.';
+
+  @override
+  String get helpTitle => 'Hilfe';
+
+  @override
+  String get helpReplayHints => 'Hinweise erneut zeigen';
+
+  @override
+  String get helpReplayHintsSubtitle =>
+      'In der Listenübersicht und in einer Liste';
+
+  @override
+  String get helpReplayHintsDone =>
+      'Die Hinweise erscheinen, wenn du deine Listen wieder öffnest';
+
+  @override
+  String get helpFaqTitle => 'Fragen und Antworten';
+
+  @override
+  String get helpFaqAddManyQ =>
+      'Wie füge ich mehrere Produkte auf einmal hinzu?';
+
+  @override
+  String get helpFaqAddManyA =>
+      'Schreib sie in eine Zeile, getrennt durch Kommas, zum Beispiel: Milch 2 l, Brot, Eier 10. Mengen und Einheiten werden automatisch erkannt.';
+
+  @override
+  String get helpFaqBoughtQ => 'Wie markiere ich ein Produkt als gekauft?';
+
+  @override
+  String get helpFaqBoughtA =>
+      'Tippe auf seine Kachel in der Liste. Ein weiteres Tippen holt es zurück. Um Menge oder andere Details zu ändern, drück lange auf die Kachel.';
+
+  @override
+  String get helpFaqShareQ => 'Wie teile ich eine Liste mit meiner Familie?';
+
+  @override
+  String get helpFaqShareA =>
+      'Öffne die Liste, tippe auf das Drei-Punkte-Menü und wähle Einladen. Schick den Code oder Link an deine Familie. Um einer anderen Liste beizutreten, tippe in der Listenübersicht auf „Ich habe einen Einladungscode“.';
+
+  @override
+  String get helpFaqShopModeQ => 'Was ist der Einkaufsmodus?';
+
+  @override
+  String get helpFaqShopModeA =>
+      'Eine Ansicht für den Laden: ein Produkt auf dem Bildschirm und ein großer Knopf zum Abhaken. Du öffnest sie mit der Einkaufen-Taste in einer Liste.';
+
+  @override
+  String get helpFaqPoraQ => 'Was zeigt der Tab Pora?';
+
+  @override
+  String get helpFaqPoraA =>
+      'Produkte, die bald ausgehen, je nachdem, wie oft du sie kaufst. Jedes davon kannst du mit einem Tippen zu einer Liste hinzufügen.';
+
+  @override
+  String get helpFaqDeleteAccountQ => 'Wie lösche ich mein Konto?';
+
+  @override
+  String get helpFaqDeleteAccountA =>
+      'Öffne den Tab Profil und tippe unten auf Konto löschen.';
 }

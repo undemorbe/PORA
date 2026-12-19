@@ -401,7 +401,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
-  String get supportMessage => 'Email support';
+  String get supportMessage => 'Feedback & support';
 
   @override
   String get supportMessageBottomSheetTopDescription =>
@@ -723,6 +723,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supportFailed =>
       'Couldn\'t send. Check your connection and try again';
+
+  @override
+  String get feedbackKindProblem => 'Problem';
+
+  @override
+  String get feedbackKindIdea => 'Idea';
+
+  @override
+  String get feedbackKindOther => 'Other';
+
+  @override
+  String get feedbackHintProblem =>
+      'Describe what went wrong and the steps to reproduce it...';
+
+  @override
+  String get feedbackHintIdea =>
+      'Describe the feature you would like to see...';
 
   @override
   String get supportSheetHint => 'Describe your issue or feedback...';
@@ -1228,6 +1245,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumNoticeFailed => 'The purchase didn’t go through. Try again';
 
   @override
+  String get premiumFeatureWeekMenu => 'Weekly menu';
+
+  @override
+  String get premiumFeatureWeekMenuSub =>
+      'AI plans the meals and what to buy for them';
+
+  @override
+  String get premiumFreeKept =>
+      'Without a subscription you keep shared family lists, shop mode and sync across devices.';
+
+  @override
+  String get premiumHowTitle => 'How the subscription works';
+
+  @override
+  String get premiumHowCancel => 'Cancel anytime';
+
+  @override
+  String get premiumHowCancelSub =>
+      'In Google Play. Premium stays on until the end of the paid period';
+
+  @override
+  String get premiumHowAccount => 'Linked to your Pora account';
+
+  @override
+  String get premiumHowAccountSub =>
+      'Sign in on a new device and Premium turns on by itself';
+
+  @override
+  String get premiumHowPersonal => 'Just for your account';
+
+  @override
+  String get premiumHowPersonalSub =>
+      'Your family keeps using shared lists for free';
+
+  @override
   String get aiLimitReached =>
       'You’ve reached today’s AI Pora limit. Come back tomorrow';
 
@@ -1347,4 +1399,134 @@ class AppLocalizationsEn extends AppLocalizations {
   String listActionsDelete(String name) {
     return 'Delete: $name';
   }
+
+  @override
+  String get exitConfirmTitle => 'Exit Pora?';
+
+  @override
+  String get exitConfirmAction => 'Exit';
+
+  @override
+  String get askBeforeExit => 'Ask before exiting';
+
+  @override
+  String get hintsNext => 'Next';
+
+  @override
+  String get hintsDone => 'Got it';
+
+  @override
+  String get hintsSkip => 'Skip';
+
+  @override
+  String hintsStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get hintHomeNewListTitle => 'Create a list';
+
+  @override
+  String get hintHomeNewListBody =>
+      'Keep separate lists for groceries, the household or a party. You can share any of them with your family.';
+
+  @override
+  String get hintHomeListTitle => 'Your list';
+
+  @override
+  String get hintHomeListBody =>
+      'Tap to open it. The pictures show what is left to buy. The three-dot menu lets you invite family or delete the list.';
+
+  @override
+  String get hintHomeBellTitle => 'Notifications';
+
+  @override
+  String get hintHomeBellBody =>
+      'Reminders and news about your lists and family collect here.';
+
+  @override
+  String get hintListAddTitle => 'Add products';
+
+  @override
+  String get hintListAddBody =>
+      'Type what to buy and press Enter. Separate several products with commas: milk 2 l, bread.';
+
+  @override
+  String get hintListTileTitle => 'Mark as bought';
+
+  @override
+  String get hintListTileBody =>
+      'Tap a product once it is in your cart, tap again to bring it back. Long-press to edit it.';
+
+  @override
+  String get hintListShopTitle => 'In the shop';
+
+  @override
+  String get hintListShopBody =>
+      'Shows one product at a time with one big button, so you can tick things off with one hand.';
+
+  @override
+  String get hintListMoreTitle => 'More actions';
+
+  @override
+  String get hintListMoreBody =>
+      'Search the list, add products from a recipe or invite your family.';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get helpReplayHints => 'Show hints again';
+
+  @override
+  String get helpReplayHintsSubtitle => 'On the lists screen and inside a list';
+
+  @override
+  String get helpReplayHintsDone =>
+      'Hints will show the next time you open your lists';
+
+  @override
+  String get helpFaqTitle => 'Questions and answers';
+
+  @override
+  String get helpFaqAddManyQ => 'How do I add several products at once?';
+
+  @override
+  String get helpFaqAddManyA =>
+      'Type them on one line separated by commas, for example: milk 2 l, bread, eggs 10. Quantities and units are picked up automatically.';
+
+  @override
+  String get helpFaqBoughtQ => 'How do I mark a product as bought?';
+
+  @override
+  String get helpFaqBoughtA =>
+      'Tap its tile in the list. Tap again to bring it back. To change the quantity or other details, long-press the tile.';
+
+  @override
+  String get helpFaqShareQ => 'How do I share a list with my family?';
+
+  @override
+  String get helpFaqShareA =>
+      'Open the list, tap the three-dot menu and choose Invite. Send the code or link to your family. To join someone else\'s list, tap \"I have an invite code\" on the lists screen.';
+
+  @override
+  String get helpFaqShopModeQ => 'What is the Shop mode?';
+
+  @override
+  String get helpFaqShopModeA =>
+      'A view for the store: one product on the screen and one big button to tick it off. Open it with the Shop button inside a list.';
+
+  @override
+  String get helpFaqPoraQ => 'What does the Pora tab show?';
+
+  @override
+  String get helpFaqPoraA =>
+      'Products that are running out soon, based on how often you buy them. Add any of them to a list in one tap.';
+
+  @override
+  String get helpFaqDeleteAccountQ => 'How do I delete my account?';
+
+  @override
+  String get helpFaqDeleteAccountA =>
+      'Open the Profile tab and tap Delete account at the bottom.';
 }

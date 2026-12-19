@@ -497,7 +497,7 @@
     "@retry": {
         "description": "retry"
     },
-    "supportMessage": "Contacter l’assistance",
+    "supportMessage": "Avis et assistance",
     "@supportMessage": {
         "description": "Email support"
     },
@@ -822,6 +822,11 @@
     "supportEmptyError": "Veuillez d'abord écrire un message",
     "supportSent": "Message envoyé — nous vous répondrons bientôt",
     "supportFailed": "Échec de l'envoi. Vérifiez votre connexion et réessayez",
+    "feedbackKindProblem": "Problème",
+    "feedbackKindIdea": "Idée",
+    "feedbackKindOther": "Autre",
+    "feedbackHintProblem": "Décrivez ce qui s’est mal passé et les étapes pour le reproduire...",
+    "feedbackHintIdea": "Décrivez la fonctionnalité que vous aimeriez avoir...",
     "supportSheetHint": "Décrivez votre problème ou votre avis...",
     "shortcutAddItem": "Ajouter un article",
     "importantReminderTitle": "Acheter {product}",
@@ -1078,6 +1083,16 @@
     "premiumNoticeOtherAccount": "Cet abonnement est lié à un autre compte Pora",
     "premiumNoticeNothing": "Aucun abonnement actif trouvé",
     "premiumNoticeFailed": "L’achat n’a pas abouti. Réessayez",
+    "premiumFeatureWeekMenu": "Menu de la semaine",
+    "premiumFeatureWeekMenuSub": "L’IA planifie les repas et ce qu’il faut acheter",
+    "premiumFreeKept": "Sans abonnement, vous gardez les listes familiales, le mode magasin et la synchronisation entre appareils.",
+    "premiumHowTitle": "Comment fonctionne l’abonnement",
+    "premiumHowCancel": "Résiliable à tout moment",
+    "premiumHowCancelSub": "Dans Google Play. Premium reste actif jusqu’à la fin de la période payée",
+    "premiumHowAccount": "Lié à votre compte Pora",
+    "premiumHowAccountSub": "Connectez-vous sur un nouvel appareil : Premium s’active tout seul",
+    "premiumHowPersonal": "Uniquement pour votre compte",
+    "premiumHowPersonalSub": "Votre famille continue d’utiliser les listes partagées gratuitement",
     "aiLimitReached": "Limite quotidienne d’AI Pora atteinte. Revenez demain",
     "aiPremiumRequired": "AI Pora est disponible avec Premium",
     "periodDays": "{count, plural, =1{jour} other{{count} jours}}",
@@ -1145,5 +1160,52 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "exitConfirmTitle": "Quitter Pora ?",
+    "@exitConfirmTitle": {
+        "description": "exitConfirmTitle"
+    },
+    "exitConfirmAction": "Quitter",
+    "@exitConfirmAction": {
+        "description": "exitConfirmAction"
+    },
+    "askBeforeExit": "Demander avant de quitter",
+    "@askBeforeExit": {
+        "description": "askBeforeExit"
+    },
+    "hintsNext": "Suivant",
+    "hintsDone": "Compris",
+    "hintsSkip": "Passer",
+    "hintsStep": "{current} / {total}",
+    "hintHomeNewListTitle": "Créez une liste",
+    "hintHomeNewListBody": "Créez des listes séparées pour les courses, la maison ou une fête. Vous pouvez partager chacune avec votre famille.",
+    "hintHomeListTitle": "Votre liste",
+    "hintHomeListBody": "Touchez pour l’ouvrir. Les images montrent ce qu’il reste à acheter. Le menu à trois points permet d’inviter la famille ou de supprimer la liste.",
+    "hintHomeBellTitle": "Notifications",
+    "hintHomeBellBody": "Les rappels et les nouvelles de vos listes et de votre famille s’affichent ici.",
+    "hintListAddTitle": "Ajoutez des produits",
+    "hintListAddBody": "Tapez ce qu’il faut acheter et appuyez sur Entrée. Séparez plusieurs produits par des virgules : lait 2 l, pain.",
+    "hintListTileTitle": "Cochez ce qui est acheté",
+    "hintListTileBody": "Touchez un produit dès qu’il est dans le panier, touchez encore pour l’annuler. Appui long pour le modifier.",
+    "hintListShopTitle": "Au magasin",
+    "hintListShopBody": "Affiche un produit à la fois avec un grand bouton, pour cocher d’une seule main.",
+    "hintListMoreTitle": "Plus d’actions",
+    "hintListMoreBody": "Cherchez dans la liste, ajoutez les produits d’une recette ou invitez votre famille.",
+    "helpTitle": "Aide",
+    "helpReplayHints": "Revoir les astuces",
+    "helpReplayHintsSubtitle": "Sur l’écran des listes et dans une liste",
+    "helpReplayHintsDone": "Les astuces s’afficheront à la prochaine ouverture de vos listes",
+    "helpFaqTitle": "Questions et réponses",
+    "helpFaqAddManyQ": "Comment ajouter plusieurs produits d’un coup ?",
+    "helpFaqAddManyA": "Écrivez-les sur une ligne, séparés par des virgules, par exemple : lait 2 l, pain, œufs 10. Les quantités et unités sont reconnues automatiquement.",
+    "helpFaqBoughtQ": "Comment marquer un produit comme acheté ?",
+    "helpFaqBoughtA": "Touchez sa vignette dans la liste. Touchez encore pour l’annuler. Pour changer la quantité ou d’autres détails, appuyez longuement sur la vignette.",
+    "helpFaqShareQ": "Comment partager une liste avec ma famille ?",
+    "helpFaqShareA": "Ouvrez la liste, touchez le menu à trois points et choisissez Inviter. Envoyez le code ou le lien à votre famille. Pour rejoindre la liste de quelqu’un, touchez « J’ai un code d’invitation » sur l’écran des listes.",
+    "helpFaqShopModeQ": "Qu’est-ce que le mode magasin ?",
+    "helpFaqShopModeA": "Un écran pour le magasin : un produit à la fois et un grand bouton pour le cocher. Il s’ouvre avec le bouton Au magasin dans une liste.",
+    "helpFaqPoraQ": "Que montre l’onglet Pora ?",
+    "helpFaqPoraA": "Les produits qui seront bientôt épuisés, selon la fréquence de vos achats. Ajoutez-les à une liste d’un seul geste.",
+    "helpFaqDeleteAccountQ": "Comment supprimer mon compte ?",
+    "helpFaqDeleteAccountA": "Ouvrez l’onglet Profil et touchez Supprimer le compte en bas."
 }
