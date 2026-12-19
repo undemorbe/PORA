@@ -59,6 +59,10 @@ void main() {
     await open(tester);
 
     expect(find.text('Использовано бесплатных списков: 2 из 5'), findsOne);
+    expect(find.text('Меню на неделю'), findsOne);
+    expect(find.textContaining('Без подписки остаются'), findsOne);
+    expect(find.text('Как устроена подписка'), findsOne);
+    expect(find.text('Отмена в любой момент'), findsOne);
     expect(find.text('1990 ₽ / год'), findsOne);
     expect(find.text('Пробный период: 7 дней'), findsOne);
     expect(find.textContaining('затем 1990 ₽ / год'), findsOne);

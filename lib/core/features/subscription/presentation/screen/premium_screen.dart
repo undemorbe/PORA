@@ -10,6 +10,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/subscription/domain/entity/premium_plan.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/features/subscription/presentation/widgets/plan_tile.dart';
+import 'package:pora/core/features/subscription/presentation/widgets/premium_how_card.dart';
 import 'package:pora/core/features/subscription/presentation/widgets/premium_status_card.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
@@ -139,17 +140,28 @@ class _PremiumPageState extends State<PremiumPage> {
                             ),
                     ),
                     PoraSettingRow(
+                      icon: PhosphorIconsRegular.calendarDots,
+                      label: l.premiumFeatureWeekMenu,
+                      subtitle: l.premiumFeatureWeekMenuSub,
+                    ),
+                    PoraSettingRow(
                       icon: PhosphorIconsRegular.cookingPot,
                       label: l.premiumFeatureRecipes,
                       subtitle: l.premiumFeatureRecipesSub,
                     ),
                   ],
                 ),
+                if (!showStatus) ...[
+                  const SizedBox(height: PoraSpacing.md),
+                  Text(l.premiumFreeKept, style: muted),
+                ],
                 const SizedBox(height: PoraSpacing.xl),
                 if (showStatus)
                   PremiumStatusCard(status: status, onManage: _manage)
                 else
                   ..._offer(context, muted),
+                const SizedBox(height: PoraSpacing.xl),
+                const PremiumHowCard(),
                 const SizedBox(height: PoraSpacing.sm),
                 TextButton(
                   onPressed: () => _open(dotenv.get('PRIVACY_POLICY_URL')),
