@@ -80,11 +80,25 @@ class GroupTile extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          group.list.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: PoraText.button,
+                        Row(
+                          children: [
+                            if (group.isPersonal) ...[
+                              Icon(
+                                PhosphorIconsBold.user,
+                                size: 16,
+                                color: c.textMuted,
+                              ),
+                              const SizedBox(width: 4),
+                            ],
+                            Flexible(
+                              child: Text(
+                                group.list.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: PoraText.button,
+                              ),
+                            ),
+                          ],
                         ),
                         Text(
                           status,
