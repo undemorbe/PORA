@@ -35,8 +35,17 @@ class FakeSubscriptionRepository implements SubscriptionRepository {
   final verified = <String>[];
   int cleared = 0;
 
+  /// Пока не завершён, `getStatus` не отвечает.
+  Completer<void>? hold;
+
   @override
-  Future<Either<Failure, SubscriptionEntity>> getStatus() async => statusResult;
+  Future<Either<Failure, SubscriptionEntity>> getStatus() async {
+    // Без hold отвечает так же быстро, как раньше: порядок событий в
+    // остальных тестах не меняется.
+    final hold = this.hold;
+    if (hold != null) await hold.future;
+    return statusResult;
+  }
 
   @override
   Future<Either<Failure, SubscriptionEntity>> verifyPurchase(

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
@@ -141,5 +143,23 @@ void main() {
 
     await emit([purchase(PurchaseStatus.restored)]);
     expect(repo.verified, isEmpty);
+  });
+
+  test('answer for the previous user does not stay in the cache', () async {
+    final hold = repo.hold = Completer<void>();
+    final late = store.refresh();
+    auth.setUnauthenticated();
+    await pumpEventQueue();
+    auth.setAuthenticated();
+    await pumpEventQueue();
+    expect(repo.cleared, 1);
+
+    // Ответ прошлого пользователя пришёл уже при новом: без сети новый
+    // не должен получить его Premium из кэша.
+    repo.hold = null;
+    hold.complete();
+    await late;
+    await pumpEventQueue();
+    expect(repo.cleared, 2);
   });
 }

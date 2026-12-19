@@ -118,7 +118,9 @@ abstract class _SubscriptionStoreBase with Store {
     final session = _session;
     final res = await repository.getStatus();
     if (session != _session) {
-      // Пока ждали ответ, вошёл другой пользователь.
+      // Пока ждали ответ, пользователь вышел. Репозиторий уже положил ответ
+      // в кэш — без сети следующий пользователь получил бы чужой Premium.
+      await repository.clearCache();
       if (_signedIn) await _refresh();
       return;
     }
