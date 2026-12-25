@@ -1,85 +1,100 @@
+import ActivityKit
 import AppIntents
 import SwiftUI
 import WidgetKit
-
-#if canImport(ActivityKit)
-import ActivityKit
-
-// Widget Extension target «PoraLiveActivityWidget». Точка входа — @main
-// WidgetBundle ниже. PoraActivityAttributes.swift шарится с Runner (обе
-// галочки Target Membership).
 
 @main
 @available(iOS 16.1, *)
 struct PoraWidgetBundle: WidgetBundle {
     var body: some Widget {
+        ShoppingTripWidget()
         PoraLiveActivityWidget()
         PoraHomeWidget()
     }
 }
 
+/// Важное напоминание о товаре: экран блокировки и Dynamic Island.
 @available(iOS 16.1, *)
 struct PoraLiveActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: PoraActivityAttributes.self) { context in
-            // Вид на экране блокировки / в баннере.
-            LockScreenLiveActivityView(context: context)
-                .padding()
-                .activityBackgroundTint(Color.black.opacity(0.55))
-                .activitySystemActionForegroundColor(Color.white)
+            HStack(spacing: 12) {
+                Image(systemName: "bell.fill")
+                    .font(.title3).foregroundColor(PoraPalette.activityAccent)
+                ReminderText(
+                    reminder: context.attributes,
+                    ink: PoraPalette.activityInk, muted: PoraPalette.activityMuted)
+                Spacer(minLength: 0)
+                ReminderButton(
+                    reminder: context.attributes,
+                    accent: PoraPalette.activityAccent, onAccent: PoraPalette.activityOnAccent)
+            }
+            .padding()
+            .activityBackgroundTint(PoraPalette.activityBackground)
+            .activitySystemActionForegroundColor(PoraPalette.activityInk)
+            .widgetURL(PoraLink.list(nil))
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Image(systemName: "cart.fill").foregroundColor(.orange)
+                    Image(systemName: "bell.fill")
+                        .font(.title3)
+                        .foregroundColor(PoraPalette.activityAccent)
+                        .padding(.leading, 4)
                 }
-                DynamicIslandExpandedRegion(.center) {
-                    VStack(alignment: .leading) {
-                        Text(context.attributes.title)
-                            .font(.headline).lineLimit(1)
-                        if !context.attributes.subtitle.isEmpty {
-                            Text(context.attributes.subtitle)
-                                .font(.caption).foregroundColor(.secondary)
-                        }
+                DynamicIslandExpandedRegion(.bottom) {
+                    HStack(spacing: 12) {
+                        ReminderText(
+                            reminder: context.attributes,
+                            ink: PoraPalette.activityInk, muted: PoraPalette.activityMuted)
+                        Spacer(minLength: 0)
+                        ReminderButton(
+                            reminder: context.attributes,
+                            accent: PoraPalette.activityAccent, onAccent: PoraPalette.activityOnAccent)
                     }
                 }
             } compactLeading: {
-                Image(systemName: "cart.fill").foregroundColor(.orange)
+                Image(systemName: "bell.fill").foregroundColor(PoraPalette.activityAccent)
             } compactTrailing: {
-                Text(context.state.bought ? "OK" : "!")
+                Text(context.attributes.title)
+                    .lineLimit(1)
+                    .frame(maxWidth: 72)
+                    .foregroundColor(PoraPalette.activityAccent)
             } minimal: {
-                Image(systemName: "cart.fill").foregroundColor(.orange)
+                Image(systemName: "bell.fill").foregroundColor(PoraPalette.activityAccent)
+            }
+            .widgetURL(PoraLink.list(nil))
+            .keylineTint(PoraPalette.activityAccent)
+        }
+    }
+}
+
+@available(iOS 16.1, *)
+private struct ReminderText: View {
+    let reminder: PoraActivityAttributes
+    let ink: Color
+    let muted: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(reminder.title).font(.headline).foregroundColor(ink).lineLimit(2)
+            if !reminder.subtitle.isEmpty {
+                Text(reminder.subtitle).font(.subheadline).foregroundColor(muted).lineLimit(1)
             }
         }
     }
 }
 
 @available(iOS 16.1, *)
-private struct LockScreenLiveActivityView: View {
-    let context: ActivityViewContext<PoraActivityAttributes>
+private struct ReminderButton: View {
+    let reminder: PoraActivityAttributes
+    let accent: Color
+    let onAccent: Color
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "cart.fill")
-                .font(.title2).foregroundColor(.orange)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(context.attributes.title)
-                    .font(.headline).foregroundColor(.white).lineLimit(1)
-                if !context.attributes.subtitle.isEmpty {
-                    Text(context.attributes.subtitle)
-                        .font(.subheadline).foregroundColor(.white.opacity(0.8))
-                }
-            }
-            Spacer()
-            // Интерактивная кнопка «Куплено» (iOS 17+). Label локализован в Dart.
-            if #available(iOS 17.0, *), !context.attributes.actionLabel.isEmpty {
-                Button(intent: MarkBoughtIntent(itemId: context.attributes.itemId)) {
-                    Text(context.attributes.actionLabel)
-                        .font(.subheadline.weight(.semibold))
-                }
-                .tint(.orange)
-                .buttonStyle(.borderedProminent)
-            }
+        if #available(iOS 17.0, *), !reminder.actionLabel.isEmpty {
+            PoraActionButton(
+                intent: MarkBoughtIntent(itemId: reminder.itemId), label: reminder.actionLabel,
+                accent: accent, onAccent: onAccent)
         }
     }
 }
-#endif

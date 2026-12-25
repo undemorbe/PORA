@@ -779,6 +779,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get predictionsAdded => 'Added to list';
 
   @override
+  String get tripNext => 'Next';
+
+  @override
+  String get tripChannel => 'Shopping trip';
+
+  @override
   String get shortcutOpenLists => 'Open lists';
 
   @override

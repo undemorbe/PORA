@@ -18,6 +18,7 @@ import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart'
 import 'package:pora/core/internal/network/websocket/app_websocket.dart';
 import 'package:pora/core/internal/network/websocket/debouncer.dart';
 import 'package:pora/core/internal/network/websocket/model/ws_data_model.dart';
+import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
@@ -39,6 +40,7 @@ class GroupsPage extends StatefulWidget {
 class _GroupsPageState extends State<GroupsPage> {
   final GroupsStore store = GetIt.I<GroupsStore>();
   StreamSubscription<WsDataModel>? _sub;
+  StreamSubscription<String>? _boughtSub;
   final _debouncer = Debouncer();
 
   //! Цели подсказок
@@ -53,11 +55,17 @@ class _GroupsPageState extends State<GroupsPage> {
     // вызов склеивается с ним и в сеть не идёт.
     store.load().then((_) => _showHints());
     _sub = AppWebsocket.instance.events.listen(_onWsEvent);
+    // Отметка из виджета или уведомления: по личным спискам WS молчит.
+    _boughtSub = PendingBoughtQueue.instance.applied.listen((_) {
+      _pendingFullReload = true;
+      _debouncer.call(_flushWsEvents);
+    });
   }
 
   @override
   void dispose() {
     _sub?.cancel();
+    _boughtSub?.cancel();
     _debouncer.cancel();
     super.dispose();
   }

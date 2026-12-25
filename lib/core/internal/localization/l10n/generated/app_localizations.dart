@@ -1454,6 +1454,18 @@ abstract class AppLocalizations {
   /// **'Added to list'**
   String get predictionsAdded;
 
+  /// Lock-screen shopping trip: shown before the next item name, followed by a colon
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tripNext;
+
+  /// Android notification channel name for the ongoing shopping trip
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping trip'**
+  String get tripChannel;
+
   /// shortcutOpenLists
   ///
   /// In en, this message translates to:

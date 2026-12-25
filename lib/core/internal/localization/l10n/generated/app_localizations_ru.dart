@@ -789,6 +789,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get predictionsAdded => 'Добавлено в список';
 
   @override
+  String get tripNext => 'Дальше';
+
+  @override
+  String get tripChannel => 'Поход в магазин';
+
+  @override
   String get shortcutOpenLists => 'Открыть списки';
 
   @override

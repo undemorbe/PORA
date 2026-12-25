@@ -446,6 +446,9 @@ class InjectionContainer {
     _getIt.registerLazySingleton<ExitConfirmPrefs>(
       () => ExitConfirmPrefs(_getIt<ILocalDB<dynamic>>()),
     );
+    _getIt.registerLazySingleton<LastListPrefs>(
+      () => LastListPrefs(_getIt<ILocalDB<dynamic>>()),
+    );
 
     //! Notifications store — singleton, чтобы bell на groups и NotificationsPage
     //! видели один и тот же live-стейт unreadCount.

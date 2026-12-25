@@ -838,6 +838,8 @@
     "listPickerTitle": "Zu welcher Liste hinzufügen?",
     "listPickerEmpty": "Noch keine Listen — zuerst eine erstellen",
     "predictionsAdded": "Zur Liste hinzugefügt",
+    "tripNext": "Danach",
+    "tripChannel": "Einkauf",
     "shortcutOpenLists": "Listen öffnen",
     "shortcutOpenPora": "Pora-AI fragen",
     "insightsPeriodDays": "{days} T.",

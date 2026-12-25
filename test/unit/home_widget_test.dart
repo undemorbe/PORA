@@ -75,7 +75,11 @@ void main() {
       expect(lists.first, {
         'id': 'a',
         'name': 'List a',
-        'items': 'Bread, Milk',
+        'left': 2,
+        'products': [
+          {'id': 'Bread', 'name': 'Bread'},
+          {'id': 'Milk', 'name': 'Milk'},
+        ],
       });
     });
 
@@ -140,6 +144,51 @@ void main() {
         return true;
       });
       expect(storage[PendingBoughtQueue.storageKey], '2');
+    });
+
+    test('accepted ids are announced, the rejected ones are not', () async {
+      final applied = <String>[];
+      final sub = queue.applied.listen(applied.add);
+      addTearDown(sub.cancel);
+      await queue.add('1');
+      await queue.add('2');
+
+      await queue.drain((id) async => id == '1');
+      await pumpEventQueue();
+
+      expect(applied, ['1']);
+    });
+
+    test('a native signal during drain runs the queue once more', () async {
+      final seen = <String>[];
+      Future<bool> mark(String id) async {
+        seen.add(id);
+        if (id == '1') {
+          await queue.add('2');
+          await queue.drain(mark);
+        }
+        return true;
+      }
+
+      await queue.add('1');
+      await queue.drain(mark);
+
+      expect(seen, ['1', '2']);
+      expect(storage[PendingBoughtQueue.storageKey], isNull);
+    });
+
+    test('native "changed" call starts the drain', () async {
+      var drains = 0;
+      queue.onNativeChange(() async => drains++);
+      await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .handlePlatformMessage(
+            'pora/pending_bought',
+            const StandardMethodCodec().encodeMethodCall(
+              const MethodCall('changed'),
+            ),
+            (_) {},
+          );
+      expect(drains, 1);
     });
 
     test('notification action in the background queues the item', () async {

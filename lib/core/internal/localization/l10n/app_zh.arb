@@ -838,6 +838,8 @@
     "listPickerTitle": "添加到哪个清单？",
     "listPickerEmpty": "还没有清单——请先创建一个",
     "predictionsAdded": "已加入清单",
+    "tripNext": "接下来",
+    "tripChannel": "购物行程",
     "shortcutOpenLists": "打开清单",
     "shortcutOpenPora": "问 Pora-AI",
     "insightsPeriodDays": "{days}天",

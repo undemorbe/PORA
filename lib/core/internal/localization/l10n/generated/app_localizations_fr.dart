@@ -792,6 +792,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get predictionsAdded => 'Ajouté à la liste';
 
   @override
+  String get tripNext => 'Ensuite';
+
+  @override
+  String get tripChannel => 'Courses en cours';
+
+  @override
   String get shortcutOpenLists => 'Ouvrir les listes';
 
   @override

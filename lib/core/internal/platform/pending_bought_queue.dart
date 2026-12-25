@@ -1,19 +1,37 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:home_widget/home_widget.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/platform/home_widget_service.dart';
 
-/// Товары, отмеченные «Куплено» вне приложения: кнопка уведомления (фоновый
-/// изолят) или iOS Live Activity (`MarkBoughtIntent.swift`). DI и токенов там
-/// нет, поэтому id копятся в общем нативном хранилище, а приложение разбирает
-/// очередь на старте и при возврате из фона.
+/// Товары, отмеченные «Куплено» вне приложения: виджет, кнопка уведомления
+/// (фоновый изолят) или iOS Live Activity. DI и токенов там нет, поэтому id
+/// копятся в общем нативном хранилище, а приложение разбирает очередь на
+/// старте, при возврате из фона и по сигналу натива, если ещё работает.
 class PendingBoughtQueue {
   PendingBoughtQueue._();
   static final PendingBoughtQueue instance = PendingBoughtQueue._();
 
-  /// Ключ и формат (id через `\n`) общие с `MarkBoughtIntent.swift`.
+  /// Ключ и формат (id через `\n`) общие с `PendingBought.swift` и `PendingBought.kt`.
   static const storageKey = 'pora_pending_bought';
 
+  /// Натив зовёт `changed`, когда в очереди что-то появилось.
+  static const _channel = MethodChannel('pora/pending_bought');
+
   bool _draining = false;
+
+  /// Сигнал пришёл посреди разбора: пройти очередь ещё раз.
+  bool _again = false;
+  final _applied = StreamController<String>.broadcast();
+
+  /// Id товаров, отметка которых принята: открытым экранам пора обновиться.
+  Stream<String> get applied => _applied.stream;
+
+  void onNativeChange(Future<void> Function() drain) =>
+      _channel.setMethodCallHandler((call) async {
+        if (call.method == 'changed') await drain();
+      });
 
   Future<void> add(String itemId) async {
     final ids = await _read();
@@ -23,18 +41,30 @@ class PendingBoughtQueue {
   /// [markBought] возвращает `true`, если отметка принята (или окончательно
   /// отклонена) и id можно убрать; `false` — повторить в следующий раз.
   Future<void> drain(Future<bool> Function(String itemId) markBought) async {
-    if (_draining || !HomeWidgetService.isSupported) return;
+    if (!HomeWidgetService.isSupported) return;
+    if (_draining) {
+      _again = true;
+      return;
+    }
     _draining = true;
     try {
-      for (final id in await _read()) {
-        if (!await markBought(id)) continue;
-        // Перечитываем: за время запроса натив мог добавить новые id.
-        await _write((await _read())..remove(id));
-      }
+      do {
+        _again = false;
+        await _drainOnce(markBought);
+      } while (_again);
     } catch (e, s) {
       Logger.talker.warning('Pending bought drain failed', e, s);
     } finally {
       _draining = false;
+    }
+  }
+
+  Future<void> _drainOnce(Future<bool> Function(String) markBought) async {
+    for (final id in await _read()) {
+      if (!await markBought(id)) continue;
+      // Перечитываем: за время запроса натив мог добавить новые id.
+      await _write((await _read())..remove(id));
+      _applied.add(id);
     }
   }
 

@@ -17,9 +17,10 @@ import flutter_local_notifications
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    // LiveActivity: канал pora/live_activity → LiveActivityManager.
+    // Каналы pora/live_activity и pora/pending_bought.
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PoraLiveActivity") {
       LiveActivityManager.shared.register(with: registrar.messenger())
+      PendingBoughtNotifier.shared.register(with: registrar.messenger())
     }
   }
 }

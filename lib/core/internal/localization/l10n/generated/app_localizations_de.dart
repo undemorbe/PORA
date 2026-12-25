@@ -793,6 +793,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get predictionsAdded => 'Zur Liste hinzugefügt';
 
   @override
+  String get tripNext => 'Danach';
+
+  @override
+  String get tripChannel => 'Einkauf';
+
+  @override
   String get shortcutOpenLists => 'Listen öffnen';
 
   @override

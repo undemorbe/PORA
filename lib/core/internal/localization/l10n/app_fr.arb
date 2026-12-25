@@ -838,6 +838,8 @@
     "listPickerTitle": "Ajouter à quelle liste ?",
     "listPickerEmpty": "Aucune liste — créez-en une d'abord",
     "predictionsAdded": "Ajouté à la liste",
+    "tripNext": "Ensuite",
+    "tripChannel": "Courses en cours",
     "shortcutOpenLists": "Ouvrir les listes",
     "shortcutOpenPora": "Demander à Pora-AI",
     "insightsPeriodDays": "{days} j",

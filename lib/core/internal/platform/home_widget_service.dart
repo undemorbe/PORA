@@ -20,7 +20,9 @@ class HomeWidgetService {
   static const _androidProvider = 'PoraWidgetProvider';
   static const _iosKind = 'PoraHomeWidget';
   static const _maxLists = 4;
-  static const _maxItems = 4;
+
+  /// С запасом: отмеченное в виджете натив убирает сам, без приложения.
+  static const _maxItems = 12;
 
   static bool get isSupported =>
       !kIsWeb &&
@@ -42,21 +44,27 @@ class HomeWidgetService {
     required String emptyLabel,
   }) => jsonEncode({
     'empty': emptyLabel,
-    'lists': [
-      for (final g in groups.take(_maxLists))
-        {'id': g.list.id, 'name': g.list.name, 'items': _preview(g)},
-    ],
+    'lists': [for (final g in groups.take(_maxLists)) _list(g)],
   });
 
-  /// Некупленные товары через запятую, срочные — первыми.
-  static String _preview(GroupEntity g) {
+  /// Некупленные товары, срочные — первыми; `left` — сколько их всего.
+  static Map<String, dynamic> _list(GroupEntity g) {
     final items = [
       for (final s in g.list.sections) ...s.items.where((i) => !i.checked),
     ];
-    return [
+    final urgentFirst = [
       ...items.where((i) => i.urgent),
       ...items.where((i) => !i.urgent),
-    ].take(_maxItems).map((i) => i.name).join(', ');
+    ];
+    return {
+      'id': g.list.id,
+      'name': g.list.name,
+      'left': items.length,
+      'products': [
+        for (final i in urgentFirst.take(_maxItems))
+          {'id': i.id, 'name': i.name},
+      ],
+    };
   }
 
   Future<void> _push(String? data) async {

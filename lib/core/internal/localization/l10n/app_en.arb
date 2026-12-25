@@ -966,6 +966,14 @@
     "@predictionsAdded": {
         "description": "predictionsAdded"
     },
+    "tripNext": "Next",
+    "@tripNext": {
+        "description": "Lock-screen shopping trip: shown before the next item name, followed by a colon"
+    },
+    "tripChannel": "Shopping trip",
+    "@tripChannel": {
+        "description": "Android notification channel name for the ongoing shopping trip"
+    },
     "shortcutOpenLists": "Open lists",
     "@shortcutOpenLists": {
         "description": "shortcutOpenLists"

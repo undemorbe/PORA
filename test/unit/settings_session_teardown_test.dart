@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
 import 'package:pora/core/features/auth_and_validation/data/datasource/local/secure_tokens.dart';
+import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 import 'package:pora/core/features/settings/presentation/store/settings_store.dart';
 import 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
 import 'package:pora/core/features/user/domain/usecase/user/delete_account.dart';
@@ -115,6 +116,7 @@ void main() {
         () => DeleteAccountUseCase(repository: repo),
       )
       ..registerSingleton<Outbox>(Outbox())
+      ..registerSingleton<LastListPrefs>(LastListPrefs(db))
       ..registerSingleton<TokensSecureStore>(_LoggingTokens())
       ..registerSingleton<AuthState>(auth);
     await sink.clear();
@@ -141,6 +143,15 @@ void main() {
     expect(await stored(), isNull);
     expect(await GetIt.I<TokensSecureStore>().getAccessToken(), isNull);
     expect(auth.isAuthenticated, isFalse);
+  });
+
+  test('logout forgets the last opened list', () async {
+    final lastList = GetIt.I<LastListPrefs>();
+    await lastList.set('l-1');
+
+    await SettingsStore().logout();
+
+    expect(await lastList.get(), isNull);
   });
 
   test('logout wipes the home widget and queued purchases', () async {

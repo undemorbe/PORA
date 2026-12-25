@@ -1,7 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:pora/core/features/lists/domain/list_entry.dart';
+import 'package:pora/core/features/lists/domain/shopping_trip.dart';
 import 'package:pora/core/internal/notifications/deep_link_handler.dart';
+import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/router/app_router.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/router/guard/auth_state.dart';
@@ -65,6 +68,45 @@ void main() {
       expect(router.opened.single.routeName, ListRoute.name);
     },
   );
+
+  test('quick actions tell the list what to start with', () async {
+    router.shellOpen = true;
+    for (final entry in ['add', 'shop', 'unknown', null]) {
+      await handler.handle({
+        'screen': 'list',
+        'list-id': 'l-1',
+        'entry': ?entry,
+      });
+    }
+
+    expect(
+      [for (final r in router.opened) (r.args! as ListRouteArgs).entry],
+      [ListEntry.add, ListEntry.shop, null, null],
+    );
+  });
+
+  test('tap on the current shopping trip does not stack its list', () async {
+    router.shellOpen = true;
+    final trips = ShoppingTripService.instance;
+    await trips.show(
+      const ShoppingTrip(
+        listId: 'l-1',
+        listName: 'L',
+        total: 1,
+        left: 1,
+        items: [TripItem(id: '1', name: 'Milk')],
+        labels: TripLabels(take: 't', next: 'n', channel: 'c'),
+      ),
+    );
+    addTearDown(trips.end);
+
+    await handler.handle({'screen': 'list', 'list-id': 'l-1'});
+    expect(router.opened, isEmpty);
+
+    await handler.handle({'screen': 'list', 'list-id': 'l-2'});
+    await handler.handle({'screen': 'list', 'list-id': 'l-1', 'entry': 'add'});
+    expect(router.opened, hasLength(2));
+  });
 
   test('tabs open inside the main shell', () async {
     router.shellOpen = true;

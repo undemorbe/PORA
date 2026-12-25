@@ -10,7 +10,8 @@ import 'package:flutter/foundation.dart'
         kDebugMode,
         visibleForTesting;
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:flutter/widgets.dart' show AppLifecycleListener;
+import 'package:flutter/widgets.dart'
+    show AppLifecycleListener, AppLifecycleState, WidgetsBinding;
 import 'package:mobx/mobx.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
@@ -27,6 +28,7 @@ import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/localization/localizations_for.dart';
 import 'package:pora/core/internal/notifications/deep_link_handler.dart';
 import 'package:pora/core/internal/notifications/device_token_sync.dart';
+import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
 import 'package:pora/core/internal/offline/outbox_sync_effects.dart';
 import 'package:pora/core/internal/platform/app_shortcuts_service.dart';
@@ -218,21 +220,31 @@ class AppBootstrap {
   /// локали.
   Future<void> _initPlatformIntegrations(InjectionContainer container) async {
     try {
-      final l = localizationsFor(
-        container.getIt<LocalizationStore>().currentLocale,
-      );
+      final localization = container.getIt<LocalizationStore>();
       await AppShortcutsService.instance.init(
-        listsLabel: l.shortcutOpenLists,
-        poraLabel: l.shortcutOpenPora,
-        addLabel: l.shortcutAddItem,
+        localizationsFor(localization.currentLocale),
+      );
+      // Подписи быстрых действий меняются вместе с языком приложения.
+      _shortcutsLocaleReaction ??= reaction<String>(
+        (_) => localization.currentLocale,
+        (code) =>
+            AppShortcutsService.instance.setLabels(localizationsFor(code)),
       );
       await ShareIntentService.instance.init();
       await HomeWidgetLinks.instance.init();
       // «Куплено» из уведомления / Live Activity: старт, логин, resume.
       final auth = container.getIt<AuthState>();
+      PendingBoughtQueue.instance.onNativeChange(drainPendingBought);
       _pendingBoughtLifecycle ??= AppLifecycleListener(
-        onResume: () => unawaited(drainPendingBought()),
+        onResume: () {
+          unawaited(drainPendingBought());
+          unawaited(ShoppingTripService.instance.endStale());
+        },
       );
+      // Не в фоне: систему могла разбудить кнопка самого похода.
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        unawaited(ShoppingTripService.instance.endStale());
+      }
       _pendingBoughtAuthSub ??= auth.stream.listen(
         (_) => unawaited(drainPendingBought()),
       );
@@ -242,6 +254,7 @@ class AppBootstrap {
     }
   }
 
+  ReactionDisposer? _shortcutsLocaleReaction;
   AppLifecycleListener? _pendingBoughtLifecycle;
 
   // Живёт весь lifecycle приложения.

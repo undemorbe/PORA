@@ -838,6 +838,8 @@
     "listPickerTitle": "В какой список добавить?",
     "listPickerEmpty": "Списков пока нет — сначала создайте",
     "predictionsAdded": "Добавлено в список",
+    "tripNext": "Дальше",
+    "tripChannel": "Поход в магазин",
     "shortcutOpenLists": "Открыть списки",
     "shortcutOpenPora": "Спросить Pora-AI",
     "insightsPeriodDays": "{days} дн.",

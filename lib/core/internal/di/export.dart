@@ -52,6 +52,7 @@ export 'package:pora/core/features/item_detail/data/datasource/items_remote.dart
 export 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
 export 'package:pora/core/features/onboarding/data/prefs/hint_tour_prefs.dart';
 export 'package:pora/core/features/shell/data/exit_confirm_prefs.dart';
+export 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 export 'package:pora/core/features/item_detail/data/service/items_service.dart';
 export 'package:pora/core/features/item_detail/domain/repository/items_repository.dart';
 export 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';

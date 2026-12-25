@@ -741,6 +741,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get predictionsAdded => '已加入清单';
 
   @override
+  String get tripNext => '接下来';
+
+  @override
+  String get tripChannel => '购物行程';
+
+  @override
   String get shortcutOpenLists => '打开清单';
 
   @override

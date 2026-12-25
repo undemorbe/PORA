@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_description">Списки покупок на главном экране</string>
+    <string name="widget_sample_1">Молоко</string>
+    <string name="widget_sample_2">Хлеб</string>
+    <string name="widget_sample_3">Яблоки</string>
 </resources>

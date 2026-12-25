@@ -11,10 +11,10 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:auto_route/auto_route.dart' as _i23;
-import 'package:collection/collection.dart' as _i26;
+import 'package:collection/collection.dart' as _i27;
 import 'package:material_ui/material_ui.dart' as _i24;
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart'
-    as _i27;
+    as _i28;
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_otp_confirm.dart'
     as _i14;
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_screen.dart'
@@ -32,12 +32,13 @@ import 'package:pora/core/features/invitation/presentation/screen/household_scre
     as _i8;
 import 'package:pora/core/features/item_detail/presentation/screen/item_detail_screen.dart'
     as _i9;
+import 'package:pora/core/features/lists/domain/list_entry.dart' as _i26;
 import 'package:pora/core/features/lists/presentation/screen/concrete_list_screen.dart'
     as _i10;
 import 'package:pora/core/features/lists/presentation/screen/shop_mode_screen.dart'
     as _i19;
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart'
-    as _i28;
+    as _i29;
 import 'package:pora/core/features/notifications/presentation/screen/notifications_screen.dart'
     as _i13;
 import 'package:pora/core/features/onboarding/presentation/screen/help_screen.dart'
@@ -316,6 +317,7 @@ class ListRoute extends _i23.PageRouteInfo<ListRouteArgs> {
     String? listName,
     List<_i25.MemberEntity>? members,
     String? ownerId,
+    _i26.ListEntry? entry,
     List<_i23.PageRouteInfo>? children,
   }) : super(
          ListRoute.name,
@@ -325,6 +327,7 @@ class ListRoute extends _i23.PageRouteInfo<ListRouteArgs> {
            listName: listName,
            members: members,
            ownerId: ownerId,
+           entry: entry,
          ),
          initialChildren: children,
        );
@@ -341,6 +344,7 @@ class ListRoute extends _i23.PageRouteInfo<ListRouteArgs> {
         listName: args.listName,
         members: args.members,
         ownerId: args.ownerId,
+        entry: args.entry,
       );
     },
   );
@@ -353,6 +357,7 @@ class ListRouteArgs {
     this.listName,
     this.members,
     this.ownerId,
+    this.entry,
   });
 
   final _i24.Key? key;
@@ -365,9 +370,11 @@ class ListRouteArgs {
 
   final String? ownerId;
 
+  final _i26.ListEntry? entry;
+
   @override
   String toString() {
-    return 'ListRouteArgs{key: $key, listId: $listId, listName: $listName, members: $members, ownerId: $ownerId}';
+    return 'ListRouteArgs{key: $key, listId: $listId, listName: $listName, members: $members, ownerId: $ownerId, entry: $entry}';
   }
 
   @override
@@ -377,11 +384,12 @@ class ListRouteArgs {
     return key == other.key &&
         listId == other.listId &&
         listName == other.listName &&
-        const _i26.ListEquality<_i25.MemberEntity>().equals(
+        const _i27.ListEquality<_i25.MemberEntity>().equals(
           members,
           other.members,
         ) &&
-        ownerId == other.ownerId;
+        ownerId == other.ownerId &&
+        entry == other.entry;
   }
 
   @override
@@ -389,8 +397,9 @@ class ListRouteArgs {
       key.hashCode ^
       listId.hashCode ^
       listName.hashCode ^
-      const _i26.ListEquality<_i25.MemberEntity>().hash(members) ^
-      ownerId.hashCode;
+      const _i27.ListEquality<_i25.MemberEntity>().hash(members) ^
+      ownerId.hashCode ^
+      entry.hashCode;
 }
 
 /// generated route for
@@ -457,7 +466,7 @@ class MembersRouteArgs {
     if (identical(this, other)) return true;
     if (other is! MembersRouteArgs) return false;
     return key == other.key &&
-        const _i26.ListEquality<_i25.MemberEntity>().equals(
+        const _i27.ListEquality<_i25.MemberEntity>().equals(
           members,
           other.members,
         ) &&
@@ -467,7 +476,7 @@ class MembersRouteArgs {
   @override
   int get hashCode =>
       key.hashCode ^
-      const _i26.ListEquality<_i25.MemberEntity>().hash(members) ^
+      const _i27.ListEquality<_i25.MemberEntity>().hash(members) ^
       ownerId.hashCode;
 }
 
@@ -493,7 +502,7 @@ class OTPConfirmationRoute
     extends _i23.PageRouteInfo<OTPConfirmationRouteArgs> {
   OTPConfirmationRoute({
     _i24.Key? key,
-    required _i27.AuthStore authStore,
+    required _i28.AuthStore authStore,
     required String destination,
     List<_i23.PageRouteInfo>? children,
   }) : super(
@@ -530,7 +539,7 @@ class OTPConfirmationRouteArgs {
 
   final _i24.Key? key;
 
-  final _i27.AuthStore authStore;
+  final _i28.AuthStore authStore;
 
   final String destination;
 
@@ -688,7 +697,7 @@ class SettingsRoute extends _i23.PageRouteInfo<void> {
 class ShopModeRoute extends _i23.PageRouteInfo<ShopModeRouteArgs> {
   ShopModeRoute({
     _i24.Key? key,
-    required _i28.ListStore store,
+    required _i29.ListStore store,
     List<_i23.PageRouteInfo>? children,
   }) : super(
          ShopModeRoute.name,
@@ -712,7 +721,7 @@ class ShopModeRouteArgs {
 
   final _i24.Key? key;
 
-  final _i28.ListStore store;
+  final _i29.ListStore store;
 
   @override
   String toString() {

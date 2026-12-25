@@ -9,7 +9,9 @@ import 'package:mobx/mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
+import 'package:pora/core/features/lists/domain/list_entry.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 import 'package:pora/core/features/lists/presentation/widgets/call_family_button.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
@@ -21,6 +23,7 @@ import 'package:pora/core/internal/network/websocket/app_websocket.dart';
 import 'package:pora/core/internal/network/websocket/debouncer.dart';
 import 'package:pora/core/internal/network/websocket/model/ws_data_model.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
+import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
@@ -46,12 +49,16 @@ class ListPage extends StatefulWidget {
     this.listName,
     this.members,
     this.ownerId,
+    this.entry,
   });
 
   final String listId;
   final String? listName;
   final List<MemberEntity>? members;
   final String? ownerId;
+
+  /// Быстрое действие, которым открыли список.
+  final ListEntry? entry;
 
   @override
   State<ListPage> createState() => _ListPageState();
@@ -65,6 +72,7 @@ class _ListPageState extends State<ListPage> {
   StreamSubscription<WsDataModel>? _wsSub;
   final _debouncer = Debouncer();
   StreamSubscription<FlushOutcome>? _syncSub;
+  StreamSubscription<String>? _boughtSub;
   ReactionDisposer? _queuedReaction;
 
   //! Цели подсказок
@@ -77,7 +85,8 @@ class _ListPageState extends State<ListPage> {
   void initState() {
     super.initState();
     listStore = ListStore();
-    listStore.getConcreteList(lid: widget.listId).then((_) => _showHints());
+    listStore.getConcreteList(lid: widget.listId).then((_) => _onFirstLoad());
+    unawaited(GetIt.I<LastListPrefs>().set(widget.listId));
     AnalyticsService.instance.logListOpened(widget.listId);
     _wsSub = AppWebsocket.instance.events.listen((event) {
       if (event.lid != widget.listId) return;
@@ -90,6 +99,10 @@ class _ListPageState extends State<ListPage> {
       listStore.clearQueuedFlag();
       _debouncer.call(_refresh);
     });
+    // Отметили в виджете, уведомлении или на экране блокировки.
+    _boughtSub = PendingBoughtQueue.instance.applied.listen(
+      (_) => _debouncer.call(_refresh),
+    );
     _queuedReaction = reaction<bool>((_) => listStore.lastWriteQueued, (
       queued,
     ) {
@@ -104,11 +117,25 @@ class _ListPageState extends State<ListPage> {
     _wsSub?.cancel();
     _debouncer.cancel();
     _syncSub?.cancel();
+    _boughtSub?.cancel();
     _queuedReaction?.call();
     super.dispose();
   }
 
   Future<void> _refresh() => listStore.getConcreteList(lid: widget.listId);
+
+  void _onFirstLoad() {
+    switch (widget.entry) {
+      case null:
+        _showHints();
+      case ListEntry.shop:
+        if (mounted && listStore.toBuy.isNotEmpty) _openShop();
+      case ListEntry.add:
+        break; // клавиатуру открыло само поле
+    }
+  }
+
+  void _openShop() => context.router.push(ShopModeRoute(store: listStore));
 
   /// Подсказки — один раз, после первой загрузки списка.
   void _showHints() {
@@ -288,7 +315,11 @@ class _ListPageState extends State<ListPage> {
                         ),
                       ),
                     )
-                  : QuickAddBar(key: _addBarKey, onSubmit: _add),
+                  : QuickAddBar(
+                      key: _addBarKey,
+                      onSubmit: _add,
+                      autofocus: widget.entry == ListEntry.add,
+                    ),
             ),
           ),
         ),
@@ -386,8 +417,7 @@ class _ListPageState extends State<ListPage> {
           );
           final shop = ElevatedButton.icon(
             key: _shopKey,
-            onPressed: () =>
-                context.router.push(ShopModeRoute(store: listStore)),
+            onPressed: _openShop,
             style: ElevatedButton.styleFrom(
               backgroundColor: PoraShopColors.bg,
               foregroundColor: PoraShopColors.text,

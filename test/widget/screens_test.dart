@@ -7,6 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:hive/hive.dart';
+import 'package:pora/core/features/lists/domain/list_entry.dart';
+import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
+import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 import 'package:pora/core/features/invitation/presentation/screen/connection_to_other/household_connection_screen.dart';
 import 'package:pora/core/features/user/presentation/screens/user_create_profile_screen.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_screen.dart';
@@ -169,6 +172,7 @@ void main() {
       ..registerSingleton<LocalizationStore>(LocalizationStore())
       ..registerSingleton(ItemDetailsPrefs(db: FakeLocalDB()))
       ..registerSingleton(ExitConfirmPrefs(FakeLocalDB()))
+      ..registerSingleton(LastListPrefs(FakeLocalDB()))
       ..registerSingleton(await _seenHints())
       ..registerFactory(() => GetUserUseCase(_Users()))
       ..registerFactory(
@@ -454,6 +458,28 @@ void main() {
       await t.pump(const Duration(seconds: 3));
     });
   }
+
+  testWidgets('list opened to add an item shows the keyboard', (t) async {
+    await loadedStore(t);
+    await pumpScreen(t, const ListPage(listId: 'l-1', entry: ListEntry.add));
+    expect(t.testTextInput.isVisible, isTrue);
+
+    await pumpScreen(t, const ListPage(key: ValueKey(2), listId: 'l-1'));
+    expect(t.testTextInput.isVisible, isFalse);
+  });
+
+  testWidgets('shop mode: runs a shopping trip outside the app', (t) async {
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (_) async => null,
+    );
+    final store = await loadedStore(t);
+    await pumpScreen(t, ShopModePage(store: store));
+    expect(ShoppingTripService.instance.activeListId, 'l-1');
+
+    await t.pumpWidget(const SizedBox());
+    expect(ShoppingTripService.instance.activeListId, isNull);
+  });
 
   testWidgets('call family: only in a list shared with someone', (t) async {
     final groups = GetIt.I<GroupsStore>().groups;

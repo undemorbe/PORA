@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -9,9 +11,11 @@ import 'package:pora/core/features/catalog/presentation/product_art.dart';
 import 'package:pora/core/features/lists/domain/added_items.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/domain/shop_queue.dart';
+import 'package:pora/core/features/lists/domain/shopping_trip.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
@@ -31,6 +35,9 @@ class ShopModePage extends StatefulWidget {
 
 class _ShopModePageState extends State<ShopModePage> {
   final _queue = ShopQueue();
+
+  /// Все товары похода, включая уже взятые.
+  final _tripIds = <String>{};
   ProductEntity? _lastTaken;
   late final AddedItems _added;
   late final ReactionDisposer _addedReaction;
@@ -39,22 +46,59 @@ class _ShopModePageState extends State<ShopModePage> {
   void initState() {
     super.initState();
     _added = AddedItems(widget.store.items);
-    _addedReaction = reaction(
-      (_) => widget.store.items.toList(),
-      (items) => setState(() => _added.update(items)),
+    _addedReaction = reaction((_) => widget.store.items.toList(), (items) {
+      setState(() => _added.update(items));
+      _syncTrip();
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _syncTrip());
+  }
+
+  /// Тот же поход — на экране блокировки (Live Activity / Live Update).
+  void _syncTrip() {
+    final list = widget.store.list;
+    if (!mounted || list == null) return;
+    final l = context.l10n;
+    final order = _queue.order(widget.store.toBuy);
+    _tripIds.addAll(order.map((p) => p.id));
+    unawaited(
+      ShoppingTripService.instance.show(
+        ShoppingTrip(
+          listId: list.id,
+          listName: list.name,
+          total: _tripIds.length,
+          left: order.length,
+          items: [
+            for (final p in order)
+              TripItem(
+                id: p.id,
+                name: p.name,
+                amount: amountLabel(context, p) ?? '',
+              ),
+          ],
+          labels: TripLabels(
+            take: l.shopTaken,
+            next: l.tripNext,
+            channel: l.tripChannel,
+          ),
+        ),
+      ),
     );
   }
 
   @override
   void dispose() {
     _addedReaction();
+    unawaited(ShoppingTripService.instance.end());
     super.dispose();
   }
 
-  void _postpone(ProductEntity p) => setState(() {
-    _added.clear();
-    _queue.postpone(p.id);
-  });
+  void _postpone(ProductEntity p) {
+    setState(() {
+      _added.clear();
+      _queue.postpone(p.id);
+    });
+    _syncTrip();
+  }
 
   Future<void> _take(ProductEntity p) async {
     HapticFeedback.mediumImpact();
