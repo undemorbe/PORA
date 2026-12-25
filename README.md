@@ -19,7 +19,7 @@ the Go API in `backend/`.
 
 Mobile app:
 
-- Flutter `3.50.1` (pinned in CI) with Dart SDK `^3.13.0`.
+- Flutter `3.50.4` (pinned in CI) with Dart SDK `^3.13.0`.
 - `auto_route` for generated navigation.
 - `mobx` and `flutter_mobx` for state management.
 - `get_it` for dependency injection.
