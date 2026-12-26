@@ -17,23 +17,37 @@ struct TakeItemIntent: LiveActivityIntent {
     init() {}
     init(itemId: String) { self.itemId = itemId }
 
+    @MainActor
     func perform() async throws -> some IntentResult {
-        PendingBought.add(itemId)
-        for activity in Activity<ShoppingTripAttributes>.activities {
-            var state = activity.content.state
-            // Второе нажатие подряд не должно «взять» следующий товар.
-            guard state.items.first?.id == itemId else { continue }
-            state.takeCurrent()
-            let content = ActivityContent(state: state, staleDate: nil)
-            // Показать больше нечего: всё взято либо остаток знает только
-            // приложение.
-            if state.items.isEmpty {
-                await activity.end(content, dismissalPolicy: .immediate)
-            } else {
-                await activity.update(content)
+        // Второе нажатие подряд не должно «взять» следующий товар.
+        let trips = Activity<ShoppingTripAttributes>.activities
+            .filter { $0.content.state.items.first?.id == itemId }
+            .map { trip in
+                var state = trip.content.state
+                state.takeCurrent()
+                return (trip, state)
             }
-        }
+        for (trip, state) in trips where state.isFinished { ActivityFinale.begin(trip.id) }
+        PendingBought.add(itemId)
+        for (trip, state) in trips { await show(state, on: trip) }
         return .result()
+    }
+
+    @MainActor
+    private func show(
+        _ state: ShoppingTripAttributes.ContentState, on trip: Activity<ShoppingTripAttributes>
+    ) async {
+        let content = ActivityContent(state: state, staleDate: nil)
+        if state.isFinished {
+            await trip.update(content)
+            await ActivityFinale.hold(trip.id)
+            // Пока шёл финал, в список могли что-то добавить.
+            guard trip.content.state.isFinished else { return }
+        } else if !state.items.isEmpty {
+            return await trip.update(content)
+        }
+        // Всё взято либо остаток знает только приложение.
+        await trip.end(content, dismissalPolicy: .immediate)
     }
 }
 #endif

@@ -18,49 +18,31 @@ struct PoraWidgetBundle: WidgetBundle {
 struct PoraLiveActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: PoraActivityAttributes.self) { context in
-            HStack(spacing: 12) {
-                Image(systemName: "bell.fill")
-                    .font(.title3).foregroundColor(PoraPalette.activityAccent)
-                ReminderText(
-                    reminder: context.attributes,
-                    ink: PoraPalette.activityInk, muted: PoraPalette.activityMuted)
-                Spacer(minLength: 0)
-                ReminderButton(
-                    reminder: context.attributes,
-                    accent: PoraPalette.activityAccent, onAccent: PoraPalette.activityOnAccent)
-            }
-            .padding()
-            .activityBackgroundTint(PoraPalette.activityBackground)
-            .activitySystemActionForegroundColor(PoraPalette.activityInk)
-            .widgetURL(PoraLink.list(nil))
+            ReminderView(reminder: context.attributes, bought: context.state.bought, cube: 60)
+                .padding(16)
+                .activityBackgroundTint(PoraPalette.activityBackground)
+                .activitySystemActionForegroundColor(PoraPalette.activityInk)
+                .widgetURL(PoraLink.list(nil))
         } dynamicIsland: { context in
-            DynamicIsland {
+            let reminder = context.attributes
+            let bought = context.state.bought
+            return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     Image(systemName: "bell.fill")
-                        .font(.title3)
                         .foregroundColor(PoraPalette.activityAccent)
-                        .padding(.leading, 4)
+                        .padding(.leading, 8)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    HStack(spacing: 12) {
-                        ReminderText(
-                            reminder: context.attributes,
-                            ink: PoraPalette.activityInk, muted: PoraPalette.activityMuted)
-                        Spacer(minLength: 0)
-                        ReminderButton(
-                            reminder: context.attributes,
-                            accent: PoraPalette.activityAccent, onAccent: PoraPalette.activityOnAccent)
-                    }
+                    ReminderView(reminder: reminder, bought: bought, cube: 52)
+                        .padding(.horizontal, 8)
+                        .padding(.bottom, 4)
                 }
             } compactLeading: {
-                Image(systemName: "bell.fill").foregroundColor(PoraPalette.activityAccent)
+                ReminderCube(reminder: reminder, bought: bought, size: 24)
             } compactTrailing: {
-                Text(context.attributes.title)
-                    .lineLimit(1)
-                    .frame(maxWidth: 72)
-                    .foregroundColor(PoraPalette.activityAccent)
-            } minimal: {
                 Image(systemName: "bell.fill").foregroundColor(PoraPalette.activityAccent)
+            } minimal: {
+                ReminderCube(reminder: reminder, bought: bought, size: 24)
             }
             .widgetURL(PoraLink.list(nil))
             .keylineTint(PoraPalette.activityAccent)
@@ -69,32 +51,48 @@ struct PoraLiveActivityWidget: Widget {
 }
 
 @available(iOS 16.1, *)
-private struct ReminderText: View {
+private struct ReminderView: View {
     let reminder: PoraActivityAttributes
-    let ink: Color
-    let muted: Color
+    let bought: Bool
+    let cube: CGFloat
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(reminder.title).font(.headline).foregroundColor(ink).lineLimit(2)
-            if !reminder.subtitle.isEmpty {
-                Text(reminder.subtitle).font(.subheadline).foregroundColor(muted).lineLimit(1)
+        HStack(spacing: 12) {
+            ReminderCube(reminder: reminder, bought: bought, size: cube)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(bought ? reminder.actionLabel : reminder.title)
+                    .font(.title3.weight(.semibold))
+                    .foregroundColor(PoraPalette.activityInk)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                if !reminder.subtitle.isEmpty {
+                    Text(reminder.subtitle)
+                        .font(.subheadline)
+                        .foregroundColor(PoraPalette.activityMuted)
+                        .lineLimit(1)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if #available(iOS 17.0, *), !bought, !reminder.actionLabel.isEmpty {
+                PoraActionButton(
+                    intent: MarkBoughtIntent(itemId: reminder.itemId), label: reminder.actionLabel)
             }
         }
     }
 }
 
 @available(iOS 16.1, *)
-private struct ReminderButton: View {
+private struct ReminderCube: View {
     let reminder: PoraActivityAttributes
-    let accent: Color
-    let onAccent: Color
+    let bought: Bool
+    let size: CGFloat
 
     var body: some View {
-        if #available(iOS 17.0, *), !reminder.actionLabel.isEmpty {
-            PoraActionButton(
-                intent: MarkBoughtIntent(itemId: reminder.itemId), label: reminder.actionLabel,
-                accent: accent, onAccent: onAccent)
-        }
+        ProductCube(
+            sides: [
+                CubeSide(id: reminder.itemId, face: reminder.face, turn: bought ? -1 : 0),
+                CubeSide(id: CubeSide.finishedId, face: nil, turn: bought ? 0 : 1),
+            ],
+            size: size)
     }
 }

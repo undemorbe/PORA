@@ -1,3 +1,5 @@
+import 'package:pora/core/features/catalog/domain/product_catalog.dart';
+
 /// Товар похода: только то, что нужно показать вне приложения.
 class TripItem {
   const TripItem({required this.id, required this.name, this.amount = ''});
@@ -14,7 +16,15 @@ class TripItem {
   /// «2 л»; пусто для одной штуки.
   final String amount;
 
-  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'amount': amount};
+  Map<String, dynamic> toJson() {
+    final kind = ProductCatalog.match(name);
+    return {
+      'id': id,
+      'name': name,
+      'amount': amount,
+      'face': {'art': kind.art, 'tint': kind.tint},
+    };
+  }
 }
 
 /// Подписи похода, уже переведённые: в нативном коде и фоновом изоляте
@@ -23,12 +33,15 @@ class TripLabels {
   const TripLabels({
     required this.take,
     required this.next,
+    required this.done,
     required this.channel,
   });
 
   factory TripLabels.fromJson(Map<String, dynamic> json) => TripLabels(
     take: json['take'] as String,
     next: json['next'] as String,
+    // Уведомление могло остаться от прошлой версии приложения.
+    done: json['done'] as String? ?? '',
     channel: json['channel'] as String,
   );
 
@@ -38,12 +51,16 @@ class TripLabels {
   /// «Дальше» — перед названием следующего товара.
   final String next;
 
+  /// «Всё куплено» — последний кадр Live Activity.
+  final String done;
+
   /// Название канала уведомлений Android.
   final String channel;
 
   Map<String, dynamic> toJson() => {
     'take': take,
     'next': next,
+    'done': done,
     'channel': channel,
   };
 }

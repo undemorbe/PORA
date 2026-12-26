@@ -17,11 +17,16 @@ struct MarkBoughtIntent: LiveActivityIntent {
     init() {}
     init(itemId: String) { self.itemId = itemId }
 
+    @MainActor
     func perform() async throws -> some IntentResult {
+        let reminders = Activity<PoraActivityAttributes>.activities
+            .filter { $0.attributes.itemId == itemId }
+        for reminder in reminders { ActivityFinale.begin(reminder.id) }
         PendingBought.add(itemId)
-        for activity in Activity<PoraActivityAttributes>.activities
-        where activity.attributes.itemId == itemId {
-            await activity.end(nil, dismissalPolicy: .immediate)
+        for reminder in reminders {
+            await reminder.update(ActivityContent(state: .init(bought: true), staleDate: nil))
+            await ActivityFinale.hold(reminder.id)
+            await reminder.end(nil, dismissalPolicy: .immediate)
         }
         return .result()
     }

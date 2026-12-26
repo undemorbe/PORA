@@ -83,6 +83,7 @@ class _ShopModePageState extends State<ShopModePage> {
           labels: TripLabels(
             take: l.shopTaken,
             next: l.tripNext,
+            done: l.allBought,
             channel: l.tripChannel,
           ),
         ),

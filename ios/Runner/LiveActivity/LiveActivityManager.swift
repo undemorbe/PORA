@@ -36,7 +36,7 @@ final class LiveActivityManager {
             guard let trip = Trip(args) else { return result(false) }
             enqueue(result) { await self.showTrip(trip, start: args["start"] as? Bool ?? false) }
         case "endTrip":
-            enqueue(result) { await self.endTrips() }
+            enqueue(result) { await self.endTrips(keepingFinale: true) }
         default:
             result(FlutterMethodNotImplemented)
         }
@@ -48,6 +48,8 @@ final class LiveActivityManager {
     private func startReminder(_ args: [String: Any]) -> Bool {
         guard let itemId = args["itemId"] as? String,
               let title = args["title"] as? String,
+              let art = args["art"] as? String,
+              let tint = args["tint"] as? Int,
               // Пользователь мог запретить Live Activities в настройках.
               ActivityAuthorizationInfo().areActivitiesEnabled
         else { return false }
@@ -60,7 +62,8 @@ final class LiveActivityManager {
             itemId: itemId,
             title: title,
             subtitle: args["subtitle"] as? String ?? "",
-            actionLabel: args["actionLabel"] as? String ?? "")
+            actionLabel: args["actionLabel"] as? String ?? "",
+            face: ProductFace(art: art, tint: tint))
         return request(attributes, state: .init(bought: false))
     }
 
@@ -68,6 +71,7 @@ final class LiveActivityManager {
     private func endReminder(itemId: String) async {
         for activity in Activity<PoraActivityAttributes>.activities
         where activity.attributes.itemId == itemId {
+            if await ActivityFinale.isPlaying(activity.id) { continue }
             await activity.end(nil, dismissalPolicy: .immediate)
         }
     }
@@ -97,20 +101,22 @@ final class LiveActivityManager {
     @available(iOS 16.2, *)
     private func showTrip(_ trip: Trip, start: Bool) async {
         if start {
-            await endTrips()
+            await endTrips(keepingFinale: false)
             guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
             _ = request(trip.attributes, state: trip.state)
             return
         }
         // Смахнули — `activities` пуст, заново не поднимаем.
         for activity in Activity<ShoppingTripAttributes>.activities {
-            await activity.update(ActivityContent(state: trip.state, staleDate: nil))
+            let state = trip.state.following(activity.content.state)
+            await activity.update(ActivityContent(state: state, staleDate: nil))
         }
     }
 
     @available(iOS 16.2, *)
-    private func endTrips() async {
+    private func endTrips(keepingFinale: Bool) async {
         for activity in Activity<ShoppingTripAttributes>.activities {
+            if keepingFinale, await ActivityFinale.isPlaying(activity.id) { continue }
             await activity.end(nil, dismissalPolicy: .immediate)
         }
     }

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/lists/domain/shopping_trip.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
@@ -14,10 +15,11 @@ class LiveActivityBridge {
   static bool get _supported => Platform.isIOS;
 
   /// Запускает (или обновляет, если уже идёт для itemId) Live Activity с уже
-  /// локализованными title/subtitle. Возвращает `true`, если натив принял.
+  /// локализованными title/subtitle и картинкой [product]. Возвращает `true`, если натив принял.
   static Future<bool> start({
     required String itemId,
     required String title,
+    required ProductKind product,
     String subtitle = '',
     String actionLabel = '',
   }) async {
@@ -28,6 +30,8 @@ class LiveActivityBridge {
         'title': title,
         'subtitle': subtitle,
         'actionLabel': actionLabel,
+        'art': product.art,
+        'tint': product.tint,
       });
       return ok ?? false;
     } on MissingPluginException {

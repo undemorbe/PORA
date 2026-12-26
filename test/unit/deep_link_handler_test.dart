@@ -95,7 +95,7 @@ void main() {
         total: 1,
         left: 1,
         items: [TripItem(id: '1', name: 'Milk')],
-        labels: TripLabels(take: 't', next: 'n', channel: 'c'),
+        labels: TripLabels(take: 't', next: 'n', done: 'd', channel: 'c'),
       ),
     );
     addTearDown(trips.end);

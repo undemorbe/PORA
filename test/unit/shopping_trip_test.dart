@@ -1,16 +1,23 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/lists/domain/shopping_trip.dart';
 import 'package:pora/core/internal/notifications/notification_service.dart';
 import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/notifications/trip_notification.dart';
 import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 
-const _labels = TripLabels(take: 'Take', next: 'Next', channel: 'Trip');
+const _labels = TripLabels(
+  take: 'Take',
+  next: 'Next',
+  done: 'Done',
+  channel: 'Trip',
+);
 
 ShoppingTrip _trip(
   List<String> names, {
@@ -81,7 +88,28 @@ void main() {
       expect(capped.left, 60);
       expect(capped.items.first.name.runes.length, 40);
       expect(capped.items.first.name, endsWith('…'));
-      expect(utf8.encode(jsonEncode(capped.toJson())).length, lessThan(4096));
+      // Запас — под прошлый товар, его дописывает натив.
+      expect(utf8.encode(jsonEncode(capped.toJson())).length, lessThan(3840));
+    });
+
+    test('items carry the picture and tint of their product tile', () {
+      final kind = ProductCatalog.match('Молоко');
+      expect(const TripItem(id: '1', name: 'Молоко').toJson()['face'], {
+        'art': kind.art,
+        'tint': kind.tint,
+      });
+    });
+
+    test('every product picture is bundled with the Live Activity', () {
+      const dir = 'ios/PoraLiveActivityWidget/ProductArt.xcassets';
+      for (final kind in [...ProductCatalog.kinds, ProductCatalog.fallback]) {
+        final name = 'product_${kind.art}';
+        expect(
+          File('$dir/$name.imageset/$name.png').existsSync(),
+          isTrue,
+          reason: 'add a 180 px PNG of assets/products3d/${kind.art}.webp',
+        );
+      }
     });
   });
 

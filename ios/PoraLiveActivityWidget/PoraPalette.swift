@@ -15,12 +15,18 @@ enum PoraPalette {
     static let activityInk = Color(uiColor: UIColor(rgb: 0xF2F2F2))
     static let activityMuted = Color(uiColor: UIColor(rgb: 0xB8B8B8))
     static let activityOnAccent = Color(uiColor: UIColor(rgb: 0x191919))
+    /// Незаполненная часть прогресса — `border` тёмной темы.
+    static let activityTrack = Color(uiColor: UIColor(rgb: 0x3A3A3A))
 
     private static func adaptive(light: UInt32, dark: UInt32) -> Color {
         Color(uiColor: UIColor { traits in
             UIColor(rgb: traits.userInterfaceStyle == .dark ? dark : light)
         })
     }
+}
+
+extension Color {
+    init(argb: Int) { self.init(uiColor: UIColor(rgb: UInt32(argb & 0xFFFFFF))) }
 }
 
 private extension UIColor {
