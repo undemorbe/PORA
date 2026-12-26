@@ -9,14 +9,17 @@ const plan = {
   code: 'plus',
   name: 'Plus',
   'price-cents': 399,
-  'ai-budget-micros': 800_000,
+  'ai-budget-micros': 500_000,
   'play-ids': ['plus'],
+  'week-menu': true,
+  insights: true,
+  members: 1,
   default: true,
   net: 282.6,
-  ai: 78.9,
-  profit: 203.7,
-  'ai-requests': 1400,
-  'break-even': 4,
+  ai: 49.3,
+  profit: 233.3,
+  'ai-requests': 900,
+  'break-even': 3,
   paying: 1,
 };
 const finance = {
@@ -46,17 +49,22 @@ it('финансы: показывает прибыль и сохраняет т
   const root = await render(FinancePage, '/finance?days=30');
   await vi.waitFor(() => expect(text(root)).toContain('Прибыль-4,21 €'));
   expect(text(root)).toContain('6,83 € в месяц');
-  expect(text(root)).toContain('от 4 чел.');
+  expect(text(root)).toContain('от 3 чел.');
 
   type(root, '.plan [name=price]', '4.49');
   type(root, '.plan [name=budget]', '1.1');
   type(root, '.plan [name=play-ids]', 'plus, old-plus');
+  type(root, '.plan [name=members]', '4');
+  root.querySelector<HTMLInputElement>('.plan [name=insights]')!.click();
   submit(root, '.plan');
   await vi.waitFor(() => expect(bodyOf(fetchMock, 'PUT')).toEqual({
     name: 'Plus',
     'price-cents': 449,
     'ai-budget-micros': 1_100_000,
     'play-ids': ['plus', 'old-plus'],
+    'week-menu': true,
+    insights: false,
+    members: 4,
     default: true,
   }));
 });

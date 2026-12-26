@@ -19,18 +19,24 @@ function copy(plan: PlanEconomics) {
     price: (plan['price-cents'] / 100) as number | '',
     budget: (plan['ai-budget-micros'] / MICROS) as number | '',
     playIds: plan['play-ids'].join(', '),
+    weekMenu: plan['week-menu'],
+    insights: plan.insights,
+    members: plan.members as number | '',
     isDefault: plan.default,
   };
 }
 
 const save = () =>
   action.run(async () => {
-    const { name, price, budget, playIds, isDefault } = form.value;
+    const { name, price, budget, playIds, weekMenu, insights, members, isDefault } = form.value;
     await adminApi.savePlan(props.plan.code, {
       name: name.trim(),
       'price-cents': Math.round(Number(price) * 100),
       'ai-budget-micros': Math.round(Number(budget) * MICROS),
       'play-ids': playIds.split(/[\s,]+/).filter(Boolean),
+      'week-menu': weekMenu,
+      insights,
+      members: Number(members),
       default: isDefault,
     });
     emit('saved');
@@ -68,6 +74,18 @@ const save = () =>
         <input v-model.number="form.budget" class="input" name="budget" type="number" min="0" step="0.01" required />
       </label>
     </div>
+    <label class="field">
+      <span>На сколько человек: покупатель и его семья, бюджет ИИ общий</span>
+      <input v-model.number="form.members" class="input" name="members" type="number" min="1" max="20" required />
+    </label>
+    <label class="check">
+      <input v-model="form.weekMenu" type="checkbox" name="week-menu" />
+      Меню на неделю
+    </label>
+    <label class="check">
+      <input v-model="form.insights" type="checkbox" name="insights" />
+      Статистика покупок
+    </label>
     <label class="field">
       <span>ID базовых планов Google Play, через запятую</span>
       <input v-model="form.playIds" class="input" name="play-ids" spellcheck="false" />

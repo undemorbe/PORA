@@ -261,6 +261,10 @@ export interface PlanRequest {
   'price-cents': number;
   'ai-budget-micros': number;
   'play-ids': string[];
+  'week-menu': boolean;
+  insights: boolean;
+  /** На сколько человек действует подписка: покупатель и его семья. */
+  members: number;
   default: boolean;
 }
 
