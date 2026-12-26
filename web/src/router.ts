@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router';
 import { track } from './api/events';
 import { hasSession } from './api/client';
+import { trackGuestPage } from './api/visits';
 
 /** Имена маршрутов — как у экранов приложения: по ним считается статистика. */
 export const router = createRouter({
@@ -54,5 +55,8 @@ router.beforeEach((to) => {
 });
 
 router.afterEach((to, from, failure) => {
-  if (!failure && to.name !== from.name) track('screen_view', { screen: String(to.name) });
+  if (failure || to.name === from.name) return;
+  const page = String(to.name);
+  track('screen_view', { screen: page });
+  trackGuestPage(page);
 });

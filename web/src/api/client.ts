@@ -108,10 +108,12 @@ export interface RequestOptions {
   body?: unknown;
   /** false — публичный вызов: без токена и без refresh. */
   auth?: boolean;
+  /** Запрос уйдёт, даже если вкладку сразу закроют. */
+  keepalive?: boolean;
 }
 
 export async function api<T = void>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { method = 'GET', body, auth = true } = options;
+  const { method = 'GET', body, auth = true, keepalive } = options;
   const isForm = body instanceof FormData;
 
   const send = async () => {
@@ -122,6 +124,7 @@ export async function api<T = void>(path: string, options: RequestOptions = {}):
       return await fetch(`/api${path}`, {
         method,
         headers,
+        keepalive,
         body: isForm ? body : body === undefined ? undefined : JSON.stringify(body),
       });
     } catch {

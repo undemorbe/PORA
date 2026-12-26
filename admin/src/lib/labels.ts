@@ -18,6 +18,19 @@ export const EVENT_LABELS: Record<string, string> = {
   paywall_viewed: 'Экран подписки',
   subscription_started: 'Подписка началась',
   subscription_expired: 'Подписка закончилась',
+  guest_visit: 'Визит на сайт без входа',
+  guest_page_view: 'Страница сайта без входа',
+};
+
+/** Страницы сайта, которые видит гость, по именам маршрутов. */
+export const SITE_PAGE_LABELS: Record<string, string> = {
+  LandingRoute: 'Главная',
+  AuthRoute: 'Вход',
+  PasswordAuthRoute: 'Вход по паролю',
+  SupportRoute: 'Поддержка',
+  PrivacyRoute: 'Конфиденциальность',
+  TermsRoute: 'Условия',
+  RightsRoute: 'Права',
 };
 
 export const FUNNEL_LABELS: Record<string, string> = {

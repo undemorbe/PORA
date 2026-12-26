@@ -1,8 +1,15 @@
 /** Методы API бэкенда Pora. */
+import { signUpAttribution, type Attribution } from '../domain/attribution';
 import { api, type Tokens } from './client';
 import type { BriefItem, Family, Item, ListInfo, NewItem, PasswordLogin, Person, Plan, PopularProduct, Subscription } from './types';
 
 const id = encodeURIComponent;
+
+/** Источник перехода для регистрации; неизвестный не отправляется. */
+function signUpSource(): { attribution?: Attribution } {
+  const attribution = signUpAttribution();
+  return Object.keys(attribution).length ? { attribution } : {};
+}
 
 /** Телефон и почта уходят в разных полях. */
 export function destinationBody(destination: string): { phone: string } | { email: string } {
@@ -22,12 +29,12 @@ export const pora = {
     api<Tokens & { status: string }>('/authorize/verify-otp', {
       method: 'POST',
       auth: false,
-      body: { ...destinationBody(destination), otp, client: 'web' },
+      body: { ...destinationBody(destination), otp, client: 'web', ...signUpSource() },
     }),
   passwordLogin: (body: PasswordLogin) =>
     api<Tokens>('/authorize/login', { method: 'POST', auth: false, body: { ...body, client: 'web' } }),
   passwordRegister: (body: PasswordLogin) =>
-    api<Tokens>('/authorize/register', { method: 'POST', auth: false, body: { ...body, client: 'web' } }),
+    api<Tokens>('/authorize/register', { method: 'POST', auth: false, body: { ...body, client: 'web', ...signUpSource() } }),
   /** Пустой логин — пароль ещё не задан. */
   passwordInfo: () => api<{ login: string }>('/authorize/password'),
   setPassword: (body: PasswordLogin & { 'current-password'?: string }) => api('/authorize/password', { method: 'PUT', body }),
@@ -80,4 +87,5 @@ export const pora = {
   productIcon: (name: string) => api<{ icon: string; section: string }>('/ai/icon', { method: 'POST', body: { name } }),
   recipePage: (body: object) => api<object>('/recipes/page', { method: 'POST', body }),
   events: (events: object[]) => api('/analytics/events', { method: 'POST', body: { events } }),
+  visits: (events: object[]) => api('/visits', { method: 'POST', auth: false, keepalive: true, body: { events } }),
 };

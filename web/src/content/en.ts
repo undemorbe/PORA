@@ -79,6 +79,7 @@ const content: SiteContent = {
           'Content: lists, items, reminders and members of shared lists.',
           'Technical data: IP address, sign-in times, platform, app version and a device identifier for notifications.',
           'Statistics: which screens you opened and how many items you added and bought.',
+          'Visits without signing in: the pages opened and the site or ad link you came from. Your address and name are not recorded with them.',
           'Subscription: its type, term and status. We never receive your card details; Google Play handles them.',
           'Support messages and reports about AI answers.',
         ],
@@ -121,7 +122,7 @@ const content: SiteContent = {
         `Write to ${SUPPORT_EMAIL} from your account email. If you’re not happy with our reply, you can contact the data protection authority in your country.`,
       ] },
       { title: 'How we protect data', body: ['Connections to Pora are encrypted. You sign in with a one-time code, and we store no passwords. Access to the server is restricted. No service can guarantee complete security. If a breach affects your data, we’ll tell you as the law requires.'] },
-      { title: 'What is stored in your browser', body: ['The site keeps your sign-in, language, theme and notification history in the browser’s local storage. There are no advertising cookies or third-party trackers on the site. Account data is removed from the browser when you sign out.'] },
+      { title: 'What is stored in your browser', body: ['The site keeps your sign-in, language, theme and notification history in the browser’s local storage. Before you sign in it remembers that you have visited and, for 30 days, the site or ad link you came from; when you create an account, that source is saved in its statistics. There are no advertising cookies or third-party trackers on the site. Account data is removed from the browser when you sign out.'] },
       { title: 'Children', body: ['Pora is not intended for children under 16, and we don’t knowingly collect their data. If a child has created an account, write to us and we’ll delete it.'] },
       { title: 'Changes and contact', body: [
         'If this policy changes, we’ll update the date at the top of the page. We’ll announce important changes in the app or by email.',

@@ -79,6 +79,7 @@ const content: SiteContent = {
           'Inhalte: Listen, Produkte, Erinnerungen und Mitglieder gemeinsamer Listen.',
           'Technische Daten: IP-Adresse, Anmeldezeiten, Plattform, App-Version und eine Gerätekennung für Benachrichtigungen.',
           'Statistik: welche Ansichten du geöffnet und wie viele Produkte du hinzugefügt und gekauft hast.',
+          'Besuche ohne Anmeldung: geöffnete Seiten und die Website oder der Werbelink, über den du gekommen bist. Adresse und Name werden dabei nicht gespeichert.',
           'Abo: Art, Laufzeit und Status. Deine Kartendaten erhalten wir nie, sie verarbeitet Google Play.',
           'Nachrichten an den Support und Meldungen zu KI-Antworten.',
         ],
@@ -121,7 +122,7 @@ const content: SiteContent = {
         `Schreib von der E-Mail deines Kontos an ${SUPPORT_EMAIL}. Bist du mit der Antwort nicht zufrieden, kannst du dich an die Datenschutzbehörde deines Landes wenden.`,
       ] },
       { title: 'Wie wir Daten schützen', body: ['Verbindungen zu Pora sind verschlüsselt. Du meldest dich mit einem Einmalcode an, Passwörter speichern wir nicht. Der Zugang zum Server ist beschränkt. Vollständige Sicherheit kann kein Dienst garantieren. Betrifft ein Datenleck deine Daten, informieren wir dich, wie es das Gesetz verlangt.'] },
-      { title: 'Was im Browser gespeichert wird', body: ['Die Website speichert Anmeldung, Sprache, Design und Benachrichtigungsverlauf im lokalen Speicher des Browsers. Es gibt keine Werbe-Cookies und keine Tracker von Dritten. Beim Abmelden werden die Kontodaten aus dem Browser entfernt.'] },
+      { title: 'Was im Browser gespeichert wird', body: ['Die Website speichert Anmeldung, Sprache, Design und Benachrichtigungsverlauf im lokalen Speicher des Browsers. Vor der Anmeldung merkt sie sich, dass du schon hier warst, und 30 Tage lang die Website oder den Werbelink, über den du gekommen bist; bei der Registrierung wird diese Quelle in der Statistik des Kontos gespeichert. Es gibt keine Werbe-Cookies und keine Tracker von Dritten. Beim Abmelden werden die Kontodaten aus dem Browser entfernt.'] },
       { title: 'Kinder', body: ['Pora ist nicht für Kinder unter 16 Jahren bestimmt, und wir erheben ihre Daten nicht wissentlich. Hat ein Kind ein Konto angelegt, schreib uns, und wir löschen es.'] },
       { title: 'Änderungen und Kontakt', body: [
         'Ändert sich diese Erklärung, aktualisieren wir das Datum oben auf der Seite. Über wichtige Änderungen informieren wir in der App oder per E-Mail.',

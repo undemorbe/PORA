@@ -3,6 +3,7 @@ import { nextTick } from 'vue';
 import { click, mockApi, render, submit, type } from '../test-utils';
 import AiPage from './AiPage.vue';
 import PushPage from './PushPage.vue';
+import SitePage from './SitePage.vue';
 import SubscriptionsPage from './SubscriptionsPage.vue';
 import UsersPage from './UsersPage.vue';
 
@@ -140,4 +141,34 @@ it('пользователи: ошибка показывает «Повтори
   routes['GET /api/admin/users'] = [200, { users: [], total: 0, page: 1, 'page-size': 50 }];
   click(root, 'Повторить');
   await vi.waitFor(() => expect(root.textContent).toContain('Пользователей пока нет'));
+});
+
+it('сайт: визиты, доля регистраций и источники', async () => {
+  mockApi({
+    'GET /api/admin/site': [
+      200,
+      {
+        visits: 40,
+        'new-visitors': 30,
+        signups: 2,
+        days: [{ date: '2026-12-26', count: 40 }],
+        sources: [
+          { source: 'telegram', medium: 'post', campaign: 'launch', visits: 25, signups: 2 },
+          { source: '', medium: '', campaign: '', visits: 15, signups: 0 },
+        ],
+        pages: [{ name: 'LandingRoute', count: 38 }],
+      },
+    ],
+  });
+  const root = await render(SitePage);
+  await vi.waitFor(() => expect(root.textContent).toContain('telegram'));
+  const rows = [...root.querySelectorAll('.table-wrap tbody tr')].map((row) =>
+    [...row.children].map((cell) => cell.textContent),
+  );
+  expect(rows).toEqual([
+    ['telegram', 'post', 'launch', '25', '2'],
+    ['Прямой заход', '—', '—', '15', '0'],
+  ]);
+  expect(root.textContent).toContain('5,0% от визитов');
+  expect(root.textContent).toContain('Главная');
 });

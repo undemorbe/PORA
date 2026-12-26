@@ -107,6 +107,24 @@ export interface AdminPlatforms {
   versions: NameCount[] | null;
 }
 
+/** Источник: метка `utm_source`, без неё сайт, с которого пришли; пустой — прямой заход. */
+export interface SiteSource {
+  source: string;
+  medium: string;
+  campaign: string;
+  visits: number;
+  signups: number;
+}
+
+export interface AdminSite {
+  visits: number;
+  'new-visitors': number;
+  signups: number;
+  days: DayCount[];
+  sources: SiteSource[];
+  pages: NameCount[];
+}
+
 export interface AdminUserRow {
   id: string;
   email: string;

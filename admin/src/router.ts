@@ -18,6 +18,7 @@ export const SECTIONS: Section[] = [
   { path: '/engagement', label: 'Вовлечённость', period: true, page: () => import('./pages/EngagementPage.vue') },
   { path: '/products', label: 'Товары', period: true, page: () => import('./pages/ProductsPage.vue') },
   { path: '/platforms', label: 'Платформы', period: true, page: () => import('./pages/PlatformsPage.vue') },
+  { path: '/site', label: 'Сайт', period: true, page: () => import('./pages/SitePage.vue') },
   { path: '/push', label: 'Рассылка', page: () => import('./pages/PushPage.vue') },
   { path: '/audit', label: 'Журнал', page: () => import('./pages/AuditPage.vue') },
 ];

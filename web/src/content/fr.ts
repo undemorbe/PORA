@@ -79,6 +79,7 @@ const content: SiteContent = {
           'Contenu : listes, produits, rappels et membres des listes partagées.',
           'Données techniques : adresse IP, heures de connexion, plateforme, version de l’application et identifiant de l’appareil pour les notifications.',
           'Statistiques : écrans ouverts, nombre de produits ajoutés et achetés.',
+          'Visites sans connexion : pages ouvertes et site ou lien publicitaire d’où vous venez. Ni votre adresse ni votre nom n’y sont associés.',
           'Abonnement : type, durée et état. Nous ne recevons jamais vos données bancaires, traitées par Google Play.',
           'Messages à l’assistance et signalements de réponses de l’IA.',
         ],
@@ -121,7 +122,7 @@ const content: SiteContent = {
         `Écrivez à ${SUPPORT_EMAIL} depuis l’adresse du compte. Si notre réponse ne vous convient pas, vous pouvez saisir l’autorité de protection des données de votre pays.`,
       ] },
       { title: 'Comment nous protégeons les données', body: ['Les connexions à Pora sont chiffrées. Vous vous connectez avec un code à usage unique et nous ne stockons aucun mot de passe. L’accès au serveur est restreint. Aucun service ne peut garantir une sécurité totale. Si une fuite touche vos données, nous vous en informerons comme la loi l’exige.'] },
-      { title: 'Ce qui est stocké dans le navigateur', body: ['Le site garde votre connexion, la langue, le thème et l’historique des notifications dans le stockage local du navigateur. Il n’utilise ni cookies publicitaires ni traceurs tiers. Les données du compte sont effacées du navigateur à la déconnexion.'] },
+      { title: 'Ce qui est stocké dans le navigateur', body: ['Le site garde votre connexion, la langue, le thème et l’historique des notifications dans le stockage local du navigateur. Avant la connexion, il retient que vous êtes déjà venu et, pendant 30 jours, le site ou le lien publicitaire d’où vous venez ; à l’inscription, cette source est enregistrée dans les statistiques du compte. Il n’utilise ni cookies publicitaires ni traceurs tiers. Les données du compte sont effacées du navigateur à la déconnexion.'] },
       { title: 'Enfants', body: ['Pora n’est pas destinée aux enfants de moins de 16 ans et nous ne collectons pas sciemment leurs données. Si un enfant a créé un compte, écrivez-nous et nous le supprimerons.'] },
       { title: 'Modifications et contact', body: [
         'Si cette politique change, nous mettrons à jour la date en haut de la page. Les changements importants seront annoncés dans l’application ou par e-mail.',
