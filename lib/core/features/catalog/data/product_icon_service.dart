@@ -13,25 +13,51 @@ class ProductIconService implements ProductIconRepository {
   static const _cacheKey = 'product-icons-v1';
 
   @override
-  Future<Either<Failure, String>> choose(String name) async {
+  Future<Either<Failure, ProductChoice>> choose(String name) async {
     try {
-      return Right((await apiClient.getProductIcon(body: {'name': name})).icon);
+      final res = await apiClient.getProductIcon(body: {'name': name});
+      return Right(ProductChoice(icon: res.icon, section: res.section ?? ''));
     } catch (e, s) {
       return Left(FailureMapper.map(e, s));
     }
   }
 
   @override
-  Future<Map<String, String>> load() async {
+  Future<Map<String, StoredChoice>> load() async {
     final cached = await HiveJsonCache.read(_cacheKey);
     if (cached is! Map) return {};
     return {
       for (final MapEntry(:key, :value) in cached.entries)
-        if (key is String && value is String) key: value,
+        if (key is String) key: ?_decode(value),
     };
   }
 
   @override
-  Future<void> save(Map<String, String> icons) =>
-      HiveJsonCache.put(_cacheKey, icons);
+  Future<void> save(Map<String, StoredChoice> icons) =>
+      HiveJsonCache.put(_cacheKey, {
+        for (final MapEntry(:key, :value) in icons.entries)
+          key: {
+            'icon': value.choice.icon,
+            'section': value.choice.section,
+            'asked-at': value.askedAt.millisecondsSinceEpoch,
+          },
+      });
+
+  static StoredChoice? _decode(Object? value) => switch (value) {
+    // До разделов хранилось только имя картинки: такой ответ пора обновить.
+    final String icon => (
+      choice: ProductChoice(icon: icon),
+      askedAt: DateTime.fromMillisecondsSinceEpoch(0),
+    ),
+    {
+      'icon': final String icon,
+      'section': final String section,
+      'asked-at': final int askedAt,
+    } =>
+      (
+        choice: ProductChoice(icon: icon, section: section),
+        askedAt: DateTime.fromMillisecondsSinceEpoch(askedAt),
+      ),
+    _ => null,
+  };
 }

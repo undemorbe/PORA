@@ -51,7 +51,7 @@ abstract class ProductCatalog {
   static final _han = RegExp(r'\p{Script=Han}', unicode: true);
   static final _cache = <String, ProductKind>{};
 
-  /// Картинки, которые для незнакомых названий выбрал AI.
+  /// Картинки и разделы, которые для незнакомых названий выбрал AI.
   static final _learned = <String, ProductKind>{};
   static final _byArt = {
     for (final kind in [...kinds, fallback]) kind.art: kind,
@@ -72,17 +72,28 @@ abstract class ProductCatalog {
   static String keyOf(String name) =>
       name.trim().toLowerCase().replaceAll('ё', 'е');
 
-  /// Запоминает картинку для названия, которое каталог не узнаёт сам.
+  /// Каталог узнаёт название сам, без подсказок сервера.
+  static bool knows(String name) => _recognize(keyOf(name)) != null;
+
+  /// Запоминает картинку и раздел для названия, которое каталог не узнаёт
+  /// сам. Без известного раздела берётся раздел картинки.
   /// `false` — такой картинки в этой версии приложения нет.
-  static bool learn(String key, String art) {
+  static bool learn(String key, String art, String section) {
     final kind = _byArt[art];
     if (kind == null) return false;
-    _learned[key] = kind;
+    final keepSection =
+        section == kind.section || !AddItemDefaults.sections.contains(section);
+    _learned[key] = keepSection
+        ? kind
+        : ProductKind(art: art, tint: kind.tint, section: section);
     _cache.remove(key);
     return true;
   }
 
-  static ProductKind _find(String name) {
+  static ProductKind _find(String name) =>
+      _recognize(name) ?? _learned[name] ?? fallback;
+
+  static ProductKind? _recognize(String name) {
     final words = name.split(_notLetter).where((w) => w.isNotEmpty).toList();
     ProductKind? best;
     var bestScore = 0;
@@ -94,7 +105,7 @@ abstract class ProductCatalog {
         bestScore = score;
       }
     }
-    return best ?? _learned[name] ?? fallback;
+    return best;
   }
 
   static bool _matches(String stem, String name, List<String> words) {

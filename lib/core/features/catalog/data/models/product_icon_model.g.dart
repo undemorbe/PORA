@@ -7,4 +7,7 @@ part of 'product_icon_model.dart';
 // **************************************************************************
 
 ProductIconModel _$ProductIconModelFromJson(Map<String, dynamic> json) =>
-    ProductIconModel(icon: json['icon'] as String);
+    ProductIconModel(
+      icon: json['icon'] as String,
+      section: json['section'] as String?,
+    );

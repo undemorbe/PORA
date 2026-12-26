@@ -9,13 +9,14 @@ import 'package:pora/core/internal/extensions/either.dart';
 
 class _Repository implements ProductIconRepository {
   @override
-  Future<Either<Failure, String>> choose(String name) async => Right('pet');
+  Future<Either<Failure, ProductChoice>> choose(String name) async =>
+      Right(const ProductChoice(icon: 'pet'));
 
   @override
-  Future<Map<String, String>> load() async => {};
+  Future<Map<String, StoredChoice>> load() async => {};
 
   @override
-  Future<void> save(Map<String, String> icons) async {}
+  Future<void> save(Map<String, StoredChoice> icons) async {}
 }
 
 void main() {
