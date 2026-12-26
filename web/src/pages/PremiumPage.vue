@@ -1,19 +1,25 @@
 <script setup lang="ts">
-import { PhChatCircle, PhCookingPot, PhListChecks } from '@phosphor-icons/vue';
-import { computed } from 'vue';
+import { PhCalendarDots, PhCalendarX, PhChatCircle, PhCookingPot, PhListChecks, PhUser, PhUserCircle } from '@phosphor-icons/vue';
+import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { track } from '../api/events';
+import { pora } from '../api/pora';
+import type { Plan } from '../api/types';
 import { formatDate, t } from '../i18n';
 import { useSession } from '../stores/session';
 import ClipArt from '../ui/ClipArt.vue';
 import PageHeader from '../ui/PageHeader.vue';
 
-const SOURCES = ['settings', 'list_limit', 'ai_chat', 'ai_config'];
+const SOURCES = ['settings', 'list_limit', 'ai_chat', 'ai_config', 'week_menu'];
 const session = useSession();
 const route = useRoute();
 const from = String(route.query.from ?? '');
 track('paywall_viewed', { source: SOURCES.includes(from) ? from : 'settings' });
 void session.loadSubscription().catch(() => undefined);
+
+const plans = ref<Plan[]>([]);
+// Без тарифов страница остаётся полезной.
+void pora.plans().then((r) => (plans.value = r.plans ?? [])).catch(() => undefined);
 
 const status = computed(() => session.subscription);
 const problem = computed(() => ['grace_period', 'on_hold'].includes(status.value?.state ?? ''));
@@ -35,15 +41,29 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
       <li class="line"><PhChatCircle :size="26" /><span>{{ t('premiumFeatureAi') }}<br /><span class="small muted">{{ t('premiumFeatureAiSub') }}</span></span></li>
       <li class="line"><PhListChecks :size="26" /><span>{{ t('premiumFeatureLists') }}<template v-if="status && status['lists-limit'] !== null"><br /><span class="small muted">{{ t('premiumListsUsage', { used: status['lists-used'], limit: status['lists-limit'] }) }}</span></template></span></li>
       <li class="line"><PhCookingPot :size="26" /><span>{{ t('premiumFeatureRecipes') }}<br /><span class="small muted">{{ t('premiumFeatureRecipesSub') }}</span></span></li>
+      <li class="line"><PhCalendarDots :size="26" /><span>{{ t('premiumFeatureWeekMenu') }}<br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}</span></span></li>
     </ul>
     <section v-if="status && (status.premium || problem)" class="card stack">
       <div>
-        <h3>{{ t(problem ? 'premiumPaymentProblem' : 'premiumActive') }}</h3>
+        <h3>{{ problem ? t('premiumPaymentProblem') : status['plan-name'] ? t('premiumActivePlan', { plan: status['plan-name'] }) : t('premiumActive') }}</h3>
         <p class="muted">{{ problem ? t('premiumPaymentProblemSub') : until }}</p>
       </div>
+      <p v-if="status['ai-budget-left'] !== undefined">{{ t('premiumAiLeft', { percent: status['ai-budget-left'] }) }}<br /><span class="small muted">{{ t('premiumAiLeftSub') }}</span></p>
       <a v-if="status.provider === 'google_play'" class="btn primary" :href="manage" target="_blank" rel="noopener noreferrer">{{ t('premiumManage') }}</a>
     </section>
-    <p v-else class="card">{{ t('premiumInApp') }}</p>
+    <template v-else>
+      <ul v-if="plans.length" class="rows">
+        <li v-for="plan in plans" :key="plan.code" class="line"><span>{{ plan.name }}<br /><span class="small muted">{{ t('premiumPlanAi', { count: plan['ai-requests'] }) }}</span></span></li>
+      </ul>
+      <p class="card">{{ t('premiumInApp') }}</p>
+      <p class="small muted">{{ t('premiumFreeKept') }}</p>
+    </template>
+    <h2>{{ t('premiumHowTitle') }}</h2>
+    <ul class="rows">
+      <li class="line"><PhUserCircle :size="26" /><span>{{ t('premiumHowAccount') }}<br /><span class="small muted">{{ t('premiumHowAccountSub') }}</span></span></li>
+      <li class="line"><PhUser :size="26" /><span>{{ t('premiumHowPersonal') }}<br /><span class="small muted">{{ t('premiumHowPersonalSub') }}</span></span></li>
+      <li class="line"><PhCalendarX :size="26" /><span>{{ t('premiumHowCancel') }}<br /><span class="small muted">{{ t('premiumHowCancelSub') }}</span></span></li>
+    </ul>
     <RouterLink class="btn text" to="/privacy">{{ t('settingsPrivacy') }}</RouterLink>
   </div>
 </template>

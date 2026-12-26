@@ -14,6 +14,9 @@ const ru = {
   pageMissing: 'Такой страницы нет',
   photo: 'Выбрать фото',
   mainMenu: 'Основное меню',
+  // В приложении товар меняют долгим нажатием, на сайте — кнопкой.
+  hintListTileBody: 'Нажмите на товар, когда он в корзине, ещё раз — чтобы вернуть. Кнопка с тремя точками — изменить товар.',
+  helpFaqBoughtA: 'Нажмите на его плитку в списке. Повторное нажатие вернёт товар. Чтобы изменить количество или другие детали, нажмите кнопку с тремя точками на плитке.',
 };
 
 export type ExtraKey = keyof typeof ru;
@@ -33,6 +36,8 @@ export const extra: Record<Locale, Record<ExtraKey, string>> = {
     pageMissing: 'This page does not exist',
     photo: 'Choose a photo',
     mainMenu: 'Main menu',
+    hintListTileBody: 'Tap a product once it is in your cart, tap again to bring it back. Use the three-dot button to edit it.',
+    helpFaqBoughtA: 'Tap its tile in the list. Tap again to bring it back. To change the quantity or other details, use the three-dot button on the tile.',
   },
   de: {
     back: 'Zurück',
@@ -47,6 +52,8 @@ export const extra: Record<Locale, Record<ExtraKey, string>> = {
     pageMissing: 'Diese Seite gibt es nicht',
     photo: 'Foto auswählen',
     mainMenu: 'Hauptmenü',
+    hintListTileBody: 'Tippe auf ein Produkt, sobald es im Wagen liegt, und noch einmal, um es zurückzuholen. Zum Bearbeiten dient die Schaltfläche mit den drei Punkten.',
+    helpFaqBoughtA: 'Tippe auf seine Kachel in der Liste. Ein weiteres Tippen holt es zurück. Um Menge oder andere Details zu ändern, nutze die Schaltfläche mit den drei Punkten auf der Kachel.',
   },
   fr: {
     back: 'Retour',
@@ -61,6 +68,8 @@ export const extra: Record<Locale, Record<ExtraKey, string>> = {
     pageMissing: "Cette page n'existe pas",
     photo: 'Choisir une photo',
     mainMenu: 'Menu principal',
+    hintListTileBody: 'Touchez un produit dès qu’il est dans le panier, touchez encore pour annuler. Le bouton à trois points permet de le modifier.',
+    helpFaqBoughtA: 'Touchez sa vignette dans la liste. Touchez encore pour annuler. Pour changer la quantité ou d’autres détails, utilisez le bouton à trois points de la vignette.',
   },
   zh: {
     back: '返回',
@@ -75,5 +84,7 @@ export const extra: Record<Locale, Record<ExtraKey, string>> = {
     pageMissing: '页面不存在',
     photo: '选择照片',
     mainMenu: '主菜单',
+    hintListTileBody: '商品放进购物车后点按一下，再点一次可撤销。点按三点按钮可编辑商品。',
+    helpFaqBoughtA: '点按清单中的商品卡片，再点一次可撤销。要修改数量或其他信息，请点按卡片上的三点按钮。',
   },
 };

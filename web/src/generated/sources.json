@@ -1,5 +1,5 @@
 {
- "hash": "520dd39b59c353d69f94aa2d2f95c7a6ea9446b034c7c4bd8376cf4e1abc9fb4",
+ "hash": "edcc1248a84f659729d140b53ef13ad0271cafbdf922a77305cf9034aa5add1b",
  "files": [
   "assets/fonts/Rubik-Bold.ttf",
   "assets/fonts/Rubik-Medium.ttf",
@@ -82,6 +82,7 @@
   "assets/products3d/yogurt.webp",
   "lib/core/features/add_item/domain/add_item_defaults.dart",
   "lib/core/features/add_item/domain/quick_add.dart",
+  "lib/core/features/auth_and_validation/domain/password_rules.dart",
   "lib/core/features/brief/domain/entity/brief_product.dart",
   "lib/core/features/catalog/domain/product_catalog.dart",
   "lib/core/features/families/domain/entity/member.dart",
@@ -117,6 +118,8 @@
   "lib/core/features/recipe/domain/entity/recipe_ingredient.dart",
   "lib/core/features/recipe/domain/recipe_import_failure.dart",
   "lib/core/features/recipe/domain/recipe_units.dart",
+  "lib/core/features/week_menu/domain/generate_week_menu.dart",
+  "lib/core/features/week_menu/domain/week_menu.dart",
   "lib/core/internal/analytics/usage/usage_day.dart",
   "lib/core/internal/analytics/usage/usage_summary.dart",
   "lib/core/internal/errors/api_error_code.dart",

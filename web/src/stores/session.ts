@@ -5,7 +5,8 @@ import { clearEvents, track } from '../api/events';
 import { clearTokens, hasSession, setSessionLostHandler, setTokens } from '../api/client';
 import { pora } from '../api/pora';
 import { startSocket, stopSocket } from '../api/socket';
-import type { Person, Subscription } from '../api/types';
+import type { PasswordLogin, Person, Subscription } from '../api/types';
+import { resetIcons } from '../domain/productIcons';
 import { clearAccountData } from '../domain/storage';
 import { useGroups } from './groups';
 import { useNotices } from './notices';
@@ -46,12 +47,23 @@ export const useSession = defineStore('session', () => {
     return result.status.trim() === 'notRegistered';
   }
 
+  const signInWithPassword = async (account: PasswordLogin) => setTokens(await pora.passwordLogin(account));
+  /** После регистрации нужно имя. */
+  const register = async (account: PasswordLogin) => setTokens(await pora.passwordRegister(account));
+
+  async function setPassword(account: PasswordLogin, current?: string): Promise<void> {
+    await pora.setPassword({ ...account, 'current-password': current });
+    // Смена пароля завершает все сеансы, и этот тоже: входим заново. Не вышло — попросит войти позже.
+    if (current) await signInWithPassword(account).catch(() => undefined);
+  }
+
   /** Чистит всё, что принадлежит ушедшему пользователю. */
   function end(): void {
     stopSocket();
     clearEvents();
     clearTokens();
     clearAccountData();
+    resetIcons();
     useUsage().reset();
     useGroups().$reset();
     useNotices().$reset();
@@ -74,5 +86,5 @@ export const useSession = defineStore('session', () => {
 
   setSessionLostHandler(end);
 
-  return { signedIn, me, subscription, loadMe, loadSubscription, hasPremium, start, verify, end, logout, deleteAccount };
+  return { signedIn, me, subscription, loadMe, loadSubscription, hasPremium, start, verify, signInWithPassword, register, setPassword, end, logout, deleteAccount };
 });

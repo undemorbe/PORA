@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhBell, PhCaretRight, PhChatCircle, PhCrown, PhGlobe, PhInfo, PhLifebuoy, PhLock, PhMoon, PhSignOut, PhTrash, PhWarning } from '@phosphor-icons/vue';
+import { PhBell, PhCaretRight, PhChatCircle, PhCrown, PhGlobe, PhInfo, PhKey, PhLifebuoy, PhLock, PhMoon, PhQuestion, PhSignOut, PhTrash, PhWarning } from '@phosphor-icons/vue';
 import { ref } from 'vue';
 import { personName } from '../domain/shopping';
 import { locale, locales, setLocale, t, type Locale } from '../i18n';
@@ -54,6 +54,7 @@ async function deleteAccount(): Promise<void> {
         <span class="grow">{{ t('premiumTitle') }}<template v-if="session.subscription"><br /><span class="small muted">{{ t(session.subscription.premium ? 'premiumActive' : 'premiumSettingsSubtitle') }}</span></template></span>
         <PhCaretRight :size="18" />
       </RouterLink>
+      <RouterLink class="line" to="/settings/password"><PhKey :size="24" /><span class="grow">{{ t('passwordSignInTitle') }}</span><PhCaretRight :size="18" /></RouterLink>
     </div>
     <div class="rows">
       <label class="line"><PhMoon :size="24" /><span class="grow">{{ t('appearance') }}</span>
@@ -67,6 +68,7 @@ async function deleteAccount(): Promise<void> {
       <RouterLink class="line" to="/settings/assistant"><PhChatCircle :size="24" /><span class="grow">{{ t('advancedSettings') }}</span><PhCaretRight :size="18" /></RouterLink>
     </div>
     <div class="rows">
+      <RouterLink class="line" to="/settings/help"><PhQuestion :size="24" /><span class="grow">{{ t('helpTitle') }}</span><PhCaretRight :size="18" /></RouterLink>
       <button class="line" type="button" @click="writing = true"><PhLifebuoy :size="24" />{{ t('supportMessage') }}</button>
       <RouterLink class="line" to="/privacy"><PhLock :size="24" /><span class="grow">{{ t('settingsPrivacy') }}</span><PhCaretRight :size="18" /></RouterLink>
       <RouterLink class="line" to="/about"><PhInfo :size="24" /><span class="grow">{{ t('settingsAboutPora') }}</span><span class="small muted">{{ version }}</span><PhCaretRight :size="18" /></RouterLink>

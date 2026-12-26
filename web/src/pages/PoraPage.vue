@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhArrowClockwise, PhChartBar } from '@phosphor-icons/vue';
+import { PhArrowClockwise, PhCalendarDots, PhCaretRight, PhChartBar } from '@phosphor-icons/vue';
 import { computed, ref } from 'vue';
 import type { PopularProduct } from '../api/types';
 import { addItem } from '../domain/addItems';
@@ -79,6 +79,9 @@ async function add(list: string): Promise<void> {
       <MarkdownText v-if="tip" :text="tip" aria-live="polite" />
       <div v-else class="spinner" role="status" />
     </section>
+    <RouterLink class="rows" to="/pora/menu">
+      <span class="line"><PhCalendarDots :size="26" /><span class="grow">{{ t('weekMenuTitle') }}<br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}</span></span><PhCaretRight :size="18" /></span>
+    </RouterLink>
     <RouterLink class="btn primary" to="/pora/chat">{{ t('aiCtaTitle') }}</RouterLink>
   </div>
   <ListPickerSheet v-if="adding" @close="adding = null" @pick="add" />
@@ -91,6 +94,7 @@ async function add(list: string): Promise<void> {
 b { font-weight: 500; }
 .actions { display: flex; gap: 4px; margin-left: auto; }
 .actions .btn { min-height: 44px; padding: 8px 16px; border-radius: 12px; font-size: 1rem; }
+.line > svg { flex: none; }
 .tip { gap: 4px; }
 .face { margin: -8px 0 -4px -8px; }
 </style>

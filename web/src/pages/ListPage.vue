@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { PhPlus, PhShoppingCart } from '@phosphor-icons/vue';
+import { PhPlus, PhShoppingCart, PhUsers } from '@phosphor-icons/vue';
 import { computed, nextTick, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ApiError } from '../api/client';
+import { pora } from '../api/pora';
 import { addItem } from '../domain/addItems';
 import { parseQuickAdd } from '../domain/core';
 import { newItem } from '../domain/shopping';
@@ -10,8 +11,9 @@ import { useList } from '../domain/useList';
 import { t } from '../i18n';
 import { useGroups } from '../stores/groups';
 import { useUsage } from '../stores/usage';
-import { showError } from '../ui/feedback';
+import { showError, showToast } from '../ui/feedback';
 import ClipArt from '../ui/ClipArt.vue';
+import HintTour from '../ui/HintTour.vue';
 import InviteSheet from '../ui/InviteSheet.vue';
 import MenuButton from '../ui/MenuButton.vue';
 import PageHeader from '../ui/PageHeader.vue';
@@ -31,6 +33,7 @@ const search = ref<string | null>(null);
 const searchField = ref<HTMLInputElement>();
 const text = ref('');
 const adding = ref(false);
+const calling = ref(false);
 
 const shown = computed(() => {
   const query = search.value?.trim().toLowerCase();
@@ -47,6 +50,19 @@ const menu = computed(() => [
       ]
     : []),
 ]);
+
+async function callFamily(): Promise<void> {
+  calling.value = true;
+  try {
+    const { notified } = await pora.callFamily(props.id);
+    showToast(t(notified ? 'callFamilySent' : 'callFamilyNobody'));
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 429) showToast(t('callFamilyRecent'));
+    else showError(e, 'callFamilyFailed');
+  } finally {
+    calling.value = false;
+  }
+}
 
 async function openSearch(): Promise<void> {
   search.value = '';
@@ -81,7 +97,7 @@ async function add(): Promise<void> {
 
 <template>
   <div class="page list">
-    <PageHeader up="/"><MenuButton v-if="loaded" :label="t('more')" :items="menu" /></PageHeader>
+    <PageHeader up="/"><MenuButton v-if="loaded" data-hint="list-more" :label="t('more')" :items="menu" /></PageHeader>
 
     <div v-if="!loaded && error" class="stack center">
       <ClipArt :clip="missing ? 'search' : 'offline'" />
@@ -95,7 +111,8 @@ async function add(): Promise<void> {
           <h1>{{ name }}</h1>
           <p class="muted">{{ !items.length ? t('listEmpty') : toBuy.length ? t('itemsLeft', { count: toBuy.length }) : t('allBought') }}</p>
         </div>
-        <RouterLink v-if="toBuy.length" class="btn shop" :to="{ name: 'ShopModeRoute', params: { id } }"><PhShoppingCart :size="22" />{{ t('shopMode') }}</RouterLink>
+        <RouterLink v-if="toBuy.length" class="btn shop" data-hint="list-shop" :to="{ name: 'ShopModeRoute', params: { id } }"><PhShoppingCart :size="22" />{{ t('shopMode') }}</RouterLink>
+        <button v-if="group?.familyId && group.members.length > 1" class="btn call" type="button" :disabled="calling" @click="callFamily"><PhUsers :size="20" />{{ t('callFamily') }}</button>
       </header>
 
       <div v-if="search !== null" class="row search">
@@ -106,15 +123,16 @@ async function add(): Promise<void> {
       <div v-if="!items.length" class="stack center empty"><ClipArt clip="empty" /><h2>{{ t('listNoProductsTitle') }}</h2><p class="muted">{{ t('listNoProductsSubtitle') }}</p></div>
       <div v-else-if="!shown.length" class="stack center empty"><ClipArt clip="search" /><p class="muted">{{ t('searchNothingFound') }}</p></div>
       <TransitionGroup v-else tag="ul" name="tiles" class="grid" appear appear-active-class="tiles-first">
-        <ProductTile v-for="(item, i) in shown" :key="item.id" :style="{ '--i': Math.min(i, 14) }" :item="item" :list="id" @toggle="setBought(item, !item.checked)" />
+        <ProductTile v-for="(item, i) in shown" :key="item.id" :style="{ '--i': Math.min(i, 14) }" :data-hint="i ? undefined : 'list-tile'" :item="item" :list="id" @toggle="setBought(item, !item.checked)" />
       </TransitionGroup>
 
-      <form class="quick" @submit.prevent="add">
+      <form class="quick" data-hint="list-add" @submit.prevent="add">
         <input v-model="text" class="field" :placeholder="t('quickAddHint')" :aria-label="t('listAdd')" autocomplete="off" enterkeyhint="done" />
         <button class="btn primary" :disabled="adding || !text.trim()" :aria-label="t('listAdd')"><PhPlus :size="24" /></button>
       </form>
     </template>
   </div>
+  <HintTour v-if="loaded && !error" tour="list" />
   <InviteSheet v-if="inviting" :family="group!.familyId!" @close="inviting = false" />
 </template>
 
@@ -122,6 +140,7 @@ async function add(): Promise<void> {
 .list { display: flex; flex-direction: column; min-height: calc(100dvh - 73px - env(safe-area-inset-bottom)); padding-bottom: 0; }
 .title { align-items: flex-start; flex-wrap: wrap; margin-bottom: 16px; }
 .title .grow { flex-basis: 120px; }
+.call { min-height: 48px; gap: 8px; }
 .search { margin-bottom: 16px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(106px, 100%), 1fr)); gap: 8px; }
 @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; } }

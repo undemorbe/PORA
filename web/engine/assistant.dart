@@ -1,4 +1,5 @@
-// Тяжёлая логика приложения: импорт рецептов, промпты Pora AI, статистика.
+// Тяжёлая логика приложения: импорт рецептов, промпты Pora AI, меню на неделю,
+// статистика.
 // Собирается в src/generated/assistant.js и загружается по требованию.
 import 'dart:convert';
 import 'dart:js_interop';
@@ -17,6 +18,8 @@ import 'package:pora/core/features/recipe/data/datasource/recipe_scraper.dart';
 import 'package:pora/core/features/recipe/domain/chat_recipe_extractor.dart';
 import 'package:pora/core/features/recipe/domain/entity/recipe.dart';
 import 'package:pora/core/features/recipe/domain/recipe_units.dart';
+import 'package:pora/core/features/week_menu/domain/generate_week_menu.dart';
+import 'package:pora/core/features/week_menu/domain/week_menu.dart';
 import 'package:pora/core/internal/analytics/usage/usage_day.dart';
 import 'package:pora/core/internal/analytics/usage/usage_summary.dart';
 import 'package:pora/core/internal/errors/failure.dart';
@@ -28,6 +31,9 @@ extension type PoraAssistant._(JSObject _) implements JSObject {
     JSFunction extractRecipe,
     JSFunction chat,
     JSFunction tip,
+    JSFunction weekMenu,
+    JSFunction parseMenu,
+    JSFunction menuPurchases,
     JSFunction usageSummary,
   });
 }
@@ -116,17 +122,21 @@ class _Product extends ProductEntity {
       );
 }
 
-AiContext _context(Map<dynamic, dynamic> json) => AiContext(
-  allProducts: [for (final p in json['products'] as List) _Product(p as Map)],
-  briefProducts: [
-    for (final p in (json['brief'] as List?) ?? const [])
-      if (p is Map)
-        BriefProductEntity(
-          title: '${p['title']}',
-          leading: p['leading'] as String?,
-        ),
-  ],
-);
+List<ProductEntity> _products(Map<dynamic, dynamic> json) => [
+  for (final p in json['products'] as List) _Product(p as Map),
+];
+
+List<BriefProductEntity> _brief(Map<dynamic, dynamic> json) => [
+  for (final p in (json['brief'] as List?) ?? const [])
+    if (p is Map)
+      BriefProductEntity(
+        title: '${p['title']}',
+        leading: p['leading'] as String?,
+      ),
+];
+
+AiContext _context(Map<dynamic, dynamic> json) =>
+    AiContext(allProducts: _products(json), briefProducts: _brief(json));
 
 Map<String, Object?> _recipeJson(RecipeEntity recipe) => {
   'title': recipe.title,
@@ -216,6 +226,73 @@ JSPromise<JSString> _tip(String request, JSFunction ask) {
   ).toJS;
 }
 
+List<MenuMeal> _meals(Map<dynamic, dynamic> json) => [
+  for (final line in json['meals'] as List) ?MenuMeal.parse('$line'),
+];
+
+String _mealsJson(List<MenuMeal> meals) => jsonEncode([
+  for (final meal in meals)
+    {
+      // Строка — то, что хранится и возвращается обратно в запросах.
+      'line': meal.toLine(),
+      'day': meal.slot.day,
+      'type': meal.slot.type.name,
+      'title': meal.title,
+      'portion': meal.portion,
+      'ingredients': [
+        for (final i in meal.ingredients)
+          {'name': i.name, 'amount': i.amount.value, 'unit': i.amount.unit},
+      ],
+    },
+]);
+
+/// Составляет меню или дополняет `meals`; готовое отдаёт в [onProgress].
+/// Ответ: `{complete}`.
+JSPromise<JSString> _weekMenu(
+  String request,
+  JSFunction ask,
+  JSFunction onProgress,
+) {
+  Future<JSString> run() async {
+    final json = jsonDecode(request) as Map;
+    final failure = await GenerateWeekMenuUseCase(repository: _JsAi(ask)).call(
+      languageCode: json['language'] as String,
+      cuisine: json['cuisine'] as String,
+      wishes: json['wishes'] as String,
+      products: _products(json),
+      context: AiContext(briefProducts: _brief(json)),
+      meals: _meals(json),
+      onProgress: (meals) =>
+          onProgress.callAsFunction(null, _mealsJson(meals).toJS),
+    );
+    return jsonEncode({'complete': failure == null}).toJS;
+  }
+
+  return run().toJS;
+}
+
+String _parseMenu(String request) =>
+    _mealsJson(_meals(jsonDecode(request) as Map));
+
+String _menuPurchases(String request) {
+  final json = jsonDecode(request) as Map;
+  return jsonEncode([
+    for (final p in menuPurchases(
+      meals: _meals(json),
+      servings: (json['servings'] as num).toInt(),
+      products: _products(json),
+    ))
+      {
+        'key': p.key,
+        'name': p.name,
+        'quantity': p.quantity,
+        'unit': p.unit,
+        'dishes': p.dishes,
+        'available': p.available,
+      },
+  ]);
+}
+
 /// [request]: `{days: UsageDay[], period, now: ISO, logins: ISO[]}`.
 String _usageSummary(String request) {
   final json = jsonDecode(request) as Map;
@@ -280,6 +357,9 @@ void main() {
     extractRecipe: _extractRecipe.toJS,
     chat: _chat.toJS,
     tip: _tip.toJS,
+    weekMenu: _weekMenu.toJS,
+    parseMenu: _parseMenu.toJS,
+    menuPurchases: _menuPurchases.toJS,
     usageSummary: _usageSummary.toJS,
   );
 }

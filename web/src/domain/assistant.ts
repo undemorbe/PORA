@@ -12,6 +12,9 @@ interface RawAssistant {
   extractRecipe(text: string): string;
   chat(request: string, ask: Ask): Promise<string>;
   tip(request: string, ask: Ask): Promise<string>;
+  weekMenu(request: string, ask: Ask, onProgress: (meals: string) => void): Promise<string>;
+  parseMenu(request: string): string;
+  menuPurchases(request: string): string;
   usageSummary(request: string): string;
 }
 
@@ -29,6 +32,34 @@ export interface Recipe {
   servings: string | null;
   ingredients: Ingredient[];
 }
+
+export interface Meal {
+  /** Запись блюда для хранения и следующих запросов. */
+  line: string;
+  /** 1 — понедельник. */
+  day: number;
+  type: 'breakfast' | 'lunch' | 'dinner';
+  title: string;
+  /** Вес порции, граммы. */
+  portion: number;
+  /** Продукты на одну порцию. */
+  ingredients: { name: string; amount: number; unit: string }[];
+}
+
+/** Строка покупок на неделю. */
+export interface MenuPurchase {
+  key: string;
+  name: string;
+  quantity: number;
+  unit: string;
+  /** В скольких блюдах используется. */
+  dishes: number;
+  /** Уже куплено или есть в списке. */
+  available: boolean;
+}
+
+/** Завтрак, обед и ужин на семь дней. */
+export const MENU_SIZE = 21;
 
 export interface ChatMessage {
   role: 'user' | 'assistant';
@@ -132,6 +163,26 @@ export const askPora = (request: AiContext & { history: ChatMessage[]; language:
 
 export const generateTip = (request: AiContext & { topic: string; language: string }) =>
   answer((engine, ask) => engine.tip(JSON.stringify(request), ask), 'tips');
+
+/** Составляет меню или дополняет `meals`; готовое после каждой части — в onProgress. */
+export async function generateWeekMenu(
+  request: AiContext & { language: string; cuisine: string; wishes: string; meals: string[] },
+  onProgress: (meals: Meal[]) => void,
+): Promise<void> {
+  let error: unknown;
+  const engine = await assistant();
+  const ask = asker('chat', (e) => (error = e));
+  const result = JSON.parse(await engine.weekMenu(JSON.stringify(request), ask, (meals) => onProgress(JSON.parse(meals)))) as { complete: boolean };
+  if (!result.complete) throw error ?? new ApiError(502, 'MENU_INCOMPLETE', 'incomplete');
+}
+
+export async function parseMenu(meals: string[]): Promise<Meal[]> {
+  return JSON.parse((await assistant()).parseMenu(JSON.stringify({ meals })));
+}
+
+export async function menuPurchases(meals: string[], servings: number, products: Item[]): Promise<MenuPurchase[]> {
+  return JSON.parse((await assistant()).menuPurchases(JSON.stringify({ meals, servings, products })));
+}
 
 export async function scrapeRecipe(url: string, language: string): Promise<{ recipe?: Recipe; error?: RecipeError }> {
   return JSON.parse(await (await assistant()).scrapeRecipe(url, language, loadPage, asker('chat')));

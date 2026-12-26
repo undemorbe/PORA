@@ -16,7 +16,7 @@ const amount = computed(() => (props.item.quantity === 1 && props.item.unit === 
 <template>
   <li class="tile" :class="{ bought: item.checked, urgent: item.urgent && !item.checked }" :style="{ '--tile': kind.tint }">
     <button class="main" type="button" :aria-pressed="item.checked" @click="$emit('toggle')">
-      <ProductArt :art="kind.art" />
+      <ProductArt :name="item.name" />
       <span class="name">{{ item.name }}</span>
       <span v-if="amount && !item.checked" class="small">{{ amount }}</span>
       <span v-if="item.urgent && !item.checked" class="sr-only">{{ t('urgent') }}</span>

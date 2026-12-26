@@ -56,6 +56,22 @@ export interface Subscription {
   'expires-at'?: string;
   'lists-used': number;
   'lists-limit': number | null;
+  'plan-name'?: string;
+  /** Остаток месячного запаса AI в процентах. */
+  'ai-budget-left'?: number;
+}
+
+export interface Plan {
+  code: string;
+  name: string;
+  /** Запас запросов к AI на месяц. */
+  'ai-requests': number;
+}
+
+/** Вход по логину и паролю. */
+export interface PasswordLogin {
+  login: string;
+  password: string;
 }
 
 export interface BriefItem {
