@@ -76,15 +76,21 @@ abstract class _SettingsStoreBase with Store {
     }
   }
 
+  /// Выходит из аккаунта. С [keepQuickSignIn] сессия на сервере остаётся и
+  /// ждёт быстрого входа; если он выключен, выход всё равно полный.
   @action
-  Future<void> logout() async {
+  Future<void> logout({bool keepQuickSignIn = false}) async {
     // Пока токен жив (до серверного logout) — отправляем накопленные события
     // текущего юзера. Не дождались — остаток вычистит _clearSession.
     await BackendEventSink.instance.flush().timeout(
       logoutAnalyticsFlushTimeout,
       onTimeout: () {},
     );
-    await GetIt.I<LogoutUseCase>().call();
+    final quickSignIn = GetIt.I<QuickSignIn>();
+    if (!keepQuickSignIn || !await quickSignIn.keepSession()) {
+      await quickSignIn.forget();
+      await GetIt.I<LogoutUseCase>().call();
+    }
     await _clearSession();
   }
 
@@ -100,6 +106,7 @@ abstract class _SettingsStoreBase with Store {
     try {
       final res = await GetIt.I<DeleteAccountUseCase>().call();
       if (res.isLeft) return false;
+      await GetIt.I<QuickSignIn>().forget();
       await _clearSession();
       return true;
     } finally {

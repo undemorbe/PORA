@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -81,8 +81,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -90,9 +89,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2737,6 +2734,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the Profile tab and tap Delete account at the bottom.'**
   String get helpFaqDeleteAccountA;
+
+  /// No description provided for @authPasswordSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with login and password'**
+  String get authPasswordSignIn;
+
+  /// No description provided for @passwordSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Login and password'**
+  String get passwordSignInTitle;
+
+  /// No description provided for @passwordSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in without a code.'**
+  String get passwordSignInSubtitle;
+
+  /// No description provided for @passwordSignInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get passwordSignInButton;
+
+  /// No description provided for @passwordRegisterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New account'**
+  String get passwordRegisterTitle;
+
+  /// No description provided for @passwordRegisterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a login and a password. No phone or email needed.'**
+  String get passwordRegisterSubtitle;
+
+  /// No description provided for @passwordRegisterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get passwordRegisterButton;
+
+  /// No description provided for @passwordToRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'No account? Create one'**
+  String get passwordToRegister;
+
+  /// No description provided for @passwordToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get passwordToSignIn;
+
+  /// No description provided for @passwordNoRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your password: this account can\'t be recovered without it.'**
+  String get passwordNoRecovery;
+
+  /// No description provided for @passwordLoginLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get passwordLoginLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @passwordNewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get passwordNewLabel;
+
+  /// No description provided for @passwordCurrentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get passwordCurrentLabel;
+
+  /// No description provided for @passwordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get passwordShow;
+
+  /// No description provided for @passwordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get passwordHide;
+
+  /// No description provided for @passwordLoginInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 32 characters: Latin letters, digits, dot, hyphen, underscore'**
+  String get passwordLoginInvalid;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The password is too long'**
+  String get passwordTooLong;
+
+  /// No description provided for @passwordSameAsLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'The password must differ from the login'**
+  String get passwordSameAsLogin;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get passwordRequired;
+
+  /// No description provided for @passwordWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong login or password'**
+  String get passwordWrong;
+
+  /// No description provided for @passwordCurrentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The current password is wrong'**
+  String get passwordCurrentWrong;
+
+  /// No description provided for @passwordLoginTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This login is already taken'**
+  String get passwordLoginTaken;
+
+  /// No description provided for @tooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later'**
+  String get tooManyAttempts;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign in. Check your connection and try again'**
+  String get signInFailed;
+
+  /// No description provided for @passwordSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets you sign in without a code'**
+  String get passwordSettingsSubtitle;
+
+  /// No description provided for @passwordSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Password saved'**
+  String get passwordSaved;
+
+  /// No description provided for @quickSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick sign-in'**
+  String get quickSignInTitle;
+
+  /// No description provided for @quickSignInMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'{method, select, faceId{Face ID} touchId{Touch ID} screenLock{Screen lock} other{Fingerprint or face}}'**
+  String quickSignInMethod(String method);
+
+  /// No description provided for @quickSignInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{method, select, faceId{Sign in with Face ID} touchId{Sign in with Touch ID} screenLock{Sign in with screen lock} other{Sign in with fingerprint or face}}'**
+  String quickSignInButton(String method);
+
+  /// No description provided for @quickSignInReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you to sign in to Pora'**
+  String get quickSignInReason;
+
+  /// No description provided for @quickSignInExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved sign-in has expired. Sign in the usual way'**
+  String get quickSignInExpired;
+
+  /// No description provided for @quickSignInLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Unlock the screen with your code and try again'**
+  String get quickSignInLocked;
+
+  /// No description provided for @quickSignInUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t verify it\'s you on this device'**
+  String get quickSignInUnavailable;
+
+  /// No description provided for @logoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get logoutTitle;
+
+  /// No description provided for @logoutKeepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick sign-in is on: you can come back without a password or code. Forget the account if someone else will use this device.'**
+  String get logoutKeepBody;
+
+  /// No description provided for @logoutKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get logoutKeep;
+
+  /// No description provided for @logoutForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out and forget account'**
+  String get logoutForget;
 }
 
 class _AppLocalizationsDelegate

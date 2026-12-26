@@ -5,6 +5,7 @@ import 'package:pora/core/features/auth_and_validation/presentation/controller/a
 import 'package:pora/core/features/auth_and_validation/presentation/controller/privacy_store.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_destination_field.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_layout.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/widgets/quick_sign_in_button.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
@@ -71,18 +72,30 @@ class _AuthPageState extends State<AuthPage> {
           onPressed: _submit,
         ),
       ),
-      footer: TextButton(
-        onPressed: _privacy.openPrivacy,
-        child: Text(
-          l.authPrivatePolicy,
-          textAlign: TextAlign.center,
-          style: PoraText.small.copyWith(
-            color: context.colors.textMuted,
-            decoration: TextDecoration.underline,
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextButton(
+            onPressed: () => context.router.push(const PasswordAuthRoute()),
+            child: Text(l.authPasswordSignIn, textAlign: TextAlign.center),
           ),
-        ),
+          TextButton(
+            onPressed: _privacy.openPrivacy,
+            child: Text(
+              l.authPrivatePolicy,
+              textAlign: TextAlign.center,
+              style: PoraText.small.copyWith(
+                color: context.colors.textMuted,
+                decoration: TextDecoration.underline,
+              ),
+            ),
+          ),
+        ],
       ),
-      children: [AuthDestinationField(controller: _destination)],
+      children: [
+        const QuickSignInButton(),
+        AuthDestinationField(controller: _destination),
+      ],
     );
   }
 }

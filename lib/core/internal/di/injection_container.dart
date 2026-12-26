@@ -240,6 +240,40 @@ class InjectionContainer {
     _getIt.registerFactory<VerifyOtpUseCase>(
       () => VerifyOtpUseCase(authRepository: _getIt<AuthRepository>()),
     );
+    _getIt.registerFactory<AcceptSignInUseCase>(
+      () => AcceptSignInUseCase(
+        tokens: _getIt<TokensRepository>(),
+        quickSignIn: _getIt<QuickSignInRepository>(),
+      ),
+    );
+
+    //! Auth(password) feature
+    _getIt.registerFactory<SignInWithPasswordUseCase>(
+      () => SignInWithPasswordUseCase(
+        repository: _getIt<PasswordAuthRepository>(),
+      ),
+    );
+    _getIt.registerFactory<RegisterWithPasswordUseCase>(
+      () => RegisterWithPasswordUseCase(
+        repository: _getIt<PasswordAuthRepository>(),
+      ),
+    );
+    _getIt.registerFactory<GetPasswordLoginUseCase>(
+      () =>
+          GetPasswordLoginUseCase(repository: _getIt<PasswordAuthRepository>()),
+    );
+    _getIt.registerFactory<SetPasswordUseCase>(
+      () => SetPasswordUseCase(repository: _getIt<PasswordAuthRepository>()),
+    );
+
+    //! Auth(biometrics) feature
+    _getIt.registerFactory<QuickSignIn>(
+      () => QuickSignIn(
+        sessions: _getIt<QuickSignInRepository>(),
+        device: _getIt<DeviceAuth>(),
+        tokens: _getIt<TokensRepository>(),
+      ),
+    );
 
     //! Families
     _getIt.registerFactory<GetFamiliesUseCase>(
@@ -355,6 +389,18 @@ class InjectionContainer {
     _getIt.registerLazySingleton<AuthRepository>(
       () => AuthService(authRemote: _getIt<AuthRemote>()),
     );
+
+    //! Auth(password) feature
+    _getIt.registerLazySingleton<PasswordAuthRepository>(
+      () =>
+          PasswordAuthService(remote: PasswordAuthRemote(_getIt<ApiClient>())),
+    );
+
+    //! Auth(biometrics) feature
+    _getIt.registerLazySingleton<QuickSignInRepository>(
+      () => const QuickSignInStore(),
+    );
+    _getIt.registerLazySingleton<DeviceAuth>(() => LocalDeviceAuth());
 
     //! Families
     _getIt.registerLazySingleton<FamilyRemoteDataSource>(

@@ -1563,4 +1563,148 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get helpFaqDeleteAccountA =>
       'Öffne den Tab Profil und tippe unten auf Konto löschen.';
+
+  @override
+  String get authPasswordSignIn => 'Mit Login und Passwort anmelden';
+
+  @override
+  String get passwordSignInTitle => 'Login und Passwort';
+
+  @override
+  String get passwordSignInSubtitle => 'Anmeldung ohne Code.';
+
+  @override
+  String get passwordSignInButton => 'Anmelden';
+
+  @override
+  String get passwordRegisterTitle => 'Neues Konto';
+
+  @override
+  String get passwordRegisterSubtitle =>
+      'Wähle Login und Passwort. Telefon und E-Mail sind nicht nötig.';
+
+  @override
+  String get passwordRegisterButton => 'Konto erstellen';
+
+  @override
+  String get passwordToRegister => 'Kein Konto? Jetzt erstellen';
+
+  @override
+  String get passwordToSignIn => 'Schon ein Konto? Anmelden';
+
+  @override
+  String get passwordNoRecovery =>
+      'Merk dir das Passwort: Ohne es lässt sich dieses Konto nicht wiederherstellen.';
+
+  @override
+  String get passwordLoginLabel => 'Login';
+
+  @override
+  String get passwordLabel => 'Passwort';
+
+  @override
+  String get passwordNewLabel => 'Neues Passwort';
+
+  @override
+  String get passwordCurrentLabel => 'Aktuelles Passwort';
+
+  @override
+  String get passwordShow => 'Passwort anzeigen';
+
+  @override
+  String get passwordHide => 'Passwort verbergen';
+
+  @override
+  String get passwordLoginInvalid =>
+      '3 bis 32 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich, Unterstrich';
+
+  @override
+  String get passwordTooShort => 'Mindestens 8 Zeichen';
+
+  @override
+  String get passwordTooLong => 'Das Passwort ist zu lang';
+
+  @override
+  String get passwordSameAsLogin =>
+      'Das Passwort muss sich vom Login unterscheiden';
+
+  @override
+  String get passwordRequired => 'Passwort eingeben';
+
+  @override
+  String get passwordWrong => 'Login oder Passwort falsch';
+
+  @override
+  String get passwordCurrentWrong => 'Das aktuelle Passwort ist falsch';
+
+  @override
+  String get passwordLoginTaken => 'Dieses Login ist bereits vergeben';
+
+  @override
+  String get tooManyAttempts =>
+      'Zu viele Versuche. Bitte später erneut versuchen';
+
+  @override
+  String get signInFailed =>
+      'Anmeldung fehlgeschlagen. Prüfe die Verbindung und versuche es erneut';
+
+  @override
+  String get passwordSettingsSubtitle => 'Für die Anmeldung ohne Code';
+
+  @override
+  String get passwordSaved => 'Passwort gespeichert';
+
+  @override
+  String get quickSignInTitle => 'Schnellanmeldung';
+
+  @override
+  String quickSignInMethod(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Face ID',
+      'touchId': 'Touch ID',
+      'screenLock': 'Displaysperre',
+      'other': 'Fingerabdruck oder Gesicht',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String quickSignInButton(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Mit Face ID anmelden',
+      'touchId': 'Mit Touch ID anmelden',
+      'screenLock': 'Mit Displaysperre anmelden',
+      'other': 'Mit Fingerabdruck oder Gesicht anmelden',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get quickSignInReason =>
+      'Bestätige deine Identität für die Anmeldung bei Pora';
+
+  @override
+  String get quickSignInExpired =>
+      'Die gespeicherte Anmeldung ist abgelaufen. Melde dich normal an';
+
+  @override
+  String get quickSignInLocked =>
+      'Zu viele Versuche. Entsperre das Display mit dem Code und versuche es erneut';
+
+  @override
+  String get quickSignInUnavailable =>
+      'Deine Identität konnte auf diesem Gerät nicht geprüft werden';
+
+  @override
+  String get logoutTitle => 'Abmelden?';
+
+  @override
+  String get logoutKeepBody =>
+      'Die Schnellanmeldung ist aktiv: Du kommst ohne Passwort und Code zurück. Vergiss das Konto, wenn jemand anderes das Gerät nutzt.';
+
+  @override
+  String get logoutKeep => 'Abmelden';
+
+  @override
+  String get logoutForget => 'Abmelden und Konto vergessen';
 }

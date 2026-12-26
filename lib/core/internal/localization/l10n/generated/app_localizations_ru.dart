@@ -1558,4 +1558,146 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get helpFaqDeleteAccountA =>
       'Откройте вкладку «Профиль» и нажмите «Удалить аккаунт» внизу.';
+
+  @override
+  String get authPasswordSignIn => 'Войти по логину и паролю';
+
+  @override
+  String get passwordSignInTitle => 'Логин и пароль';
+
+  @override
+  String get passwordSignInSubtitle => 'Вход без кода.';
+
+  @override
+  String get passwordSignInButton => 'Войти';
+
+  @override
+  String get passwordRegisterTitle => 'Новый аккаунт';
+
+  @override
+  String get passwordRegisterSubtitle =>
+      'Придумайте логин и пароль. Телефон и почта не нужны.';
+
+  @override
+  String get passwordRegisterButton => 'Зарегистрироваться';
+
+  @override
+  String get passwordToRegister => 'Нет аккаунта? Создать';
+
+  @override
+  String get passwordToSignIn => 'Уже есть аккаунт? Войти';
+
+  @override
+  String get passwordNoRecovery =>
+      'Сохраните пароль: без него этот аккаунт не восстановить.';
+
+  @override
+  String get passwordLoginLabel => 'Логин';
+
+  @override
+  String get passwordLabel => 'Пароль';
+
+  @override
+  String get passwordNewLabel => 'Новый пароль';
+
+  @override
+  String get passwordCurrentLabel => 'Текущий пароль';
+
+  @override
+  String get passwordShow => 'Показать пароль';
+
+  @override
+  String get passwordHide => 'Скрыть пароль';
+
+  @override
+  String get passwordLoginInvalid =>
+      'От 3 до 32 символов: латинские буквы, цифры, точка, дефис, подчёркивание';
+
+  @override
+  String get passwordTooShort => 'Не меньше 8 символов';
+
+  @override
+  String get passwordTooLong => 'Слишком длинный пароль';
+
+  @override
+  String get passwordSameAsLogin => 'Пароль не должен совпадать с логином';
+
+  @override
+  String get passwordRequired => 'Введите пароль';
+
+  @override
+  String get passwordWrong => 'Неверный логин или пароль';
+
+  @override
+  String get passwordCurrentWrong => 'Текущий пароль неверный';
+
+  @override
+  String get passwordLoginTaken => 'Этот логин уже занят';
+
+  @override
+  String get tooManyAttempts => 'Слишком много попыток. Попробуйте позже';
+
+  @override
+  String get signInFailed =>
+      'Не удалось войти. Проверьте интернет и попробуйте ещё раз';
+
+  @override
+  String get passwordSettingsSubtitle => 'Чтобы входить без кода';
+
+  @override
+  String get passwordSaved => 'Пароль сохранён';
+
+  @override
+  String get quickSignInTitle => 'Быстрый вход';
+
+  @override
+  String quickSignInMethod(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Face ID',
+      'touchId': 'Touch ID',
+      'screenLock': 'Блокировка экрана',
+      'other': 'Отпечаток или лицо',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String quickSignInButton(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Войти с Face ID',
+      'touchId': 'Войти с Touch ID',
+      'screenLock': 'Войти по коду экрана',
+      'other': 'Войти по отпечатку или лицу',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get quickSignInReason =>
+      'Подтвердите, что это вы, чтобы входить в Pora';
+
+  @override
+  String get quickSignInExpired =>
+      'Сохранённый вход устарел. Войдите обычным способом';
+
+  @override
+  String get quickSignInLocked =>
+      'Слишком много попыток. Разблокируйте экран кодом и попробуйте снова';
+
+  @override
+  String get quickSignInUnavailable =>
+      'Не удалось проверить вас на этом устройстве';
+
+  @override
+  String get logoutTitle => 'Выйти?';
+
+  @override
+  String get logoutKeepBody =>
+      'Быстрый вход включён: вернуться можно без пароля и кода. Если устройством будет пользоваться кто-то другой, забудьте аккаунт.';
+
+  @override
+  String get logoutKeep => 'Выйти';
+
+  @override
+  String get logoutForget => 'Выйти и забыть аккаунт';
 }

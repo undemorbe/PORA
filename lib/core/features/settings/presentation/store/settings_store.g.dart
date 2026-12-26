@@ -134,8 +134,10 @@ mixin _$SettingsStore on _SettingsStoreBase, Store {
   );
 
   @override
-  Future<void> logout() {
-    return _$logoutAsyncAction.run(() => super.logout());
+  Future<void> logout({bool keepQuickSignIn = false}) {
+    return _$logoutAsyncAction.run(
+      () => super.logout(keepQuickSignIn: keepQuickSignIn),
+    );
   }
 
   late final _$deleteAccountAsyncAction = AsyncAction(

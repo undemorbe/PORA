@@ -22,6 +22,7 @@ class AppRouter extends RootStackRouter {
       page: OTPConfirmationRoute.page,
       path: "/${OTPConfirmationRoute.name}",
     ),
+    AutoRoute(page: PasswordAuthRoute.page, path: "/${PasswordAuthRoute.name}"),
     AutoRoute(
       page: MainShellRoute.page,
       path: "/main",
@@ -81,6 +82,11 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       page: AdvancedSettingsRoute.page,
       path: "/${AdvancedSettingsRoute.name}",
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: PasswordSettingsRoute.page,
+      path: "/${PasswordSettingsRoute.name}",
       guards: [_authGuard],
     ),
     AutoRoute(

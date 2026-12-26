@@ -12,7 +12,11 @@ import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 import 'package:pora/core/features/invitation/presentation/screen/connection_to_other/household_connection_screen.dart';
 import 'package:pora/core/features/user/presentation/screens/user_create_profile_screen.dart';
+import 'package:pora/core/features/auth_and_validation/domain/usecase/password_auth.dart';
+import 'package:pora/core/features/auth_and_validation/domain/usecase/quick_sign_in.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_screen.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/screens/password_auth_screen.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/screens/password_settings_screen.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_otp_confirm.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart';
 import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart';
@@ -62,8 +66,11 @@ import 'package:pora/core/features/recipe/presentation/screen/recipe_import_scre
 
 import '../helpers/fake_ai.dart';
 import '../helpers/fake_local_db.dart';
+import '../helpers/fake_password_auth.dart';
+import '../helpers/fake_quick_sign_in.dart';
 import '../helpers/fake_repositories.dart';
 import '../helpers/fake_subscription.dart';
+import '../helpers/fake_tokens.dart';
 import '../helpers/pora_harness.dart';
 
 MemberModel _member(String id) => MemberModel(
@@ -177,6 +184,18 @@ void main() {
       ..registerSingleton(await _seenHints())
       ..registerFactory(() => GetUserUseCase(_Users()))
       ..registerFactory(
+        () => GetPasswordLoginUseCase(
+          repository: FakePasswordAuth()..login = 'anya',
+        ),
+      )
+      ..registerFactory(
+        () => QuickSignIn(
+          sessions: FakeQuickSignInRepository(enabled: true, session: 's'),
+          device: FakeDeviceAuth(),
+          tokens: FakeTokens(),
+        ),
+      )
+      ..registerFactory(
         () =>
             WeekMenuStore(
                 generateMenu: GenerateWeekMenuUseCase(
@@ -211,6 +230,8 @@ void main() {
     'list': () => const ListPage(listId: 'l-1', listName: 'Продукты'),
     'item': () => const ItemDetailPage(itemId: '1'),
     'auth': () => const AuthPage(),
+    'password-auth': () => const PasswordAuthPage(),
+    'password-settings': () => const PasswordSettingsPage(),
     'settings': () => const SettingsPage(),
     'premium': () => const PremiumPage(),
     'otp': () => OTPConfirmationPage(

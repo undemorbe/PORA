@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:pora/core/features/auth_and_validation/data/models/jwt_models/tokens_model.dart';
+import 'package:pora/core/features/auth_and_validation/data/models/password_login_model.dart';
 import 'package:pora/core/features/brief/data/models/brief_product_model_list.dart';
 import 'package:pora/core/features/families/data/models/families_models.dart';
 import 'package:pora/core/features/groups/data/models/user_groups_model.dart';
@@ -44,6 +45,22 @@ abstract class ApiClient {
 
   @POST('/authorize/verify-otp')
   Future<TokensModel> verifyOtp({@Body() required Map<String, dynamic> body});
+
+  @POST('/authorize/login')
+  Future<TokensModel> signInWithPassword({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @POST('/authorize/register')
+  Future<TokensModel> registerWithPassword({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @GET('/authorize/password')
+  Future<PasswordLoginModel> getPasswordLogin();
+
+  @PUT('/authorize/password')
+  Future<void> setPassword({@Body() required Map<String, dynamic> body});
 
   @POST('/authorize/logout')
   Future<void> logout();

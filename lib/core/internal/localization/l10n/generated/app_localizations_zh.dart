@@ -1465,4 +1465,137 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpFaqDeleteAccountA => '打开“个人资料”标签页，点按底部的“删除账户”。';
+
+  @override
+  String get authPasswordSignIn => '使用用户名和密码登录';
+
+  @override
+  String get passwordSignInTitle => '用户名和密码';
+
+  @override
+  String get passwordSignInSubtitle => '无需验证码即可登录。';
+
+  @override
+  String get passwordSignInButton => '登录';
+
+  @override
+  String get passwordRegisterTitle => '新账号';
+
+  @override
+  String get passwordRegisterSubtitle => '设置用户名和密码，无需手机号或邮箱。';
+
+  @override
+  String get passwordRegisterButton => '注册';
+
+  @override
+  String get passwordToRegister => '没有账号？去注册';
+
+  @override
+  String get passwordToSignIn => '已有账号？去登录';
+
+  @override
+  String get passwordNoRecovery => '请保存好密码：忘记密码后无法找回此账号。';
+
+  @override
+  String get passwordLoginLabel => '用户名';
+
+  @override
+  String get passwordLabel => '密码';
+
+  @override
+  String get passwordNewLabel => '新密码';
+
+  @override
+  String get passwordCurrentLabel => '当前密码';
+
+  @override
+  String get passwordShow => '显示密码';
+
+  @override
+  String get passwordHide => '隐藏密码';
+
+  @override
+  String get passwordLoginInvalid => '3 到 32 个字符：拉丁字母、数字、点、连字符、下划线';
+
+  @override
+  String get passwordTooShort => '至少 8 个字符';
+
+  @override
+  String get passwordTooLong => '密码过长';
+
+  @override
+  String get passwordSameAsLogin => '密码不能与用户名相同';
+
+  @override
+  String get passwordRequired => '请输入密码';
+
+  @override
+  String get passwordWrong => '用户名或密码错误';
+
+  @override
+  String get passwordCurrentWrong => '当前密码错误';
+
+  @override
+  String get passwordLoginTaken => '该用户名已被占用';
+
+  @override
+  String get tooManyAttempts => '尝试次数过多，请稍后再试';
+
+  @override
+  String get signInFailed => '登录失败，请检查网络后重试';
+
+  @override
+  String get passwordSettingsSubtitle => '无需验证码登录';
+
+  @override
+  String get passwordSaved => '密码已保存';
+
+  @override
+  String get quickSignInTitle => '快捷登录';
+
+  @override
+  String quickSignInMethod(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': '面容 ID',
+      'touchId': '触控 ID',
+      'screenLock': '屏幕锁定',
+      'other': '指纹或面部',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String quickSignInButton(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': '使用面容 ID 登录',
+      'touchId': '使用触控 ID 登录',
+      'screenLock': '使用屏幕锁定登录',
+      'other': '使用指纹或面部登录',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get quickSignInReason => '请验证身份以登录 Pora';
+
+  @override
+  String get quickSignInExpired => '已保存的登录已过期，请用常规方式登录';
+
+  @override
+  String get quickSignInLocked => '尝试次数过多，请先用密码解锁屏幕再重试';
+
+  @override
+  String get quickSignInUnavailable => '无法在此设备上验证身份';
+
+  @override
+  String get logoutTitle => '要退出登录吗？';
+
+  @override
+  String get logoutKeepBody => '快捷登录已开启：无需密码或验证码即可重新登录。如果其他人将使用此设备，请忘记此账号。';
+
+  @override
+  String get logoutKeep => '退出';
+
+  @override
+  String get logoutForget => '退出并忘记账号';
 }

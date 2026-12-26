@@ -4,6 +4,7 @@ import 'package:pora/core/features/auth_and_validation/data/models/jwt_models/to
 import 'package:pora/core/features/auth_and_validation/domain/entity/tokens_entity.dart';
 import 'package:pora/core/features/auth_and_validation/domain/repository/tokens_repository.dart';
 import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_mapper.dart';
 import 'package:pora/core/internal/extensions/either.dart';
 
 class TokensService extends TokensRepository {
@@ -23,8 +24,8 @@ class TokensService extends TokensRepository {
       return Right(
         await tokensRemoteDataSource.refreshTokens(refreshToken: refreshToken),
       );
-    } catch (e) {
-      return Left(UnexpectedFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 
@@ -40,7 +41,7 @@ class TokensService extends TokensRepository {
         ),
       );
     } catch (e) {
-      throw Left(UnexpectedFailure(e.toString()));
+      return Left(UnexpectedFailure(e.toString()));
     }
   }
 
@@ -56,7 +57,7 @@ class TokensService extends TokensRepository {
         ),
       );
     } catch (e) {
-      throw Left(UnexpectedFailure(e.toString()));
+      return Left(UnexpectedFailure(e.toString()));
     }
   }
 }

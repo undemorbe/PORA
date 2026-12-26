@@ -7,6 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive/hive.dart';
 import 'package:pora/core/features/auth_and_validation/data/datasource/local/secure_tokens.dart';
+import 'package:pora/core/features/auth_and_validation/data/datasource/remote/remote_tokens.dart';
+import 'package:pora/core/features/auth_and_validation/data/service/tokens_service.dart';
+import 'package:pora/core/features/auth_and_validation/domain/entity/tokens_entity.dart';
+import 'package:pora/core/features/auth_and_validation/domain/usecase/quick_sign_in.dart';
 import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 import 'package:pora/core/features/settings/presentation/store/settings_store.dart';
 import 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
@@ -23,6 +27,7 @@ import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/router/guard/auth_state.dart';
 
 import '../helpers/fake_local_db.dart';
+import '../helpers/fake_quick_sign_in.dart';
 
 /// Порядок шагов выхода/удаления фиксируем общим журналом.
 final _log = <String>[];
@@ -67,11 +72,18 @@ class _LoggingTokens extends TokensSecureStore {
   }
 }
 
+class _NoRemote implements TokensRemoteDataSource {
+  @override
+  Future<TokensEntity> refreshTokens({required String? refreshToken}) =>
+      throw UnimplementedError();
+}
+
 void main() {
   late Directory tmp;
   late _LoggingDB db;
   late _FakeUserRepository repo;
   late AuthState auth;
+  late FakeQuickSignInRepository quickSessions;
   var canSend = true;
   Future<SendOutcome> Function(List<Map<String, dynamic>>) send = (_) async =>
       SendOutcome.sent;
@@ -109,6 +121,7 @@ void main() {
       'refresh_token': 'r',
     });
     repo = _FakeUserRepository();
+    quickSessions = FakeQuickSignInRepository();
     auth = AuthState()..setAuthenticated();
     GetIt.I
       ..registerFactory<LogoutUseCase>(() => LogoutUseCase(repository: repo))
@@ -118,7 +131,17 @@ void main() {
       ..registerSingleton<Outbox>(Outbox())
       ..registerSingleton<LastListPrefs>(LastListPrefs(db))
       ..registerSingleton<TokensSecureStore>(_LoggingTokens())
-      ..registerSingleton<AuthState>(auth);
+      ..registerSingleton<AuthState>(auth)
+      ..registerFactory<QuickSignIn>(
+        () => QuickSignIn(
+          sessions: quickSessions,
+          device: FakeDeviceAuth(),
+          tokens: TokensService(
+            tokensRemoteDataSource: _NoRemote(),
+            tokensSecureStore: GetIt.I<TokensSecureStore>(),
+          ),
+        ),
+      );
     await sink.clear();
     _log.clear();
   });
@@ -143,6 +166,44 @@ void main() {
     expect(await stored(), isNull);
     expect(await GetIt.I<TokensSecureStore>().getAccessToken(), isNull);
     expect(auth.isAuthenticated, isFalse);
+  });
+
+  test('logout with quick sign-in kept leaves the server session and stores '
+      'its token', () async {
+    quickSessions.enabled = true;
+
+    await SettingsStore().logout(keepQuickSignIn: true);
+
+    expect(_log, ['sink-clear', 'clearTokens']);
+    expect(quickSessions.session, 'r');
+    expect(quickSessions.enabled, isTrue);
+    expect(await GetIt.I<TokensSecureStore>().getRefreshToken(), isNull);
+    expect(auth.isAuthenticated, isFalse);
+  });
+
+  test('logout is full when quick sign-in is off', () async {
+    await SettingsStore().logout(keepQuickSignIn: true);
+
+    expect(_log, ['logout', 'sink-clear', 'clearTokens']);
+    expect(quickSessions.session, isNull);
+  });
+
+  test('logout without keeping forgets quick sign-in', () async {
+    quickSessions.enabled = true;
+
+    await SettingsStore().logout();
+
+    expect(_log, ['logout', 'sink-clear', 'clearTokens']);
+    expect(quickSessions.enabled, isFalse);
+    expect(quickSessions.session, isNull);
+  });
+
+  test('deleteAccount forgets quick sign-in', () async {
+    quickSessions.enabled = true;
+
+    await SettingsStore().deleteAccount();
+
+    expect(quickSessions.enabled, isFalse);
   });
 
   test('logout forgets the last opened list', () async {

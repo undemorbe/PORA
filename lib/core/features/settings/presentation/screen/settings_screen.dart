@@ -8,6 +8,8 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/privacy_store.dart';
 import 'package:pora/core/features/settings/presentation/store/settings_store.dart';
 import 'package:pora/core/features/settings/presentation/widgets/delete_account_dialog.dart';
+import 'package:pora/core/features/settings/presentation/widgets/logout_dialog.dart';
+import 'package:pora/core/features/settings/presentation/widgets/sign_in_settings_card.dart';
 import 'package:pora/core/features/settings/presentation/widgets/support_message_bottom_bar.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/internal/di/export.dart';
@@ -52,6 +54,18 @@ class _SettingsPageState extends State<SettingsPage> {
   /// Debug-инструменты (Talker) — только вне release и при DEBUG=true.
   bool get _debugTools =>
       !kReleaseMode && dotenv.getBool('DEBUG', fallback: false);
+
+  Future<void> _logout() async {
+    if (!await GetIt.I<QuickSignIn>().isEnabled()) {
+      return settingsStore.logout();
+    }
+    if (!mounted) return;
+    final choice = await askLogoutChoice(context);
+    if (choice == null) return;
+    await settingsStore.logout(
+      keepQuickSignIn: choice == LogoutChoice.keepQuickSignIn,
+    );
+  }
 
   Future<void> _deleteAccount() async {
     if (settingsStore.isDeletingAccount) return;
@@ -180,6 +194,8 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
               const SizedBox(height: PoraSpacing.lg),
+              const SignInSettingsCard(),
+              const SizedBox(height: PoraSpacing.lg),
               PoraRowsCard(
                 children: [
                   PoraSettingRow(
@@ -227,7 +243,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   PoraSettingRow(
                     icon: PhosphorIconsRegular.signOut,
                     label: l.settingsLogout,
-                    onTap: settingsStore.logout,
+                    onTap: _logout,
                   ),
                   PoraSettingRow(
                     icon: PhosphorIconsRegular.trash,

@@ -1535,4 +1535,145 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpFaqDeleteAccountA =>
       'Open the Profile tab and tap Delete account at the bottom.';
+
+  @override
+  String get authPasswordSignIn => 'Sign in with login and password';
+
+  @override
+  String get passwordSignInTitle => 'Login and password';
+
+  @override
+  String get passwordSignInSubtitle => 'Sign in without a code.';
+
+  @override
+  String get passwordSignInButton => 'Sign in';
+
+  @override
+  String get passwordRegisterTitle => 'New account';
+
+  @override
+  String get passwordRegisterSubtitle =>
+      'Choose a login and a password. No phone or email needed.';
+
+  @override
+  String get passwordRegisterButton => 'Create account';
+
+  @override
+  String get passwordToRegister => 'No account? Create one';
+
+  @override
+  String get passwordToSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get passwordNoRecovery =>
+      'Save your password: this account can\'t be recovered without it.';
+
+  @override
+  String get passwordLoginLabel => 'Login';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordNewLabel => 'New password';
+
+  @override
+  String get passwordCurrentLabel => 'Current password';
+
+  @override
+  String get passwordShow => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get passwordLoginInvalid =>
+      '3 to 32 characters: Latin letters, digits, dot, hyphen, underscore';
+
+  @override
+  String get passwordTooShort => 'At least 8 characters';
+
+  @override
+  String get passwordTooLong => 'The password is too long';
+
+  @override
+  String get passwordSameAsLogin => 'The password must differ from the login';
+
+  @override
+  String get passwordRequired => 'Enter your password';
+
+  @override
+  String get passwordWrong => 'Wrong login or password';
+
+  @override
+  String get passwordCurrentWrong => 'The current password is wrong';
+
+  @override
+  String get passwordLoginTaken => 'This login is already taken';
+
+  @override
+  String get tooManyAttempts => 'Too many attempts. Try again later';
+
+  @override
+  String get signInFailed =>
+      'Couldn\'t sign in. Check your connection and try again';
+
+  @override
+  String get passwordSettingsSubtitle => 'Lets you sign in without a code';
+
+  @override
+  String get passwordSaved => 'Password saved';
+
+  @override
+  String get quickSignInTitle => 'Quick sign-in';
+
+  @override
+  String quickSignInMethod(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Face ID',
+      'touchId': 'Touch ID',
+      'screenLock': 'Screen lock',
+      'other': 'Fingerprint or face',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String quickSignInButton(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Sign in with Face ID',
+      'touchId': 'Sign in with Touch ID',
+      'screenLock': 'Sign in with screen lock',
+      'other': 'Sign in with fingerprint or face',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get quickSignInReason => 'Confirm it\'s you to sign in to Pora';
+
+  @override
+  String get quickSignInExpired =>
+      'The saved sign-in has expired. Sign in the usual way';
+
+  @override
+  String get quickSignInLocked =>
+      'Too many attempts. Unlock the screen with your code and try again';
+
+  @override
+  String get quickSignInUnavailable =>
+      'Couldn\'t verify it\'s you on this device';
+
+  @override
+  String get logoutTitle => 'Sign out?';
+
+  @override
+  String get logoutKeepBody =>
+      'Quick sign-in is on: you can come back without a password or code. Forget the account if someone else will use this device.';
+
+  @override
+  String get logoutKeep => 'Sign out';
+
+  @override
+  String get logoutForget => 'Sign out and forget account';
 }

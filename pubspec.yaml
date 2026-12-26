@@ -54,6 +54,8 @@ dependencies:
   package_info_plus: ^10.2.2
   material_ui: ^1.12.0
   cupertino_ui: ^1.1.7
+  local_auth: ^3.0.0
+  local_auth_android: ^2.0.4
   in_app_purchase: ^3.3.0
   in_app_purchase_android: ^0.5.5
 dev_dependencies:

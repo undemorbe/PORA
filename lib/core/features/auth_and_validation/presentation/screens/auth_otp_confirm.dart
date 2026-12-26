@@ -1,17 +1,12 @@
-import 'dart:async';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
-import 'package:get_it/get_it.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/open_app.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_layout.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/pinput.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/resend_otp.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
-import 'package:pora/core/internal/notifications/device_token_sync.dart';
-import 'package:pora/core/internal/router/app_router.gr.dart';
-import 'package:pora/core/internal/router/guard/auth_state.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 
@@ -54,13 +49,7 @@ class _OTPConfirmationPageState extends State<OTPConfirmationPage> {
       );
       return;
     }
-    if (auth.needsProfile) {
-      await context.router.replaceAll([UserCreateProfileRoute()]);
-      return;
-    }
-    GetIt.I<AuthState>().setAuthenticated();
-    unawaited(syncDeviceToken());
-    await context.router.replaceAll([const MainShellRoute()]);
+    await openAppAfterSignIn(context.router, needsProfile: auth.needsProfile);
   }
 
   @override

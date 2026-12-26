@@ -1605,5 +1605,58 @@
     "helpFaqPoraQ": "What does the Pora tab show?",
     "helpFaqPoraA": "Products that are running out soon, based on how often you buy them. Add any of them to a list in one tap.",
     "helpFaqDeleteAccountQ": "How do I delete my account?",
-    "helpFaqDeleteAccountA": "Open the Profile tab and tap Delete account at the bottom."
+    "helpFaqDeleteAccountA": "Open the Profile tab and tap Delete account at the bottom.",
+    "authPasswordSignIn": "Sign in with login and password",
+    "passwordSignInTitle": "Login and password",
+    "passwordSignInSubtitle": "Sign in without a code.",
+    "passwordSignInButton": "Sign in",
+    "passwordRegisterTitle": "New account",
+    "passwordRegisterSubtitle": "Choose a login and a password. No phone or email needed.",
+    "passwordRegisterButton": "Create account",
+    "passwordToRegister": "No account? Create one",
+    "passwordToSignIn": "Already have an account? Sign in",
+    "passwordNoRecovery": "Save your password: this account can't be recovered without it.",
+    "passwordLoginLabel": "Login",
+    "passwordLabel": "Password",
+    "passwordNewLabel": "New password",
+    "passwordCurrentLabel": "Current password",
+    "passwordShow": "Show password",
+    "passwordHide": "Hide password",
+    "passwordLoginInvalid": "3 to 32 characters: Latin letters, digits, dot, hyphen, underscore",
+    "passwordTooShort": "At least 8 characters",
+    "passwordTooLong": "The password is too long",
+    "passwordSameAsLogin": "The password must differ from the login",
+    "passwordRequired": "Enter your password",
+    "passwordWrong": "Wrong login or password",
+    "passwordCurrentWrong": "The current password is wrong",
+    "passwordLoginTaken": "This login is already taken",
+    "tooManyAttempts": "Too many attempts. Try again later",
+    "signInFailed": "Couldn't sign in. Check your connection and try again",
+    "passwordSettingsSubtitle": "Lets you sign in without a code",
+    "passwordSaved": "Password saved",
+    "quickSignInTitle": "Quick sign-in",
+    "quickSignInMethod": "{method, select, faceId{Face ID} touchId{Touch ID} screenLock{Screen lock} other{Fingerprint or face}}",
+    "@quickSignInMethod": {
+        "placeholders": {
+            "method": {
+                "type": "String"
+            }
+        }
+    },
+    "quickSignInButton": "{method, select, faceId{Sign in with Face ID} touchId{Sign in with Touch ID} screenLock{Sign in with screen lock} other{Sign in with fingerprint or face}}",
+    "@quickSignInButton": {
+        "placeholders": {
+            "method": {
+                "type": "String"
+            }
+        }
+    },
+    "quickSignInReason": "Confirm it's you to sign in to Pora",
+    "quickSignInExpired": "The saved sign-in has expired. Sign in the usual way",
+    "quickSignInLocked": "Too many attempts. Unlock the screen with your code and try again",
+    "quickSignInUnavailable": "Couldn't verify it's you on this device",
+    "logoutTitle": "Sign out?",
+    "logoutKeepBody": "Quick sign-in is on: you can come back without a password or code. Forget the account if someone else will use this device.",
+    "logoutKeep": "Sign out",
+    "logoutForget": "Sign out and forget account"
 }

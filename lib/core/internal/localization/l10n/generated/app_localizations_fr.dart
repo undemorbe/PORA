@@ -1557,4 +1557,148 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get helpFaqDeleteAccountA =>
       'Ouvrez l’onglet Profil et touchez Supprimer le compte en bas.';
+
+  @override
+  String get authPasswordSignIn =>
+      'Se connecter avec identifiant et mot de passe';
+
+  @override
+  String get passwordSignInTitle => 'Identifiant et mot de passe';
+
+  @override
+  String get passwordSignInSubtitle => 'Connexion sans code.';
+
+  @override
+  String get passwordSignInButton => 'Se connecter';
+
+  @override
+  String get passwordRegisterTitle => 'Nouveau compte';
+
+  @override
+  String get passwordRegisterSubtitle =>
+      'Choisissez un identifiant et un mot de passe. Ni téléphone ni e-mail requis.';
+
+  @override
+  String get passwordRegisterButton => 'Créer le compte';
+
+  @override
+  String get passwordToRegister => 'Pas de compte ? En créer un';
+
+  @override
+  String get passwordToSignIn => 'Déjà un compte ? Se connecter';
+
+  @override
+  String get passwordNoRecovery =>
+      'Conservez votre mot de passe : sans lui, ce compte est irrécupérable.';
+
+  @override
+  String get passwordLoginLabel => 'Identifiant';
+
+  @override
+  String get passwordLabel => 'Mot de passe';
+
+  @override
+  String get passwordNewLabel => 'Nouveau mot de passe';
+
+  @override
+  String get passwordCurrentLabel => 'Mot de passe actuel';
+
+  @override
+  String get passwordShow => 'Afficher le mot de passe';
+
+  @override
+  String get passwordHide => 'Masquer le mot de passe';
+
+  @override
+  String get passwordLoginInvalid =>
+      '3 à 32 caractères : lettres latines, chiffres, point, tiret, tiret bas';
+
+  @override
+  String get passwordTooShort => 'Au moins 8 caractères';
+
+  @override
+  String get passwordTooLong => 'Le mot de passe est trop long';
+
+  @override
+  String get passwordSameAsLogin =>
+      'Le mot de passe doit être différent de l\'identifiant';
+
+  @override
+  String get passwordRequired => 'Saisissez votre mot de passe';
+
+  @override
+  String get passwordWrong => 'Identifiant ou mot de passe incorrect';
+
+  @override
+  String get passwordCurrentWrong => 'Le mot de passe actuel est incorrect';
+
+  @override
+  String get passwordLoginTaken => 'Cet identifiant est déjà pris';
+
+  @override
+  String get tooManyAttempts => 'Trop de tentatives. Réessayez plus tard';
+
+  @override
+  String get signInFailed =>
+      'Connexion impossible. Vérifiez votre réseau et réessayez';
+
+  @override
+  String get passwordSettingsSubtitle => 'Pour se connecter sans code';
+
+  @override
+  String get passwordSaved => 'Mot de passe enregistré';
+
+  @override
+  String get quickSignInTitle => 'Connexion rapide';
+
+  @override
+  String quickSignInMethod(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Face ID',
+      'touchId': 'Touch ID',
+      'screenLock': 'Verrouillage de l\'écran',
+      'other': 'Empreinte ou visage',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String quickSignInButton(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Se connecter avec Face ID',
+      'touchId': 'Se connecter avec Touch ID',
+      'screenLock': 'Se connecter avec le code de l\'écran',
+      'other': 'Se connecter par empreinte ou visage',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get quickSignInReason =>
+      'Confirmez votre identité pour vous connecter à Pora';
+
+  @override
+  String get quickSignInExpired =>
+      'La connexion enregistrée a expiré. Connectez-vous normalement';
+
+  @override
+  String get quickSignInLocked =>
+      'Trop de tentatives. Déverrouillez l\'écran avec votre code et réessayez';
+
+  @override
+  String get quickSignInUnavailable =>
+      'Impossible de vérifier votre identité sur cet appareil';
+
+  @override
+  String get logoutTitle => 'Se déconnecter ?';
+
+  @override
+  String get logoutKeepBody =>
+      'La connexion rapide est activée : vous pourrez revenir sans mot de passe ni code. Oubliez le compte si une autre personne utilise l\'appareil.';
+
+  @override
+  String get logoutKeep => 'Se déconnecter';
+
+  @override
+  String get logoutForget => 'Se déconnecter et oublier le compte';
 }
