@@ -99,16 +99,19 @@ final class LiveActivityManager {
     }
 
     @available(iOS 16.2, *)
+    @MainActor
     private func showTrip(_ trip: Trip, start: Bool) async {
         if start {
             await endTrips(keepingFinale: false)
+            TakenItems.current = TakenItems()
             guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
             _ = request(trip.attributes, state: trip.state)
             return
         }
         // Смахнули — `activities` пуст, заново не поднимаем.
+        let fresh = TakenItems.current.removed(from: trip.state)
         for activity in Activity<ShoppingTripAttributes>.activities {
-            let state = trip.state.following(activity.content.state)
+            let state = fresh.following(activity.content.state)
             await activity.update(ActivityContent(state: state, staleDate: nil))
         }
     }

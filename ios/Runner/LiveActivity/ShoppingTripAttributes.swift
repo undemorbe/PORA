@@ -55,4 +55,28 @@ struct ShoppingTripAttributes: ActivityAttributes {
     let listName: String
     let labels: Labels
 }
+
+/// Взятое кнопкой, о чём приложение ещё не знает. Система усыпляет его сразу
+/// после нажатия, и состояние из Dart приходит уже устаревшим: без этого оно
+/// возвращало бы взятый товар на экран.
+@available(iOS 16.1, *)
+struct TakenItems {
+    @MainActor static var current = TakenItems()
+
+    private var ids: Set<String> = []
+
+    mutating func take(_ itemId: String) { ids.insert(itemId) }
+
+    /// Состояние из приложения без взятого. Товар, которого в нём уже нет,
+    /// приложение учло: если он вернётся в список, то вернётся и сюда.
+    mutating func removed(
+        from state: ShoppingTripAttributes.ContentState
+    ) -> ShoppingTripAttributes.ContentState {
+        ids.formIntersection(state.items.map(\.id))
+        var state = state
+        state.items.removeAll { ids.contains($0.id) }
+        state.left = max(state.left - ids.count, 0)
+        return state
+    }
+}
 #endif
