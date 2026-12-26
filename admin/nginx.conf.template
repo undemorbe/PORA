@@ -4,6 +4,7 @@
 #! Хэшированные ассеты кэшируются навсегда, страница — никогда, /api не трогаем.
 map $uri $pora_cache_control {
     ~/assets/  "public, max-age=31536000, immutable";
+    ~/products/ "public, max-age=86400";
     ~/api/     "";
     default    "no-store";
 }

@@ -30,7 +30,7 @@ const unknown = computed(
 );
 const hint = computed(() => {
   if (unknown.value) return 'Такой модели нет в OpenRouter';
-  if (!picked.value) return isDecider.value ? 'Decider-модель: выбирает одну картинку из набора' : '';
+  if (!picked.value) return isDecider.value ? 'Decider-модель: выбирает картинку и раздел магазина незнакомому товару' : '';
   const perMillion = (raw: string) => `$${+(Number(raw) * 1e6).toFixed(3)}`;
   const { 'prompt-price': input, 'completion-price': output } = picked.value;
   if (Number(input) === 0 && Number(output) === 0) return 'Бесплатная';

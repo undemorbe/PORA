@@ -313,3 +313,22 @@ export interface AdminAudit {
     'created-at': string;
   }[];
 }
+
+/** Картинка и раздел товара, который не узнало приложение. Пустой section — ещё не выбран. */
+export interface ProductDecision {
+  name: string;
+  icon: string;
+  section: string;
+  model: string;
+  manual: boolean;
+  'updated-at': string;
+}
+
+export interface AdminProductDecisions {
+  decisions: ProductDecision[];
+  icons: string[];
+  sections: string[];
+  total: number;
+  page: number;
+  'page-size': number;
+}

@@ -14,6 +14,7 @@ import type {
   AdminMe,
   AdminOverview,
   AdminPlatforms,
+  AdminProductDecisions,
   AdminRetention,
   AdminSections,
   AdminSeries,
@@ -27,6 +28,7 @@ import type {
   Expense,
   FinanceSettings,
   PlanRequest,
+  ProductDecision,
 } from './types';
 
 export interface Period {
@@ -38,6 +40,7 @@ export interface Period {
 const userPath = (id: string) => `/api/admin/users/${encodeURIComponent(id)}`;
 const subscriptionPath = (id: string) => `${userPath(id)}/subscription`;
 const aiBudgetPath = (id: string) => `${userPath(id)}/ai-budget`;
+const decisionsPath = '/api/admin/ai/decisions';
 const expensesPath = '/api/admin/finance/expenses';
 
 export const adminApi = {
@@ -94,6 +97,11 @@ export const adminApi = {
   aiUsage: (p: Period) => apiFetch<AdminAiUsage>('/api/admin/ai/usage', { query: { ...p } }),
   aiSettings: () => apiFetch<AdminAiSettings>('/api/admin/ai/settings'),
   aiCatalog: () => apiFetch<AdminAiCatalog>('/api/admin/ai/catalog'),
+  productDecisions: (q: string, page: number) =>
+    apiFetch<AdminProductDecisions>(decisionsPath, { query: { q, page } }),
+  setProductDecision: (decision: Pick<ProductDecision, 'name' | 'icon' | 'section'>) =>
+    apiFetch<void>(decisionsPath, { method: 'PUT', body: decision }),
+  resetProductDecision: (name: string) => apiFetch<void>(decisionsPath, { method: 'DELETE', query: { name } }),
   setAiRoute: (alias: string, route: AiRouteRequest) =>
     apiFetch<AdminAiSettings>(`/api/admin/ai/models/${encodeURIComponent(alias)}`, { method: 'PUT', body: route }),
   audit: () => apiFetch<AdminAudit>('/api/admin/audit'),

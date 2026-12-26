@@ -5,6 +5,7 @@ import DataCard from '../components/DataCard.vue';
 import DayChart from '../components/DayChart.vue';
 import KpiTile from '../components/KpiTile.vue';
 import ModelForm from '../components/ModelForm.vue';
+import ProductDecisions from '../components/ProductDecisions.vue';
 import { formatNumber, formatPercent, formatUsd, ratio } from '../lib/format';
 import { usePeriod } from '../period';
 import { errorText, useQuery } from '../query';
@@ -47,6 +48,8 @@ const catalog = useQuery(adminApi.aiCatalog);
       </datalist>
       <p class="muted">Если модель не ответила, запрос уходит следующей — всего до трёх попыток.</p>
     </DataCard>
+
+    <ProductDecisions />
 
     <DataCard v-slot="{ data }" title="Запросы за период" :query="usage">
       <div class="kpi-grid">
