@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
@@ -14,6 +13,7 @@ import 'package:pora/core/features/subscription/presentation/widgets/premium_how
 import 'package:pora/core/features/subscription/presentation/widgets/premium_status_card.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/links/site_links.dart';
 import 'package:pora/core/internal/links/uri_launcher.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
@@ -166,7 +166,7 @@ class _PremiumPageState extends State<PremiumPage> {
                 const PremiumHowCard(),
                 const SizedBox(height: PoraSpacing.sm),
                 TextButton(
-                  onPressed: () => _open(dotenv.get('PRIVACY_POLICY_URL')),
+                  onPressed: () => _open(SiteLinks.privacy),
                   child: Text(l.settingsPrivacy, style: muted),
                 ),
               ],

@@ -12,7 +12,7 @@
 # Переменные окружения (GitHub secrets / vars):
 #   DOT_ENV                   полный .env (raw или base64). Иначе собирается
 #                             из API_URL, WS_URL, AI_API_URL, AI_CHAT_MODEL,
-#                             AI_TIP_MODEL, AI_RECIPE_SCRAPPER_URL, PRIVACY_POLICY_URL.
+#                             AI_TIP_MODEL, AI_RECIPE_SCRAPPER_URL.
 #                             AI_API_KEY вырезается всегда: .env пакуется в APK
 #                             как asset, а запросы к AI идут через сервер.
 #   GOOGLE_SERVICES_JSON      google-services.json (raw или base64).
@@ -51,7 +51,7 @@ write_env() {
   else
     : >.env.tmp
     for key in API_URL WS_URL AI_API_URL AI_CHAT_MODEL AI_TIP_MODEL \
-      AI_RECIPE_SCRAPPER_URL PRIVACY_POLICY_URL; do
+      AI_RECIPE_SCRAPPER_URL; do
       if [[ -n "${!key:-}" ]]; then
         printf '%s=%s\n' "$key" "${!key}" >>.env.tmp
       fi
@@ -68,8 +68,7 @@ write_env() {
 
   # dotenv.get(...) без fallback бросает исключение в рантайме — ловим заранее.
   local missing=()
-  for key in API_URL AI_CHAT_MODEL AI_TIP_MODEL AI_RECIPE_SCRAPPER_URL \
-    PRIVACY_POLICY_URL; do
+  for key in API_URL AI_CHAT_MODEL AI_TIP_MODEL AI_RECIPE_SCRAPPER_URL; do
     grep -qE "^${key}=.+" .env || missing+=("$key")
   done
   ((${#missing[@]} == 0)) || fail ".env: missing required keys: ${missing[*]}"
