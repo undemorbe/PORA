@@ -7,6 +7,8 @@ export const EVENT_LABELS: Record<string, string> = {
   family_created: 'Семья создана',
   family_joined: 'Вступление в семью',
   shopping_trip_started: 'Семью позвали в магазин',
+  item_set_created: 'Набор создан',
+  item_set_applied: 'Набор добавлен в список',
   session_start: 'Сессия',
   screen_view: 'Экран',
   ai_chat_opened: 'AI-чат открыт',

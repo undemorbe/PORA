@@ -1,3 +1,6 @@
+import 'package:pora/core/features/item_sets/data/item_sets_remote.dart';
+import 'package:pora/core/features/item_sets/domain/item_set.dart';
+import 'package:pora/core/features/item_sets/presentation/item_sets_store.dart';
 import 'package:pora/core/features/item_detail/domain/repository/items_repository.dart';
 import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
 import 'package:pora/core/features/lists/domain/entity/lists/lists.dart';
@@ -133,4 +136,85 @@ class FakeShop implements ItemsRepository, ListsRepository {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// Наборы в памяти; [failure] — ответ сервера на любой запрос.
+class FakeItemSets implements ItemSetsRemote {
+  List<ItemSetEntity> sets = [];
+  Failure? failure;
+  final added = <(String, List<ItemSetLine>)>[];
+
+  Future<Either<Failure, T>> _or<T>(T value) async =>
+      failure == null ? Right(value) : Left(failure!);
+
+  @override
+  Future<Either<Failure, List<ItemSetEntity>>> load() => _or(sets);
+
+  @override
+  Future<Either<Failure, String>> create({
+    required String name,
+    required String? familyId,
+    required List<ItemSetLine> lines,
+  }) {
+    if (failure == null) {
+      sets = [
+        ItemSetEntity(id: 'new', name: name, familyId: familyId, lines: lines),
+        ...sets,
+      ];
+    }
+    return _or('new');
+  }
+
+  @override
+  Future<Either<Failure, Success>> update({
+    required String id,
+    required String name,
+    required List<ItemSetLine> lines,
+  }) {
+    if (failure == null) {
+      sets = [
+        for (final s in sets)
+          s.id == id
+              ? ItemSetEntity(
+                  id: id,
+                  name: name,
+                  familyId: s.familyId,
+                  lines: lines,
+                )
+              : s,
+      ];
+    }
+    return _or(const ServerSuccess());
+  }
+
+  @override
+  Future<Either<Failure, Success>> delete(String id) {
+    if (failure == null) {
+      sets = [
+        for (final s in sets)
+          if (s.id != id) s,
+      ];
+    }
+    return _or(const ServerSuccess());
+  }
+
+  @override
+  Future<Either<Failure, Success>> addToList({
+    required String listId,
+    required List<ItemSetLine> lines,
+  }) {
+    if (failure == null) added.add((listId, lines));
+    return _or(const ServerSuccess());
+  }
+}
+
+/// Кэш наборов в памяти: Hive в тестовом времени виджет-тестов зависает.
+class MemoryItemSetsCache implements ItemSetsCache {
+  final data = <String, Object>{};
+
+  @override
+  Future<void> put(String key, Object value) async => data[key] = value;
+
+  @override
+  Future<dynamic> read(String key) async => data[key];
 }

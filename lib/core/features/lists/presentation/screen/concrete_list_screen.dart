@@ -10,6 +10,8 @@ import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/rename_list_sheet.dart';
+import 'package:pora/core/features/item_sets/domain/item_set.dart';
+import 'package:pora/core/features/item_sets/presentation/item_sets_sheet.dart';
 import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/domain/list_entry.dart';
@@ -245,6 +247,15 @@ class _ListPageState extends State<ListPage> {
     if (mounted) await _refresh();
   }
 
+  Future<void> _addFromSet() =>
+      showItemSetsSheet(context, listId: widget.listId, listStore: listStore);
+
+  Future<void> _saveAsSet() => showItemSetEditor(
+    context,
+    familyId: _familyId,
+    initial: ItemSetLine.fromProducts(listStore.items),
+  );
+
   Future<void> _rename() async {
     final renamed = await showRenameListSheet(
       context,
@@ -263,6 +274,17 @@ class _ListPageState extends State<ListPage> {
         label: l.addFromRecipe,
         onTap: _importRecipe,
       ),
+      PoraMenuAction(
+        icon: PhosphorIconsRegular.stack,
+        label: l.itemSetsAdd,
+        onTap: _addFromSet,
+      ),
+      if (listStore.toBuy.isNotEmpty)
+        PoraMenuAction(
+          icon: PhosphorIconsRegular.floppyDisk,
+          label: l.itemSetsSave,
+          onTap: _saveAsSet,
+        ),
       PoraMenuAction(
         icon: PhosphorIconsRegular.pencilSimple,
         label: l.renameList,

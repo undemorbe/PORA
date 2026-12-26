@@ -23,6 +23,7 @@ enum ApiErrorCode {
   internalError('INTERNAL_ERROR'),
   premiumRequired('PREMIUM_REQUIRED'),
   listLimitReached('LIST_LIMIT_REACHED'),
+  itemSetLimitReached('ITEM_SET_LIMIT_REACHED'),
   aiLimitReached('AI_LIMIT_REACHED'),
   aiBudgetExceeded('AI_BUDGET_EXCEEDED'),
   planUpgradeRequired('PLAN_UPGRADE_REQUIRED'),
