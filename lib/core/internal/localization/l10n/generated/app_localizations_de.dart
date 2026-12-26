@@ -1735,4 +1735,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get aiBudgetExceeded =>
       'Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert';
+
+  @override
+  String get insightsEntrySubtitle => 'Was du am meisten kaufst und wie oft';
+
+  @override
+  String searchAddItem(String name) {
+    return '„$name“ hinzufügen';
+  }
 }

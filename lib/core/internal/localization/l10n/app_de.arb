@@ -1261,5 +1261,7 @@
     "premiumAiLeft": "Verbleibendes AI-Kontingent: {percent} %",
     "premiumAiLeftSub": "Wird am Ersten des nächsten Monats erneuert",
     "premiumPlanAi": "Etwa {count} AI-Anfragen pro Monat",
-    "aiBudgetExceeded": "Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert"
+    "aiBudgetExceeded": "Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert",
+    "insightsEntrySubtitle": "Was du am meisten kaufst und wie oft",
+    "searchAddItem": "„{name}“ hinzufügen"
 }

@@ -1692,5 +1692,14 @@
             }
         }
     },
-    "aiBudgetExceeded": "You’ve used up this month’s AI Pora allowance. It renews on the first day of next month"
+    "aiBudgetExceeded": "You’ve used up this month’s AI Pora allowance. It renews on the first day of next month",
+    "insightsEntrySubtitle": "What you buy most and how often",
+    "searchAddItem": "Add “{name}”",
+    "@searchAddItem": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    }
 }

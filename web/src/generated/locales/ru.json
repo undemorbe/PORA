@@ -483,5 +483,7 @@
  "premiumAiLeft": "Осталось лимита AI: {percent}%",
  "premiumAiLeftSub": "Обновится первого числа следующего месяца",
  "premiumPlanAi": "Около {count} запросов к AI в месяц",
- "aiBudgetExceeded": "Лимит AI Pora на этот месяц исчерпан. Он обновится первого числа"
+ "aiBudgetExceeded": "Лимит AI Pora на этот месяц исчерпан. Он обновится первого числа",
+ "insightsEntrySubtitle": "Что вы покупаете чаще всего и как часто",
+ "searchAddItem": "Добавить «{name}»"
 }

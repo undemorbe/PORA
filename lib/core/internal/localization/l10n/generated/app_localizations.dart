@@ -3010,6 +3010,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You’ve used up this month’s AI Pora allowance. It renews on the first day of next month'**
   String get aiBudgetExceeded;
+
+  /// No description provided for @insightsEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you buy most and how often'**
+  String get insightsEntrySubtitle;
+
+  /// No description provided for @searchAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add “{name}”'**
+  String searchAddItem(String name);
 }
 
 class _AppLocalizationsDelegate

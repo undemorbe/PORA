@@ -4,6 +4,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_layout.dart';
 import 'package:pora/core/features/invitation/presentation/store/invitations_store.dart';
+import 'package:pora/core/features/invitation/presentation/widgets/invite_qr.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
@@ -12,7 +13,6 @@ import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
-import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 
 /// Пригласить людей в список: QR, код и ссылка сразу на одном экране.
@@ -65,19 +65,8 @@ class _InvitePageState extends State<InvitePage> {
           ),
           children: [
             if (code != null && link != null) ...[
-              // Белая подложка и чёрный код в обеих темах — иначе не считать.
-              Center(
-                child: Container(
-                  width: 220,
-                  padding: const EdgeInsets.all(PoraSpacing.lg),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: PoraRadii.tile,
-                  ),
-                  child: PrettyQrView.data(data: link),
-                ),
-              ),
-              const SizedBox(height: PoraSpacing.lg),
+              InviteQr(data: link),
+              const SizedBox(height: PoraSpacing.xl),
               Material(
                 color: context.colors.surface,
                 borderRadius: PoraRadii.input,

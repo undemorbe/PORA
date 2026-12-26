@@ -483,5 +483,7 @@
  "premiumAiLeft": "AI 剩余额度：{percent}%",
  "premiumAiLeftSub": "下月 1 日恢复",
  "premiumPlanAi": "每月约 {count} 次 AI 请求",
- "aiBudgetExceeded": "本月 AI Pora 额度已用完，将于下月 1 日恢复"
+ "aiBudgetExceeded": "本月 AI Pora 额度已用完，将于下月 1 日恢复",
+ "insightsEntrySubtitle": "您最常买什么、多久买一次",
+ "searchAddItem": "添加“{name}”"
 }

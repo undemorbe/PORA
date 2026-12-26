@@ -1261,5 +1261,7 @@
     "premiumAiLeft": "Quota AI restant : {percent} %",
     "premiumAiLeftSub": "Renouvelé le premier jour du mois prochain",
     "premiumPlanAi": "Environ {count} requêtes AI par mois",
-    "aiBudgetExceeded": "Le quota AI Pora de ce mois est épuisé. Il sera renouvelé le premier jour du mois prochain"
+    "aiBudgetExceeded": "Le quota AI Pora de ce mois est épuisé. Il sera renouvelé le premier jour du mois prochain",
+    "insightsEntrySubtitle": "Ce que vous achetez le plus et à quelle fréquence",
+    "searchAddItem": "Ajouter « {name} »"
 }

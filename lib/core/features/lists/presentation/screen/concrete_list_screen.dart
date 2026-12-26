@@ -34,6 +34,7 @@ import 'package:pora/core/internal/widgets/offline_note.dart';
 import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
 import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
 import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
+import 'package:pora/core/internal/widgets/pora_menu.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
@@ -65,8 +66,6 @@ class ListPage extends StatefulWidget {
   @override
   State<ListPage> createState() => _ListPageState();
 }
-
-enum _ListAction { search, recipe, members, invite }
 
 class _ListPageState extends State<ListPage> {
   late final ListStore listStore;
@@ -227,114 +226,120 @@ class _ListPageState extends State<ListPage> {
     listStore.clearQuery();
   }
 
-  Future<void> _onAction(_ListAction action) async {
-    switch (action) {
-      case _ListAction.search:
-        setState(() => _searchOpen = true);
-      case _ListAction.recipe:
-        await context.router.push(RecipeImportRoute(lid: widget.listId));
-        // Импорт мог добавить часть товаров даже с ошибками.
-        if (mounted) await _refresh();
-      case _ListAction.members:
-        await context.router.push(
-          MembersRoute(members: _members, ownerId: widget.ownerId),
-        );
-      case _ListAction.invite:
-        final fid = _familyId;
-        if (fid != null) await context.router.push(InviteRoute(familyId: fid));
-    }
+  /// В списке нет того, что искали, — добавляем и показываем весь список.
+  Future<void> _addFromSearch() async {
+    final rest = await _add(listStore.query.trim());
+    if (rest.isEmpty && mounted) _closeSearch();
+  }
+
+  Future<void> _importRecipe() async {
+    await context.router.push(RecipeImportRoute(lid: widget.listId));
+    // Импорт мог добавить часть товаров даже с ошибками.
+    if (mounted) await _refresh();
+  }
+
+  List<PoraMenuAction> _menuActions() {
+    final l = context.l10n;
+    final fid = _familyId;
+    return [
+      PoraMenuAction(
+        icon: PhosphorIconsRegular.cookingPot,
+        label: l.addFromRecipe,
+        onTap: _importRecipe,
+      ),
+      if (_members.isNotEmpty)
+        PoraMenuAction(
+          icon: PhosphorIconsRegular.users,
+          label: l.membersScreenTitle,
+          onTap: () => context.router.push(
+            MembersRoute(members: _members, ownerId: widget.ownerId),
+          ),
+        ),
+      if (fid != null)
+        PoraMenuAction(
+          icon: PhosphorIconsRegular.userPlus,
+          label: l.settingsInvitePill,
+          onTap: () => context.router.push(InviteRoute(familyId: fid)),
+        ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        child: AdaptiveContainer(
-          child: Column(
-            children: [
-              _topBar(context),
-              Expanded(
-                child: RefreshIndicator.adaptive(
-                  onRefresh: _refresh,
-                  child: CustomScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    slivers: [
-                      SliverPadding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: PoraSpacing.lg,
-                        ),
-                        sliver: SliverToBoxAdapter(
-                          child: Column(
-                            children: [_header(context), const OfflineNote()],
+    return PopScope(
+      canPop: !_searchOpen,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) _closeSearch();
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: AdaptiveContainer(
+            child: Column(
+              children: [
+                _searchOpen ? _searchBar(context) : _topBar(context),
+                Expanded(
+                  child: RefreshIndicator.adaptive(
+                    onRefresh: _refresh,
+                    child: CustomScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      slivers: [
+                        SliverPadding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: PoraSpacing.lg,
+                          ),
+                          sliver: SliverToBoxAdapter(
+                            child: Column(
+                              children: [
+                                if (!_searchOpen) _header(context),
+                                const OfflineNote(),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(
-                          PoraSpacing.lg,
-                          0,
-                          PoraSpacing.lg,
-                          PoraSpacing.lg,
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(
+                            PoraSpacing.lg,
+                            0,
+                            PoraSpacing.lg,
+                            PoraSpacing.lg,
+                          ),
+                          sliver: Observer(builder: _tiles),
                         ),
-                        sliver: Observer(builder: _tiles),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-      ),
-      // Не в body: иначе снекбар закрывает поле ввода.
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: SafeArea(
-          top: false,
-          child: Center(
-            heightFactor: 1,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: contentMaxWidthFor(context.screenWidth),
-              ),
-              child: _searchOpen
-                  ? Padding(
-                      padding: const EdgeInsets.all(PoraSpacing.sm),
-                      child: TextField(
-                        autofocus: true,
-                        onChanged: listStore.setQuery,
-                        decoration: InputDecoration(
-                          hintText: l.searchHint,
-                          prefixIcon: const Icon(
-                            PhosphorIconsRegular.magnifyingGlass,
-                          ),
-                          suffixIcon: IconButton(
-                            onPressed: _closeSearch,
-                            tooltip: l.cancel,
-                            icon: const Icon(PhosphorIconsRegular.x),
-                          ),
-                        ),
-                      ),
-                    )
-                  : QuickAddBar(
-                      key: _addBarKey,
-                      onSubmit: _add,
-                      autofocus: widget.entry == ListEntry.add,
-                    ),
+              ],
             ),
           ),
         ),
+        // Не в body: иначе снекбар закрывает поле ввода.
+        bottomNavigationBar: _searchOpen
+            ? null
+            : Padding(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.viewInsetsOf(context).bottom,
+                ),
+                child: SafeArea(
+                  top: false,
+                  child: Center(
+                    heightFactor: 1,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: contentMaxWidthFor(context.screenWidth),
+                      ),
+                      child: _addPanel(context),
+                    ),
+                  ),
+                ),
+              ),
       ),
     );
   }
 
   Widget _topBar(BuildContext context) {
-    final l = context.l10n;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: PoraSpacing.xs),
       child: Row(
@@ -345,34 +350,16 @@ class _ListPageState extends State<ListPage> {
             icon: const Icon(PhosphorIconsRegular.caretLeft, size: 26),
           ),
           const Spacer(),
-          PopupMenuButton<_ListAction>(
+          Row(
             key: _moreKey,
-            onSelected: _onAction,
-            tooltip: l.more,
-            icon: const Icon(PhosphorIconsBold.dotsThree, size: 28),
-            itemBuilder: (_) => [
-              _item(
-                _ListAction.search,
-                PhosphorIconsRegular.magnifyingGlass,
-                l.search,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                onPressed: () => setState(() => _searchOpen = true),
+                tooltip: context.l10n.search,
+                icon: const Icon(PhosphorIconsRegular.magnifyingGlass),
               ),
-              _item(
-                _ListAction.recipe,
-                PhosphorIconsRegular.cookingPot,
-                l.addFromRecipe,
-              ),
-              if (_members.isNotEmpty)
-                _item(
-                  _ListAction.members,
-                  PhosphorIconsRegular.users,
-                  l.membersScreenTitle,
-                ),
-              if (_familyId != null)
-                _item(
-                  _ListAction.invite,
-                  PhosphorIconsRegular.userPlus,
-                  l.settingsInvitePill,
-                ),
+              PoraMenuButton(actions: _menuActions),
             ],
           ),
         ],
@@ -380,20 +367,60 @@ class _ListPageState extends State<ListPage> {
     );
   }
 
-  PopupMenuItem<_ListAction> _item(
-    _ListAction value,
-    IconData icon,
-    String label,
-  ) => PopupMenuItem(
-    value: value,
-    child: Row(
+  Widget _searchBar(BuildContext context) {
+    final l = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        PoraSpacing.lg,
+        PoraSpacing.xs,
+        PoraSpacing.lg,
+        PoraSpacing.md,
+      ),
+      child: TextField(
+        autofocus: true,
+        onChanged: listStore.setQuery,
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          hintText: l.searchHint,
+          prefixIcon: const Icon(PhosphorIconsRegular.magnifyingGlass),
+          suffixIcon: IconButton(
+            onPressed: _closeSearch,
+            tooltip: l.cancel,
+            icon: const Icon(PhosphorIconsRegular.x),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Рецепт — рядом с полем ввода: это тоже способ добавить товары.
+  Widget _addPanel(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 22),
-        const SizedBox(width: PoraSpacing.md),
-        Text(label),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: PoraSpacing.lg),
+          child: TextButton.icon(
+            onPressed: _importRecipe,
+            style: TextButton.styleFrom(
+              backgroundColor: context.colors.primaryTint,
+              foregroundColor: context.colors.primaryDark,
+              padding: const EdgeInsets.symmetric(horizontal: PoraSpacing.md),
+              minimumSize: const Size(0, 40),
+            ),
+            icon: const Icon(PhosphorIconsBold.cookingPot, size: 20),
+            label: Text(context.l10n.addFromRecipe),
+          ),
+        ),
+        QuickAddBar(
+          key: _addBarKey,
+          onSubmit: _add,
+          autofocus: widget.entry == ListEntry.add,
+        ),
       ],
-    ),
-  );
+    );
+  }
 
   Widget _header(BuildContext context) {
     final l = context.l10n;
@@ -476,7 +503,12 @@ class _ListPageState extends State<ListPage> {
           onAction: _refresh,
         );
       } else if (listStore.query.trim().isNotEmpty) {
-        child = PoraMessage(clip: PoraClip.search, title: l.searchNothingFound);
+        child = PoraMessage(
+          clip: PoraClip.search,
+          title: l.searchNothingFound,
+          actionLabel: l.searchAddItem(listStore.query.trim()),
+          onAction: _addFromSearch,
+        );
       } else {
         child = PoraMessage(
           clip: PoraClip.empty,

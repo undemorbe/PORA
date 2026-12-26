@@ -1625,4 +1625,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiBudgetExceeded => '本月 AI Pora 额度已用完，将于下月 1 日恢复';
+
+  @override
+  String get insightsEntrySubtitle => '您最常买什么、多久买一次';
+
+  @override
+  String searchAddItem(String name) {
+    return '添加“$name”';
+  }
 }

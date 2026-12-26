@@ -1729,4 +1729,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get aiBudgetExceeded =>
       'Le quota AI Pora de ce mois est épuisé. Il sera renouvelé le premier jour du mois prochain';
+
+  @override
+  String get insightsEntrySubtitle =>
+      'Ce que vous achetez le plus et à quelle fréquence';
+
+  @override
+  String searchAddItem(String name) {
+    return 'Ajouter « $name »';
+  }
 }

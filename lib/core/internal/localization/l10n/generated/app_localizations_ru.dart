@@ -1728,4 +1728,12 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get aiBudgetExceeded =>
       'Лимит AI Pora на этот месяц исчерпан. Он обновится первого числа';
+
+  @override
+  String get insightsEntrySubtitle => 'Что вы покупаете чаще всего и как часто';
+
+  @override
+  String searchAddItem(String name) {
+    return 'Добавить «$name»';
+  }
 }
