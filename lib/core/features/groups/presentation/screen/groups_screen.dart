@@ -25,6 +25,7 @@ import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/deletion_dialogue.dart';
 import 'package:pora/core/internal/widgets/offline_note.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
 
@@ -237,12 +238,10 @@ class _GroupsPageState extends State<GroupsPage> {
     if (store.groups.isEmpty) {
       final Widget child;
       if (store.isLoading) {
-        child = const Padding(
-          padding: EdgeInsets.all(56),
-          child: Center(child: CircularProgressIndicator.adaptive()),
-        );
+        child = const Padding(padding: EdgeInsets.all(56), child: PoraLoader());
       } else if (store.errorMessage != null) {
         child = PoraMessage(
+          clip: PoraClip.failure(online: ConnectivityGuard.isOnline()),
           title: l.loadFailed,
           actionLabel: l.retry,
           onAction: store.load,
@@ -250,6 +249,7 @@ class _GroupsPageState extends State<GroupsPage> {
       } else {
         child = PoraMessage(
           key: _newListKey,
+          clip: PoraClip.bag,
           title: l.listsEmptyTitle,
           actionLabel: l.newList,
           onAction: _create,

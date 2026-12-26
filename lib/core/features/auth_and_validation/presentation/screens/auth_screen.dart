@@ -58,6 +58,12 @@ class _AuthPageState extends State<AuthPage> {
     return AuthLayout(
       title: l.authTitle,
       subtitle: l.authSubtitle,
+      logo: Image.asset(
+        'assets/app_logo.png',
+        width: 104,
+        height: 104,
+        excludeFromSemantics: true,
+      ),
       action: Observer(
         builder: (_) => PoraPrimaryButton(
           isLoading: _auth.isLoading,

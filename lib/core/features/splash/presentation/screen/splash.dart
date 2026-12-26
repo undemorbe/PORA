@@ -2,14 +2,13 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:pora/core/features/catalog/domain/product_catalog.dart';
-import 'package:pora/core/features/catalog/presentation/product_art.dart';
 import 'package:pora/core/features/splash/domain/start_route.dart';
 import 'package:pora/core/internal/bootstrap/app_bootstrap.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 
 /// Показывается, только пока приложение загружается. Своей задержки нет.
 @RoutePage()
@@ -52,7 +51,7 @@ class _SplashPageState extends State<SplashPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ProductArt(ProductCatalog.fallback, size: 96),
+            const PoraMotion(PoraClip.loader, size: 160),
             const SizedBox(height: PoraSpacing.md),
             const Text(
               'Pora',

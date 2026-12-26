@@ -24,6 +24,7 @@ import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 
 /// Экран подписки: возможности Premium, тарифы и состояние подписки.
 /// [source] — что привело на экран, для аналитики.
@@ -119,7 +120,8 @@ class _PremiumPageState extends State<PremiumPage> {
               ),
               children: [
                 ScreenBackHeader(title: l.premiumTitle),
-                const SizedBox(height: PoraSpacing.xl),
+                const Center(child: PoraMotion(PoraClip.premium, size: 184)),
+                const SizedBox(height: PoraSpacing.sm),
                 Text(l.premiumHeadline, style: PoraText.title),
                 const SizedBox(height: PoraSpacing.xl),
                 PoraRowsCard(
@@ -185,7 +187,7 @@ class _PremiumPageState extends State<PremiumPage> {
     final plans = _store.plans;
     if (plans.isEmpty) {
       if (_store.plansLoading) {
-        return const [Center(child: CircularProgressIndicator.adaptive())];
+        return const [PoraLoader(size: 88)];
       }
       return [
         Text(l.premiumPlansFailed, style: muted, textAlign: TextAlign.center),

@@ -17,7 +17,7 @@ class ProductKind {
     this.stems = '',
   });
 
-  /// Имя файла в `assets/products/` без расширения.
+  /// Имя файла в `assets/products3d/` без расширения.
   final String art;
 
   /// ARGB фона плитки.

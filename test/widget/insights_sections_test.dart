@@ -17,6 +17,7 @@ import 'package:pora/core/internal/analytics/usage/usage_day.dart';
 import 'package:pora/core/internal/analytics/usage/usage_summary.dart';
 import 'package:pora/core/internal/localization/l10n/generated/app_localizations.dart';
 import 'package:pora/core/internal/theme/themes_colors/app_themes.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
   theme: PoraTheme.light,
@@ -82,7 +83,7 @@ void main() {
         const PopularSection(products: [], isLoading: true, errorMessage: null),
       ),
     );
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(PoraLoader), findsOneWidget);
 
     await tester.pumpWidget(
       _wrap(

@@ -6,6 +6,7 @@ import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 
 /// Популярные товары с сервера: загрузка / ошибка-или-пусто / список.
 class PopularSection extends StatelessWidget {
@@ -25,7 +26,7 @@ class PopularSection extends StatelessWidget {
     if (isLoading && products.isEmpty) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: PoraSpacing.lg),
-        child: Center(child: CircularProgressIndicator.adaptive()),
+        child: PoraLoader(size: 88),
       );
     }
     if (products.isEmpty) {

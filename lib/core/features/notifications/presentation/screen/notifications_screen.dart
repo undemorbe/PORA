@@ -15,6 +15,7 @@ import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
 
 /// Уведомления по дням; смахнуть — удалить, остальное в «…». Live-стрим приходит по FCM в foreground.
@@ -107,15 +108,12 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     child: SizedBox(height: PoraSpacing.md),
                   ),
                   if (store.isLoading && store.items.isEmpty)
-                    const SliverFillRemaining(
-                      child: Center(
-                        child: CircularProgressIndicator.adaptive(),
-                      ),
-                    )
+                    const SliverFillRemaining(child: PoraLoader())
                   else if (store.items.isEmpty)
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: PoraMessage(
+                        clip: PoraClip.bell,
                         title: l.notificationsEmptyTitle,
                         subtitle: l.notificationsEmptyBody,
                       ),

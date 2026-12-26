@@ -23,6 +23,7 @@ import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
 
@@ -149,13 +150,12 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
                   children: [
                     const ScreenBackHeader(title: ''),
                     if (store.isLoading || store.item != null)
-                      const Expanded(
-                        child: Center(
-                          child: CircularProgressIndicator.adaptive(),
-                        ),
-                      )
+                      const Expanded(child: PoraLoader())
                     else
                       PoraMessage(
+                        clip: store.loadFailedOffline
+                            ? PoraClip.offline
+                            : PoraClip.search,
                         title: store.loadFailedOffline
                             ? l.noInternet
                             : l.notFound,

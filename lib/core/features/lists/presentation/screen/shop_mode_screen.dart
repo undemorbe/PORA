@@ -13,6 +13,7 @@ import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/domain/shop_queue.dart';
 import 'package:pora/core/features/lists/domain/shopping_trip.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
+import 'package:pora/core/features/lists/presentation/widgets/product_swap.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
@@ -20,6 +21,7 @@ import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 
 /// Режим «В магазине»: один товар на экране и одна большая кнопка.
 /// Делит [ListStore] с экраном списка — тот под ним и держит обновления.
@@ -237,7 +239,13 @@ class _Current extends StatelessWidget {
           liveRegion: true,
           child: Column(
             children: [
-              ProductArt(ProductCatalog.match(product.name), size: 168),
+              ProductSwap(
+                id: product.id,
+                child: ProductArt(
+                  ProductCatalog.match(product.name),
+                  size: 168,
+                ),
+              ),
               const SizedBox(height: PoraSpacing.xl),
               Text(
                 product.name,
@@ -280,7 +288,7 @@ class _Done extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const ProductArt(ProductCatalog.fallback, size: 168),
+        const PoraMotion(PoraClip.done, size: 260),
         const SizedBox(height: PoraSpacing.xl),
         Text(
           title,

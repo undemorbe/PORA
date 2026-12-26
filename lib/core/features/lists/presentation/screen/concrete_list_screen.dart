@@ -34,6 +34,7 @@ import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
 import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
 import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
 
@@ -461,20 +462,19 @@ class _ListPageState extends State<ListPage> {
     if (tiles.isEmpty) {
       final Widget child;
       if (listStore.isLoading && listStore.list == null) {
-        child = const Padding(
-          padding: EdgeInsets.all(56),
-          child: Center(child: CircularProgressIndicator.adaptive()),
-        );
+        child = const Padding(padding: EdgeInsets.all(56), child: PoraLoader());
       } else if (listStore.list == null) {
         child = PoraMessage(
+          clip: PoraClip.failure(online: ConnectivityGuard.isOnline()),
           title: l.errorDuringLoading,
           actionLabel: l.retry,
           onAction: _refresh,
         );
       } else if (listStore.query.trim().isNotEmpty) {
-        child = PoraMessage(title: l.searchNothingFound);
+        child = PoraMessage(clip: PoraClip.search, title: l.searchNothingFound);
       } else {
         child = PoraMessage(
+          clip: PoraClip.empty,
           title: l.listNoProductsTitle,
           subtitle: l.listNoProductsSubtitle,
         );

@@ -18,6 +18,7 @@ import 'package:pora/core/features/auth_and_validation/presentation/controller/a
 import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart';
 import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/list_actions_card.dart';
+import 'package:pora/core/features/predictions_ai/presentation/widgets/pora_chat_widgets.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/soon_products.dart';
 import 'package:pora/core/features/week_menu/domain/generate_week_menu.dart';
 import 'package:pora/core/features/week_menu/domain/week_menu.dart';
@@ -219,6 +220,12 @@ void main() {
     'name': () => const UserCreateProfilePage(),
     'join': () => const InvitationConnectPage(linkCode: ''),
     'week-menu': () => const WeekMenuPage(),
+    'chat-empty': () => Scaffold(
+      body: ChatEmptyState(
+        samples: const ['Что приготовить на ужин?', 'Чего не хватает дома?'],
+        onSampleTap: (_) {},
+      ),
+    ),
     'list-actions': () => Scaffold(
       body: ListView(
         children: [

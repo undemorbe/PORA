@@ -10,8 +10,10 @@ import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
+import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 
 /// Пригласить людей в список: QR, код и ссылка сразу на одном экране.
 @RoutePage()
@@ -96,15 +98,13 @@ class _InvitePageState extends State<InvitePage> {
               ),
             ] else if (_store.isSuccess == false)
               PoraMessage(
+                clip: PoraClip.failure(online: ConnectivityGuard.isOnline()),
                 title: l.commonError,
                 actionLabel: l.retry,
                 onAction: _load,
               )
             else
-              const SizedBox(
-                height: 220,
-                child: Center(child: CircularProgressIndicator.adaptive()),
-              ),
+              const SizedBox(height: 220, child: PoraLoader()),
           ],
         );
       },
