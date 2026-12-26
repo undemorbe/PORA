@@ -8,6 +8,8 @@ HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) { t
 HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) { this.open = false; };
 
 window.scrollTo = () => undefined;
+// Холста в jsdom нет: ведём себя как браузер без WebGL.
+HTMLCanvasElement.prototype.getContext = () => null;
 
 afterEach(() => {
   localStorage.clear();

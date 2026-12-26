@@ -136,12 +136,20 @@ button:disabled { cursor: default; opacity: 0.55; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes bob { from { transform: translateY(3px) rotate(-3deg); } to { transform: translateY(-3px) rotate(3deg); } }
 @keyframes pop-in { from { opacity: 0; transform: scale(0.8); } }
-/* Блок проявляется, когда до него долистали (landing/reveal.ts). */
-[data-reveal] { transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
-[data-reveal='wait'] { opacity: 0; transform: translateY(36px); }
+/* Блок встаёт на место, когда до него долистали (landing/reveal.ts). Он виден всегда: спрятанный оставлял бы пустоту при быстрой прокрутке. */
+[data-reveal] { transition: transform 0.9s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+[data-reveal='wait'] { transform: translateY(44px) scale(0.97); }
+/* Предмет поворачивается к указателю (landing/tilt.ts). */
+[data-tilt] { transition: transform 0.5s var(--ease-out), scale 0.35s var(--ease-spring); }
+[data-tilt]:not([data-reveal='wait']) { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+[data-tilt]:active { scale: 0.98; }
+/* За краем картин при оттягивании страницы — цвет ночи, а не белое. */
+:root:has(.landing) { background: #1a3591; }
+:root:has(.landing) body { background: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   *, *::before, *::after { transition-delay: 0s !important; animation: none !important; }
+  [data-reveal], [data-tilt] { transform: none !important; }
   .spinner { animation: spin 2s linear infinite !important; }
 }

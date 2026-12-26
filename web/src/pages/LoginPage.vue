@@ -7,6 +7,7 @@ import bouquet from '../assets/art/bouquet.webp';
 import star from '../assets/art/star.webp';
 import { useContent } from '../content';
 import { formatPhone, looksLikeEmail, parseDestination } from '../domain/destination';
+import { isWinter } from '../domain/season';
 import { t } from '../i18n';
 import PaintedCanvas from '../landing/PaintedCanvas.vue';
 import { nextPath } from '../router';
@@ -17,6 +18,7 @@ import { vFocus } from '../ui/focus';
 const RESEND_SECONDS = 30;
 const CODE_LENGTH = 6;
 
+const winter = isWinter();
 const content = useContent();
 const session = useSession();
 const route = useRoute();
@@ -141,7 +143,7 @@ function onCode(event: Event): void {
       </form>
     </div>
     <div class="picture" aria-hidden="true">
-      <PaintedCanvas scene="night" />
+      <PaintedCanvas scene="night" :winter="winter" />
       <img class="star a" :src="star" data-halo="1.35" width="420" height="420" alt="" />
       <img class="star b" :src="star" data-halo="1.35" width="420" height="420" alt="" />
       <img class="bouquet" :src="bouquet" width="1200" height="1200" alt="" />
