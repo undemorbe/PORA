@@ -3,7 +3,9 @@ import { PhBell, PhPlus, PhUser } from '@phosphor-icons/vue';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { ItemPreview } from '../api/types';
+import party from '../assets/art/party.webp';
 import { matchProduct } from '../domain/core';
+import { isWinter } from '../domain/season';
 import { t } from '../i18n';
 import { canDelete, canLeave, useGroups, type Group } from '../stores/groups';
 import { useNotices } from '../stores/notices';
@@ -16,6 +18,7 @@ import MenuButton from '../ui/MenuButton.vue';
 import NewListSheet from '../ui/NewListSheet.vue';
 import ProductArt from '../ui/ProductArt.vue';
 
+const winter = isWinter();
 const store = useGroups();
 const session = useSession();
 const notices = useNotices();
@@ -87,6 +90,7 @@ async function leave(group: Group): Promise<void> {
       </li>
     </ul>
     <RouterLink v-if="store.loaded" class="btn text code" to="/join">{{ t('haveInviteCode') }}</RouterLink>
+    <img v-if="winter && store.loaded" class="party" :src="party" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
   </div>
 
   <HintTour v-if="store.loaded && !store.failed" tour="home" />
@@ -97,6 +101,9 @@ async function leave(group: Group): Promise<void> {
 <style scoped>
 .head { margin-bottom: 20px; }
 .code { display: flex; width: fit-content; margin: 24px auto 0; }
+/* На широком экране праздник уже в боковом меню. */
+.party { width: min(56vw, 240px); height: auto; margin: 28px auto 0; }
+@media (min-width: 900px) { .party { display: none; } }
 .bell { position: relative; }
 .dot { position: absolute; top: 9px; right: 9px; width: 10px; height: 10px; border: 2px solid var(--bg); border-radius: 50%; background: var(--primary); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(156px, 100%), 1fr)); gap: 24px 14px; }

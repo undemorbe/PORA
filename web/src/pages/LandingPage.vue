@@ -6,8 +6,10 @@ import bouquet from '../assets/art/bouquet.webp';
 import cafe from '../assets/art/cafe.webp';
 import chair from '../assets/art/chair.webp';
 import cypress from '../assets/art/cypress.webp';
+import fir from '../assets/art/fir.webp';
 import moon from '../assets/art/moon.webp';
 import painter from '../assets/art/painter.webp';
+import party from '../assets/art/party.webp';
 import star from '../assets/art/star.webp';
 import village from '../assets/art/village.webp';
 import { useContent } from '../content';
@@ -19,6 +21,7 @@ import { vTilt } from '../landing/tilt';
 import ScenePlaque from '../landing/ScenePlaque.vue';
 import ShopCard from '../landing/ShopCard.vue';
 import { useSession } from '../stores/session';
+import LightGarland from '../ui/LightGarland.vue';
 import ProductArt from '../ui/ProductArt.vue';
 import SiteFooter from '../ui/SiteFooter.vue';
 import SiteHeader from '../ui/SiteHeader.vue';
@@ -49,14 +52,15 @@ function lean(e: PointerEvent): void {
     <SnowFall v-if="winter" />
     <section class="scene hero" :style="{ '--x': tilt.x, '--y': tilt.y }" @pointermove="lean" @pointerleave="tilt = { x: 0, y: 0 }">
       <PaintedCanvas scene="night" :winter="winter" />
-      <SiteHeader over />
+      <LightGarland v-if="winter" />
+      <SiteHeader over :class="{ lit: winter }" />
       <div class="sky" aria-hidden="true">
         <span class="layer moon"><img :src="moon" data-halo="1.02" width="960" height="960" alt="" /></span>
         <span v-for="n in STARS" :key="n" class="layer star" :class="`s${n}`"><img :src="star" data-halo="1.35" width="420" height="420" alt="" /></span>
       </div>
       <span class="layer village" aria-hidden="true"><img :src="village" width="1200" height="561" alt="" /></span>
-      <span class="layer cypress" aria-hidden="true"><img :src="cypress" width="960" height="960" alt="" /></span>
-      <span class="layer bouquet" aria-hidden="true"><img :src="bouquet" width="1200" height="1200" alt="" fetchpriority="high" /></span>
+      <span class="layer cypress" :class="{ fir: winter }" aria-hidden="true"><img :src="winter ? fir : cypress" width="960" height="960" alt="" /></span>
+      <span class="layer bouquet" aria-hidden="true"><img :src="winter ? party : bouquet" width="1200" height="1200" alt="" fetchpriority="high" /></span>
       <div class="copy" data-calm>
         <h1>{{ text.hero.title }}</h1>
         <p>{{ text.hero.text }}</p>
@@ -165,6 +169,9 @@ h2 { font-size: clamp(2.125rem, 4.6vw, 3.75rem); }
 .hero .copy { z-index: 2; margin: 0 20px; padding-top: 104px; animation: rise 0.9s var(--ease-out) backwards; }
 .layer { position: absolute; display: block; transform: translate3d(calc(var(--x) * var(--far, 6) * -1px), calc(var(--y) * var(--far, 6) * -1px), 0); transition: transform 0.9s var(--ease-out); }
 .layer img { width: 100%; height: auto; }
+/* Шапка — под гирляндой. */
+.hero .lit { top: 34px; }
+.hero .lit ~ .copy { padding-top: 132px; }
 .moon { top: 9%; right: -8%; width: 34vw; max-width: 200px; --far: 10; }
 .moon img { animation: sway 9s ease-in-out infinite alternate; }
 .star { width: 32px; --far: 16; }
@@ -229,6 +236,8 @@ figure .art { margin-top: -6%; }
   .hero { display: grid; min-height: max(100svh, 700px); }
   .hero .copy { width: min(50vw, 660px); margin: 0 0 0 max(40px, calc((100vw - 1160px) / 2)); padding: 40px 0 150px; }
   .hero h1 { font-size: clamp(3rem, 5.4vw, 5.25rem); }
+  .hero .lit { top: 48px; }
+  .hero .lit ~ .copy { padding-top: 40px; }
   .moon { top: 9%; right: 27%; width: 17vw; max-width: 270px; }
   .star { width: 44px; }
   .s1 { top: 14%; left: 34%; }

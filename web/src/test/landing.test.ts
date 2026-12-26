@@ -1,10 +1,14 @@
 import { readFileSync } from 'node:fs';
-import { mount } from '@vue/test-utils';
+import { mount, type VueWrapper } from '@vue/test-utils';
 import { nextTick } from 'vue';
+import App from '../App.vue';
 import { isWinter } from '../domain/season';
 import LandingPage from '../pages/LandingPage.vue';
+import AuthFrame from '../ui/AuthFrame.vue';
+import LightGarland from '../ui/LightGarland.vue';
 import SnowFall from '../ui/SnowFall.vue';
-import { open } from './helpers';
+import WinterDecor from '../ui/WinterDecor.vue';
+import { backend, open, signIn } from './helpers';
 
 afterEach(() => {
   document.body.innerHTML = '';
@@ -22,20 +26,55 @@ it.each([
   ['2026-11-30T23:59:59', false],
   ['2026-12-01T00:00:00', true],
   ['2026-12-31T12:00:00', true],
-  ['2027-01-31T23:59:59', true],
-  ['2027-02-01T00:00:00', false],
+  ['2027-02-28T23:59:59', true],
+  ['2027-03-01T00:00:00', false],
+  ['2028-02-29T23:59:59', true],
   ['2030-07-01T12:00:00', false],
 ])('зимний вид %s: %s', (iso, winter) => expect(isWinter(new Date(iso))).toBe(winter));
 
-it('снег на лендинге идёт только зимой', async () => {
+const pictures = (page: VueWrapper) => page.findAll('img').map((img) => img.attributes('src') ?? '').join(' ');
+
+it.each([
+  ['лендинг', landing],
+  ['вход', async () => mount(AuthFrame, { global: { stubs: { RouterLink: true } } })],
+])('%s: новогодний вид только зимой', async (_, show) => {
   at('2026-12-26T12:00:00');
-  let page = await landing();
+  let page: VueWrapper = await show();
   expect(page.findComponent(SnowFall).exists()).toBe(true);
+  expect(page.findComponent(LightGarland).exists()).toBe(true);
+  expect(pictures(page)).toMatch(/party/);
+  expect(pictures(page)).not.toMatch(/bouquet/);
   page.unmount();
-  at('2027-02-01T12:00:00');
-  page = await landing();
+  at('2027-03-01T12:00:00');
+  page = await show();
   expect(page.findComponent(SnowFall).exists()).toBe(false);
+  expect(page.findComponent(LightGarland).exists()).toBe(false);
+  expect(pictures(page)).toMatch(/bouquet/);
+  expect(pictures(page)).not.toMatch(/party|fir\.|bulb/);
   page.unmount();
+});
+
+it.each([
+  ['зимой в приложении', '2026-12-26T12:00:00', '/', true],
+  ['зимой в режиме «В магазине»', '2026-12-26T12:00:00', '/lists/1/shop', false],
+  ['весной в приложении', '2027-03-01T12:00:00', '/', false],
+])('убранство приложения, %s: %s %s → %s', async (_, now, path, shown) => {
+  at(now);
+  backend({});
+  signIn();
+  const app = await open(App, path);
+  if (shown) await vi.waitFor(() => expect(app.findComponent(WinterDecor).exists()).toBe(true));
+  // Компонент грузится отдельно: даём ему время появиться там, где его быть не должно.
+  else await import('../ui/WinterDecor.vue').then(() => nextTick());
+  expect(app.findComponent(WinterDecor).exists()).toBe(shown);
+  expect(app.find('.app').classes('winter')).toBe(shown);
+  app.unmount();
+});
+
+it('украшения гирлянды скрыты от экранного диктора', () => {
+  const garland = mount(LightGarland);
+  expect(garland.attributes('aria-hidden')).toBe('true');
+  expect(garland.findAll('img').length).toBeGreaterThan(5);
 });
 
 it('снег без анимаций не рисуется', async () => {
