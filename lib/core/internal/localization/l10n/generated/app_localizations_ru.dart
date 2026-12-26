@@ -1439,6 +1439,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get askBeforeExit => 'Спрашивать перед выходом';
 
   @override
+  String get settingsSounds => 'Звуки';
+
+  @override
+  String get settingsHaptics => 'Вибрация';
+
+  @override
   String get hintsNext => 'Дальше';
 
   @override

@@ -16,12 +16,15 @@ import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_swap.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_cue.dart';
 import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
+import 'package:pora/core/internal/widgets/press_scale.dart';
 
 /// Режим «В магазине»: один товар на экране и одна большая кнопка.
 /// Делит [ListStore] с экраном списка — тот под ним и держит обновления.
@@ -103,7 +106,8 @@ class _ShopModePageState extends State<ShopModePage> {
   }
 
   Future<void> _take(ProductEntity p) async {
-    HapticFeedback.mediumImpact();
+    final last = widget.store.toBuy.length == 1;
+    AppFeedback.instance.play(last ? FeedbackCue.success : FeedbackCue.check);
     setState(() {
       _lastTaken = p;
       _added.clear();
@@ -114,6 +118,7 @@ class _ShopModePageState extends State<ShopModePage> {
   }
 
   Future<void> _undo(ProductEntity p) async {
+    AppFeedback.instance.play(FeedbackCue.uncheck);
     setState(() => _lastTaken = null);
     if (await widget.store.toggleItemBought(itemId: p.id) || !mounted) return;
     _showFailure();
@@ -313,7 +318,7 @@ class _ShopButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
+    final button = ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: primary
@@ -328,5 +333,6 @@ class _ShopButton extends StatelessWidget {
       ),
       child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
+    return PressBounce(enabled: onPressed != null, child: button);
   }
 }

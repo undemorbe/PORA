@@ -25,6 +25,8 @@ import 'package:pora/core/internal/network/websocket/app_websocket.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:pora/core/internal/di/injection_container.dart';
 import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_prefs.dart';
 import 'package:pora/core/internal/localization/localizations_for.dart';
 import 'package:pora/core/internal/notifications/deep_link_handler.dart';
 import 'package:pora/core/internal/notifications/device_token_sync.dart';
@@ -85,6 +87,11 @@ class AppBootstrap {
     });
     try {
       unawaited(container.getIt<ConnectivityStore>().init());
+      unawaited(
+        AppFeedback.instance.attach(
+          FeedbackPrefs(container.getIt<ILocalDB<dynamic>>()),
+        ),
+      );
       // Локальная статистика пользования: сессии + история для Insights.
       UsageSessionListener.start();
       unawaited(

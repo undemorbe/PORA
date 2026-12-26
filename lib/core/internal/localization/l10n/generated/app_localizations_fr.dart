@@ -1436,6 +1436,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get askBeforeExit => 'Demander avant de quitter';
 
   @override
+  String get settingsSounds => 'Sons';
+
+  @override
+  String get settingsHaptics => 'Vibrations';
+
+  @override
   String get hintsNext => 'Suivant';
 
   @override

@@ -17,6 +17,8 @@ import 'package:pora/core/features/item_detail/presentation/store/item_details_s
 import 'package:pora/core/features/item_detail/presentation/widgets/delete_confirmation_dialog.dart';
 import 'package:pora/core/features/item_detail/presentation/widgets/notify_sheet.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_cue.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
@@ -83,6 +85,8 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
   }
 
   Future<void> _toggleBought() async {
+    final bought = store.item?.checked ?? false;
+    AppFeedback.instance.play(bought ? FeedbackCue.uncheck : FeedbackCue.check);
     final ok = await store.toggleBought();
     if (!mounted) return;
     if (!ok) return _showFailure();
@@ -130,6 +134,7 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
     final res = await store.delete();
     if (!mounted) return;
     if (!res) return _showFailure();
+    AppFeedback.instance.play(FeedbackCue.remove);
     _snackIfQueued();
     await context.router.maybePop();
   }

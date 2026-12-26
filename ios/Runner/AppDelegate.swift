@@ -22,5 +22,8 @@ import flutter_local_notifications
       LiveActivityManager.shared.register(with: registrar.messenger())
       PendingBoughtNotifier.shared.register(with: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PoraSounds") {
+      InterfaceSounds.shared.register(with: registrar)
+    }
   }
 }

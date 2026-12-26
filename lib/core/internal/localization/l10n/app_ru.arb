@@ -1175,6 +1175,14 @@
     "@askBeforeExit": {
         "description": "askBeforeExit"
     },
+    "settingsSounds": "Звуки",
+    "@settingsSounds": {
+        "description": "Settings switch: interface sounds"
+    },
+    "settingsHaptics": "Вибрация",
+    "@settingsHaptics": {
+        "description": "Settings switch: vibration feedback"
+    },
     "hintsNext": "Дальше",
     "hintsDone": "Понятно",
     "hintsSkip": "Пропустить",

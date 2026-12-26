@@ -1358,6 +1358,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get askBeforeExit => '退出前询问';
 
   @override
+  String get settingsSounds => '声音';
+
+  @override
+  String get settingsHaptics => '振动';
+
+  @override
   String get hintsNext => '下一步';
 
   @override

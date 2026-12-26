@@ -79,6 +79,7 @@ flutter:
     - assets/app_logo.png
     - assets/products3d/
     - assets/motion/
+    - assets/sounds/
     - assets/fonts/OFL.txt
 
   fonts:

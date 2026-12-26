@@ -2525,6 +2525,18 @@ abstract class AppLocalizations {
   /// **'Ask before exiting'**
   String get askBeforeExit;
 
+  /// Settings switch: interface sounds
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get settingsSounds;
+
+  /// Settings switch: vibration feedback
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get settingsHaptics;
+
   /// No description provided for @hintsNext.
   ///
   /// In en, this message translates to:

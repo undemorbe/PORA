@@ -15,6 +15,7 @@
 		2DF625F10783ACC1726F861E /* ShoppingTripAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90DB4F0BF466F5958923F4C /* ShoppingTripAttributes.swift */; };
 		3043F566BD66B84B1FFCF29D /* PoraActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAB22C54DE7F33867894C057 /* PoraActivityAttributes.swift */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
+		38E0E75D22B82B03D91A58BA /* InterfaceSounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A63DBDC89460729F95296B4 /* InterfaceSounds.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		4ED0F251BED0B85C7A0DD012 /* ShoppingTripWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3806ECF074435FC963A0C84 /* ShoppingTripWidget.swift */; };
 		5792C8BF041CB0B43D561150 /* ShoppingTripAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90DB4F0BF466F5958923F4C /* ShoppingTripAttributes.swift */; };
@@ -91,6 +92,7 @@
 		278DB1E8309738343222722A /* PendingBought.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PendingBought.swift; path = Runner/LiveActivity/PendingBought.swift; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A63DBDC89460729F95296B4 /* InterfaceSounds.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InterfaceSounds.swift; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		40C686B15525B0F3BF99F692 /* LiveActivityManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LiveActivityManager.swift; path = Runner/LiveActivity/LiveActivityManager.swift; sourceTree = "<group>"; };
 		538C9CA6B11F135CF21FDF59 /* TakeItemIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TakeItemIntent.swift; path = Runner/LiveActivity/TakeItemIntent.swift; sourceTree = "<group>"; };
@@ -241,6 +243,7 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				BB76FB38811A5015812EBD35 /* LiveActivity */,
+				3A63DBDC89460729F95296B4 /* InterfaceSounds.swift */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -505,6 +508,7 @@
 				2DF625F10783ACC1726F861E /* ShoppingTripAttributes.swift in Sources */,
 				A394A894962084FE3463DB05 /* TakeItemIntent.swift in Sources */,
 				E46B08D254D3657DB63A66C0 /* PendingBoughtNotifier.swift in Sources */,
+				38E0E75D22B82B03D91A58BA /* InterfaceSounds.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

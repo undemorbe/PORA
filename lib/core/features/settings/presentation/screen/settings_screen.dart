@@ -16,6 +16,7 @@ import 'package:pora/core/internal/di/export.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/features/settings/presentation/widgets/preference_rows.dart';
 import 'package:pora/core/features/settings/presentation/widgets/profile_card.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
@@ -86,6 +87,18 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _setAskBeforeExit(bool ask) async {
     setState(() => _askBeforeExit = ask);
     await GetIt.I<ExitConfirmPrefs>().setEnabled(ask);
+  }
+
+  Future<void> _setSound(bool on) async {
+    final saved = AppFeedback.instance.setSoundEnabled(on);
+    setState(() {});
+    await saved;
+  }
+
+  Future<void> _setHaptics(bool on) async {
+    final saved = AppFeedback.instance.setHapticsEnabled(on);
+    setState(() {});
+    await saved;
   }
 
   Future<void> _about() async {
@@ -166,6 +179,22 @@ class _SettingsPageState extends State<SettingsPage> {
                   const ThemeRow(),
                   const LanguageRow(),
                   const PushPermissionRow(),
+                  PoraSettingRow(
+                    icon: PhosphorIconsRegular.speakerHigh,
+                    label: l.settingsSounds,
+                    trailing: Switch(
+                      value: AppFeedback.instance.soundEnabled,
+                      onChanged: _setSound,
+                    ),
+                  ),
+                  PoraSettingRow(
+                    icon: PhosphorIconsRegular.vibrate,
+                    label: l.settingsHaptics,
+                    trailing: Switch(
+                      value: AppFeedback.instance.hapticsEnabled,
+                      onChanged: _setHaptics,
+                    ),
+                  ),
                   PoraSettingRow(
                     icon: PhosphorIconsRegular.warning,
                     label: l.askBeforeDelete,

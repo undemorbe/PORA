@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_cue.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 
 enum PoraSnackType { success, failure, info }
@@ -11,6 +13,14 @@ abstract final class PoraSnackbar {
     required String message,
     PoraSnackType type = PoraSnackType.info,
   }) {
+    switch (type) {
+      case PoraSnackType.success:
+        AppFeedback.instance.play(FeedbackCue.success);
+      case PoraSnackType.failure:
+        AppFeedback.instance.play(FeedbackCue.failure);
+      case PoraSnackType.info:
+        break;
+    }
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(build(message: message, type: type));

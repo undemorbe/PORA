@@ -14,6 +14,8 @@ import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart
 import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_cue.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/network/websocket/app_websocket.dart';
 import 'package:pora/core/internal/network/websocket/debouncer.dart';
@@ -164,6 +166,7 @@ class _GroupsPageState extends State<GroupsPage> {
         actionLabel: actionLabel,
         onDelete: () async {
           final failure = await action();
+          if (failure == null) AppFeedback.instance.play(FeedbackCue.remove);
           if (failure == null || !mounted) return;
           final forbidden = failure is ApiFailure && failure.statusCode == 403;
           PoraSnackbar.show(

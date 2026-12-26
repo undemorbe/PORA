@@ -1175,6 +1175,14 @@
     "@askBeforeExit": {
         "description": "askBeforeExit"
     },
+    "settingsSounds": "声音",
+    "@settingsSounds": {
+        "description": "Settings switch: interface sounds"
+    },
+    "settingsHaptics": "振动",
+    "@settingsHaptics": {
+        "description": "Settings switch: vibration feedback"
+    },
     "hintsNext": "下一步",
     "hintsDone": "知道了",
     "hintsSkip": "跳过",

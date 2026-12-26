@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
@@ -18,6 +17,8 @@ import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart'
 import 'package:pora/core/features/lists/presentation/widgets/quick_add_bar.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_cue.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/network/websocket/app_websocket.dart';
 import 'package:pora/core/internal/network/websocket/debouncer.dart';
@@ -188,7 +189,9 @@ class _ListPageState extends State<ListPage> {
       : listStore.derivedMembers;
 
   Future<void> _toggle(ProductEntity p) async {
-    HapticFeedback.selectionClick();
+    AppFeedback.instance.play(
+      p.checked ? FeedbackCue.uncheck : FeedbackCue.check,
+    );
     final ok = await listStore.toggleItemBought(itemId: p.id);
     if (!ok && mounted) {
       PoraSnackbar.show(
@@ -207,7 +210,9 @@ class _ListPageState extends State<ListPage> {
   Future<String> _add(String input) async {
     if (!await ConnectivityGuard.checkWrite(context)) return input;
     final failed = await listStore.quickAdd(lid: widget.listId, input: input);
-    if (failed.isNotEmpty && mounted) {
+    if (failed.isEmpty) {
+      AppFeedback.instance.play(FeedbackCue.add);
+    } else if (mounted) {
       PoraSnackbar.show(
         context,
         message: context.l10n.quickAddFailed,
