@@ -403,7 +403,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get retry => 'Erneut versuchen';
 
   @override
-  String get supportMessage => 'E-Mail-Support';
+  String get supportMessage => 'Feedback & Support';
 
   @override
   String get supportMessageBottomSheetTopDescription =>
@@ -738,6 +738,23 @@ class AppLocalizationsDe extends AppLocalizations {
       'Senden fehlgeschlagen. Verbindung prüfen und erneut versuchen';
 
   @override
+  String get feedbackKindProblem => 'Problem';
+
+  @override
+  String get feedbackKindIdea => 'Idee';
+
+  @override
+  String get feedbackKindOther => 'Sonstiges';
+
+  @override
+  String get feedbackHintProblem =>
+      'Beschreiben Sie, was schiefgelaufen ist und wie man es reproduziert...';
+
+  @override
+  String get feedbackHintIdea =>
+      'Beschreiben Sie die Funktion, die Sie sich wünschen...';
+
+  @override
   String get supportSheetHint =>
       'Beschreiben Sie Ihr Anliegen oder Feedback...';
 
@@ -774,6 +791,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get predictionsAdded => 'Zur Liste hinzugefügt';
+
+  @override
+  String get tripNext => 'Danach';
+
+  @override
+  String get tripChannel => 'Einkauf';
 
   @override
   String get shortcutOpenLists => 'Listen öffnen';
@@ -1253,6 +1276,41 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Kauf hat nicht geklappt. Versuche es erneut';
 
   @override
+  String get premiumFeatureWeekMenu => 'Wochenmenü';
+
+  @override
+  String get premiumFeatureWeekMenuSub =>
+      'KI plant die Gerichte und was du dafür kaufen musst';
+
+  @override
+  String get premiumFreeKept =>
+      'Auch ohne Abo bleiben Familienlisten, Einkaufsmodus und Synchronisierung zwischen Geräten.';
+
+  @override
+  String get premiumHowTitle => 'So funktioniert das Abo';
+
+  @override
+  String get premiumHowCancel => 'Jederzeit kündbar';
+
+  @override
+  String get premiumHowCancelSub =>
+      'In Google Play. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv';
+
+  @override
+  String get premiumHowAccount => 'Mit deinem Pora-Konto verknüpft';
+
+  @override
+  String get premiumHowAccountSub =>
+      'Melde dich auf einem neuen Gerät an – Premium wird automatisch aktiviert';
+
+  @override
+  String get premiumHowPersonal => 'Nur für dein Konto';
+
+  @override
+  String get premiumHowPersonalSub =>
+      'Deine Familie nutzt gemeinsame Listen weiterhin kostenlos';
+
+  @override
   String get aiLimitReached =>
       'Das heutige Limit für AI Pora ist erreicht. Komm morgen wieder';
 
@@ -1373,4 +1431,308 @@ class AppLocalizationsDe extends AppLocalizations {
   String listActionsDelete(String name) {
     return 'Löschen: $name';
   }
+
+  @override
+  String get exitConfirmTitle => 'Pora beenden?';
+
+  @override
+  String get exitConfirmAction => 'Beenden';
+
+  @override
+  String get askBeforeExit => 'Vor dem Beenden fragen';
+
+  @override
+  String get settingsSounds => 'Töne';
+
+  @override
+  String get settingsHaptics => 'Vibration';
+
+  @override
+  String get hintsNext => 'Weiter';
+
+  @override
+  String get hintsDone => 'Verstanden';
+
+  @override
+  String get hintsSkip => 'Überspringen';
+
+  @override
+  String hintsStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get hintHomeNewListTitle => 'Liste anlegen';
+
+  @override
+  String get hintHomeNewListBody =>
+      'Lege eigene Listen für Lebensmittel, Haushalt oder eine Feier an. Jede kannst du mit deiner Familie teilen.';
+
+  @override
+  String get hintHomeListTitle => 'Deine Liste';
+
+  @override
+  String get hintHomeListBody =>
+      'Tippe zum Öffnen. Die Bilder zeigen, was noch zu kaufen ist. Über das Drei-Punkte-Menü lädst du die Familie ein oder löschst die Liste.';
+
+  @override
+  String get hintHomeBellTitle => 'Benachrichtigungen';
+
+  @override
+  String get hintHomeBellBody =>
+      'Hier sammeln sich Erinnerungen und Neuigkeiten zu deinen Listen und deiner Familie.';
+
+  @override
+  String get hintListAddTitle => 'Produkte hinzufügen';
+
+  @override
+  String get hintListAddBody =>
+      'Schreib, was du kaufen willst, und drück Enter. Mehrere Produkte trennst du mit Kommas: Milch 2 l, Brot.';
+
+  @override
+  String get hintListTileTitle => 'Als gekauft markieren';
+
+  @override
+  String get hintListTileBody =>
+      'Tippe auf ein Produkt, sobald es im Wagen liegt, noch einmal, um es zurückzuholen. Lange drücken zum Bearbeiten.';
+
+  @override
+  String get hintListShopTitle => 'Im Laden';
+
+  @override
+  String get hintListShopBody =>
+      'Zeigt immer ein Produkt und einen großen Knopf, damit du mit einer Hand abhaken kannst.';
+
+  @override
+  String get hintListMoreTitle => 'Weitere Aktionen';
+
+  @override
+  String get hintListMoreBody =>
+      'Liste durchsuchen, Produkte aus einem Rezept hinzufügen oder die Familie einladen.';
+
+  @override
+  String get helpTitle => 'Hilfe';
+
+  @override
+  String get helpReplayHints => 'Hinweise erneut zeigen';
+
+  @override
+  String get helpReplayHintsSubtitle =>
+      'In der Listenübersicht und in einer Liste';
+
+  @override
+  String get helpReplayHintsDone =>
+      'Die Hinweise erscheinen, wenn du deine Listen wieder öffnest';
+
+  @override
+  String get helpFaqTitle => 'Fragen und Antworten';
+
+  @override
+  String get helpFaqAddManyQ =>
+      'Wie füge ich mehrere Produkte auf einmal hinzu?';
+
+  @override
+  String get helpFaqAddManyA =>
+      'Schreib sie in eine Zeile, getrennt durch Kommas, zum Beispiel: Milch 2 l, Brot, Eier 10. Mengen und Einheiten werden automatisch erkannt.';
+
+  @override
+  String get helpFaqBoughtQ => 'Wie markiere ich ein Produkt als gekauft?';
+
+  @override
+  String get helpFaqBoughtA =>
+      'Tippe auf seine Kachel in der Liste. Ein weiteres Tippen holt es zurück. Um Menge oder andere Details zu ändern, drück lange auf die Kachel.';
+
+  @override
+  String get helpFaqShareQ => 'Wie teile ich eine Liste mit meiner Familie?';
+
+  @override
+  String get helpFaqShareA =>
+      'Öffne die Liste, tippe auf das Drei-Punkte-Menü und wähle Einladen. Schick den Code oder Link an deine Familie. Um einer anderen Liste beizutreten, tippe in der Listenübersicht auf „Ich habe einen Einladungscode“.';
+
+  @override
+  String get helpFaqShopModeQ => 'Was ist der Einkaufsmodus?';
+
+  @override
+  String get helpFaqShopModeA =>
+      'Eine Ansicht für den Laden: ein Produkt auf dem Bildschirm und ein großer Knopf zum Abhaken. Du öffnest sie mit der Einkaufen-Taste in einer Liste.';
+
+  @override
+  String get helpFaqPoraQ => 'Was zeigt der Tab Pora?';
+
+  @override
+  String get helpFaqPoraA =>
+      'Produkte, die bald ausgehen, je nachdem, wie oft du sie kaufst. Jedes davon kannst du mit einem Tippen zu einer Liste hinzufügen.';
+
+  @override
+  String get helpFaqDeleteAccountQ => 'Wie lösche ich mein Konto?';
+
+  @override
+  String get helpFaqDeleteAccountA =>
+      'Öffne den Tab Profil und tippe unten auf Konto löschen.';
+
+  @override
+  String get authPasswordSignIn => 'Mit Login und Passwort anmelden';
+
+  @override
+  String get passwordSignInTitle => 'Login und Passwort';
+
+  @override
+  String get passwordSignInSubtitle => 'Anmeldung ohne Code.';
+
+  @override
+  String get passwordSignInButton => 'Anmelden';
+
+  @override
+  String get passwordRegisterTitle => 'Neues Konto';
+
+  @override
+  String get passwordRegisterSubtitle =>
+      'Wähle Login und Passwort. Telefon und E-Mail sind nicht nötig.';
+
+  @override
+  String get passwordRegisterButton => 'Konto erstellen';
+
+  @override
+  String get passwordToRegister => 'Kein Konto? Jetzt erstellen';
+
+  @override
+  String get passwordToSignIn => 'Schon ein Konto? Anmelden';
+
+  @override
+  String get passwordNoRecovery =>
+      'Merk dir das Passwort: Ohne es lässt sich dieses Konto nicht wiederherstellen.';
+
+  @override
+  String get passwordLoginLabel => 'Login';
+
+  @override
+  String get passwordLabel => 'Passwort';
+
+  @override
+  String get passwordNewLabel => 'Neues Passwort';
+
+  @override
+  String get passwordCurrentLabel => 'Aktuelles Passwort';
+
+  @override
+  String get passwordShow => 'Passwort anzeigen';
+
+  @override
+  String get passwordHide => 'Passwort verbergen';
+
+  @override
+  String get passwordLoginInvalid =>
+      '3 bis 32 Zeichen: lateinische Buchstaben, Ziffern, Punkt, Bindestrich, Unterstrich';
+
+  @override
+  String get passwordTooShort => 'Mindestens 8 Zeichen';
+
+  @override
+  String get passwordTooLong => 'Das Passwort ist zu lang';
+
+  @override
+  String get passwordSameAsLogin =>
+      'Das Passwort muss sich vom Login unterscheiden';
+
+  @override
+  String get passwordRequired => 'Passwort eingeben';
+
+  @override
+  String get passwordWrong => 'Login oder Passwort falsch';
+
+  @override
+  String get passwordCurrentWrong => 'Das aktuelle Passwort ist falsch';
+
+  @override
+  String get passwordLoginTaken => 'Dieses Login ist bereits vergeben';
+
+  @override
+  String get tooManyAttempts =>
+      'Zu viele Versuche. Bitte später erneut versuchen';
+
+  @override
+  String get signInFailed =>
+      'Anmeldung fehlgeschlagen. Prüfe die Verbindung und versuche es erneut';
+
+  @override
+  String get passwordSettingsSubtitle => 'Für die Anmeldung ohne Code';
+
+  @override
+  String get passwordSaved => 'Passwort gespeichert';
+
+  @override
+  String get quickSignInTitle => 'Schnellanmeldung';
+
+  @override
+  String quickSignInMethod(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Face ID',
+      'touchId': 'Touch ID',
+      'screenLock': 'Displaysperre',
+      'other': 'Fingerabdruck oder Gesicht',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String quickSignInButton(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': 'Mit Face ID anmelden',
+      'touchId': 'Mit Touch ID anmelden',
+      'screenLock': 'Mit Displaysperre anmelden',
+      'other': 'Mit Fingerabdruck oder Gesicht anmelden',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get quickSignInReason =>
+      'Bestätige deine Identität für die Anmeldung bei Pora';
+
+  @override
+  String get quickSignInExpired =>
+      'Die gespeicherte Anmeldung ist abgelaufen. Melde dich normal an';
+
+  @override
+  String get quickSignInLocked =>
+      'Zu viele Versuche. Entsperre das Display mit dem Code und versuche es erneut';
+
+  @override
+  String get quickSignInUnavailable =>
+      'Deine Identität konnte auf diesem Gerät nicht geprüft werden';
+
+  @override
+  String get logoutTitle => 'Abmelden?';
+
+  @override
+  String get logoutKeepBody =>
+      'Die Schnellanmeldung ist aktiv: Du kommst ohne Passwort und Code zurück. Vergiss das Konto, wenn jemand anderes das Gerät nutzt.';
+
+  @override
+  String get logoutKeep => 'Abmelden';
+
+  @override
+  String get logoutForget => 'Abmelden und Konto vergessen';
+
+  @override
+  String premiumActivePlan(String plan) {
+    return 'Premium ist aktiv: $plan';
+  }
+
+  @override
+  String premiumAiLeft(int percent) {
+    return 'Verbleibendes AI-Kontingent: $percent %';
+  }
+
+  @override
+  String get premiumAiLeftSub => 'Wird am Ersten des nächsten Monats erneuert';
+
+  @override
+  String premiumPlanAi(int count) {
+    return 'Etwa $count AI-Anfragen pro Monat';
+  }
+
+  @override
+  String get aiBudgetExceeded =>
+      'Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert';
 }

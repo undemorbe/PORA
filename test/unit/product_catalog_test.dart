@@ -35,7 +35,7 @@ void main() {
   test('every kind has a picture and a known section', () {
     for (final kind in [...ProductCatalog.kinds, ProductCatalog.fallback]) {
       expect(
-        File('assets/products/${kind.art}.svg').existsSync(),
+        File('assets/products3d/${kind.art}.webp').existsSync(),
         isTrue,
         reason: kind.art,
       );

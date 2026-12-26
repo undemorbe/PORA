@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
@@ -10,9 +9,11 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/subscription/domain/entity/premium_plan.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/features/subscription/presentation/widgets/plan_tile.dart';
+import 'package:pora/core/features/subscription/presentation/widgets/premium_how_card.dart';
 import 'package:pora/core/features/subscription/presentation/widgets/premium_status_card.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/links/site_links.dart';
 import 'package:pora/core/internal/links/uri_launcher.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
@@ -23,6 +24,7 @@ import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 
 /// Экран подписки: возможности Premium, тарифы и состояние подписки.
 /// [source] — что привело на экран, для аналитики.
@@ -118,7 +120,8 @@ class _PremiumPageState extends State<PremiumPage> {
               ),
               children: [
                 ScreenBackHeader(title: l.premiumTitle),
-                const SizedBox(height: PoraSpacing.xl),
+                const Center(child: PoraMotion(PoraClip.premium, size: 184)),
+                const SizedBox(height: PoraSpacing.sm),
                 Text(l.premiumHeadline, style: PoraText.title),
                 const SizedBox(height: PoraSpacing.xl),
                 PoraRowsCard(
@@ -139,20 +142,31 @@ class _PremiumPageState extends State<PremiumPage> {
                             ),
                     ),
                     PoraSettingRow(
+                      icon: PhosphorIconsRegular.calendarDots,
+                      label: l.premiumFeatureWeekMenu,
+                      subtitle: l.premiumFeatureWeekMenuSub,
+                    ),
+                    PoraSettingRow(
                       icon: PhosphorIconsRegular.cookingPot,
                       label: l.premiumFeatureRecipes,
                       subtitle: l.premiumFeatureRecipesSub,
                     ),
                   ],
                 ),
+                if (!showStatus) ...[
+                  const SizedBox(height: PoraSpacing.md),
+                  Text(l.premiumFreeKept, style: muted),
+                ],
                 const SizedBox(height: PoraSpacing.xl),
                 if (showStatus)
                   PremiumStatusCard(status: status, onManage: _manage)
                 else
                   ..._offer(context, muted),
+                const SizedBox(height: PoraSpacing.xl),
+                const PremiumHowCard(),
                 const SizedBox(height: PoraSpacing.sm),
                 TextButton(
-                  onPressed: () => _open(dotenv.get('PRIVACY_POLICY_URL')),
+                  onPressed: () => _open(SiteLinks.privacy),
                   child: Text(l.settingsPrivacy, style: muted),
                 ),
               ],
@@ -173,7 +187,7 @@ class _PremiumPageState extends State<PremiumPage> {
     final plans = _store.plans;
     if (plans.isEmpty) {
       if (_store.plansLoading) {
-        return const [Center(child: CircularProgressIndicator.adaptive())];
+        return const [PoraLoader(size: 88)];
       }
       return [
         Text(l.premiumPlansFailed, style: muted, textAlign: TextAlign.center),

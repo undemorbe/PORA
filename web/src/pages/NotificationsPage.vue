@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router';
 import { formatDate, t } from '../i18n';
 import { useNotices, type SavedNotice } from '../stores/notices';
 import { dayKey } from '../stores/usage';
+import ClipArt from '../ui/ClipArt.vue';
 import MenuButton from '../ui/MenuButton.vue';
 import PageHeader from '../ui/PageHeader.vue';
 
@@ -43,7 +44,7 @@ async function open(notice: SavedNotice): Promise<void> {
         { label: t('notificationsClearAll'), danger: true, run: () => notices.clear() },
       ]" />
     </PageHeader>
-    <div v-if="!notices.items.length" class="center empty"><h2>{{ t('notificationsEmptyTitle') }}</h2><p class="muted">{{ t('notificationsEmptyBody') }}</p></div>
+    <div v-if="!notices.items.length" class="stack center empty"><ClipArt clip="bell" /><h2>{{ t('notificationsEmptyTitle') }}</h2><p class="muted">{{ t('notificationsEmptyBody') }}</p></div>
     <section v-for="[day, items] in groups" :key="day" class="stack">
       <h2>{{ dayName(day, items[0]!.at) }}</h2>
       <ul class="rows">
@@ -63,5 +64,5 @@ async function open(notice: SavedNotice): Promise<void> {
 .row { gap: 0; padding-right: 6px; }
 .line { overflow-wrap: anywhere; }
 .dot { display: inline-block; width: 8px; height: 8px; margin: 0 8px 2px 0; border-radius: 50%; background: var(--primary); }
-.empty { padding: 48px 0; }
+.empty { padding: 32px 0; }
 </style>

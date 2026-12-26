@@ -1,119 +1,147 @@
+import ActivityKit
 import Flutter
 import Foundation
 
-#if canImport(ActivityKit)
-import ActivityKit
-#endif
+/// Канал `pora/live_activity` из Dart (`LiveActivityBridge`): важные
+/// напоминания и поход в магазин на экране блокировки и в Dynamic Island.
+final class LiveActivityManager {
+    static let shared = LiveActivityManager()
 
-/// Обрабатывает MethodChannel `pora/live_activity` из Dart
-/// (`LiveActivityBridge`) и управляет жизненным циклом ActivityKit.
-///
-/// ПОДКЛЮЧЕНИЕ (вручную в Xcode — см. docs/NATIVE_FEATURES.md):
-///   1. Файл входит в target Runner.
-///   2. В AppDelegate после GeneratedPluginRegistrant:
-///        if let controller = window?.rootViewController as? FlutterViewController {
-///          LiveActivityManager.shared.register(with: controller.binaryMessenger)
-///        }
-///      (в этом проекте FlutterImplicitEngineDelegate — брать messenger у
-///       активного FlutterViewController).
-///   3. Info.plist: NSSupportsLiveActivities = YES.
-@objc class LiveActivityManager: NSObject {
-    @objc static let shared = LiveActivityManager()
+    /// Обновления похода идут строго по очереди: `Task` порядка не обещает.
+    private var tripWork: Task<Void, Never>?
 
     func register(with messenger: FlutterBinaryMessenger) {
         let channel = FlutterMethodChannel(
-            name: "pora/live_activity",
-            binaryMessenger: messenger
-        )
+            name: "pora/live_activity", binaryMessenger: messenger)
         channel.setMethodCallHandler { [weak self] call, result in
             self?.handle(call, result: result)
         }
     }
 
     private func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
-        guard #available(iOS 16.1, *) else {
+        // Без Live Activities Dart показывает обычное уведомление.
+        guard #available(iOS 16.2, *) else {
             result(false)
             return
         }
-        #if canImport(ActivityKit)
+        let args = call.arguments as? [String: Any] ?? [:]
         switch call.method {
         case "start":
-            guard let args = call.arguments as? [String: Any],
-                  let itemId = args["itemId"] as? String,
-                  let title = args["title"] as? String
-            else {
-                result(false)
-                return
-            }
-            let subtitle = args["subtitle"] as? String ?? ""
-            let actionLabel = args["actionLabel"] as? String ?? ""
-            result(
-                start(
-                    itemId: itemId,
-                    title: title,
-                    subtitle: subtitle,
-                    actionLabel: actionLabel
-                )
-            )
+            result(startReminder(args))
         case "end":
-            guard let args = call.arguments as? [String: Any],
-                  let itemId = args["itemId"] as? String
-            else {
-                result(nil)
-                return
-            }
-            Task { await end(itemId: itemId) }
+            guard let itemId = args["itemId"] as? String else { return result(nil) }
+            Task { await endReminder(itemId: itemId) }
             result(nil)
+        case "showTrip":
+            guard let trip = Trip(args) else { return result(false) }
+            enqueue(result) { await self.showTrip(trip, start: args["start"] as? Bool ?? false) }
+        case "endTrip":
+            enqueue(result) { await self.endTrips(keepingFinale: true) }
         default:
             result(FlutterMethodNotImplemented)
         }
-        #else
-        result(false)
-        #endif
     }
 
-    #if canImport(ActivityKit)
-    @available(iOS 16.1, *)
-    private func start(
-        itemId: String,
-        title: String,
-        subtitle: String,
-        actionLabel: String
-    ) -> Bool {
-        // Live Activities должны быть разрешены пользователем в настройках.
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return false }
-        // Если для этого товара уже идёт активность — не плодим новую.
-        let existing = Activity<PoraActivityAttributes>.activities.first {
+    // MARK: - Важное напоминание
+
+    @available(iOS 16.2, *)
+    private func startReminder(_ args: [String: Any]) -> Bool {
+        guard let itemId = args["itemId"] as? String,
+              let title = args["title"] as? String,
+              let art = args["art"] as? String,
+              let tint = args["tint"] as? Int,
+              // Пользователь мог запретить Live Activities в настройках.
+              ActivityAuthorizationInfo().areActivitiesEnabled
+        else { return false }
+        // Для этого товара активность уже идёт — не плодим новую.
+        if Activity<PoraActivityAttributes>.activities.contains(where: {
             $0.attributes.itemId == itemId
-        }
-        if existing != nil { return true }
+        }) { return true }
 
         let attributes = PoraActivityAttributes(
             itemId: itemId,
             title: title,
-            subtitle: subtitle,
-            actionLabel: actionLabel
-        )
-        let state = PoraActivityAttributes.ContentState(bought: false)
+            subtitle: args["subtitle"] as? String ?? "",
+            actionLabel: args["actionLabel"] as? String ?? "",
+            face: ProductFace(art: art, tint: tint))
+        return request(attributes, state: .init(bought: false))
+    }
+
+    @available(iOS 16.2, *)
+    private func endReminder(itemId: String) async {
+        for activity in Activity<PoraActivityAttributes>.activities
+        where activity.attributes.itemId == itemId {
+            if await ActivityFinale.isPlaying(activity.id) { continue }
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+    }
+
+    // MARK: - Поход в магазин
+
+    /// Аргументы `showTrip` — `ShoppingTrip.toJson()`.
+    @available(iOS 16.2, *)
+    private struct Trip {
+        let attributes: ShoppingTripAttributes
+        let state: ShoppingTripAttributes.ContentState
+
+        init?(_ args: [String: Any]) {
+            var json = args
+            json["start"] = nil
+            guard let data = try? JSONSerialization.data(withJSONObject: json),
+                  let attributes = try? JSONDecoder().decode(
+                    ShoppingTripAttributes.self, from: data),
+                  let state = try? JSONDecoder().decode(
+                    ShoppingTripAttributes.ContentState.self, from: data)
+            else { return nil }
+            self.attributes = attributes
+            self.state = state
+        }
+    }
+
+    @available(iOS 16.2, *)
+    private func showTrip(_ trip: Trip, start: Bool) async {
+        if start {
+            await endTrips(keepingFinale: false)
+            guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+            _ = request(trip.attributes, state: trip.state)
+            return
+        }
+        // Смахнули — `activities` пуст, заново не поднимаем.
+        for activity in Activity<ShoppingTripAttributes>.activities {
+            let state = trip.state.following(activity.content.state)
+            await activity.update(ActivityContent(state: state, staleDate: nil))
+        }
+    }
+
+    @available(iOS 16.2, *)
+    private func endTrips(keepingFinale: Bool) async {
+        for activity in Activity<ShoppingTripAttributes>.activities {
+            if keepingFinale, await ActivityFinale.isPlaying(activity.id) { continue }
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+    }
+
+    private func enqueue(
+        _ result: @escaping FlutterResult, _ work: @escaping () async -> Void
+    ) {
+        let previous = tripWork
+        tripWork = Task { @MainActor in
+            await previous?.value
+            await work()
+            result(nil)
+        }
+    }
+
+    @available(iOS 16.2, *)
+    private func request<A: ActivityAttributes>(_ attributes: A, state: A.ContentState) -> Bool {
         do {
             _ = try Activity.request(
                 attributes: attributes,
-                contentState: state,
-                pushType: nil
-            )
+                content: ActivityContent(state: state, staleDate: nil))
             return true
         } catch {
             NSLog("LiveActivity start error: \(error.localizedDescription)")
             return false
         }
     }
-
-    @available(iOS 16.1, *)
-    private func end(itemId: String) async {
-        for activity in Activity<PoraActivityAttributes>.activities
-        where activity.attributes.itemId == itemId {
-            await activity.end(dismissalPolicy: .immediate)
-        }
-    }
-    #endif
 }

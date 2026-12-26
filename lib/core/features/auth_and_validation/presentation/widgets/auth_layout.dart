@@ -15,6 +15,7 @@ class AuthLayout extends StatelessWidget {
     required this.children,
     required this.action,
     this.footer,
+    this.logo,
   });
 
   final String title;
@@ -22,6 +23,9 @@ class AuthLayout extends StatelessWidget {
   final List<Widget> children;
   final Widget action;
   final Widget? footer;
+
+  /// Знак приложения на первом шаге, где кнопки «назад» нет.
+  final Widget? logo;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +63,10 @@ class AuthLayout extends StatelessWidget {
                       : null,
                 ),
                 const SizedBox(height: PoraSpacing.lg),
+                if (logo != null) ...[
+                  Align(alignment: Alignment.centerLeft, child: logo),
+                  const SizedBox(height: PoraSpacing.lg),
+                ],
                 Text(title, style: PoraText.display),
                 const SizedBox(height: PoraSpacing.sm),
                 Text(

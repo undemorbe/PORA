@@ -15,6 +15,8 @@ class SubscriptionModel extends SubscriptionEntity {
     super.productId,
     super.expiresAt,
     super.listsLimit,
+    super.planName,
+    super.aiBudgetLeft,
   });
 
   factory SubscriptionModel.fromJson(Map<String, dynamic> json) =>

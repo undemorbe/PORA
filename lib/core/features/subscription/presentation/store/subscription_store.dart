@@ -118,7 +118,9 @@ abstract class _SubscriptionStoreBase with Store {
     final session = _session;
     final res = await repository.getStatus();
     if (session != _session) {
-      // Пока ждали ответ, вошёл другой пользователь.
+      // Пока ждали ответ, пользователь вышел. Репозиторий уже положил ответ
+      // в кэш — без сети следующий пользователь получил бы чужой Premium.
+      await repository.clearCache();
       if (_signedIn) await _refresh();
       return;
     }
@@ -147,8 +149,14 @@ abstract class _SubscriptionStoreBase with Store {
     plansLoading = true;
     try {
       if (await billing.isAvailable()) {
-        final response = await billing.queryProductDetails({premiumProductId});
-        plans = PremiumPlan.fromProducts(response.productDetails);
+        final (response, details) = await (
+          billing.queryProductDetails({premiumProductId}),
+          repository.getPlans(),
+        ).wait;
+        plans = PremiumPlan.describe(
+          PremiumPlan.fromProducts(response.productDetails),
+          details.isRight ? details.right : const [],
+        );
       }
     } catch (e, s) {
       Logger.talker.warning('Premium plans failed to load', e, s);

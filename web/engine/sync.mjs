@@ -1,5 +1,5 @@
 // Переносит в сайт общее с приложением: логику (Dart → JS), переводы, картинки
-// товаров и шрифт. Запуск: npm run sync. Нужен Dart SDK и flutter pub get.
+// товаров, 3D-сценки и шрифт. Запуск: npm run sync. Нужен Dart SDK и flutter pub get.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,10 @@ const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const root = resolve(web, '..');
 const generated = join(web, 'src/generated');
 const l10n = join(root, 'lib/core/internal/localization/l10n');
-const products = join(root, 'assets/products');
+const products = join(root, 'assets/products3d');
+const motion = join(root, 'assets/motion');
+/** Сценки, которые показывает сайт (src/ui/ClipArt.vue). */
+const clips = ['bag', 'bell', 'done', 'empty', 'error', 'helper', 'offline', 'premium', 'search'];
 
 /** Исходники приложения, от которых зависит сборка: проверяет тест. */
 export function sourceFiles() {
@@ -43,8 +46,17 @@ function syncLocales() {
 function syncProducts() {
   const target = join(generated, 'products');
   rmSync(target, { recursive: true, force: true });
-  cpSync(products, target, { recursive: true, filter: (f) => f === products || f.endsWith('.svg') });
-  return readdirSync(products).filter((f) => f.endsWith('.svg')).map((f) => relative(root, join(products, f)));
+  cpSync(products, target, { recursive: true, filter: (f) => f === products || f.endsWith('.webp') });
+  return readdirSync(products).filter((f) => f.endsWith('.webp')).map((f) => relative(root, join(products, f)));
+}
+
+function syncMotion() {
+  const target = join(generated, 'motion');
+  rmSync(target, { recursive: true, force: true });
+  mkdirSync(target, { recursive: true });
+  const files = clips.flatMap((clip) => [`${clip}.webp`, `${clip}_still.webp`]);
+  for (const file of files) cpSync(join(motion, file), join(target, file));
+  return files.map((f) => relative(root, join(motion, f)));
 }
 
 function syncFonts() {
@@ -93,7 +105,7 @@ function compileEngine() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(generated, { recursive: true });
-  const files = [...syncLocales(), ...syncProducts(), ...syncFonts(), ...compileEngine()].sort();
+  const files = [...syncLocales(), ...syncProducts(), ...syncMotion(), ...syncFonts(), ...compileEngine()].sort();
   writeFileSync(join(generated, 'sources.json'), JSON.stringify({ hash: hashFiles(files), files }, null, 1) + '\n');
   console.log(`Готово: ${files.length} исходников`);
 }

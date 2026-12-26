@@ -1,4 +1,5 @@
 import 'package:pora/core/features/subscription/data/models/subscription_model.dart';
+import 'package:pora/core/features/subscription/domain/entity/plan_details.dart';
 import 'package:pora/core/features/subscription/domain/entity/subscription.dart';
 import 'package:pora/core/features/subscription/domain/repository/subscription_repository.dart';
 import 'package:pora/core/internal/cache/hive_json_cache.dart';
@@ -40,6 +41,15 @@ class SubscriptionService implements SubscriptionRepository {
           await apiClient.verifyGooglePurchase(body: {'purchase-token': token}),
         ),
       );
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<PlanDetails>>> getPlans() async {
+    try {
+      return Right((await apiClient.getSubscriptionPlans()).plans);
     } catch (e, s) {
       return Left(FailureMapper.map(e, s));
     }

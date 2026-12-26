@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_it/get_it.dart';
+import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/mark_item_bought.dart';
 import 'package:pora/core/internal/localization/l10n/generated/app_localizations.dart';
 import 'package:pora/core/internal/localization/localizations_for.dart';
@@ -79,6 +80,7 @@ class ImportantReminderService {
       title: title,
       subtitle: subtitle,
       actionLabel: l.importantReminderMarkBought,
+      product: ProductCatalog.match(productName),
     );
     if (live) return;
 

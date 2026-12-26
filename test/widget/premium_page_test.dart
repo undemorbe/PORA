@@ -59,6 +59,10 @@ void main() {
     await open(tester);
 
     expect(find.text('Использовано бесплатных списков: 2 из 5'), findsOne);
+    expect(find.text('Меню на неделю'), findsOne);
+    expect(find.textContaining('Без подписки остаются'), findsOne);
+    expect(find.text('Как устроена подписка'), findsOne);
+    expect(find.text('Отмена в любой момент'), findsOne);
     expect(find.text('1990 ₽ / год'), findsOne);
     expect(find.text('Пробный период: 7 дней'), findsOne);
     expect(find.textContaining('затем 1990 ₽ / год'), findsOne);
@@ -81,6 +85,31 @@ void main() {
     expect(find.text('Premium подключён'), findsOne);
     expect(find.textContaining('Продлится 15 января 2027'), findsOne);
     expect(find.text('Управлять в Google Play'), findsOne);
+  });
+
+  testWidgets('three plans with names and AI allowance', (tester) async {
+    billing.products = tierProducts();
+    repo.plansResult = Right(tierDetails);
+    await open(tester);
+
+    for (final name in ['Start', 'Plus', 'Max']) {
+      expect(find.text(name), findsOne);
+    }
+    expect(find.text('Около 1400 запросов к AI в месяц'), findsOne);
+    await tester.tap(find.text('Plus'));
+    await tester.pump();
+    await tester.tap(find.text('Оформить подписку'));
+    await tester.pump();
+    expect(billing.bought.single.productDetails.rawPrice, 399);
+  });
+
+  testWidgets('active plan and AI allowance left', (tester) async {
+    repo.statusResult = Right(
+      subscription(premium: true, plan: 'Plus', aiLeft: 62),
+    );
+    await open(tester);
+    expect(find.text('Premium подключён: Plus'), findsOne);
+    expect(find.text('Осталось лимита AI: 62%'), findsOne);
   });
 
   testWidgets('payment problem', (tester) async {

@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:pora/core/features/auth_and_validation/data/models/jwt_models/tokens_model.dart';
+import 'package:pora/core/features/auth_and_validation/data/models/password_login_model.dart';
 import 'package:pora/core/features/brief/data/models/brief_product_model_list.dart';
+import 'package:pora/core/features/catalog/data/models/product_icon_model.dart';
 import 'package:pora/core/features/families/data/models/families_models.dart';
 import 'package:pora/core/features/groups/data/models/user_groups_model.dart';
 import 'package:pora/core/features/item_detail/data/models/add_item_response.dart';
@@ -14,6 +16,7 @@ import 'package:pora/core/features/insights/data/models/login_times_model.dart';
 import 'package:pora/core/features/insights/data/models/popular_product_model.dart';
 import 'package:pora/core/features/insights/data/models/user_products_model.dart';
 import 'package:pora/core/features/predictions_ai/data/models/ai_completion_model.dart';
+import 'package:pora/core/features/subscription/data/models/plan_details_model.dart';
 import 'package:pora/core/features/subscription/data/models/subscription_model.dart';
 import 'package:pora/core/features/user/data/models/user/user_model.dart';
 import 'package:pora/core/features/user/data/models/user/user_update_model.dart';
@@ -44,6 +47,22 @@ abstract class ApiClient {
 
   @POST('/authorize/verify-otp')
   Future<TokensModel> verifyOtp({@Body() required Map<String, dynamic> body});
+
+  @POST('/authorize/login')
+  Future<TokensModel> signInWithPassword({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @POST('/authorize/register')
+  Future<TokensModel> registerWithPassword({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @GET('/authorize/password')
+  Future<PasswordLoginModel> getPasswordLogin();
+
+  @PUT('/authorize/password')
+  Future<void> setPassword({@Body() required Map<String, dynamic> body});
 
   @POST('/authorize/logout')
   Future<void> logout();
@@ -171,6 +190,9 @@ abstract class ApiClient {
   @GET('/subscription')
   Future<SubscriptionModel> getSubscription();
 
+  @GET('/subscription/plans')
+  Future<PlanDetailsListModel> getSubscriptionPlans();
+
   @POST('/subscription/google/verify')
   Future<SubscriptionModel> verifyGooglePurchase({
     @Body() required Map<String, dynamic> body,
@@ -182,6 +204,12 @@ abstract class ApiClient {
   Future<AiCompletionModel> aiChat({
     @Body() required Map<String, dynamic> body,
     @DioOptions() Options? options,
+  });
+
+  /// Картинка товара, который не узнал каталог.
+  @POST('/ai/icon')
+  Future<ProductIconModel> getProductIcon({
+    @Body() required Map<String, dynamic> body,
   });
 
   @POST('/help/message')

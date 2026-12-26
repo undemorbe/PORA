@@ -6,11 +6,13 @@ import 'package:mobx/mobx.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 import 'package:pora/core/internal/analytics/backend/backend_event_sink.dart';
 import 'package:pora/core/internal/analytics/usage/usage_tracker.dart';
+import 'package:pora/core/features/settings/domain/entity/feedback_kind.dart';
 import 'package:pora/core/features/settings/domain/entity/message_entity.dart';
 import 'package:pora/core/features/settings/domain/usecase/send_support_msg.dart';
 import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
 import 'package:pora/core/internal/cache/hive_json_cache.dart';
 import 'package:pora/core/internal/di/export.dart';
+import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/platform/home_widget_service.dart';
 import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/offline/outbox.dart';
@@ -74,15 +76,21 @@ abstract class _SettingsStoreBase with Store {
     }
   }
 
+  /// Выходит из аккаунта. С [keepQuickSignIn] сессия на сервере остаётся и
+  /// ждёт быстрого входа; если он выключен, выход всё равно полный.
   @action
-  Future<void> logout() async {
+  Future<void> logout({bool keepQuickSignIn = false}) async {
     // Пока токен жив (до серверного logout) — отправляем накопленные события
     // текущего юзера. Не дождались — остаток вычистит _clearSession.
     await BackendEventSink.instance.flush().timeout(
       logoutAnalyticsFlushTimeout,
       onTimeout: () {},
     );
-    await GetIt.I<LogoutUseCase>().call();
+    final quickSignIn = GetIt.I<QuickSignIn>();
+    if (!keepQuickSignIn || !await quickSignIn.keepSession()) {
+      await quickSignIn.forget();
+      await GetIt.I<LogoutUseCase>().call();
+    }
     await _clearSession();
   }
 
@@ -98,6 +106,7 @@ abstract class _SettingsStoreBase with Store {
     try {
       final res = await GetIt.I<DeleteAccountUseCase>().call();
       if (res.isLeft) return false;
+      await GetIt.I<QuickSignIn>().forget();
       await _clearSession();
       return true;
     } finally {
@@ -118,10 +127,12 @@ abstract class _SettingsStoreBase with Store {
     // Чистим весь offline-cache — новый юзер не должен видеть чужие снапшоты.
     await HiveJsonCache.clear();
     await UsageTracker.instance.clear();
+    await GetIt.I<LastListPrefs>().clear();
     GetIt.I<AuthState>().setUnauthenticated();
     // После смены статуса: поздняя загрузка групп виджет уже не заполнит.
     await HomeWidgetService.instance.clear();
     await PendingBoughtQueue.instance.clear();
+    await ShoppingTripService.instance.end();
   }
 
   @observable
@@ -130,13 +141,16 @@ abstract class _SettingsStoreBase with Store {
   /// Отправляет сообщение в поддержку. Возвращает `true` при успехе,
   /// `false` — пустой текст или ошибка отправки (UI покажет snackbar).
   @action
-  Future<bool> sendSupportMessage({required String text}) async {
+  Future<bool> sendSupportMessage({
+    required String text,
+    FeedbackKind kind = FeedbackKind.other,
+  }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return false;
     isSendingSupport = true;
     try {
       final res = await GetIt.I<SendSupportMsgUseCase>().call(
-        message: MessageEntity(title: 'User support request', message: trimmed),
+        message: MessageEntity(title: kind.emailTitle, message: trimmed),
       );
       if (res.isRight) {
         unawaited(AnalyticsService.instance.logSupportMessageSent());

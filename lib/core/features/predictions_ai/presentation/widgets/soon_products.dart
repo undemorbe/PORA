@@ -1,12 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/catalog/presentation/product_kinds.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 
 /// «Скоро закончится»: картинка, когда брали, кнопка «В список».
 class SoonProducts extends StatelessWidget {
@@ -28,7 +29,7 @@ class SoonProducts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isLoading && products.isEmpty) {
-      return const Center(child: CircularProgressIndicator.adaptive());
+      return const PoraLoader(size: 88);
     }
     if (products.isEmpty) {
       return Text(
@@ -84,20 +85,22 @@ class _SoonRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final kind = ProductCatalog.match(product.name);
     return Padding(
       padding: const EdgeInsets.only(bottom: PoraSpacing.md),
       child: Row(
         children: [
-          Container(
-            width: 64,
-            height: 64,
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: productTint(context, kind),
-              borderRadius: PoraRadii.card,
+          ProductKinds(
+            names: [product.name],
+            builder: (context, kinds) => Container(
+              width: 64,
+              height: 64,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: productTint(context, kinds.single),
+                borderRadius: PoraRadii.card,
+              ),
+              child: ProductArt(kinds.single, size: 48),
             ),
-            child: ProductArt(kind, size: 48),
           ),
           const SizedBox(width: PoraSpacing.md),
           Expanded(

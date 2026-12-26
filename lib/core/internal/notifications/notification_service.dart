@@ -15,6 +15,7 @@ import 'package:pora/core/internal/logging/logger.dart';
 import 'package:pora/core/internal/notifications/deep_link_handler.dart';
 import 'package:pora/core/internal/notifications/device_token_sync.dart';
 import 'package:pora/core/internal/notifications/important_reminder_service.dart';
+import 'package:pora/core/internal/notifications/trip_notification.dart';
 import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 
 /// Имя Hive-бокса для истории уведомлений.
@@ -44,9 +45,16 @@ Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
 /// Кнопка «Куплено», нажатая без открытия приложения: фоновый изолят, DI нет.
 @pragma('vm:entry-point')
 Future<void> notificationActionBackground(NotificationResponse response) async {
-  if (response.actionId != ImportantReminderService.actionMarkBought) return;
+  final action = response.actionId;
+  if (action != ImportantReminderService.actionMarkBought &&
+      action != TripNotification.actionTake) {
+    return;
+  }
   try {
     final data = jsonDecode(response.payload ?? '') as Map<String, dynamic>;
+    if (action == TripNotification.actionTake) {
+      return await TripNotification.instance.take(data);
+    }
     final itemId = data['item-id']?.toString() ?? '';
     if (itemId.isNotEmpty) await PendingBoughtQueue.instance.add(itemId);
   } catch (e, s) {
@@ -129,6 +137,13 @@ class NotificationService {
         >()
         ?.createNotificationChannel(_kAndroidChannel);
     await _importantReminder.ensureChannel();
+
+    // Тап по локальному уведомлению, который запустил приложение.
+    final launch = await _local.getNotificationAppLaunchDetails();
+    final response = launch?.notificationResponse;
+    if (launch?.didNotificationLaunchApp == true && response != null) {
+      await _onLocalTap(response);
+    }
 
     final settings = await _fcm.requestPermission(
       alert: true,
@@ -304,13 +319,17 @@ class NotificationService {
     if (raw == null || raw.isEmpty) return;
     try {
       final data = jsonDecode(raw) as Map<String, dynamic>;
+      final trip = TripNotification.instance;
+      if (trip.handleDismiss(response.notificationResponseType, data)) return;
       // Действие «Куплено» в важном напоминании — обрабатываем и выходим.
       final handled = await _importantReminder.handleAction(
         response.actionId,
         data,
       );
       if (handled) return;
-      await DeepLinkHandler.instance.handle(data);
+      await DeepLinkHandler.instance.handle(
+        TripNotification.linkFrom(data) ?? data,
+      );
     } catch (e, s) {
       Logger.talker.error('Local notification payload decode failed', e, s);
     }

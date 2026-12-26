@@ -22,5 +22,6 @@ struct PoraActivityAttributes: ActivityAttributes {
     var title: String
     var subtitle: String
     var actionLabel: String
+    var face: ProductFace
 }
 #endif

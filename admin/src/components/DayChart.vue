@@ -4,15 +4,15 @@ import type { DayCount } from '../api/types';
 import { formatDay, formatNumber } from '../lib/format';
 
 /** Столбцы по дням. Наведение показывает значение, для скринридера есть таблица. */
-const props = defineProps<{ days: DayCount[]; label: string }>();
+const props = defineProps<{ days: DayCount[]; label: string; decimal?: boolean }>();
 
 const active = ref<number | null>(null);
 
-/** Верх шкалы — ближайшее круглое число, которое делится пополам. */
+/** Верх шкалы — ближайшее круглое число; для целых значений ещё и делится пополам. */
 const top = computed(() => {
-  const max = Math.max(2, ...props.days.map((day) => day.count));
+  const max = Math.max(props.decimal ? 0.01 : 2, ...props.days.map((day) => day.count));
   const power = 10 ** Math.floor(Math.log10(max));
-  return [1, 2, 4, 6, 8, 10].map((n) => n * power).find((n) => n >= max && n % 2 === 0) ?? max;
+  return [1, 2, 4, 6, 8, 10].map((n) => n * power).find((n) => n >= max && (props.decimal || n % 2 === 0)) ?? max;
 });
 const middle = computed(() => props.days[Math.floor(props.days.length / 2)]);
 const shown = computed(() => (active.value === null ? undefined : props.days[active.value]));

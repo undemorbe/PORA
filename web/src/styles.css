@@ -26,6 +26,8 @@
   --shop-action: #ffd03b;
   --chart-bought: #d43d1f;
   --chart-added: #1d3fbb;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.5, 0.5, 1);
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -78,12 +80,13 @@ button:disabled { cursor: default; opacity: 0.55; }
 .wrap { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Кнопки */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 10px 24px; border-radius: 16px; font-size: 1.0625rem; font-weight: 500; text-align: center; background: var(--surface); transition: background-color 0.15s, opacity 0.15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 10px 24px; border-radius: 16px; font-size: 1.0625rem; font-weight: 500; text-align: center; background: var(--surface); transition: background-color 0.15s, opacity 0.15s, transform 0.3s var(--ease-out); }
+.btn:not(:disabled):active, .icon-btn:not(:disabled):active { transform: scale(0.96); }
 .btn.primary { background: var(--primary); color: var(--on-primary); }
 .btn.shop { background: var(--shop); color: #fff; min-height: 48px; }
 .btn.text { background: none; min-height: 44px; color: var(--primary-dark); }
 .btn.block { width: 100%; }
-.icon-btn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; }
+.icon-btn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; transition: background-color 0.15s, transform 0.3s var(--ease-out); }
 .icon-btn.filled { background: var(--primary); color: var(--on-primary); }
 .icon-btn.soft { background: var(--surface); }
 @media (hover: hover) {
@@ -113,22 +116,32 @@ button:disabled { cursor: default; opacity: 0.55; }
 .card { padding: 16px; border-radius: 18px; background: var(--surface); }
 
 /* Выбор из вариантов */
-.chip { display: inline-grid; place-items: center; min-height: 44px; padding: 8px 14px; border-radius: 11px; background: var(--surface); }
+.chip { display: inline-grid; place-items: center; min-height: 44px; padding: 8px 14px; border-radius: 11px; background: var(--surface); transition: background-color 0.2s, color 0.2s; }
 .chip[aria-pressed='true'], .chip[aria-checked='true'] { background: var(--ink); color: var(--ink-inverse); }
 
 /* Выключатель */
 .switch { appearance: none; flex: none; position: relative; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: var(--toggle-off); cursor: pointer; transition: background-color 0.15s; }
-.switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 0.3s var(--ease-spring); }
 .switch:checked { background: var(--primary); }
 .switch:checked::after { transform: translateX(20px); }
 
 /* Каркас */
-.page { width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 20px 32px; }
+.page { width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 20px 32px; animation: rise 0.45s var(--ease-out); }
 .page.narrow { max-width: 600px; }
 .spinner { width: 32px; height: 32px; margin: 32px auto; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
 
+/* Мягкие появления */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes bob { from { transform: translateY(3px) rotate(-3deg); } to { transform: translateY(-3px) rotate(3deg); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.8); } }
+/* Блок проявляется, когда до него долистали (landing/reveal.ts). */
+[data-reveal] { transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+[data-reveal='wait'] { opacity: 0; transform: translateY(36px); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
-  .spinner { animation-duration: 2s; }
+  *, *::before, *::after { transition-delay: 0s !important; animation: none !important; }
+  .spinner { animation: spin 2s linear infinite !important; }
 }

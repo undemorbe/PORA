@@ -1,85 +1,98 @@
+import ActivityKit
 import AppIntents
 import SwiftUI
 import WidgetKit
-
-#if canImport(ActivityKit)
-import ActivityKit
-
-// Widget Extension target «PoraLiveActivityWidget». Точка входа — @main
-// WidgetBundle ниже. PoraActivityAttributes.swift шарится с Runner (обе
-// галочки Target Membership).
 
 @main
 @available(iOS 16.1, *)
 struct PoraWidgetBundle: WidgetBundle {
     var body: some Widget {
+        ShoppingTripWidget()
         PoraLiveActivityWidget()
         PoraHomeWidget()
     }
 }
 
+/// Важное напоминание о товаре: экран блокировки и Dynamic Island.
 @available(iOS 16.1, *)
 struct PoraLiveActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: PoraActivityAttributes.self) { context in
-            // Вид на экране блокировки / в баннере.
-            LockScreenLiveActivityView(context: context)
-                .padding()
-                .activityBackgroundTint(Color.black.opacity(0.55))
-                .activitySystemActionForegroundColor(Color.white)
+            ReminderView(reminder: context.attributes, bought: context.state.bought, cube: 60)
+                .padding(16)
+                .activityBackgroundTint(PoraPalette.activityBackground)
+                .activitySystemActionForegroundColor(PoraPalette.activityInk)
+                .widgetURL(PoraLink.list(nil))
         } dynamicIsland: { context in
-            DynamicIsland {
+            let reminder = context.attributes
+            let bought = context.state.bought
+            return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Image(systemName: "cart.fill").foregroundColor(.orange)
+                    Image(systemName: "bell.fill")
+                        .foregroundColor(PoraPalette.activityAccent)
+                        .padding(.leading, 8)
                 }
-                DynamicIslandExpandedRegion(.center) {
-                    VStack(alignment: .leading) {
-                        Text(context.attributes.title)
-                            .font(.headline).lineLimit(1)
-                        if !context.attributes.subtitle.isEmpty {
-                            Text(context.attributes.subtitle)
-                                .font(.caption).foregroundColor(.secondary)
-                        }
-                    }
+                DynamicIslandExpandedRegion(.bottom) {
+                    ReminderView(reminder: reminder, bought: bought, cube: 52)
+                        .padding(.horizontal, 8)
+                        .padding(.bottom, 4)
                 }
             } compactLeading: {
-                Image(systemName: "cart.fill").foregroundColor(.orange)
+                ReminderCube(reminder: reminder, bought: bought, size: 24)
             } compactTrailing: {
-                Text(context.state.bought ? "OK" : "!")
+                Image(systemName: "bell.fill").foregroundColor(PoraPalette.activityAccent)
             } minimal: {
-                Image(systemName: "cart.fill").foregroundColor(.orange)
+                ReminderCube(reminder: reminder, bought: bought, size: 24)
+            }
+            .widgetURL(PoraLink.list(nil))
+            .keylineTint(PoraPalette.activityAccent)
+        }
+    }
+}
+
+@available(iOS 16.1, *)
+private struct ReminderView: View {
+    let reminder: PoraActivityAttributes
+    let bought: Bool
+    let cube: CGFloat
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ReminderCube(reminder: reminder, bought: bought, size: cube)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(bought ? reminder.actionLabel : reminder.title)
+                    .font(.title3.weight(.semibold))
+                    .foregroundColor(PoraPalette.activityInk)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                if !reminder.subtitle.isEmpty {
+                    Text(reminder.subtitle)
+                        .font(.subheadline)
+                        .foregroundColor(PoraPalette.activityMuted)
+                        .lineLimit(1)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if #available(iOS 17.0, *), !bought, !reminder.actionLabel.isEmpty {
+                PoraActionButton(
+                    intent: MarkBoughtIntent(itemId: reminder.itemId), label: reminder.actionLabel)
             }
         }
     }
 }
 
 @available(iOS 16.1, *)
-private struct LockScreenLiveActivityView: View {
-    let context: ActivityViewContext<PoraActivityAttributes>
+private struct ReminderCube: View {
+    let reminder: PoraActivityAttributes
+    let bought: Bool
+    let size: CGFloat
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "cart.fill")
-                .font(.title2).foregroundColor(.orange)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(context.attributes.title)
-                    .font(.headline).foregroundColor(.white).lineLimit(1)
-                if !context.attributes.subtitle.isEmpty {
-                    Text(context.attributes.subtitle)
-                        .font(.subheadline).foregroundColor(.white.opacity(0.8))
-                }
-            }
-            Spacer()
-            // Интерактивная кнопка «Куплено» (iOS 17+). Label локализован в Dart.
-            if #available(iOS 17.0, *), !context.attributes.actionLabel.isEmpty {
-                Button(intent: MarkBoughtIntent(itemId: context.attributes.itemId)) {
-                    Text(context.attributes.actionLabel)
-                        .font(.subheadline.weight(.semibold))
-                }
-                .tint(.orange)
-                .buttonStyle(.borderedProminent)
-            }
-        }
+        ProductCube(
+            sides: [
+                CubeSide(id: reminder.itemId, face: reminder.face, turn: bought ? -1 : 0),
+                CubeSide(id: CubeSide.finishedId, face: nil, turn: bought ? 0 : 1),
+            ],
+            size: size)
     }
 }
-#endif

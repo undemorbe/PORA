@@ -42,12 +42,20 @@ class PremiumStatusCard extends StatelessWidget {
             else
               PoraSettingRow(
                 icon: PhosphorIconsRegular.checkCircle,
-                label: l.premiumActive,
+                label: status.planName == null
+                    ? l.premiumActive
+                    : l.premiumActivePlan(status.planName!),
                 subtitle: date == null
                     ? null
                     : status.autoRenewing
                     ? l.premiumRenewsOn(date)
                     : l.premiumActiveUntil(date),
+              ),
+            if (status.aiBudgetLeft != null)
+              PoraSettingRow(
+                icon: PhosphorIconsRegular.chatCircle,
+                label: l.premiumAiLeft(status.aiBudgetLeft!),
+                subtitle: l.premiumAiLeftSub,
               ),
           ],
         ),

@@ -134,8 +134,10 @@ mixin _$SettingsStore on _SettingsStoreBase, Store {
   );
 
   @override
-  Future<void> logout() {
-    return _$logoutAsyncAction.run(() => super.logout());
+  Future<void> logout({bool keepQuickSignIn = false}) {
+    return _$logoutAsyncAction.run(
+      () => super.logout(keepQuickSignIn: keepQuickSignIn),
+    );
   }
 
   late final _$deleteAccountAsyncAction = AsyncAction(
@@ -154,9 +156,12 @@ mixin _$SettingsStore on _SettingsStoreBase, Store {
   );
 
   @override
-  Future<bool> sendSupportMessage({required String text}) {
+  Future<bool> sendSupportMessage({
+    required String text,
+    FeedbackKind kind = FeedbackKind.other,
+  }) {
     return _$sendSupportMessageAsyncAction.run(
-      () => super.sendSupportMessage(text: text),
+      () => super.sendSupportMessage(text: text, kind: kind),
     );
   }
 

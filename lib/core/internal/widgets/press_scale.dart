@@ -1,43 +1,67 @@
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:material_ui/material_ui.dart';
 
-/// Оборачивает child мягким «press-scale» откликом на тап:
-/// 0.97 при удержании, плавно возвращается. Не мешает GestureDetector'у внутри
-/// (сам ловит tap-down / tap-up / tap-cancel и опционально вызывает [onTap]).
-class PressScale extends StatefulWidget {
-  const PressScale({
+/// Мягко сжимает [child], пока на нём палец. В жестах не участвует, поэтому
+/// оборачивает готовые кнопки; начало прокрутки отпускает.
+class PressBounce extends StatefulWidget {
+  const PressBounce({
     super.key,
     required this.child,
-    this.onTap,
+    this.enabled = true,
     this.scale = 0.97,
     this.duration = const Duration(milliseconds: 140),
   });
 
   final Widget child;
-  final VoidCallback? onTap;
+  final bool enabled;
   final double scale;
   final Duration duration;
 
   @override
-  State<PressScale> createState() => _PressScaleState();
+  State<PressBounce> createState() => _PressBounceState();
 }
 
-class _PressScaleState extends State<PressScale> {
-  bool _down = false;
+class _PressBounceState extends State<PressBounce> {
+  Offset? _origin;
+
+  void _release() {
+    if (_origin != null) setState(() => _origin = null);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: (_) => setState(() => _down = true),
-      onTapUp: (_) => setState(() => _down = false),
-      onTapCancel: () => setState(() => _down = false),
-      onTap: widget.onTap,
+    final active = widget.enabled && !MediaQuery.disableAnimationsOf(context);
+    return Listener(
+      onPointerDown: (e) => setState(() => _origin = e.position),
+      onPointerMove: (e) {
+        final origin = _origin;
+        if (origin != null && (e.position - origin).distance > kTouchSlop) {
+          _release();
+        }
+      },
+      onPointerUp: (_) => _release(),
+      onPointerCancel: (_) => _release(),
       child: AnimatedScale(
-        scale: _down ? widget.scale : 1.0,
+        scale: active && _origin != null ? widget.scale : 1.0,
         duration: widget.duration,
         curve: Curves.easeOut,
         child: widget.child,
       ),
     );
   }
+}
+
+/// [PressBounce] со своим обработчиком тапа — для виджетов без кнопки внутри.
+class PressScale extends StatelessWidget {
+  const PressScale({super.key, required this.child, this.onTap});
+
+  final Widget child;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: onTap,
+    child: PressBounce(enabled: onTap != null, child: child),
+  );
 }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/settings/domain/entity/feedback_kind.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
@@ -7,12 +8,12 @@ import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 
-/// Открывает модальный лист «Написать в поддержку».
+/// Открывает модальный лист обратной связи (проблема / идея / другое).
 /// [onSend] возвращает `true` при успешной отправке — лист сам закроется
 /// и покажет подтверждение.
 Future<void> showSupportMessageSheet(
   BuildContext context, {
-  required Future<bool> Function(String text) onSend,
+  required Future<bool> Function(FeedbackKind kind, String text) onSend,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -25,7 +26,7 @@ Future<void> showSupportMessageSheet(
 class _SupportMessageSheet extends StatefulWidget {
   const _SupportMessageSheet({required this.onSend});
 
-  final Future<bool> Function(String text) onSend;
+  final Future<bool> Function(FeedbackKind kind, String text) onSend;
 
   @override
   State<_SupportMessageSheet> createState() => _SupportMessageSheetState();
@@ -35,6 +36,7 @@ class _SupportMessageSheetState extends State<_SupportMessageSheet> {
   final _controller = TextEditingController();
   bool _sending = false;
   bool _hasText = false;
+  FeedbackKind _kind = FeedbackKind.problem;
 
   @override
   void initState() {
@@ -59,7 +61,7 @@ class _SupportMessageSheetState extends State<_SupportMessageSheet> {
       return;
     }
     setState(() => _sending = true);
-    final ok = await widget.onSend(text);
+    final ok = await widget.onSend(_kind, text);
     if (!mounted) return;
     setState(() => _sending = false);
     if (ok) {
@@ -68,6 +70,24 @@ class _SupportMessageSheetState extends State<_SupportMessageSheet> {
     } else {
       PoraSnackbar.show(context, message: l.supportFailed);
     }
+  }
+
+  String _label(FeedbackKind kind) {
+    final l = context.l10n;
+    return switch (kind) {
+      FeedbackKind.problem => l.feedbackKindProblem,
+      FeedbackKind.idea => l.feedbackKindIdea,
+      FeedbackKind.other => l.feedbackKindOther,
+    };
+  }
+
+  String _hint(FeedbackKind kind) {
+    final l = context.l10n;
+    return switch (kind) {
+      FeedbackKind.problem => l.feedbackHintProblem,
+      FeedbackKind.idea => l.feedbackHintIdea,
+      FeedbackKind.other => l.supportSheetHint,
+    };
   }
 
   @override
@@ -132,6 +152,33 @@ class _SupportMessageSheetState extends State<_SupportMessageSheet> {
                 style: PoraText.small.copyWith(color: colors.textMuted),
               ),
               const SizedBox(height: PoraSpacing.lg),
+              Wrap(
+                spacing: PoraSpacing.sm,
+                children: [
+                  for (final kind in FeedbackKind.values)
+                    ChoiceChip(
+                      key: Key('feedback-kind-${kind.name}'),
+                      label: Text(_label(kind)),
+                      selected: _kind == kind,
+                      showCheckmark: false,
+                      elevation: 0,
+                      pressElevation: 0,
+                      shadowColor: Colors.transparent,
+                      backgroundColor: colors.surfaceAlt,
+                      selectedColor: colors.primaryTint,
+                      side: BorderSide(
+                        color: _kind == kind ? colors.primary : colors.border,
+                      ),
+                      labelStyle: PoraText.small.copyWith(
+                        color: _kind == kind ? colors.primary : colors.ink,
+                      ),
+                      onSelected: _sending
+                          ? null
+                          : (_) => setState(() => _kind = kind),
+                    ),
+                ],
+              ),
+              const SizedBox(height: PoraSpacing.md),
               Container(
                 decoration: BoxDecoration(
                   color: colors.surfaceAlt,
@@ -164,7 +211,7 @@ class _SupportMessageSheetState extends State<_SupportMessageSheet> {
                         textInputAction: TextInputAction.newline,
                         style: PoraText.body,
                         decoration: InputDecoration(
-                          hintText: l.supportSheetHint,
+                          hintText: _hint(_kind),
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,

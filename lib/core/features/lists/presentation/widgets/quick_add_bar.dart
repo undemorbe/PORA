@@ -7,10 +7,17 @@ import 'package:pora/core/internal/theme/context_colors.dart';
 /// Строка добавления внизу списка. После отправки клавиатура остаётся —
 /// товары вводят подряд.
 class QuickAddBar extends StatefulWidget {
-  const QuickAddBar({super.key, required this.onSubmit});
+  const QuickAddBar({
+    super.key,
+    required this.onSubmit,
+    this.autofocus = false,
+  });
 
   /// Возвращает текст, который нужно оставить в поле (то, что не добавилось).
   final Future<String> Function(String input) onSubmit;
+
+  /// Открыть клавиатуру сразу.
+  final bool autofocus;
 
   @override
   State<QuickAddBar> createState() => _QuickAddBarState();
@@ -71,6 +78,7 @@ class _QuickAddBarState extends State<QuickAddBar> {
             child: TextField(
               controller: _controller,
               focusNode: _focus,
+              autofocus: widget.autofocus,
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.done,
               // Не закрывать клавиатуру по «Готово».

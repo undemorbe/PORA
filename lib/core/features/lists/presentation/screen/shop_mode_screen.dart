@@ -1,21 +1,30 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mobx/mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/catalog/presentation/product_kinds.dart';
 import 'package:pora/core/features/lists/domain/added_items.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/domain/shop_queue.dart';
+import 'package:pora/core/features/lists/domain/shopping_trip.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
+import 'package:pora/core/features/lists/presentation/widgets/product_swap.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_cue.dart';
+import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
+import 'package:pora/core/internal/widgets/press_scale.dart';
 
 /// Режим «В магазине»: один товар на экране и одна большая кнопка.
 /// Делит [ListStore] с экраном списка — тот под ним и держит обновления.
@@ -31,6 +40,9 @@ class ShopModePage extends StatefulWidget {
 
 class _ShopModePageState extends State<ShopModePage> {
   final _queue = ShopQueue();
+
+  /// Все товары похода, включая уже взятые.
+  final _tripIds = <String>{};
   ProductEntity? _lastTaken;
   late final AddedItems _added;
   late final ReactionDisposer _addedReaction;
@@ -39,25 +51,64 @@ class _ShopModePageState extends State<ShopModePage> {
   void initState() {
     super.initState();
     _added = AddedItems(widget.store.items);
-    _addedReaction = reaction(
-      (_) => widget.store.items.toList(),
-      (items) => setState(() => _added.update(items)),
+    _addedReaction = reaction((_) => widget.store.items.toList(), (items) {
+      setState(() => _added.update(items));
+      _syncTrip();
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _syncTrip());
+  }
+
+  /// Тот же поход — на экране блокировки (Live Activity / Live Update).
+  void _syncTrip() {
+    final list = widget.store.list;
+    if (!mounted || list == null) return;
+    final l = context.l10n;
+    final order = _queue.order(widget.store.toBuy);
+    _tripIds.addAll(order.map((p) => p.id));
+    unawaited(
+      ShoppingTripService.instance.show(
+        ShoppingTrip(
+          listId: list.id,
+          listName: list.name,
+          total: _tripIds.length,
+          left: order.length,
+          items: [
+            for (final p in order)
+              TripItem(
+                id: p.id,
+                name: p.name,
+                amount: amountLabel(context, p) ?? '',
+              ),
+          ],
+          labels: TripLabels(
+            take: l.shopTaken,
+            next: l.tripNext,
+            done: l.allBought,
+            channel: l.tripChannel,
+          ),
+        ),
+      ),
     );
   }
 
   @override
   void dispose() {
     _addedReaction();
+    unawaited(ShoppingTripService.instance.end());
     super.dispose();
   }
 
-  void _postpone(ProductEntity p) => setState(() {
-    _added.clear();
-    _queue.postpone(p.id);
-  });
+  void _postpone(ProductEntity p) {
+    setState(() {
+      _added.clear();
+      _queue.postpone(p.id);
+    });
+    _syncTrip();
+  }
 
   Future<void> _take(ProductEntity p) async {
-    HapticFeedback.mediumImpact();
+    final last = widget.store.toBuy.length == 1;
+    AppFeedback.instance.play(last ? FeedbackCue.success : FeedbackCue.check);
     setState(() {
       _lastTaken = p;
       _added.clear();
@@ -68,6 +119,7 @@ class _ShopModePageState extends State<ShopModePage> {
   }
 
   Future<void> _undo(ProductEntity p) async {
+    AppFeedback.instance.play(FeedbackCue.uncheck);
     setState(() => _lastTaken = null);
     if (await widget.store.toggleItemBought(itemId: p.id) || !mounted) return;
     _showFailure();
@@ -193,7 +245,13 @@ class _Current extends StatelessWidget {
           liveRegion: true,
           child: Column(
             children: [
-              ProductArt(ProductCatalog.match(product.name), size: 168),
+              ProductSwap(
+                id: product.id,
+                child: ProductKinds(
+                  names: [product.name],
+                  builder: (_, kinds) => ProductArt(kinds.single, size: 168),
+                ),
+              ),
               const SizedBox(height: PoraSpacing.xl),
               Text(
                 product.name,
@@ -236,7 +294,7 @@ class _Done extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const ProductArt(ProductCatalog.fallback, size: 168),
+        const PoraMotion(PoraClip.done, size: 260),
         const SizedBox(height: PoraSpacing.xl),
         Text(
           title,
@@ -261,7 +319,7 @@ class _ShopButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
+    final button = ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: primary
@@ -276,5 +334,6 @@ class _ShopButton extends StatelessWidget {
       ),
       child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
+    return PressBounce(enabled: onPressed != null, child: button);
   }
 }

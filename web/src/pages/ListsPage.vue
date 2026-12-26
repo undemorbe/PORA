@@ -9,6 +9,7 @@ import { canDelete, canLeave, useGroups, type Group } from '../stores/groups';
 import { useNotices } from '../stores/notices';
 import { useSession } from '../stores/session';
 import { ask, showError } from '../ui/feedback';
+import ClipArt from '../ui/ClipArt.vue';
 import InviteSheet from '../ui/InviteSheet.vue';
 import MenuButton from '../ui/MenuButton.vue';
 import NewListSheet from '../ui/NewListSheet.vue';
@@ -60,12 +61,13 @@ async function leave(group: Group): Promise<void> {
     </header>
 
     <div v-if="store.failed && !store.loaded" class="stack center">
+      <ClipArt clip="offline" />
       <p class="muted">{{ t('loadFailed') }}</p>
       <button class="btn" type="button" @click="store.load()">{{ t('retry') }}</button>
     </div>
     <div v-else-if="!store.loaded" class="spinner" role="status" :aria-label="t('splashLoadingSlow')" />
     <ul v-else class="grid">
-      <li v-for="group in store.groups" :key="group.id">
+      <li v-for="(group, i) in store.groups" :key="group.id" :style="{ '--i': Math.min(i, 12) }">
         <RouterLink class="link" :to="{ name: 'ListRoute', params: { id: group.id } }">
           <span class="tile" :class="{ empty: !left(group).length, many: left(group).length > 1 }" :style="{ '--tile': matchProduct(left(group)[0]?.name ?? '').tint }">
             <ProductArt v-for="item in left(group).slice(0, 4)" :key="item.id" :name="item.name" />
@@ -76,7 +78,7 @@ async function leave(group: Group): Promise<void> {
         </RouterLink>
         <MenuButton class="more" :label="`${t('more')}: ${group.name}`" :items="menu(group)" />
       </li>
-      <li>
+      <li :style="{ '--i': Math.min(store.groups.length, 12) }">
         <button class="link" type="button" @click="creating = true">
           <span class="tile empty"><PhPlus class="plus" :size="40" /></span>
           <span class="name">{{ t('newList') }}</span>
@@ -95,10 +97,16 @@ async function leave(group: Group): Promise<void> {
 .dot { position: absolute; top: 9px; right: 9px; width: 10px; height: 10px; border: 2px solid var(--bg); border-radius: 50%; background: var(--primary); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(156px, 100%), 1fr)); gap: 24px 14px; }
 @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
-li { position: relative; min-width: 0; }
+li { position: relative; min-width: 0; animation: rise 0.5s var(--ease-out) backwards; animation-delay: calc(var(--i) * 45ms); }
 .link { display: grid; width: 100%; text-align: left; border-radius: 24px; }
 .tile { display: grid; place-items: center; aspect-ratio: 1; padding: 14%; border-radius: 24px; background: color-mix(in srgb, var(--tile) var(--tint-share), #000); }
-.tile img { width: 62%; }
+.tile { transition: transform 0.35s var(--ease-out); }
+.tile img { width: 62%; transition: transform 0.45s var(--ease-spring), filter 0.3s, opacity 0.3s; }
+@media (hover: hover) {
+  .link:hover .tile img { transform: translateY(-6%) rotate(-4deg); }
+  .link:hover .tile img:nth-child(even) { transform: translateY(-6%) rotate(5deg); }
+}
+.link:active .tile { transform: scale(0.97); }
 .tile.many { grid-template-columns: 1fr 1fr; gap: 12%; }
 .tile.many img { width: 100%; }
 .tile.empty { background: var(--surface); }

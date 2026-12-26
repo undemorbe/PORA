@@ -11,6 +11,7 @@ import { t } from '../i18n';
 import { useGroups } from '../stores/groups';
 import { useUsage } from '../stores/usage';
 import { showError } from '../ui/feedback';
+import ClipArt from '../ui/ClipArt.vue';
 import InviteSheet from '../ui/InviteSheet.vue';
 import MenuButton from '../ui/MenuButton.vue';
 import PageHeader from '../ui/PageHeader.vue';
@@ -83,6 +84,7 @@ async function add(): Promise<void> {
     <PageHeader up="/"><MenuButton v-if="loaded" :label="t('more')" :items="menu" /></PageHeader>
 
     <div v-if="!loaded && error" class="stack center">
+      <ClipArt :clip="missing ? 'search' : 'offline'" />
       <p class="muted">{{ missing ? t('notFound') : t('errorDuringLoading') }}</p>
       <button v-if="!missing" class="btn" type="button" @click="load">{{ t('retry') }}</button>
     </div>
@@ -101,11 +103,11 @@ async function add(): Promise<void> {
         <button class="btn text" type="button" @click="search = null">{{ t('cancel') }}</button>
       </div>
 
-      <div v-if="!items.length" class="stack center empty"><h2>{{ t('listNoProductsTitle') }}</h2><p class="muted">{{ t('listNoProductsSubtitle') }}</p></div>
-      <p v-else-if="!shown.length" class="muted center empty">{{ t('searchNothingFound') }}</p>
-      <ul v-else class="grid">
-        <ProductTile v-for="item in shown" :key="item.id" :item="item" :list="id" @toggle="setBought(item, !item.checked)" />
-      </ul>
+      <div v-if="!items.length" class="stack center empty"><ClipArt clip="empty" /><h2>{{ t('listNoProductsTitle') }}</h2><p class="muted">{{ t('listNoProductsSubtitle') }}</p></div>
+      <div v-else-if="!shown.length" class="stack center empty"><ClipArt clip="search" /><p class="muted">{{ t('searchNothingFound') }}</p></div>
+      <TransitionGroup v-else tag="ul" name="tiles" class="grid" appear appear-active-class="tiles-first">
+        <ProductTile v-for="(item, i) in shown" :key="item.id" :style="{ '--i': Math.min(i, 14) }" :item="item" :list="id" @toggle="setBought(item, !item.checked)" />
+      </TransitionGroup>
 
       <form class="quick" @submit.prevent="add">
         <input v-model="text" class="field" :placeholder="t('quickAddHint')" :aria-label="t('listAdd')" autocomplete="off" enterkeyhint="done" />
@@ -123,7 +125,11 @@ async function add(): Promise<void> {
 .search { margin-bottom: 16px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(106px, 100%), 1fr)); gap: 8px; }
 @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; } }
-.empty { padding: 48px 0; }
+.tiles-first { animation: pop-in 0.45s var(--ease-spring) backwards; animation-delay: calc(var(--i) * 28ms); }
+.tiles-enter-active { animation: pop-in 0.45s var(--ease-spring) backwards; }
+.tiles-move { transition: transform 0.45s var(--ease-out); }
+.tiles-leave-active { display: none; }
+.empty { padding: 32px 0; }
 .quick { position: sticky; z-index: 5; bottom: calc(72px + env(safe-area-inset-bottom)); display: flex; gap: 8px; margin: auto -20px 0; padding: 12px 20px; background: var(--bg); }
 .quick .btn { flex: none; width: 56px; padding: 0; }
 @media (min-width: 900px) { .list { min-height: 100dvh; } .quick { bottom: 0; padding-bottom: 24px; } }

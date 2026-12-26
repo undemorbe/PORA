@@ -9,18 +9,25 @@ import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
 import 'package:pora/core/features/groups/presentation/widgets/group_tile.dart';
 import 'package:pora/core/features/groups/presentation/widgets/notif_bell.dart';
+import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
+import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
+import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_cue.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/network/websocket/app_websocket.dart';
 import 'package:pora/core/internal/network/websocket/debouncer.dart';
 import 'package:pora/core/internal/network/websocket/model/ws_data_model.dart';
+import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/deletion_dialogue.dart';
 import 'package:pora/core/internal/widgets/offline_note.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
 
@@ -36,22 +43,60 @@ class GroupsPage extends StatefulWidget {
 class _GroupsPageState extends State<GroupsPage> {
   final GroupsStore store = GetIt.I<GroupsStore>();
   StreamSubscription<WsDataModel>? _sub;
+  StreamSubscription<String>? _boughtSub;
   final _debouncer = Debouncer();
+
+  //! Цели подсказок
+  final _newListKey = GlobalKey();
+  final _firstListKey = GlobalKey();
+  final _bellKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
     // Первый load уже запущен DI (`GroupsStore()..load()`) — повторный
     // вызов склеивается с ним и в сеть не идёт.
-    store.load();
+    store.load().then((_) => _showHints());
     _sub = AppWebsocket.instance.events.listen(_onWsEvent);
+    // Отметка из виджета или уведомления: по личным спискам WS молчит.
+    _boughtSub = PendingBoughtQueue.instance.applied.listen((_) {
+      _pendingFullReload = true;
+      _debouncer.call(_flushWsEvents);
+    });
   }
 
   @override
   void dispose() {
     _sub?.cancel();
+    _boughtSub?.cancel();
     _debouncer.cancel();
     super.dispose();
+  }
+
+  /// Подсказки — один раз, когда списки уже на экране.
+  void _showHints() {
+    if (!mounted || store.errorMessage != null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !context.routeData.isActive) return;
+      final l = context.l10n;
+      runHintTour(context, HintTour.home, [
+        CoachMarkStep(
+          target: _firstListKey,
+          title: l.hintHomeListTitle,
+          body: l.hintHomeListBody,
+        ),
+        CoachMarkStep(
+          target: _newListKey,
+          title: l.hintHomeNewListTitle,
+          body: l.hintHomeNewListBody,
+        ),
+        CoachMarkStep(
+          target: _bellKey,
+          title: l.hintHomeBellTitle,
+          body: l.hintHomeBellBody,
+        ),
+      ]);
+    });
   }
 
   /// Семьи, затронутые WS-событиями за окно debounce.
@@ -121,6 +166,7 @@ class _GroupsPageState extends State<GroupsPage> {
         actionLabel: actionLabel,
         onDelete: () async {
           final failure = await action();
+          if (failure == null) AppFeedback.instance.play(FeedbackCue.remove);
           if (failure == null || !mounted) return;
           final forbidden = failure is ApiFailure && failure.statusCode == 403;
           PoraSnackbar.show(
@@ -161,6 +207,7 @@ class _GroupsPageState extends State<GroupsPage> {
                           child: Text(l.homeTitle, style: PoraText.display),
                         ),
                         NotifBell(
+                          key: _bellKey,
                           onTap: () =>
                               context.router.push(const NotificationsRoute()),
                         ),
@@ -194,18 +241,18 @@ class _GroupsPageState extends State<GroupsPage> {
     if (store.groups.isEmpty) {
       final Widget child;
       if (store.isLoading) {
-        child = const Padding(
-          padding: EdgeInsets.all(56),
-          child: Center(child: CircularProgressIndicator.adaptive()),
-        );
+        child = const Padding(padding: EdgeInsets.all(56), child: PoraLoader());
       } else if (store.errorMessage != null) {
         child = PoraMessage(
+          clip: PoraClip.failure(online: ConnectivityGuard.isOnline()),
           title: l.loadFailed,
           actionLabel: l.retry,
           onAction: store.load,
         );
       } else {
         child = PoraMessage(
+          key: _newListKey,
+          clip: PoraClip.bag,
           title: l.listsEmptyTitle,
           actionLabel: l.newList,
           onAction: _create,
@@ -234,9 +281,17 @@ class _GroupsPageState extends State<GroupsPage> {
             crossAxisSpacing: gap,
           ),
           itemCount: groups.length + 1,
-          itemBuilder: (context, i) => i == groups.length
-              ? NewListTile(onTap: _create)
-              : _tile(context, groups[i], me),
+          itemBuilder: (context, i) => switch (i) {
+            _ when i == groups.length => NewListTile(
+              key: _newListKey,
+              onTap: _create,
+            ),
+            0 => KeyedSubtree(
+              key: _firstListKey,
+              child: _tile(context, groups[i], me),
+            ),
+            _ => _tile(context, groups[i], me),
+          },
         );
       },
     );

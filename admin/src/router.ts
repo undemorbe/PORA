@@ -11,6 +11,7 @@ interface Section {
 export const SECTIONS: Section[] = [
   { path: '/', label: 'Обзор', period: true, page: () => import('./pages/OverviewPage.vue') },
   { path: '/subscriptions', label: 'Подписки', period: true, page: () => import('./pages/SubscriptionsPage.vue') },
+  { path: '/finance', label: 'Финансы', period: true, page: () => import('./pages/FinancePage.vue') },
   { path: '/ai', label: 'AI', period: true, page: () => import('./pages/AiPage.vue') },
   { path: '/users', label: 'Пользователи', page: () => import('./pages/UsersPage.vue') },
   { path: '/retention', label: 'Удержание', period: true, page: () => import('./pages/RetentionPage.vue') },

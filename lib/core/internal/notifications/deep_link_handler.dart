@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:get_it/get_it.dart';
+import 'package:pora/core/features/lists/domain/list_entry.dart';
 import 'package:pora/core/internal/logging/logger.dart';
+import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/router/app_router.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/router/guard/auth_state.dart';
@@ -14,6 +16,7 @@ import 'package:pora/core/internal/router/guard/auth_state.dart';
 ///     "screen": "notifications",  // куда роутить
 ///     "family-id": "...",         // опционально
 ///     "list-id": "...",           // требуется для screen=list
+///     "entry": "add" | "shop",    // только из быстрых действий, см. ListEntry
 ///     "item-id": "..."            // опционально, будущее (ItemDetail)
 ///   }
 ///   ```
@@ -105,7 +108,14 @@ class DeepLinkHandler {
           await router.push(const NotificationsRoute());
           return;
         }
-        await router.push(ListRoute(listId: listId));
+        final entry = ListEntry.parse(data['entry']);
+        // Поход по этому списку уже на экране — хватит того, что открылось
+        // приложение.
+        if (entry != ListEntry.add &&
+            ShoppingTripService.instance.activeListId == listId) {
+          return;
+        }
+        await router.push(ListRoute(listId: listId, entry: entry));
         return;
       default:
         Logger.talker.warning('DeepLink: unknown screen "$screen"');

@@ -2,11 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/catalog/presentation/product_kinds.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/press_scale.dart';
 
 /// Плитка списка: картинки того, что осталось купить, название и счётчик.
 class GroupTile extends StatelessWidget {
@@ -31,9 +34,6 @@ class GroupTile extends StatelessWidget {
     final c = context.colors;
     final items = group.list.sections.expand((s) => s.items).toList();
     final toBuy = items.where((p) => !p.checked).toList();
-    final kinds = [for (final p in toBuy) ProductCatalog.match(p.name)]
-        .take(4)
-        .toList();
     final status = items.isEmpty
         ? l.listEmpty
         : toBuy.isEmpty
@@ -50,17 +50,22 @@ class GroupTile extends StatelessWidget {
             label: '${group.list.name}, $status',
             excludeSemantics: true,
             onTap: onOpen,
-            child: Material(
-              color: kinds.isEmpty
-                  ? c.surface
-                  : productTint(context, kinds.first),
-              borderRadius: PoraRadii.tile,
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: onOpen,
-                child: Padding(
-                  padding: const EdgeInsets.all(PoraSpacing.md),
-                  child: _Mosaic(kinds),
+            child: ProductKinds(
+              names: [for (final p in toBuy.take(4)) p.name],
+              builder: (context, kinds) => PressBounce(
+                child: Material(
+                  color: kinds.isEmpty
+                      ? c.surface
+                      : productTint(context, kinds.first),
+                  borderRadius: PoraRadii.tile,
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: onOpen,
+                    child: Padding(
+                      padding: const EdgeInsets.all(PoraSpacing.md),
+                      child: _Mosaic(kinds),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -72,7 +77,11 @@ class GroupTile extends StatelessWidget {
             Expanded(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: onOpen,
+                // Без семантики TapFeedback эту область не видит.
+                onTap: () {
+                  AppFeedback.instance.tap();
+                  onOpen();
+                },
                 excludeFromSemantics: true,
                 child: ExcludeSemantics(
                   child: Padding(
@@ -80,11 +89,25 @@ class GroupTile extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          group.list.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: PoraText.button,
+                        Row(
+                          children: [
+                            if (group.isPersonal) ...[
+                              Icon(
+                                PhosphorIconsBold.user,
+                                size: 16,
+                                color: c.textMuted,
+                              ),
+                              const SizedBox(width: 4),
+                            ],
+                            Flexible(
+                              child: Text(
+                                group.list.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: PoraText.button,
+                              ),
+                            ),
+                          ],
                         ),
                         Text(
                           status,
@@ -183,13 +206,19 @@ class NewListTile extends StatelessWidget {
             label: context.l10n.newList,
             excludeSemantics: true,
             onTap: onTap,
-            child: Material(
-              color: c.surface,
-              borderRadius: PoraRadii.tile,
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: onTap,
-                child: Icon(PhosphorIconsBold.plus, size: 44, color: c.primary),
+            child: PressBounce(
+              child: Material(
+                color: c.surface,
+                borderRadius: PoraRadii.tile,
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: onTap,
+                  child: Icon(
+                    PhosphorIconsBold.plus,
+                    size: 44,
+                    color: c.primary,
+                  ),
+                ),
               ),
             ),
           ),

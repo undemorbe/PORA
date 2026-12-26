@@ -393,7 +393,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get retry => '重试';
 
   @override
-  String get supportMessage => '联系客服';
+  String get supportMessage => '反馈与支持';
 
   @override
   String get supportMessageBottomSheetTopDescription =>
@@ -689,6 +689,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportFailed => '发送失败。请检查网络后重试';
 
   @override
+  String get feedbackKindProblem => '问题';
+
+  @override
+  String get feedbackKindIdea => '建议';
+
+  @override
+  String get feedbackKindOther => '其他';
+
+  @override
+  String get feedbackHintProblem => '请描述出了什么问题以及复现步骤……';
+
+  @override
+  String get feedbackHintIdea => '请描述你希望增加的功能……';
+
+  @override
   String get supportSheetHint => '描述你的问题或反馈……';
 
   @override
@@ -724,6 +739,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get predictionsAdded => '已加入清单';
+
+  @override
+  String get tripNext => '接下来';
+
+  @override
+  String get tripChannel => '购物行程';
 
   @override
   String get shortcutOpenLists => '打开清单';
@@ -1180,6 +1201,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumNoticeFailed => '购买未成功，请重试';
 
   @override
+  String get premiumFeatureWeekMenu => '一周菜单';
+
+  @override
+  String get premiumFeatureWeekMenuSub => 'AI 规划餐食并列出需要购买的食材';
+
+  @override
+  String get premiumFreeKept => '无需订阅也可使用家庭清单、购物模式和多设备同步。';
+
+  @override
+  String get premiumHowTitle => '订阅说明';
+
+  @override
+  String get premiumHowCancel => '随时取消';
+
+  @override
+  String get premiumHowCancelSub => '在 Google Play 中取消，Premium 可用至已付费周期结束';
+
+  @override
+  String get premiumHowAccount => '与 Pora 账户绑定';
+
+  @override
+  String get premiumHowAccountSub => '在新设备上登录，Premium 会自动开启';
+
+  @override
+  String get premiumHowPersonal => '仅限你的账户';
+
+  @override
+  String get premiumHowPersonalSub => '家人仍可免费使用共享清单';
+
+  @override
   String get aiLimitReached => '今日 AI Pora 使用次数已达上限，请明天再来';
 
   @override
@@ -1296,4 +1347,282 @@ class AppLocalizationsZh extends AppLocalizations {
   String listActionsDelete(String name) {
     return '删除：$name';
   }
+
+  @override
+  String get exitConfirmTitle => '退出 Pora？';
+
+  @override
+  String get exitConfirmAction => '退出';
+
+  @override
+  String get askBeforeExit => '退出前询问';
+
+  @override
+  String get settingsSounds => '声音';
+
+  @override
+  String get settingsHaptics => '振动';
+
+  @override
+  String get hintsNext => '下一步';
+
+  @override
+  String get hintsDone => '知道了';
+
+  @override
+  String get hintsSkip => '跳过';
+
+  @override
+  String hintsStep(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get hintHomeNewListTitle => '创建清单';
+
+  @override
+  String get hintHomeNewListBody => '可以为日常采购、家居用品或聚会分别建清单，每个清单都能与家人共享。';
+
+  @override
+  String get hintHomeListTitle => '你的清单';
+
+  @override
+  String get hintHomeListBody => '点按即可打开。图片显示还需要买的东西。通过三点菜单可以邀请家人或删除清单。';
+
+  @override
+  String get hintHomeBellTitle => '通知';
+
+  @override
+  String get hintHomeBellBody => '关于清单和家人的提醒与动态都会汇集在这里。';
+
+  @override
+  String get hintListAddTitle => '添加商品';
+
+  @override
+  String get hintListAddBody => '输入要买的东西并按回车。多个商品用逗号分隔：牛奶 2 升，面包。';
+
+  @override
+  String get hintListTileTitle => '标记已购买';
+
+  @override
+  String get hintListTileBody => '商品放进购物车后点按一下，再点一次可撤销。长按可编辑商品。';
+
+  @override
+  String get hintListShopTitle => '在商店里';
+
+  @override
+  String get hintListShopBody => '每次只显示一件商品和一个大按钮，单手就能勾选。';
+
+  @override
+  String get hintListMoreTitle => '更多操作';
+
+  @override
+  String get hintListMoreBody => '搜索清单、从食谱添加商品或邀请家人。';
+
+  @override
+  String get helpTitle => '帮助';
+
+  @override
+  String get helpReplayHints => '重新显示提示';
+
+  @override
+  String get helpReplayHintsSubtitle => '在清单页面和清单内显示';
+
+  @override
+  String get helpReplayHintsDone => '下次打开清单时会显示提示';
+
+  @override
+  String get helpFaqTitle => '常见问题';
+
+  @override
+  String get helpFaqAddManyQ => '如何一次添加多件商品？';
+
+  @override
+  String get helpFaqAddManyA => '在一行里用逗号分隔输入，例如：牛奶 2 升，面包，鸡蛋 10。数量和单位会自动识别。';
+
+  @override
+  String get helpFaqBoughtQ => '如何把商品标记为已购买？';
+
+  @override
+  String get helpFaqBoughtA => '点按清单中的商品卡片，再点一次可撤销。要修改数量或其他信息，请长按卡片。';
+
+  @override
+  String get helpFaqShareQ => '如何与家人共享清单？';
+
+  @override
+  String get helpFaqShareA =>
+      '打开清单，点按三点菜单并选择“邀请”，把邀请码或链接发给家人。要加入别人的清单，请在清单页面点按“我有邀请码”。';
+
+  @override
+  String get helpFaqShopModeQ => '什么是购物模式？';
+
+  @override
+  String get helpFaqShopModeA =>
+      '专为逛店设计：屏幕上每次一件商品，配一个大按钮用来勾选。在清单内点按“去购物”按钮即可打开。';
+
+  @override
+  String get helpFaqPoraQ => 'Pora 标签页显示什么？';
+
+  @override
+  String get helpFaqPoraA => '根据你的购买频率，显示快要用完的商品。点一下就能把它们加入清单。';
+
+  @override
+  String get helpFaqDeleteAccountQ => '如何删除账户？';
+
+  @override
+  String get helpFaqDeleteAccountA => '打开“个人资料”标签页，点按底部的“删除账户”。';
+
+  @override
+  String get authPasswordSignIn => '使用用户名和密码登录';
+
+  @override
+  String get passwordSignInTitle => '用户名和密码';
+
+  @override
+  String get passwordSignInSubtitle => '无需验证码即可登录。';
+
+  @override
+  String get passwordSignInButton => '登录';
+
+  @override
+  String get passwordRegisterTitle => '新账号';
+
+  @override
+  String get passwordRegisterSubtitle => '设置用户名和密码，无需手机号或邮箱。';
+
+  @override
+  String get passwordRegisterButton => '注册';
+
+  @override
+  String get passwordToRegister => '没有账号？去注册';
+
+  @override
+  String get passwordToSignIn => '已有账号？去登录';
+
+  @override
+  String get passwordNoRecovery => '请保存好密码：忘记密码后无法找回此账号。';
+
+  @override
+  String get passwordLoginLabel => '用户名';
+
+  @override
+  String get passwordLabel => '密码';
+
+  @override
+  String get passwordNewLabel => '新密码';
+
+  @override
+  String get passwordCurrentLabel => '当前密码';
+
+  @override
+  String get passwordShow => '显示密码';
+
+  @override
+  String get passwordHide => '隐藏密码';
+
+  @override
+  String get passwordLoginInvalid => '3 到 32 个字符：拉丁字母、数字、点、连字符、下划线';
+
+  @override
+  String get passwordTooShort => '至少 8 个字符';
+
+  @override
+  String get passwordTooLong => '密码过长';
+
+  @override
+  String get passwordSameAsLogin => '密码不能与用户名相同';
+
+  @override
+  String get passwordRequired => '请输入密码';
+
+  @override
+  String get passwordWrong => '用户名或密码错误';
+
+  @override
+  String get passwordCurrentWrong => '当前密码错误';
+
+  @override
+  String get passwordLoginTaken => '该用户名已被占用';
+
+  @override
+  String get tooManyAttempts => '尝试次数过多，请稍后再试';
+
+  @override
+  String get signInFailed => '登录失败，请检查网络后重试';
+
+  @override
+  String get passwordSettingsSubtitle => '无需验证码登录';
+
+  @override
+  String get passwordSaved => '密码已保存';
+
+  @override
+  String get quickSignInTitle => '快捷登录';
+
+  @override
+  String quickSignInMethod(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': '面容 ID',
+      'touchId': '触控 ID',
+      'screenLock': '屏幕锁定',
+      'other': '指纹或面部',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String quickSignInButton(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'faceId': '使用面容 ID 登录',
+      'touchId': '使用触控 ID 登录',
+      'screenLock': '使用屏幕锁定登录',
+      'other': '使用指纹或面部登录',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get quickSignInReason => '请验证身份以登录 Pora';
+
+  @override
+  String get quickSignInExpired => '已保存的登录已过期，请用常规方式登录';
+
+  @override
+  String get quickSignInLocked => '尝试次数过多，请先用密码解锁屏幕再重试';
+
+  @override
+  String get quickSignInUnavailable => '无法在此设备上验证身份';
+
+  @override
+  String get logoutTitle => '要退出登录吗？';
+
+  @override
+  String get logoutKeepBody => '快捷登录已开启：无需密码或验证码即可重新登录。如果其他人将使用此设备，请忘记此账号。';
+
+  @override
+  String get logoutKeep => '退出';
+
+  @override
+  String get logoutForget => '退出并忘记账号';
+
+  @override
+  String premiumActivePlan(String plan) {
+    return 'Premium 已开通：$plan';
+  }
+
+  @override
+  String premiumAiLeft(int percent) {
+    return 'AI 剩余额度：$percent%';
+  }
+
+  @override
+  String get premiumAiLeftSub => '下月 1 日恢复';
+
+  @override
+  String premiumPlanAi(int count) {
+    return '每月约 $count 次 AI 请求';
+  }
+
+  @override
+  String get aiBudgetExceeded => '本月 AI Pora 额度已用完，将于下月 1 日恢复';
 }

@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 
-/// Картинка продукта. [muted] — серая, для уже купленного.
+/// 3D-картинка продукта. [muted] — серая, для уже купленного.
 class ProductArt extends StatelessWidget {
   const ProductArt(
     this.kind, {
@@ -24,13 +23,17 @@ class ProductArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset(
-      'assets/products/${kind.art}.svg',
+    final art = Image.asset(
+      'assets/products3d/${kind.art}.webp',
       width: size,
       height: size,
+      // На плитке картинка мала: полный размер в памяти не нужен.
+      cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).ceil(),
       excludeFromSemantics: true,
-      colorFilter: muted ? _greyscale : null,
+      gaplessPlayback: true,
+      filterQuality: FilterQuality.medium,
     );
+    return muted ? ColorFiltered(colorFilter: _greyscale, child: art) : art;
   }
 }
 

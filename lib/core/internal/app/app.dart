@@ -8,6 +8,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:pora/core/internal/di/injection_container.dart';
+import 'package:pora/core/internal/feedback/tap_feedback.dart';
 import 'package:pora/core/internal/localization/l10n/generated/app_localizations.dart';
 import 'package:pora/core/internal/localization/l10n/locales.dart';
 import 'package:pora/core/internal/localization/store/localization_store.dart';
@@ -52,7 +53,7 @@ class MainApp extends StatelessWidget {
               // Экран со своим стилем (режим «В магазине») перекрывает его.
               child: AnnotatedRegion(
                 value: statusBarStyle(Theme.of(context).brightness),
-                child: child!,
+                child: TapFeedback(child: child!),
               ),
             ),
         scaffoldMessengerKey: appMessengerKey,

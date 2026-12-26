@@ -13,6 +13,7 @@ import { usePrefs } from '../stores/prefs';
 import { useSession } from '../stores/session';
 import { useUsage } from '../stores/usage';
 import ChipSelect from '../ui/ChipSelect.vue';
+import ClipArt from '../ui/ClipArt.vue';
 import { ask, showError } from '../ui/feedback';
 import NotifySheet from '../ui/NotifySheet.vue';
 import PageHeader from '../ui/PageHeader.vue';
@@ -105,12 +106,13 @@ async function remove(): Promise<void> {
   <div class="page narrow">
     <PageHeader :up="up" />
     <div v-if="error" class="stack center">
+      <ClipArt clip="error" />
       <p class="muted">{{ error instanceof ApiError && [400, 403, 404].includes(error.status) ? t('notFound') : t('errorDuringLoading') }}</p>
       <button class="btn" type="button" @click="load">{{ t('retry') }}</button>
     </div>
     <div v-else-if="!draft" class="spinner" role="status" />
     <form v-else class="stack item" @submit.prevent="changed ? save() : toggle()">
-      <div class="art" :style="{ '--tile': kind.tint }"><ProductArt :art="kind.art" /></div>
+      <div class="art" :style="{ '--tile': kind.tint }"><ProductArt :key="kind.art" :art="kind.art" /></div>
       <div>
         <input v-model="draft.name" class="name" maxlength="100" required :aria-label="t('productName')" />
         <p v-if="draft['added-by'] && personName(draft['added-by'])" class="small muted center">{{ t('addedByName', { name: personName(draft['added-by']) }) }}</p>
@@ -144,8 +146,8 @@ async function remove(): Promise<void> {
 
 <style scoped>
 .item { gap: 24px; }
-.art { display: grid; place-items: center; justify-self: center; width: 168px; height: 168px; border-radius: 32px; background: color-mix(in srgb, var(--tile) var(--tint-share), #000); }
-.art img { width: 108px; }
+.art { display: grid; place-items: center; justify-self: center; width: 168px; height: 168px; border-radius: 32px; background: color-mix(in srgb, var(--tile) var(--tint-share), #000); transition: background-color 0.35s; }
+.art img { width: 124px; animation: pop-in 0.5s var(--ease-spring) backwards; }
 .name { width: 100%; padding: 4px; border: 0; border-radius: 12px; background: none; font-size: 1.75rem; font-weight: 700; text-align: center; }
 .name:hover { background: var(--surface); }
 .stepper { display: flex; align-items: center; justify-content: center; gap: 20px; }

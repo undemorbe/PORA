@@ -9,6 +9,7 @@ import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 /// Ожидаемые отказы AI объясняем на языке пользователя.
 String? aiErrorText(BuildContext context, ApiErrorCode? code) => switch (code) {
   ApiErrorCode.aiLimitReached => context.l10n.aiLimitReached,
+  ApiErrorCode.aiBudgetExceeded => context.l10n.aiBudgetExceeded,
   ApiErrorCode.premiumRequired => context.l10n.aiPremiumRequired,
   _ => null,
 };

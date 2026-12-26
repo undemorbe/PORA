@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kReleaseMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -7,12 +8,15 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/privacy_store.dart';
 import 'package:pora/core/features/settings/presentation/store/settings_store.dart';
 import 'package:pora/core/features/settings/presentation/widgets/delete_account_dialog.dart';
+import 'package:pora/core/features/settings/presentation/widgets/logout_dialog.dart';
+import 'package:pora/core/features/settings/presentation/widgets/sign_in_settings_card.dart';
 import 'package:pora/core/features/settings/presentation/widgets/support_message_bottom_bar.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/internal/di/export.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/features/settings/presentation/widgets/preference_rows.dart';
 import 'package:pora/core/features/settings/presentation/widgets/profile_card.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
@@ -34,6 +38,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   final PrivacyStore privacyStore = PrivacyStore();
   bool _askBeforeDelete = true;
+  bool _askBeforeExit = true;
 
   @override
   void initState() {
@@ -42,11 +47,26 @@ class _SettingsPageState extends State<SettingsPage> {
     GetIt.I<ItemDetailsPrefs>().shouldSkipDeleteConfirm().then((skip) {
       if (mounted) setState(() => _askBeforeDelete = !skip);
     });
+    GetIt.I<ExitConfirmPrefs>().isEnabled().then((ask) {
+      if (mounted) setState(() => _askBeforeExit = ask);
+    });
   }
 
   /// Debug-инструменты (Talker) — только вне release и при DEBUG=true.
   bool get _debugTools =>
       !kReleaseMode && dotenv.getBool('DEBUG', fallback: false);
+
+  Future<void> _logout() async {
+    if (!await GetIt.I<QuickSignIn>().isEnabled()) {
+      return settingsStore.logout();
+    }
+    if (!mounted) return;
+    final choice = await askLogoutChoice(context);
+    if (choice == null) return;
+    await settingsStore.logout(
+      keepQuickSignIn: choice == LogoutChoice.keepQuickSignIn,
+    );
+  }
 
   Future<void> _deleteAccount() async {
     if (settingsStore.isDeletingAccount) return;
@@ -62,6 +82,23 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _setAskBeforeDelete(bool ask) async {
     setState(() => _askBeforeDelete = ask);
     await GetIt.I<ItemDetailsPrefs>().setSkipDeleteConfirm(!ask);
+  }
+
+  Future<void> _setAskBeforeExit(bool ask) async {
+    setState(() => _askBeforeExit = ask);
+    await GetIt.I<ExitConfirmPrefs>().setEnabled(ask);
+  }
+
+  Future<void> _setSound(bool on) async {
+    final saved = AppFeedback.instance.setSoundEnabled(on);
+    setState(() {});
+    await saved;
+  }
+
+  Future<void> _setHaptics(bool on) async {
+    final saved = AppFeedback.instance.setHapticsEnabled(on);
+    setState(() {});
+    await saved;
   }
 
   Future<void> _about() async {
@@ -143,6 +180,22 @@ class _SettingsPageState extends State<SettingsPage> {
                   const LanguageRow(),
                   const PushPermissionRow(),
                   PoraSettingRow(
+                    icon: PhosphorIconsRegular.speakerHigh,
+                    label: l.settingsSounds,
+                    trailing: Switch(
+                      value: AppFeedback.instance.soundEnabled,
+                      onChanged: _setSound,
+                    ),
+                  ),
+                  PoraSettingRow(
+                    icon: PhosphorIconsRegular.vibrate,
+                    label: l.settingsHaptics,
+                    trailing: Switch(
+                      value: AppFeedback.instance.hapticsEnabled,
+                      onChanged: _setHaptics,
+                    ),
+                  ),
+                  PoraSettingRow(
                     icon: PhosphorIconsRegular.warning,
                     label: l.askBeforeDelete,
                     trailing: Switch(
@@ -150,6 +203,16 @@ class _SettingsPageState extends State<SettingsPage> {
                       onChanged: _setAskBeforeDelete,
                     ),
                   ),
+                  // Кнопка «Назад» есть только на Android.
+                  if (defaultTargetPlatform == TargetPlatform.android)
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.signOut,
+                      label: l.askBeforeExit,
+                      trailing: Switch(
+                        value: _askBeforeExit,
+                        onChanged: _setAskBeforeExit,
+                      ),
+                    ),
                   PoraSettingRow(
                     icon: PhosphorIconsRegular.chatCircle,
                     label: l.advancedSettings,
@@ -160,15 +223,25 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
               const SizedBox(height: PoraSpacing.lg),
+              const SignInSettingsCard(),
+              const SizedBox(height: PoraSpacing.lg),
               PoraRowsCard(
                 children: [
+                  PoraSettingRow(
+                    icon: PhosphorIconsRegular.question,
+                    label: l.helpTitle,
+                    trailing: const PoraChevron(),
+                    onTap: () => context.router.push(const HelpRoute()),
+                  ),
                   PoraSettingRow(
                     icon: PhosphorIconsRegular.lifebuoy,
                     label: l.supportMessage,
                     onTap: () => showSupportMessageSheet(
                       context,
-                      onSend: (text) =>
-                          settingsStore.sendSupportMessage(text: text),
+                      onSend: (kind, text) => settingsStore.sendSupportMessage(
+                        text: text,
+                        kind: kind,
+                      ),
                     ),
                   ),
                   PoraSettingRow(
@@ -199,7 +272,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   PoraSettingRow(
                     icon: PhosphorIconsRegular.signOut,
                     label: l.settingsLogout,
-                    onTap: settingsStore.logout,
+                    onTap: _logout,
                   ),
                   PoraSettingRow(
                     icon: PhosphorIconsRegular.trash,

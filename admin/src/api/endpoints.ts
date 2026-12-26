@@ -1,6 +1,7 @@
 import { apiFetch } from './client';
 import type {
   AdminActiveUsers,
+  AdminAiBudget,
   AdminAiCatalog,
   AdminAiSettings,
   AdminAiUsage,
@@ -8,10 +9,12 @@ import type {
   AdminChallenge,
   AdminEventSeries,
   AdminFeatures,
+  AdminFinance,
   AdminFunnel,
   AdminMe,
   AdminOverview,
   AdminPlatforms,
+  AdminProductDecisions,
   AdminRetention,
   AdminSections,
   AdminSeries,
@@ -21,6 +24,11 @@ import type {
   AdminSubscriptions,
   AdminUserDetail,
   AdminUsersPage,
+  AiRouteRequest,
+  Expense,
+  FinanceSettings,
+  PlanRequest,
+  ProductDecision,
 } from './types';
 
 export interface Period {
@@ -29,7 +37,11 @@ export interface Period {
   tz: string;
 }
 
-const subscriptionPath = (id: string) => `/api/admin/users/${encodeURIComponent(id)}/subscription`;
+const userPath = (id: string) => `/api/admin/users/${encodeURIComponent(id)}`;
+const subscriptionPath = (id: string) => `${userPath(id)}/subscription`;
+const aiBudgetPath = (id: string) => `${userPath(id)}/ai-budget`;
+const decisionsPath = '/api/admin/ai/decisions';
+const expensesPath = '/api/admin/finance/expenses';
 
 export const adminApi = {
   sendCode: (email: string) =>
@@ -57,20 +69,41 @@ export const adminApi = {
   platforms: (p: Period) => apiFetch<AdminPlatforms>('/api/admin/platforms', { query: { ...p } }),
 
   users: (q: string, page: number) => apiFetch<AdminUsersPage>('/api/admin/users', { query: { q, page } }),
-  user: (id: string) => apiFetch<AdminUserDetail>(`/api/admin/users/${encodeURIComponent(id)}`),
+  user: (id: string) => apiFetch<AdminUserDetail>(userPath(id)),
 
   subscription: (id: string) => apiFetch<AdminSubscription>(subscriptionPath(id)),
-  grantPremium: (id: string, days: number) =>
-    apiFetch<AdminSubscription>(subscriptionPath(id), { method: 'POST', body: { days } }),
+  /** Пустой `plan` оставляет нынешний тариф. */
+  grantPremium: (id: string, hours: number, plan: string) =>
+    apiFetch<AdminSubscription>(subscriptionPath(id), { method: 'POST', body: { hours, plan } }),
   revokePremium: (id: string) => apiFetch<AdminSubscription>(subscriptionPath(id), { method: 'DELETE' }),
+  aiBudget: (id: string) => apiFetch<AdminAiBudget>(aiBudgetPath(id)),
+  addAiBudget: (id: string, micros: number) =>
+    apiFetch<AdminAiBudget>(aiBudgetPath(id), { method: 'POST', body: { micros } }),
+
+  finance: (p: Period) => apiFetch<AdminFinance>('/api/admin/finance', { query: { ...p } }),
+  saveFinanceSettings: (settings: FinanceSettings) =>
+    apiFetch<void>('/api/admin/finance/settings', { method: 'PUT', body: settings }),
+  savePlan: (code: string, plan: PlanRequest) =>
+    apiFetch<void>(`/api/admin/plans/${encodeURIComponent(code)}`, { method: 'PUT', body: plan }),
+  /** Без `id` добавляет новый расход. */
+  saveExpense: (expense: Omit<Expense, 'id'>, id?: string) =>
+    apiFetch<void>(id ? `${expensesPath}/${encodeURIComponent(id)}` : expensesPath, {
+      method: id ? 'PUT' : 'POST',
+      body: expense,
+    }),
+  deleteExpense: (id: string) => apiFetch<void>(`${expensesPath}/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
   subscriptions: (p: Period) => apiFetch<AdminSubscriptions>('/api/admin/subscriptions', { query: { ...p } }),
   aiUsage: (p: Period) => apiFetch<AdminAiUsage>('/api/admin/ai/usage', { query: { ...p } }),
   aiSettings: () => apiFetch<AdminAiSettings>('/api/admin/ai/settings'),
   aiCatalog: () => apiFetch<AdminAiCatalog>('/api/admin/ai/catalog'),
-  /** Пустая строка возвращает модель из .env. */
-  setAiModel: (alias: string, model: string) =>
-    apiFetch<AdminAiSettings>(`/api/admin/ai/models/${encodeURIComponent(alias)}`, { method: 'PUT', body: { model } }),
+  productDecisions: (q: string, page: number) =>
+    apiFetch<AdminProductDecisions>(decisionsPath, { query: { q, page } }),
+  setProductDecision: (decision: Pick<ProductDecision, 'name' | 'icon' | 'section'>) =>
+    apiFetch<void>(decisionsPath, { method: 'PUT', body: decision }),
+  resetProductDecision: (name: string) => apiFetch<void>(decisionsPath, { method: 'DELETE', query: { name } }),
+  setAiRoute: (alias: string, route: AiRouteRequest) =>
+    apiFetch<AdminAiSettings>(`/api/admin/ai/models/${encodeURIComponent(alias)}`, { method: 'PUT', body: route }),
   audit: () => apiFetch<AdminAudit>('/api/admin/audit'),
 
   push: (title: string, body: string) =>

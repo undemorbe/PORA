@@ -5,6 +5,7 @@ import type { Item } from '../api/types';
 import { postpone, shopOrder } from '../domain/shopping';
 import { useList } from '../domain/useList';
 import { quantityText, t } from '../i18n';
+import ClipArt from '../ui/ClipArt.vue';
 import ProductArt from '../ui/ProductArt.vue';
 
 const props = defineProps<{ id: string }>();
@@ -44,12 +45,14 @@ async function undo(): Promise<void> {
       <div v-else class="spinner" role="status" />
     </div>
     <div v-else class="body" aria-live="polite">
-      <template v-if="current">
-        <ProductArt :name="current.name" />
-        <h1>{{ current.name }}</h1>
-        <p class="amount">{{ quantityText(current.quantity, current.unit) }}</p>
-      </template>
-      <h1 v-else>{{ t('allBought') }}</h1>
+      <Transition name="next">
+        <div v-if="current" :key="current.id" class="item">
+          <ProductArt :name="current.name" />
+          <h1>{{ current.name }}</h1>
+          <p class="amount">{{ quantityText(current.quantity, current.unit) }}</p>
+        </div>
+        <div v-else class="item"><ClipArt clip="done" :size="260" /><h1>{{ t('allBought') }}</h1></div>
+      </Transition>
     </div>
     <footer class="stack">
       <button v-if="last" class="btn undo" type="button" @click="undo"><PhArrowCounterClockwise :size="20" /><span class="ellipsis">{{ t('shopUndo', { name: last.name }) }}</span></button>
@@ -64,8 +67,13 @@ async function undo(): Promise<void> {
 .shop { display: flex; flex-direction: column; height: 100dvh; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; background: var(--shop); color: #fff; }
 .shop :focus-visible { outline-color: #fff; }
 header { font-size: 1.125rem; }
-.body { flex: 1; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 16px 0; text-align: center; }
-.body img { width: min(38vh, 220px); margin-bottom: 16px; }
+.body { flex: 1; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 16px 0; overflow: hidden; text-align: center; }
+.item { grid-area: 1 / 1; display: grid; justify-items: center; gap: 8px; max-width: 100%; }
+.item > img { width: min(38vh, 240px); margin-bottom: 16px; }
+.next-enter-active { transition: opacity 0.3s, transform 0.5s var(--ease-spring); }
+.next-leave-active { transition: opacity 0.2s, transform 0.3s ease-in; }
+.next-enter-from { opacity: 0; transform: translateX(72px) rotate(3deg); }
+.next-leave-to { opacity: 0; transform: translateY(56px) scale(0.5); }
 h1 { font-size: 2.5rem; }
 .amount { font-size: 1.75rem; font-weight: 500; }
 footer { width: min(100%, 560px); margin: 0 auto; gap: 10px; }

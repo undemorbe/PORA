@@ -5,6 +5,7 @@ import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/widgets/pora_card.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 
 // Презентационные под-виджеты чата PORA (вынесены из pora_chat_sheet.dart).
 
@@ -46,6 +47,8 @@ class ChatEmptyState extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(PoraSpacing.lg),
       children: [
+        const Center(child: PoraMotion(PoraClip.helper, size: 160)),
+        const SizedBox(height: PoraSpacing.md),
         for (final s in samples)
           Padding(
             padding: const EdgeInsets.only(bottom: PoraSpacing.sm),

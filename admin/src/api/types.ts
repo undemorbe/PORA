@@ -145,6 +145,7 @@ export interface AdminSubscription {
   provider?: string;
   'auto-renewing': boolean;
   'expires-at'?: string;
+  'plan-name'?: string;
   'lists-used': number;
   'lists-limit': number | null;
 }
@@ -182,14 +183,111 @@ export interface AdminAiUsage {
   tokens: number;
   users: number;
   'avg-ms': number;
+  'cost-micros': number;
   days: DayCount[];
-  models: { model: string; requests: number; failed: number; tokens: number }[];
-  'top-users': { 'user-id': string; name: string; requests: number }[];
+  models: { model: string; requests: number; failed: number; tokens: number; 'cost-micros': number }[];
+  'top-users': { 'user-id': string; name: string; requests: number; 'cost-micros': number }[];
 }
 
 export interface AdminAiSettings {
   'key-configured': boolean;
-  models: { alias: string; model: string; default: string }[];
+  models: AiModelSetting[];
+}
+
+/** Какие модели отвечают на один вид запросов. */
+export interface AiRouteRequest {
+  model: string;
+  fallbacks: string[];
+  free: string[];
+  'free-every': number;
+  rotate: boolean;
+  effort: string;
+}
+
+export interface AiModelSetting extends AiRouteRequest {
+  alias: string;
+  /** Модель из настроек сервера. */
+  default: string;
+}
+
+/** Миллионные доли доллара. */
+export interface AdminAiBudget {
+  /** Пустой, если подписки нет. */
+  plan: string;
+  'limit-micros': number;
+  'spent-micros': number;
+  'extra-micros': number;
+  'left-micros': number;
+}
+
+/** Евроценты, возможно дробные. */
+export interface FinanceTotals {
+  gross: number;
+  tax: number;
+  'store-fee': number;
+  net: number;
+  ai: number;
+  fixed: number;
+  profit: number;
+}
+
+export interface FinanceDay {
+  date: string;
+  net: number;
+  expense: number;
+  profit: number;
+}
+
+export interface PlanRequest {
+  name: string;
+  'price-cents': number;
+  'ai-budget-micros': number;
+  'play-ids': string[];
+  default: boolean;
+}
+
+export interface PlanEconomics extends PlanRequest {
+  code: string;
+  net: number;
+  ai: number;
+  profit: number;
+  'ai-requests': number;
+  /** null — тариф убыточен. */
+  'break-even': number | null;
+  paying: number;
+}
+
+export interface FinanceSettings {
+  'tax-percent': number;
+  'store-fee-percent': number;
+  'ai-fee-percent': number;
+  'usd-per-eur': number;
+}
+
+export type ExpensePeriod = 'month' | 'year' | 'once';
+
+export interface Expense {
+  id: string;
+  name: string;
+  'amount-cents': number;
+  period: ExpensePeriod;
+  /** 'YYYY-MM-DD' или пустая строка. */
+  'started-on': string;
+  'ended-on': string;
+}
+
+export interface AdminFinance {
+  totals: FinanceTotals;
+  previous: FinanceTotals;
+  days: FinanceDay[];
+  payments: number;
+  estimated: number;
+  refunded: number;
+  'ai-micros': number;
+  'fixed-monthly': number;
+  plans: PlanEconomics[];
+  expenses: Expense[];
+  settings: FinanceSettings;
 }
 
 /** Цены — доллары за токен строкой, как их отдаёт OpenRouter. */
@@ -214,4 +312,23 @@ export interface AdminAudit {
     ip: string;
     'created-at': string;
   }[];
+}
+
+/** Картинка и раздел товара, который не узнало приложение. Пустой section — ещё не выбран. */
+export interface ProductDecision {
+  name: string;
+  icon: string;
+  section: string;
+  model: string;
+  manual: boolean;
+  'updated-at': string;
+}
+
+export interface AdminProductDecisions {
+  decisions: ProductDecision[];
+  icons: string[];
+  sections: string[];
+  total: number;
+  page: number;
+  'page-size': number;
 }

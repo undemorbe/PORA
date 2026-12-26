@@ -12,6 +12,16 @@ export 'package:pora/core/features/auth_and_validation/domain/repository/auth_re
 export 'package:pora/core/features/auth_and_validation/domain/usecase/save_tokens.dart';
 export 'package:pora/core/features/auth_and_validation/domain/usecase/send_otp.dart';
 export 'package:pora/core/features/auth_and_validation/domain/usecase/verify_otp.dart';
+export 'package:pora/core/features/auth_and_validation/data/datasource/local/quick_sign_in_store.dart';
+export 'package:pora/core/features/auth_and_validation/data/datasource/remote/password_auth_remote.dart';
+export 'package:pora/core/features/auth_and_validation/data/service/local_device_auth.dart';
+export 'package:pora/core/features/auth_and_validation/data/service/password_auth_service.dart';
+export 'package:pora/core/features/auth_and_validation/domain/repository/password_auth_repository.dart';
+export 'package:pora/core/features/auth_and_validation/domain/repository/quick_sign_in_repository.dart';
+export 'package:pora/core/features/auth_and_validation/domain/service/device_auth.dart';
+export 'package:pora/core/features/auth_and_validation/domain/usecase/accept_sign_in.dart';
+export 'package:pora/core/features/auth_and_validation/domain/usecase/password_auth.dart';
+export 'package:pora/core/features/auth_and_validation/domain/usecase/quick_sign_in.dart';
 export 'package:pora/core/features/user/data/datasource/remote.dart';
 export 'package:pora/core/features/user/data/services/user/user_service.dart';
 export 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
@@ -50,6 +60,9 @@ export 'package:pora/core/features/lists/domain/usecase/start_shopping_trip.dart
 export 'package:pora/core/features/lists/domain/usecase/get_families_lists.dart';
 export 'package:pora/core/features/item_detail/data/datasource/items_remote.dart';
 export 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
+export 'package:pora/core/features/onboarding/data/prefs/hint_tour_prefs.dart';
+export 'package:pora/core/features/shell/data/exit_confirm_prefs.dart';
+export 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 export 'package:pora/core/features/item_detail/data/service/items_service.dart';
 export 'package:pora/core/features/item_detail/domain/repository/items_repository.dart';
 export 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';

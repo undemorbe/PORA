@@ -10,19 +10,22 @@ import 'package:pora/core/features/add_item/presentation/item_labels.dart';
 import 'package:pora/core/features/add_item/presentation/widgets/quantity_stepper.dart';
 import 'package:pora/core/features/add_item/presentation/widgets/section_selector.dart';
 import 'package:pora/core/features/add_item/presentation/widgets/unit_selector.dart';
-import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/catalog/presentation/product_kinds.dart';
 import 'package:pora/core/features/item_detail/domain/item_draft.dart';
 import 'package:pora/core/features/item_detail/presentation/store/item_details_store.dart';
 import 'package:pora/core/features/item_detail/presentation/widgets/delete_confirmation_dialog.dart';
 import 'package:pora/core/features/item_detail/presentation/widgets/notify_sheet.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_cue.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
 
@@ -82,6 +85,8 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
   }
 
   Future<void> _toggleBought() async {
+    final bought = store.item?.checked ?? false;
+    AppFeedback.instance.play(bought ? FeedbackCue.uncheck : FeedbackCue.check);
     final ok = await store.toggleBought();
     if (!mounted) return;
     if (!ok) return _showFailure();
@@ -129,6 +134,7 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
     final res = await store.delete();
     if (!mounted) return;
     if (!res) return _showFailure();
+    AppFeedback.instance.play(FeedbackCue.remove);
     _snackIfQueued();
     await context.router.maybePop();
   }
@@ -149,13 +155,12 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
                   children: [
                     const ScreenBackHeader(title: ''),
                     if (store.isLoading || store.item != null)
-                      const Expanded(
-                        child: Center(
-                          child: CircularProgressIndicator.adaptive(),
-                        ),
-                      )
+                      const Expanded(child: PoraLoader())
                     else
                       PoraMessage(
+                        clip: store.loadFailedOffline
+                            ? PoraClip.offline
+                            : PoraClip.search,
                         title: store.loadFailedOffline
                             ? l.noInternet
                             : l.notFound,
@@ -196,7 +201,6 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
     final l = context.l10n;
     final c = context.colors;
     final item = d.source;
-    final kind = ProductCatalog.match(item.name);
     final author = item.addedBy?.name ?? '';
     const gap = SizedBox(height: PoraSpacing.xxl);
 
@@ -210,15 +214,18 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
         const SizedBox(height: PoraSpacing.sm),
         Row(
           children: [
-            Container(
-              width: 92,
-              height: 92,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: productTint(context, kind),
-                borderRadius: PoraRadii.card,
+            ProductKinds(
+              names: [item.name],
+              builder: (context, kinds) => Container(
+                width: 92,
+                height: 92,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: productTint(context, kinds.single),
+                  borderRadius: PoraRadii.card,
+                ),
+                child: ProductArt(kinds.single, size: 60),
               ),
-              child: ProductArt(kind, size: 60),
             ),
             const SizedBox(width: PoraSpacing.lg),
             Expanded(

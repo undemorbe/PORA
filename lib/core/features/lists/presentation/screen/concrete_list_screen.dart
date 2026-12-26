@@ -2,32 +2,40 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
+import 'package:pora/core/features/lists/domain/list_entry.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 import 'package:pora/core/features/lists/presentation/widgets/call_family_button.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
 import 'package:pora/core/features/lists/presentation/widgets/quick_add_bar.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/feedback/app_feedback.dart';
+import 'package:pora/core/internal/feedback/feedback_cue.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/network/websocket/app_websocket.dart';
 import 'package:pora/core/internal/network/websocket/debouncer.dart';
 import 'package:pora/core/internal/network/websocket/model/ws_data_model.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
+import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/offline_note.dart';
+import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
+import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
+import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
+import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
 
@@ -43,12 +51,16 @@ class ListPage extends StatefulWidget {
     this.listName,
     this.members,
     this.ownerId,
+    this.entry,
   });
 
   final String listId;
   final String? listName;
   final List<MemberEntity>? members;
   final String? ownerId;
+
+  /// Быстрое действие, которым открыли список.
+  final ListEntry? entry;
 
   @override
   State<ListPage> createState() => _ListPageState();
@@ -62,12 +74,21 @@ class _ListPageState extends State<ListPage> {
   StreamSubscription<WsDataModel>? _wsSub;
   final _debouncer = Debouncer();
   StreamSubscription<FlushOutcome>? _syncSub;
+  StreamSubscription<String>? _boughtSub;
   ReactionDisposer? _queuedReaction;
+
+  //! Цели подсказок
+  final _addBarKey = GlobalKey();
+  final _firstTileKey = GlobalKey();
+  final _shopKey = GlobalKey();
+  final _moreKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
-    listStore = ListStore()..getConcreteList(lid: widget.listId);
+    listStore = ListStore();
+    listStore.getConcreteList(lid: widget.listId).then((_) => _onFirstLoad());
+    unawaited(GetIt.I<LastListPrefs>().set(widget.listId));
     AnalyticsService.instance.logListOpened(widget.listId);
     _wsSub = AppWebsocket.instance.events.listen((event) {
       if (event.lid != widget.listId) return;
@@ -80,6 +101,10 @@ class _ListPageState extends State<ListPage> {
       listStore.clearQueuedFlag();
       _debouncer.call(_refresh);
     });
+    // Отметили в виджете, уведомлении или на экране блокировки.
+    _boughtSub = PendingBoughtQueue.instance.applied.listen(
+      (_) => _debouncer.call(_refresh),
+    );
     _queuedReaction = reaction<bool>((_) => listStore.lastWriteQueued, (
       queued,
     ) {
@@ -94,11 +119,56 @@ class _ListPageState extends State<ListPage> {
     _wsSub?.cancel();
     _debouncer.cancel();
     _syncSub?.cancel();
+    _boughtSub?.cancel();
     _queuedReaction?.call();
     super.dispose();
   }
 
   Future<void> _refresh() => listStore.getConcreteList(lid: widget.listId);
+
+  void _onFirstLoad() {
+    switch (widget.entry) {
+      case null:
+        _showHints();
+      case ListEntry.shop:
+        if (mounted && listStore.toBuy.isNotEmpty) _openShop();
+      case ListEntry.add:
+        break; // клавиатуру открыло само поле
+    }
+  }
+
+  void _openShop() => context.router.push(ShopModeRoute(store: listStore));
+
+  /// Подсказки — один раз, после первой загрузки списка.
+  void _showHints() {
+    if (!mounted || listStore.list == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final l = context.l10n;
+      runHintTour(context, HintTour.list, [
+        CoachMarkStep(
+          target: _addBarKey,
+          title: l.hintListAddTitle,
+          body: l.hintListAddBody,
+        ),
+        CoachMarkStep(
+          target: _firstTileKey,
+          title: l.hintListTileTitle,
+          body: l.hintListTileBody,
+        ),
+        CoachMarkStep(
+          target: _shopKey,
+          title: l.hintListShopTitle,
+          body: l.hintListShopBody,
+        ),
+        CoachMarkStep(
+          target: _moreKey,
+          title: l.hintListMoreTitle,
+          body: l.hintListMoreBody,
+        ),
+      ]);
+    });
+  }
 
   /// Семья списка — для приглашения. У личного списка её нет.
   String? get _familyId => GetIt.I<GroupsStore>().groups
@@ -119,7 +189,9 @@ class _ListPageState extends State<ListPage> {
       : listStore.derivedMembers;
 
   Future<void> _toggle(ProductEntity p) async {
-    HapticFeedback.selectionClick();
+    AppFeedback.instance.play(
+      p.checked ? FeedbackCue.uncheck : FeedbackCue.check,
+    );
     final ok = await listStore.toggleItemBought(itemId: p.id);
     if (!ok && mounted) {
       PoraSnackbar.show(
@@ -138,7 +210,9 @@ class _ListPageState extends State<ListPage> {
   Future<String> _add(String input) async {
     if (!await ConnectivityGuard.checkWrite(context)) return input;
     final failed = await listStore.quickAdd(lid: widget.listId, input: input);
-    if (failed.isNotEmpty && mounted) {
+    if (failed.isEmpty) {
+      AppFeedback.instance.play(FeedbackCue.add);
+    } else if (mounted) {
       PoraSnackbar.show(
         context,
         message: context.l10n.quickAddFailed,
@@ -247,7 +321,11 @@ class _ListPageState extends State<ListPage> {
                         ),
                       ),
                     )
-                  : QuickAddBar(onSubmit: _add),
+                  : QuickAddBar(
+                      key: _addBarKey,
+                      onSubmit: _add,
+                      autofocus: widget.entry == ListEntry.add,
+                    ),
             ),
           ),
         ),
@@ -268,6 +346,7 @@ class _ListPageState extends State<ListPage> {
           ),
           const Spacer(),
           PopupMenuButton<_ListAction>(
+            key: _moreKey,
             onSelected: _onAction,
             tooltip: l.more,
             icon: const Icon(PhosphorIconsBold.dotsThree, size: 28),
@@ -343,8 +422,8 @@ class _ListPageState extends State<ListPage> {
             ],
           );
           final shop = ElevatedButton.icon(
-            onPressed: () =>
-                context.router.push(ShopModeRoute(store: listStore)),
+            key: _shopKey,
+            onPressed: _openShop,
             style: ElevatedButton.styleFrom(
               backgroundColor: PoraShopColors.bg,
               foregroundColor: PoraShopColors.text,
@@ -388,20 +467,19 @@ class _ListPageState extends State<ListPage> {
     if (tiles.isEmpty) {
       final Widget child;
       if (listStore.isLoading && listStore.list == null) {
-        child = const Padding(
-          padding: EdgeInsets.all(56),
-          child: Center(child: CircularProgressIndicator.adaptive()),
-        );
+        child = const Padding(padding: EdgeInsets.all(56), child: PoraLoader());
       } else if (listStore.list == null) {
         child = PoraMessage(
+          clip: PoraClip.failure(online: ConnectivityGuard.isOnline()),
           title: l.errorDuringLoading,
           actionLabel: l.retry,
           onAction: _refresh,
         );
       } else if (listStore.query.trim().isNotEmpty) {
-        child = PoraMessage(title: l.searchNothingFound);
+        child = PoraMessage(clip: PoraClip.search, title: l.searchNothingFound);
       } else {
         child = PoraMessage(
+          clip: PoraClip.empty,
           title: l.listNoProductsTitle,
           subtitle: l.listNoProductsSubtitle,
         );
@@ -420,12 +498,13 @@ class _ListPageState extends State<ListPage> {
       itemCount: tiles.length,
       itemBuilder: (_, i) {
         final p = tiles[i];
-        return ProductTile(
+        final tile = ProductTile(
           key: ValueKey(p.id),
           product: p,
           onToggle: () => _toggle(p),
           onEdit: () => _edit(p),
         );
+        return i == 0 ? KeyedSubtree(key: _firstTileKey, child: tile) : tile;
       },
     );
   }

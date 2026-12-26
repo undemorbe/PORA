@@ -1,0 +1,5 @@
+• New design: product tiles with pictures and shop mode
+• See what your family adds while you shop, and ask them what to buy
+• Weekly menu from Pora AI, with a shopping list
+• Pora Premium: Pora AI, weekly menu, smart recipe import and unlimited lists
+• More reliable sign-in and sync, bug fixes

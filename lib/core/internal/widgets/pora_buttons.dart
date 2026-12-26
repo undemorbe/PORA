@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
+import 'package:pora/core/internal/widgets/press_scale.dart';
 
 /// Главное действие экрана. Вид — из `elevatedButtonTheme`.
 class PoraPrimaryButton extends StatelessWidget {
@@ -31,13 +32,14 @@ class PoraPrimaryButton extends StatelessWidget {
         : Text(label, textAlign: TextAlign.center);
     // Пустой обработчик вместо null: кнопка не сереет на время запроса.
     final onTap = busy ? () {} : onPressed;
-    return icon == null || busy
+    final button = icon == null || busy
         ? ElevatedButton(onPressed: onTap, child: child)
         : ElevatedButton.icon(
             onPressed: onTap,
             icon: PhosphorIcon(icon!, size: 20),
             label: child,
           );
+    return PressBounce(enabled: onPressed != null && !busy, child: button);
   }
 }
 
@@ -49,8 +51,11 @@ class PoraOutlineButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) => OutlinedButton(
-    onPressed: onPressed,
-    child: Text(label, textAlign: TextAlign.center),
+  Widget build(BuildContext context) => PressBounce(
+    enabled: onPressed != null,
+    child: OutlinedButton(
+      onPressed: onPressed,
+      child: Text(label, textAlign: TextAlign.center),
+    ),
   );
 }

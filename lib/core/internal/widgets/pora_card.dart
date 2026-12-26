@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
+import 'package:pora/core/internal/widgets/press_scale.dart';
 
 /// Плоская карточка-поверхность. С [onTap] — нажимается целиком.
 class PoraCard extends StatelessWidget {
@@ -21,7 +22,7 @@ class PoraCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
+    final card = Material(
       color: color ?? context.colors.surface,
       borderRadius: radius,
       clipBehavior: Clip.antiAlias,
@@ -30,5 +31,6 @@ class PoraCard extends StatelessWidget {
         child: Padding(padding: padding, child: child),
       ),
     );
+    return PressBounce(enabled: onTap != null, child: card);
   }
 }

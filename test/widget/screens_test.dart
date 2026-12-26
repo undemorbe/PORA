@@ -7,14 +7,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:hive/hive.dart';
+import 'package:pora/core/features/lists/domain/list_entry.dart';
+import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
+import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 import 'package:pora/core/features/invitation/presentation/screen/connection_to_other/household_connection_screen.dart';
 import 'package:pora/core/features/user/presentation/screens/user_create_profile_screen.dart';
+import 'package:pora/core/features/auth_and_validation/domain/usecase/password_auth.dart';
+import 'package:pora/core/features/auth_and_validation/domain/usecase/quick_sign_in.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_screen.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/screens/password_auth_screen.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/screens/password_settings_screen.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_otp_confirm.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart';
 import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart';
 import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/list_actions_card.dart';
+import 'package:pora/core/features/predictions_ai/presentation/widgets/pora_chat_widgets.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/soon_products.dart';
 import 'package:pora/core/features/week_menu/domain/generate_week_menu.dart';
 import 'package:pora/core/features/week_menu/domain/week_menu.dart';
@@ -27,7 +35,10 @@ import 'package:pora/core/features/groups/presentation/screen/groups_screen.dart
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
 import 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
+import 'package:pora/core/features/onboarding/data/prefs/hint_tour_prefs.dart';
+import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
 import 'package:pora/core/features/item_detail/presentation/screen/item_detail_screen.dart';
+import 'package:pora/core/features/shell/data/exit_confirm_prefs.dart';
 import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
 import 'package:pora/core/features/lists/presentation/screen/concrete_list_screen.dart';
 import 'package:pora/core/features/lists/presentation/screen/shop_mode_screen.dart';
@@ -55,8 +66,11 @@ import 'package:pora/core/features/recipe/presentation/screen/recipe_import_scre
 
 import '../helpers/fake_ai.dart';
 import '../helpers/fake_local_db.dart';
+import '../helpers/fake_password_auth.dart';
+import '../helpers/fake_quick_sign_in.dart';
 import '../helpers/fake_repositories.dart';
 import '../helpers/fake_subscription.dart';
+import '../helpers/fake_tokens.dart';
 import '../helpers/pora_harness.dart';
 
 MemberModel _member(String id) => MemberModel(
@@ -109,7 +123,7 @@ void main() {
     await loadPoraFonts();
   });
 
-  setUp(() {
+  setUp(() async {
     tmp = Directory.systemTemp.createTempSync('pora_screens');
     Hive.init(tmp.path);
     shop = FakeShop([
@@ -165,7 +179,22 @@ void main() {
       ..registerSingleton<ThemeStore>(ThemeStore())
       ..registerSingleton<LocalizationStore>(LocalizationStore())
       ..registerSingleton(ItemDetailsPrefs(db: FakeLocalDB()))
+      ..registerSingleton(ExitConfirmPrefs(FakeLocalDB()))
+      ..registerSingleton(LastListPrefs(FakeLocalDB()))
+      ..registerSingleton(await _seenHints())
       ..registerFactory(() => GetUserUseCase(_Users()))
+      ..registerFactory(
+        () => GetPasswordLoginUseCase(
+          repository: FakePasswordAuth()..login = 'anya',
+        ),
+      )
+      ..registerFactory(
+        () => QuickSignIn(
+          sessions: FakeQuickSignInRepository(enabled: true, session: 's'),
+          device: FakeDeviceAuth(),
+          tokens: FakeTokens(),
+        ),
+      )
       ..registerFactory(
         () =>
             WeekMenuStore(
@@ -201,6 +230,8 @@ void main() {
     'list': () => const ListPage(listId: 'l-1', listName: 'Продукты'),
     'item': () => const ItemDetailPage(itemId: '1'),
     'auth': () => const AuthPage(),
+    'password-auth': () => const PasswordAuthPage(),
+    'password-settings': () => const PasswordSettingsPage(),
     'settings': () => const SettingsPage(),
     'premium': () => const PremiumPage(),
     'otp': () => OTPConfirmationPage(
@@ -210,6 +241,12 @@ void main() {
     'name': () => const UserCreateProfilePage(),
     'join': () => const InvitationConnectPage(linkCode: ''),
     'week-menu': () => const WeekMenuPage(),
+    'chat-empty': () => Scaffold(
+      body: ChatEmptyState(
+        samples: const ['Что приготовить на ужин?', 'Чего не хватает дома?'],
+        onSampleTap: (_) {},
+      ),
+    ),
     'list-actions': () => Scaffold(
       body: ListView(
         children: [
@@ -450,6 +487,28 @@ void main() {
     });
   }
 
+  testWidgets('list opened to add an item shows the keyboard', (t) async {
+    await loadedStore(t);
+    await pumpScreen(t, const ListPage(listId: 'l-1', entry: ListEntry.add));
+    expect(t.testTextInput.isVisible, isTrue);
+
+    await pumpScreen(t, const ListPage(key: ValueKey(2), listId: 'l-1'));
+    expect(t.testTextInput.isVisible, isFalse);
+  });
+
+  testWidgets('shop mode: runs a shopping trip outside the app', (t) async {
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (_) async => null,
+    );
+    final store = await loadedStore(t);
+    await pumpScreen(t, ShopModePage(store: store));
+    expect(ShoppingTripService.instance.activeListId, 'l-1');
+
+    await t.pumpWidget(const SizedBox());
+    expect(ShoppingTripService.instance.activeListId, isNull);
+  });
+
   testWidgets('call family: only in a list shared with someone', (t) async {
     final groups = GetIt.I<GroupsStore>().groups;
     final button = find.text('Позвать семью');
@@ -509,4 +568,13 @@ void main() {
     expect(find.textContaining('Добавили'), findsNothing);
     await t.pump(const Duration(seconds: 3));
   });
+}
+
+/// Подсказки уже просмотрены: снимки экранов без затемнения.
+Future<HintTourPrefs> _seenHints() async {
+  final prefs = HintTourPrefs(FakeLocalDB());
+  for (final tour in HintTour.values) {
+    await prefs.markSeen(tour);
+  }
+  return prefs;
 }

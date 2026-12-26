@@ -28,14 +28,18 @@ const amount = computed(() => (props.item.quantity === 1 && props.item.unit === 
 </template>
 
 <style scoped>
-.tile { position: relative; border-radius: 16px; background: color-mix(in srgb, var(--tile) var(--tint-share), #000); color: #191919; }
+.tile { position: relative; border-radius: 16px; background: color-mix(in srgb, var(--tile) var(--tint-share), #000); color: #191919; transition: background-color 0.35s, color 0.35s; }
 .main { display: grid; justify-items: center; align-content: center; gap: 2px; width: 100%; height: 100%; min-height: 156px; padding: 34px 6px 12px; border-radius: inherit; }
-.main img { width: 58px; height: 58px; margin-bottom: 4px; }
+.main img { width: 64px; height: 64px; margin: -4px 0 2px; transition: transform 0.4s var(--ease-spring), filter 0.35s, opacity 0.35s; }
+.main:active img { transform: scale(0.88); }
 .name { display: -webkit-box; max-width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
 .more { position: absolute; top: 0; right: 0; height: 40px; }
 .urgent { outline: 3px solid var(--primary); outline-offset: -3px; }
 .bought { background: var(--surface); color: var(--muted); }
 .bought img { filter: grayscale(1); opacity: 0.6; }
 .bought .name { text-decoration: line-through; font-weight: 400; }
-@media (hover: hover) { .more:hover { background: rgb(0 0 0 / 8%) !important; } }
+@media (hover: hover) {
+  .more:hover { background: rgb(0 0 0 / 8%) !important; }
+  .main:hover:not(:active) img { transform: translateY(-4px) rotate(-4deg) scale(1.06); }
+}
 </style>

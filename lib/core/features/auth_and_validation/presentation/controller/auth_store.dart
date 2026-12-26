@@ -1,6 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
-import 'package:pora/core/features/auth_and_validation/domain/usecase/save_tokens.dart';
+import 'package:pora/core/features/auth_and_validation/domain/usecase/accept_sign_in.dart';
 import 'package:pora/core/features/auth_and_validation/domain/usecase/send_otp.dart';
 import 'package:pora/core/features/auth_and_validation/domain/usecase/verify_otp.dart';
 import 'package:pora/core/internal/extensions/string_extension.dart';
@@ -69,7 +69,7 @@ abstract class _AuthStoreBase with Store {
         'verifyOtp OK → status="$status", needsProfile=$needsProfile',
       );
       isLoading = false;
-      await GetIt.I<SaveTokensUseCase>().call(tokens: result.right);
+      await GetIt.I<AcceptSignInUseCase>().call(result.right);
       // Авторизацию (AuthState.setAuthenticated) выставляем НЕ здесь, а в момент
       // перехода в защищённую зону — иначе reevaluateListenable срабатывает
       // прямо во время replaceAll и сбрасывает только что открытый маршрут.

@@ -2,4 +2,7 @@
 <resources>
     <string name="widget_brand" translatable="false">Pora</string>
     <string name="widget_description">Your shopping lists at a glance</string>
+    <string name="widget_sample_1">Milk</string>
+    <string name="widget_sample_2">Bread</string>
+    <string name="widget_sample_3">Apples</string>
 </resources>

@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:pora/core/features/predictions_ai/data/datasource/pora_ai_client.dart';
+import 'package:pora/core/features/catalog/data/product_icon_service.dart';
+import 'package:pora/core/features/catalog/domain/product_icons.dart';
 import 'package:pora/core/features/subscription/data/service/subscription_service.dart';
 import 'package:pora/core/features/subscription/domain/repository/subscription_repository.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
@@ -240,6 +242,40 @@ class InjectionContainer {
     _getIt.registerFactory<VerifyOtpUseCase>(
       () => VerifyOtpUseCase(authRepository: _getIt<AuthRepository>()),
     );
+    _getIt.registerFactory<AcceptSignInUseCase>(
+      () => AcceptSignInUseCase(
+        tokens: _getIt<TokensRepository>(),
+        quickSignIn: _getIt<QuickSignInRepository>(),
+      ),
+    );
+
+    //! Auth(password) feature
+    _getIt.registerFactory<SignInWithPasswordUseCase>(
+      () => SignInWithPasswordUseCase(
+        repository: _getIt<PasswordAuthRepository>(),
+      ),
+    );
+    _getIt.registerFactory<RegisterWithPasswordUseCase>(
+      () => RegisterWithPasswordUseCase(
+        repository: _getIt<PasswordAuthRepository>(),
+      ),
+    );
+    _getIt.registerFactory<GetPasswordLoginUseCase>(
+      () =>
+          GetPasswordLoginUseCase(repository: _getIt<PasswordAuthRepository>()),
+    );
+    _getIt.registerFactory<SetPasswordUseCase>(
+      () => SetPasswordUseCase(repository: _getIt<PasswordAuthRepository>()),
+    );
+
+    //! Auth(biometrics) feature
+    _getIt.registerFactory<QuickSignIn>(
+      () => QuickSignIn(
+        sessions: _getIt<QuickSignInRepository>(),
+        device: _getIt<DeviceAuth>(),
+        tokens: _getIt<TokensRepository>(),
+      ),
+    );
 
     //! Families
     _getIt.registerFactory<GetFamiliesUseCase>(
@@ -356,6 +392,18 @@ class InjectionContainer {
       () => AuthService(authRemote: _getIt<AuthRemote>()),
     );
 
+    //! Auth(password) feature
+    _getIt.registerLazySingleton<PasswordAuthRepository>(
+      () =>
+          PasswordAuthService(remote: PasswordAuthRemote(_getIt<ApiClient>())),
+    );
+
+    //! Auth(biometrics) feature
+    _getIt.registerLazySingleton<QuickSignInRepository>(
+      () => const QuickSignInStore(),
+    );
+    _getIt.registerLazySingleton<DeviceAuth>(() => LocalDeviceAuth());
+
     //! Families
     _getIt.registerLazySingleton<FamilyRemoteDataSource>(
       () => FamilyRemoteDataSourceImpl(apiClient: _getIt<ApiClient>()),
@@ -440,6 +488,15 @@ class InjectionContainer {
     _getIt.registerLazySingleton<ItemDetailsPrefs>(
       () => ItemDetailsPrefs(db: _getIt<ILocalDB<dynamic>>()),
     );
+    _getIt.registerLazySingleton<HintTourPrefs>(
+      () => HintTourPrefs(_getIt<ILocalDB<dynamic>>()),
+    );
+    _getIt.registerLazySingleton<ExitConfirmPrefs>(
+      () => ExitConfirmPrefs(_getIt<ILocalDB<dynamic>>()),
+    );
+    _getIt.registerLazySingleton<LastListPrefs>(
+      () => LastListPrefs(_getIt<ILocalDB<dynamic>>()),
+    );
 
     //! Notifications store — singleton, чтобы bell на groups и NotificationsPage
     //! видели один и тот же live-стейт unreadCount.
@@ -462,6 +519,13 @@ class InjectionContainer {
         billing: defaultTargetPlatform == TargetPlatform.android
             ? InAppPurchase.instance
             : null,
+      ),
+    );
+
+    //! Картинки незнакомых товаров — одна очередь запросов на приложение.
+    _getIt.registerLazySingleton<ProductIcons>(
+      () => ProductIcons(
+        repository: ProductIconService(apiClient: _getIt<ApiClient>()),
       ),
     );
 

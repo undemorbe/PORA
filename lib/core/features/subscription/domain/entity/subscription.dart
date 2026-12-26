@@ -12,6 +12,8 @@ class SubscriptionEntity extends Equatable {
     this.productId,
     this.expiresAt,
     this.listsLimit,
+    this.planName,
+    this.aiBudgetLeft,
   });
 
   final bool premium;
@@ -28,6 +30,12 @@ class SubscriptionEntity extends Equatable {
 
   /// `null` — списков может быть сколько угодно.
   final int? listsLimit;
+
+  /// Название тарифа действующей подписки.
+  final String? planName;
+
+  /// Остаток месячного лимита AI в процентах; `null` — неизвестен.
+  final int? aiBudgetLeft;
 
   /// Передаётся в Google Play: связывает покупку с аккаунтом Pora.
   final String billingAccountId;
@@ -49,6 +57,8 @@ class SubscriptionEntity extends Equatable {
     expiresAt,
     listsUsed,
     listsLimit,
+    planName,
+    aiBudgetLeft,
     billingAccountId,
   ];
 }

@@ -9,6 +9,7 @@ import { tipOfDay } from '../domain/tips';
 import { t } from '../i18n';
 import { daysSinceBought, useStatistics } from '../stores/statistics';
 import { showError, showToast } from '../ui/feedback';
+import ClipArt from '../ui/ClipArt.vue';
 import ListPickerSheet from '../ui/ListPickerSheet.vue';
 import MarkdownText from '../ui/MarkdownText.vue';
 import ProductArt from '../ui/ProductArt.vue';
@@ -53,7 +54,8 @@ async function add(list: string): Promise<void> {
       <RouterLink class="icon-btn" to="/insights" :aria-label="t('insightsTitle')"><PhChartBar :size="26" /></RouterLink>
     </header>
     <div v-if="statistics.loading && !statistics.popular.length" class="spinner" role="status" />
-    <div v-else-if="statistics.failed" class="stack">
+    <div v-else-if="statistics.failed" class="stack center">
+      <ClipArt clip="offline" />
       <p class="muted">{{ t('errorDuringLoading') }}</p>
       <button class="btn" type="button" @click="statistics.load()">{{ t('retry') }}</button>
     </div>
@@ -70,6 +72,7 @@ async function add(list: string): Promise<void> {
     </ul>
     <section class="card stack tip">
       <header class="row">
+        <ClipArt class="face" clip="helper" :size="72" />
         <h2 class="grow">{{ t('aiTipOfDayLabel') }}</h2>
         <button class="icon-btn" type="button" :disabled="!tip" :aria-label="t('refresh')" @click="loadTip(true)"><PhArrowClockwise :size="22" /></button>
       </header>
@@ -83,10 +86,11 @@ async function add(list: string): Promise<void> {
 
 <style scoped>
 .product { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.product img { width: 52px; }
+.product img { width: 60px; }
 .product .grow { flex-basis: 140px; overflow-wrap: anywhere; }
 b { font-weight: 500; }
 .actions { display: flex; gap: 4px; margin-left: auto; }
 .actions .btn { min-height: 44px; padding: 8px 16px; border-radius: 12px; font-size: 1rem; }
 .tip { gap: 4px; }
+.face { margin: -8px 0 -4px -8px; }
 </style>
