@@ -53,6 +53,21 @@ export const PLATFORM_LABELS: Record<string, string> = {
 export const AI_ALIAS_LABELS: Record<string, string> = {
   'pora-chat': 'Чат',
   'pora-tips': 'Советы к списку',
+  'pora-icons': 'Картинки товаров',
+};
+
+export const AI_EFFORT_LABELS: Record<string, string> = {
+  none: 'выключены',
+  minimal: 'минимальные',
+  low: 'короткие',
+  medium: 'средние',
+  high: 'долгие',
+};
+
+export const EXPENSE_LABELS: Record<string, string> = {
+  month: 'каждый месяц',
+  year: 'каждый год',
+  once: 'один раз',
 };
 
 export const AUDIT_LABELS: Record<string, string> = {
@@ -64,5 +79,11 @@ export const AUDIT_LABELS: Record<string, string> = {
   'POST /api/admin/push': 'Рассылка всем',
   'POST /api/admin/users/:user_id/subscription': 'Выдан Premium',
   'DELETE /api/admin/users/:user_id/subscription': 'Отозван Premium',
+  'POST /api/admin/users/:user_id/ai-budget': 'Изменён бюджет ИИ',
   'PUT /api/admin/ai/models/:alias': 'Смена модели AI',
+  'PUT /api/admin/plans/:code': 'Изменён тариф',
+  'PUT /api/admin/finance/settings': 'Изменены ставки',
+  'POST /api/admin/finance/expenses': 'Добавлен расход',
+  'PUT /api/admin/finance/expenses/:expense_id': 'Изменён расход',
+  'DELETE /api/admin/finance/expenses/:expense_id': 'Удалён расход',
 };

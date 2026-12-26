@@ -1,14 +1,26 @@
 import { describe, expect, it, vi } from 'vitest';
+import { nextTick } from 'vue';
 import { click, mockApi, render, submit, type } from '../test-utils';
 import AiPage from './AiPage.vue';
 import PushPage from './PushPage.vue';
 import SubscriptionsPage from './SubscriptionsPage.vue';
 import UsersPage from './UsersPage.vue';
 
-const usage = { requests: 3, failed: 1, tokens: 1500, users: 2, 'avg-ms': 2000, days: [], models: [], 'top-users': [] };
+const usage = { requests: 3, failed: 1, tokens: 1500, users: 2, 'cost-micros': 1650, 'avg-ms': 2000, days: [], models: [], 'top-users': [] };
 const setting = (model: string) => ({
   'key-configured': true,
-  models: [{ alias: 'pora-chat', model, default: 'a/old' }],
+  models: [
+    {
+      alias: 'pora-chat',
+      model,
+      default: 'a/old',
+      fallbacks: ['b/spare'],
+      free: ['c/one:free'],
+      'free-every': 10,
+      rotate: false,
+      effort: 'minimal',
+    },
+  ],
 });
 const price = { 'context-length': 1, 'prompt-price': '0.000001', 'completion-price': '0.000002' };
 
@@ -31,11 +43,49 @@ describe('AI', () => {
     type(root, '.model-form input', 'b/new');
     await vi.waitFor(() => expect(root.textContent).toContain('$1 вход, $2 выход'));
     submit(root, '.model-form');
-    await vi.waitFor(() => expect(root.textContent).toContain('Модель изменена'));
+    await vi.waitFor(() => expect(root.textContent).toContain('Модели сохранены'));
 
     const put = fetchMock.mock.calls.find(([, init]) => init?.method === 'PUT')!;
-    expect(JSON.parse(String(put[1]!.body))).toEqual({ model: 'b/new' });
+    expect(JSON.parse(String(put[1]!.body))).toEqual({
+      model: 'b/new',
+      fallbacks: ['b/spare'],
+      free: ['c/one:free'],
+      'free-every': 10,
+      rotate: false,
+      effort: 'minimal',
+    });
     expect(root.textContent).toContain('Вернуть a/old');
+  });
+
+  it('бесплатные модели меняются списком, модель сервера уходит пустой строкой', async () => {
+    const fetchMock = mockApi({
+      'GET /api/admin/ai/usage': [200, usage],
+      'GET /api/admin/ai/settings': [200, setting('a/old')],
+      'GET /api/admin/ai/catalog': [200, { models: [] }],
+      'PUT /api/admin/ai/models/pora-chat': [200, setting('a/old')],
+    });
+    const root = await render(AiPage);
+    await vi.waitFor(() => expect(root.textContent).toContain('c/one:free'));
+    const draft = '[aria-label^="Бесплатные"]';
+    const add = () => root.querySelector<HTMLButtonElement>(`${draft} + button`)!.click();
+
+    type(root, draft, 'd/paid');
+    await nextTick();
+    add();
+    await vi.waitFor(() => expect(root.textContent).toContain('только модели с :free'));
+
+    type(root, draft, 'd/two:free');
+    await nextTick();
+    add();
+    await nextTick();
+    click(root, 'c/one:free');
+    type(root, '[name=free-every]', '5');
+    await vi.waitFor(() => expect(root.textContent).toContain('d/two:free ×'));
+    submit(root, '.model-form');
+    await vi.waitFor(() => expect(root.textContent).toContain('Модели сохранены'));
+
+    const put = fetchMock.mock.calls.find(([, init]) => init?.method === 'PUT')!;
+    expect(JSON.parse(String(put[1]!.body))).toMatchObject({ model: '', free: ['d/two:free'], 'free-every': 5 });
   });
 
   it('без ключа подсказывает, что настроить', async () => {

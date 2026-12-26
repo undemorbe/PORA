@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { ref } from 'vue';
 import { adminApi } from '../api/endpoints';
+import AiBudgetCard from '../components/AiBudgetCard.vue';
 import DataCard from '../components/DataCard.vue';
 import KpiTile from '../components/KpiTile.vue';
 import PremiumCard from '../components/PremiumCard.vue';
@@ -10,6 +12,9 @@ import { useQuery } from '../query';
 
 const props = defineProps<{ id: string }>();
 const query = useQuery(() => adminApi.user(props.id));
+
+/** Меняется вместе с подпиской: бюджет зависит от тарифа. */
+const budgetVersion = ref(0);
 
 const propsText = (value: Record<string, unknown> | null) =>
   value && Object.keys(value).length > 0 ? JSON.stringify(value) : '';
@@ -37,7 +42,10 @@ const propsText = (value: Record<string, unknown> | null) =>
       </div>
     </DataCard>
 
-    <PremiumCard :user-id="id" />
+    <div class="grid-2">
+      <PremiumCard :user-id="id" @changed="budgetVersion++" />
+      <AiBudgetCard :key="budgetVersion" :user-id="id" />
+    </div>
 
     <DataCard
       v-slot="{ data }"

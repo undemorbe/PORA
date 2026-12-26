@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daysInRange, formatDay, formatDelta, formatPercent, periodRange, ratio } from './format';
+import { daysInRange, formatDay, formatDelta, formatEur, formatPercent, formatUsd, periodRange, ratio } from './format';
 
 describe('formatDelta', () => {
   it('shows signed percent change', () => {
@@ -19,6 +19,22 @@ describe('percent helpers', () => {
     expect(formatPercent(45)).toBe('45,0%');
     expect(formatPercent(ratio(1, 3))).toBe('33,3%');
     expect(ratio(5, 0)).toBe(0);
+  });
+});
+
+describe('money', () => {
+  const plain = (text: string) => text.replace(/\s/g, ' ');
+
+  it('formats euro cents without a negative zero', () => {
+    expect(plain(formatEur(399))).toBe('3,99 €');
+    expect(plain(formatEur(-683.3))).toBe('-6,83 €');
+    expect(plain(formatEur(-0.2))).toBe('0,00 €');
+  });
+
+  it('keeps amounts below a cent visible', () => {
+    expect(plain(formatUsd(800_000))).toBe('0,80 $');
+    expect(plain(formatUsd(550))).toBe('0,00055 $');
+    expect(plain(formatUsd(0))).toBe('0,00 $');
   });
 });
 

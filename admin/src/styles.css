@@ -154,9 +154,27 @@ tbody tr.clickable:hover { background: var(--surface-2); }
 .secret { overflow-wrap: anywhere; }
 .codes { list-style: none; margin: 0; padding: 12px; display: grid; gap: 6px; background: var(--surface-2); border-radius: 8px; text-align: center; }
 
+/* Формы в строку */
+.form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.form-row > .field { flex: 1 1 140px; }
+.kpi-grid + .form-row { margin-top: 14px; }
+.form-row > .input { flex: 1 1 160px; width: auto; min-width: 0; }
+.check { display: flex; gap: 8px; align-items: center; }
+.expense { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.expense .field { flex-basis: 105px; }
+.expense:last-child { border-bottom: 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--gap); }
+.figures { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; font-variant-numeric: tabular-nums; }
+.figures dt { color: var(--text-muted); }
+.figures dd { margin: 0; text-align: right; font-weight: 600; }
+
 /* Смена модели */
 .model-form { display: grid; gap: 10px; align-content: start; }
-.model-form p { margin: 0; }
+.model-form p, .model-form h3 { margin: 0; }
+.model-form h3 { font-size: 14px; }
+.model-list { list-style: none; margin: 0; padding: 0; }
+.model-list .chip { overflow-wrap: anywhere; text-align: left; }
+.plan { background: var(--surface-2); border-radius: 10px; padding: 14px; }
 .select { width: auto; max-width: 100%; }
 
 /* Столбцы по дням */

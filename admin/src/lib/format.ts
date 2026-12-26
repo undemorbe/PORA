@@ -14,6 +14,29 @@ export function formatNumber(value: number): string {
   return numberFormat.format(value);
 }
 
+/** Миллионных долей в одном долларе: так сервер хранит расход на ИИ. */
+export const MICROS = 1_000_000;
+
+const eurFormat = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'EUR' });
+const usdFormat = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'USD' });
+const usdSmallFormat = new Intl.NumberFormat('ru-RU', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 6,
+});
+
+/** Евроценты (возможно, дробные) → «3,99 €». */
+export function formatEur(cents: number): string {
+  // «+ 0» убирает знак у нуля: иначе вышло бы «-0,00 €»
+  return eurFormat.format(Math.round(cents) / 100 + 0);
+}
+
+/** Миллионные доли доллара → «0,80 $»; суммы меньше цента — без округления до нуля. */
+export function formatUsd(micros: number): string {
+  const small = micros !== 0 && Math.abs(micros) < MICROS / 100;
+  return (small ? usdSmallFormat : usdFormat).format(micros / MICROS);
+}
+
 /** Изменение к прошлому периоду; null — сравнивать не с чем. */
 export function formatDelta(current: number, previous: number): Delta | null {
   if (previous === 0) return current === 0 ? null : { text: 'новое', trend: 'up' };
