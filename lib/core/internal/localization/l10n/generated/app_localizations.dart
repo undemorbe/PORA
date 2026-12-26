@@ -149,6 +149,18 @@ abstract class AppLocalizations {
   /// **'Error'**
   String get commonError;
 
+  /// Subtitle of the email code screen in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send a code.'**
+  String get authEmailSubtitle;
+
+  /// Invalid email on the email code screen
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email address'**
+  String get authErrorInvalidEmail;
+
   /// Invalid phone on auth screen
   ///
   /// In en, this message translates to:
@@ -202,12 +214,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in with email'**
   String get authSwitchToEmail;
-
-  /// authSwitchToPhone
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with phone'**
-  String get authSwitchToPhone;
 
   /// listUrgent
   ///
@@ -2069,6 +2075,180 @@ abstract class AppLocalizations {
   /// **'Added: {names}'**
   String shopAdded(String names);
 
+  /// No description provided for @itemSetsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a set'**
+  String get itemSetsAdd;
+
+  /// No description provided for @itemSetsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a set'**
+  String get itemSetsSave;
+
+  /// No description provided for @itemSetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get itemSetsTitle;
+
+  /// No description provided for @itemSetsMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My sets'**
+  String get itemSetsMine;
+
+  /// No description provided for @itemSetsBuiltin.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made sets'**
+  String get itemSetsBuiltin;
+
+  /// No description provided for @itemSetsPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get itemSetsPersonal;
+
+  /// No description provided for @itemSetsAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in the list'**
+  String get itemSetsAlready;
+
+  /// No description provided for @itemSetsAddCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count}'**
+  String itemSetsAddCount(int count);
+
+  /// No description provided for @itemSetsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Items added: {count}'**
+  String itemSetsAdded(int count);
+
+  /// No description provided for @itemSetsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get itemSetsName;
+
+  /// No description provided for @itemSetsItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items, separated by commas'**
+  String get itemSetsItems;
+
+  /// No description provided for @itemSetsSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get itemSetsSaveAction;
+
+  /// No description provided for @itemSetsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get itemSetsEdit;
+
+  /// No description provided for @itemSetsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get itemSetsDelete;
+
+  /// No description provided for @itemSetsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the set “{name}”?'**
+  String itemSetsDeleteConfirm(String name);
+
+  /// No description provided for @itemSetsLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have 50 sets: delete the ones you don’t need'**
+  String get itemSetsLimit;
+
+  /// No description provided for @itemSetsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Set saved'**
+  String get itemSetsSaved;
+
+  /// No description provided for @itemSetsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sets of your own yet'**
+  String get itemSetsEmpty;
+
+  /// No description provided for @itemSetsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your sets'**
+  String get itemSetsLoadFailed;
+
+  /// No description provided for @setBbqName.
+  ///
+  /// In en, this message translates to:
+  /// **'Barbecue'**
+  String get setBbqName;
+
+  /// No description provided for @setBbqItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Meat 1 kg, Onions 500 g, Charcoal 1 pack, Ketchup, Flatbread, Vegetables'**
+  String get setBbqItems;
+
+  /// No description provided for @setBreakfastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfasts for the week'**
+  String get setBreakfastName;
+
+  /// No description provided for @setBreakfastItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs 10 pcs, Milk 2 l, Bread, Cheese, Cottage cheese, Fruit'**
+  String get setBreakfastItems;
+
+  /// No description provided for @setCleaningName.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning'**
+  String get setCleaningName;
+
+  /// No description provided for @setCleaningItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish soap, Sponges 1 pack, Bin bags 1 pack, Paper towels, Floor cleaner'**
+  String get setCleaningItems;
+
+  /// No description provided for @setBakingName.
+  ///
+  /// In en, this message translates to:
+  /// **'Baking'**
+  String get setBakingName;
+
+  /// No description provided for @setBakingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Flour 1 kg, Sugar 1 kg, Eggs 10 pcs, Butter, Baking powder'**
+  String get setBakingItems;
+
+  /// No description provided for @setTripName.
+  ///
+  /// In en, this message translates to:
+  /// **'For the road'**
+  String get setTripName;
+
+  /// No description provided for @setTripItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Water 2 l, Sandwiches, Fruit, Wet wipes, Snacks'**
+  String get setTripItems;
+
   /// No description provided for @joinListTitle.
   ///
   /// In en, this message translates to:
@@ -2342,13 +2522,13 @@ abstract class AppLocalizations {
   /// No description provided for @premiumHowPersonal.
   ///
   /// In en, this message translates to:
-  /// **'Just for your account'**
+  /// **'Premium for you or your family'**
   String get premiumHowPersonal;
 
   /// No description provided for @premiumHowPersonalSub.
   ///
   /// In en, this message translates to:
-  /// **'Your family keeps using shared lists for free'**
+  /// **'The family plan also covers the members of your family. Shared lists stay free for everyone on any plan'**
   String get premiumHowPersonalSub;
 
   /// No description provided for @aiLimitReached.
@@ -2762,7 +2942,7 @@ abstract class AppLocalizations {
   /// No description provided for @passwordSignInSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in without a code.'**
+  /// **'Enter your login and password.'**
   String get passwordSignInSubtitle;
 
   /// No description provided for @passwordSignInButton.
@@ -3010,6 +3190,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You’ve used up this month’s AI Pora allowance. It renews on the first day of next month'**
   String get aiBudgetExceeded;
+
+  /// No description provided for @insightsEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you buy most and how often'**
+  String get insightsEntrySubtitle;
+
+  /// No description provided for @searchAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add “{name}”'**
+  String searchAddItem(String name);
+
+  /// No description provided for @renameList.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename list'**
+  String get renameList;
+
+  /// No description provided for @premiumHowCancelSubNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you subscribed. Premium stays on until the end of the paid period'**
+  String get premiumHowCancelSubNeutral;
+
+  /// No description provided for @premiumPaymentProblemSubNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your payment method where you subscribed to keep Premium'**
+  String get premiumPaymentProblemSubNeutral;
+
+  /// No description provided for @deleteAccountBodyNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.'**
+  String get deleteAccountBodyNeutral;
+
+  /// No description provided for @premiumPlanFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium for the family: up to {count} people, shared AI allowance'**
+  String premiumPlanFamily(int count);
+
+  /// No description provided for @premiumShared.
+  ///
+  /// In en, this message translates to:
+  /// **'A member of your family pays for this subscription'**
+  String get premiumShared;
+
+  /// No description provided for @premiumChangePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change plan'**
+  String get premiumChangePlan;
+
+  /// No description provided for @premiumChangePlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The new plan starts right away. Google Play credits the time you have already paid for'**
+  String get premiumChangePlanHint;
+
+  /// No description provided for @premiumNotInPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'“{feature}” is not included in your plan'**
+  String premiumNotInPlan(String feature);
+
+  /// No description provided for @premiumOnlyInPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Only in plans: {plans}'**
+  String premiumOnlyInPlans(String plans);
+
+  /// No description provided for @premiumNoticeOtherGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription belongs to another Google account. You can change the plan only from that account'**
+  String get premiumNoticeOtherGoogle;
 }
 
 class _AppLocalizationsDelegate

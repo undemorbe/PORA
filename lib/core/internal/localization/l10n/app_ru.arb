@@ -35,6 +35,14 @@
     "@commonError": {
         "description": "commonError"
     },
+    "authEmailSubtitle": "Введите почту — пришлём код.",
+    "@authEmailSubtitle": {
+        "description": "Subtitle of the email code screen in the app"
+    },
+    "authErrorInvalidEmail": "Неверный адрес почты",
+    "@authErrorInvalidEmail": {
+        "description": "Invalid email on the email code screen"
+    },
     "authErrorInvalidPhone": "Неверный телефон или email!",
     "@authErrorInvalidPhone": {
         "description": "Invalid phone on auth screen"
@@ -76,10 +84,6 @@
     "authSwitchToEmail": "Войти по почте",
     "@authSwitchToEmail": {
         "description": "authSwitchToEmail"
-    },
-    "authSwitchToPhone": "Войти по телефону",
-    "@authSwitchToPhone": {
-        "description": "authSwitchToPhone"
     },
     "listUrgent": "Срочно",
     "@listUrgent": {
@@ -1045,6 +1049,56 @@
             }
         }
     },
+    "itemSetsAdd": "Добавить набор",
+    "itemSetsSave": "Сохранить как набор",
+    "itemSetsTitle": "Наборы",
+    "itemSetsMine": "Мои наборы",
+    "itemSetsBuiltin": "Готовые наборы",
+    "itemSetsPersonal": "Личный",
+    "itemSetsAlready": "Уже в списке",
+    "itemSetsAddCount": "Добавить {count}",
+    "@itemSetsAddCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsAdded": "Добавлено товаров: {count}",
+    "@itemSetsAdded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsName": "Название",
+    "itemSetsItems": "Товары через запятую",
+    "itemSetsSaveAction": "Сохранить",
+    "itemSetsEdit": "Изменить",
+    "itemSetsDelete": "Удалить",
+    "itemSetsDeleteConfirm": "Удалить набор «{name}»?",
+    "@itemSetsDeleteConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "itemSetsLimit": "Наборов уже 50: удалите ненужные",
+    "itemSetsSaved": "Набор сохранён",
+    "itemSetsEmpty": "Своих наборов пока нет",
+    "itemSetsLoadFailed": "Не удалось загрузить наборы",
+    "setBbqName": "Шашлыки",
+    "setBbqItems": "Мясо 1 кг, Лук 500 г, Уголь 1 уп, Кетчуп, Лаваш, Овощи",
+    "setBreakfastName": "Завтраки на неделю",
+    "setBreakfastItems": "Яйца 10 шт, Молоко 2 л, Хлеб, Сыр, Творог, Фрукты",
+    "setCleaningName": "Уборка",
+    "setCleaningItems": "Средство для посуды, Губки 1 уп, Мусорные пакеты 1 уп, Бумажные полотенца, Средство для пола",
+    "setBakingName": "Выпечка",
+    "setBakingItems": "Мука 1 кг, Сахар 1 кг, Яйца 10 шт, Масло сливочное, Разрыхлитель",
+    "setTripName": "В дорогу",
+    "setTripItems": "Вода 2 л, Бутерброды, Фрукты, Влажные салфетки, Перекус",
     "joinListTitle": "Код приглашения",
     "joinListHint": "Его показывает тот, кто приглашает: в меню списка, «Пригласить».",
     "joinListFailed": "Код не подошёл. Проверьте его и попробуйте ещё раз.",
@@ -1093,8 +1147,8 @@
     "premiumHowCancelSub": "В Google Play. Premium работает до конца оплаченного периода",
     "premiumHowAccount": "Привязана к аккаунту Pora",
     "premiumHowAccountSub": "Войдите на новом устройстве — Premium включится сам",
-    "premiumHowPersonal": "Только для вашего аккаунта",
-    "premiumHowPersonalSub": "Семья по-прежнему бесплатно пользуется общими списками",
+    "premiumHowPersonal": "Premium — личный или семейный",
+    "premiumHowPersonalSub": "Семейный тариф действует и на участников вашей семьи. Общими списками семья пользуется бесплатно с любым тарифом",
     "aiLimitReached": "На сегодня лимит запросов к AI Pora исчерпан. Возвращайтесь завтра",
     "aiPremiumRequired": "AI Pora доступен по подписке Premium",
     "periodDays": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
@@ -1220,7 +1274,7 @@
     "helpFaqDeleteAccountA": "Откройте вкладку «Профиль» и нажмите «Удалить аккаунт» внизу.",
     "authPasswordSignIn": "Войти по логину и паролю",
     "passwordSignInTitle": "Логин и пароль",
-    "passwordSignInSubtitle": "Вход без кода.",
+    "passwordSignInSubtitle": "Введите логин и пароль.",
     "passwordSignInButton": "Войти",
     "passwordRegisterTitle": "Новый аккаунт",
     "passwordRegisterSubtitle": "Придумайте логин и пароль. Телефон и почта не нужны.",
@@ -1261,5 +1315,18 @@
     "premiumAiLeft": "Осталось лимита AI: {percent}%",
     "premiumAiLeftSub": "Обновится первого числа следующего месяца",
     "premiumPlanAi": "Около {count} запросов к AI в месяц",
-    "aiBudgetExceeded": "Лимит AI Pora на этот месяц исчерпан. Он обновится первого числа"
+    "aiBudgetExceeded": "Лимит AI Pora на этот месяц исчерпан. Он обновится первого числа",
+    "insightsEntrySubtitle": "Что вы покупаете чаще всего и как часто",
+    "searchAddItem": "Добавить «{name}»",
+    "renameList": "Переименовать список",
+    "premiumHowCancelSubNeutral": "Там же, где оформляли подписку. Premium работает до конца оплаченного периода",
+    "premiumPaymentProblemSubNeutral": "Обновите способ оплаты там, где оформляли подписку, чтобы сохранить Premium",
+    "deleteAccountBodyNeutral": "Профиль, личные списки и статистика будут удалены безвозвратно. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Действие нельзя отменить. Автопродление подписки будет отключено.",
+    "premiumPlanFamily": "Premium для семьи: до {count} человек, лимит AI общий",
+    "premiumShared": "Подписку оформил участник вашей семьи",
+    "premiumChangePlan": "Сменить тариф",
+    "premiumChangePlanHint": "Новый тариф начнёт действовать сразу. Остаток оплаченного времени Google Play зачтёт",
+    "premiumNotInPlan": "«{feature}» не входит в ваш тариф",
+    "premiumOnlyInPlans": "Только в тарифах: {plans}",
+    "premiumNoticeOtherGoogle": "Подписка оформлена с другого аккаунта Google. Сменить тариф можно только с него"
 }

@@ -8,6 +8,7 @@ abstract class AiRemote {
     required List<AiMessageModel> messages,
     required int maxTokens,
     required double temperature,
+    String? feature,
   });
 
   void dispose();

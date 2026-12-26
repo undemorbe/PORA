@@ -56,6 +56,34 @@ export interface Subscription {
   'expires-at'?: string;
   'lists-used': number;
   'lists-limit': number | null;
+  'plan-name'?: string;
+  /** Остаток месячного запаса AI в процентах. */
+  'ai-budget-left'?: number;
+  /** Что ещё входит в тариф. Старый сервер этих полей не присылает. */
+  'week-menu'?: boolean;
+  insights?: boolean;
+  /** Подписку оформил другой участник семьи. */
+  shared?: boolean;
+}
+
+export interface Plan {
+  code: string;
+  name: string;
+  /** Запас запросов к AI на месяц. */
+  'ai-requests': number;
+  'week-menu'?: boolean;
+  insights?: boolean;
+  /** На сколько человек действует вместе с покупателем. */
+  members?: number;
+}
+
+/** Возможности, которые входят не в каждый тариф. */
+export type PremiumFeature = 'week-menu' | 'insights';
+
+/** Вход по логину и паролю. */
+export interface PasswordLogin {
+  login: string;
+  password: string;
 }
 
 export interface BriefItem {

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:pora/core/features/subscription/domain/entity/premium_feature.dart';
 
 /// Подписка и лимиты пользователя. Решение «есть ли Premium» принимает сервер.
 class SubscriptionEntity extends Equatable {
@@ -12,7 +13,11 @@ class SubscriptionEntity extends Equatable {
     this.productId,
     this.expiresAt,
     this.listsLimit,
+    this.plan,
     this.planName,
+    this.weekMenu = true,
+    this.insights = true,
+    this.shared = false,
     this.aiBudgetLeft,
   });
 
@@ -31,8 +36,18 @@ class SubscriptionEntity extends Equatable {
   /// `null` — списков может быть сколько угодно.
   final int? listsLimit;
 
+  /// Код тарифа действующей подписки.
+  final String? plan;
+
   /// Название тарифа действующей подписки.
   final String? planName;
+
+  /// Права тарифа. Сервер старой версии их не присылает — тогда открыто всё.
+  final bool weekMenu;
+  final bool insights;
+
+  /// Premium достался от участника семьи, который оплатил семейный тариф.
+  final bool shared;
 
   /// Остаток месячного лимита AI в процентах; `null` — неизвестен.
   final int? aiBudgetLeft;
@@ -41,6 +56,15 @@ class SubscriptionEntity extends Equatable {
   final String billingAccountId;
 
   bool get canCreateList => listsLimit == null || listsUsed < listsLimit!;
+
+  /// Есть ли Premium, а с [feature] — входит ли она в тариф.
+  bool allows([PremiumFeature? feature]) =>
+      premium &&
+      switch (feature) {
+        null => true,
+        PremiumFeature.weekMenu => weekMenu,
+        PremiumFeature.insights => insights,
+      };
 
   bool get isFromGooglePlay => provider == 'google_play';
 
@@ -57,7 +81,11 @@ class SubscriptionEntity extends Equatable {
     expiresAt,
     listsUsed,
     listsLimit,
+    plan,
     planName,
+    weekMenu,
+    insights,
+    shared,
     aiBudgetLeft,
     billingAccountId,
   ];

@@ -15,7 +15,11 @@ class SubscriptionModel extends SubscriptionEntity {
     super.productId,
     super.expiresAt,
     super.listsLimit,
+    super.plan,
     super.planName,
+    super.weekMenu = true,
+    super.insights = true,
+    super.shared = false,
     super.aiBudgetLeft,
   });
 

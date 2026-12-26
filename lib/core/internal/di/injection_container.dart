@@ -312,6 +312,9 @@ class InjectionContainer {
     _getIt.registerFactory<CreateListUseCase>(
       () => CreateListUseCase(listsRepository: _getIt<ListsRepository>()),
     );
+    _getIt.registerFactory<RenameListUseCase>(
+      () => RenameListUseCase(listsRepository: _getIt<ListsRepository>()),
+    );
     _getIt.registerFactory<DeleteListUseCase>(
       () => DeleteListUseCase(listsRepository: _getIt<ListsRepository>()),
     );
@@ -441,6 +444,14 @@ class InjectionContainer {
     );
     _getIt.registerLazySingleton<ListsRepository>(
       () => ListsService(listsRemote: _getIt<ListsRemote>()),
+    );
+
+    //! Item sets
+    _getIt.registerLazySingleton<ItemSetsRemote>(
+      () => ItemSetsRemoteImpl(apiClient: _getIt<ApiClient>()),
+    );
+    _getIt.registerLazySingleton<ItemSetsStore>(
+      () => ItemSetsStore(remote: _getIt<ItemSetsRemote>()),
     );
 
     //! Recipe

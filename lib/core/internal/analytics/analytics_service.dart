@@ -204,6 +204,15 @@ class AnalyticsService {
     return _log('support_message_sent');
   }
 
+  /// Набор добавлен в список; названия товаров не уходят.
+  Future<void> logItemSetApplied({required int items, required bool builtin}) {
+    _backend.track('item_set_applied', {'items': items, 'builtin': builtin});
+    return _log('item_set_applied', {
+      'items': items,
+      'builtin': builtin.toString(),
+    });
+  }
+
   Future<void> logAiConfigSaved({required bool custom}) =>
       _log('ai_config_saved', {'custom': custom.toString()});
 

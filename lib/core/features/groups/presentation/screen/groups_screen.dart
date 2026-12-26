@@ -4,11 +4,14 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
 import 'package:pora/core/features/groups/presentation/widgets/group_tile.dart';
+import 'package:pora/core/features/groups/presentation/widgets/rename_list_sheet.dart';
 import 'package:pora/core/features/groups/presentation/widgets/notif_bell.dart';
+import 'package:pora/core/features/lists/domain/list_entry.dart';
 import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
 import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
 import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
@@ -26,6 +29,7 @@ import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/deletion_dialogue.dart';
 import 'package:pora/core/internal/widgets/offline_note.dart';
+import 'package:pora/core/internal/widgets/pora_menu.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
@@ -127,16 +131,22 @@ class _GroupsPageState extends State<GroupsPage> {
     _pendingFullReload = false;
   }
 
-  Future<void> _open(GroupEntity g) async {
+  Future<void> _open(GroupEntity g, {ListEntry? entry}) async {
     await context.router.push(
       ListRoute(
         listId: g.list.id,
         listName: g.list.name,
         members: g.members,
         ownerId: g.ownerId,
+        entry: entry,
       ),
     );
     // Счётчики личных списков не приходят по WS — сверяемся после возврата.
+    if (mounted) unawaited(store.load());
+  }
+
+  Future<void> _importRecipe(GroupEntity g) async {
+    await context.router.push(RecipeImportRoute(lid: g.list.id));
     if (mounted) unawaited(store.load());
   }
 
@@ -300,32 +310,79 @@ class _GroupsPageState extends State<GroupsPage> {
   Widget _tile(BuildContext context, GroupEntity g, String? me) {
     final l = context.l10n;
     final fid = g.familyId;
+    final hasToBuy = g.list.sections.any((s) => s.items.any((p) => !p.checked));
     return GroupTile(
       key: ValueKey(g.list.id),
       group: g,
       onOpen: () => _open(g),
-      onInvite: fid == null
-          ? null
-          : () => context.router.push(InviteRoute(familyId: fid)),
-      onDelete: g.canDelete(me)
-          ? () => _confirmGroupAction(
+      actions: [
+        PoraMenuAction(
+          icon: PhosphorIconsRegular.plus,
+          label: l.listAdd,
+          onTap: () => _open(g, entry: ListEntry.add),
+        ),
+        if (hasToBuy)
+          PoraMenuAction(
+            icon: PhosphorIconsRegular.shoppingCart,
+            label: l.shopMode,
+            onTap: () => _open(g, entry: ListEntry.shop),
+          ),
+        PoraMenuAction(
+          icon: PhosphorIconsRegular.cookingPot,
+          label: l.addFromRecipe,
+          onTap: () => _importRecipe(g),
+        ),
+        PoraMenuAction(
+          icon: PhosphorIconsRegular.pencilSimple,
+          label: l.renameList,
+          onTap: () => showRenameListSheet(
+            context,
+            listId: g.list.id,
+            name: g.list.name,
+          ),
+        ),
+        if (g.members.isNotEmpty)
+          PoraMenuAction(
+            icon: PhosphorIconsRegular.users,
+            label: l.membersScreenTitle,
+            onTap: () => context.router.push(
+              MembersRoute(members: g.members, ownerId: g.ownerId),
+            ),
+          ),
+        if (fid != null)
+          PoraMenuAction(
+            icon: PhosphorIconsRegular.userPlus,
+            label: l.settingsInvitePill,
+            onTap: () => context.router.push(InviteRoute(familyId: fid)),
+          ),
+        if (g.canLeave(me))
+          PoraMenuAction(
+            icon: PhosphorIconsRegular.signOut,
+            label: l.leaveList,
+            danger: true,
+            onTap: () => _confirmGroupAction(
+              context,
+              title: l.groupLeaveTitle,
+              actionLabel: l.leaveList,
+              action: () => store.leaveGroup(g),
+              failedMessage: l.groupLeaveFailed,
+            ),
+          ),
+        if (g.canDelete(me))
+          PoraMenuAction(
+            icon: PhosphorIconsRegular.trash,
+            label: l.deleteList,
+            danger: true,
+            onTap: () => _confirmGroupAction(
               context,
               title: l.groupDeletionTitle,
               actionLabel: l.deleteList,
               action: () => store.deleteGroup(g),
               failedMessage: l.groupDeleteFailed,
               forbiddenMessage: l.groupDeleteOwnerOnly,
-            )
-          : null,
-      onLeave: g.canLeave(me)
-          ? () => _confirmGroupAction(
-              context,
-              title: l.groupLeaveTitle,
-              actionLabel: l.leaveList,
-              action: () => store.leaveGroup(g),
-              failedMessage: l.groupLeaveFailed,
-            )
-          : null,
+            ),
+          ),
+      ],
     );
   }
 }

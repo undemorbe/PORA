@@ -5,13 +5,13 @@ import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/router/guard/auth_state.dart';
 
 void main() {
-  test('start screen: lists when signed in, login otherwise', () {
+  test('start screen: lists when signed in, login and password otherwise', () {
     final auth = AuthState();
-    expect(startRoute(auth), isA<AuthRoute>());
+    expect(startRoute(auth), isA<PasswordAuthRoute>());
     auth.setAuthenticated();
     expect(startRoute(auth), isA<MainShellRoute>());
     auth.setUnauthenticated();
-    expect(startRoute(auth), isA<AuthRoute>());
+    expect(startRoute(auth), isA<PasswordAuthRoute>());
     auth.dispose();
   });
 

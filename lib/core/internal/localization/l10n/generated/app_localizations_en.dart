@@ -38,6 +38,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonError => 'Error';
 
   @override
+  String get authEmailSubtitle => 'Enter your email and we\'ll send a code.';
+
+  @override
+  String get authErrorInvalidEmail => 'Invalid email address';
+
+  @override
   String get authErrorInvalidPhone => 'Invalid phone / email!';
 
   @override
@@ -70,9 +76,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authSwitchToEmail => 'Sign in with email';
-
-  @override
-  String get authSwitchToPhone => 'Sign in with phone';
 
   @override
   String get listUrgent => 'Urgent';
@@ -1120,6 +1123,104 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get itemSetsAdd => 'Add a set';
+
+  @override
+  String get itemSetsSave => 'Save as a set';
+
+  @override
+  String get itemSetsTitle => 'Sets';
+
+  @override
+  String get itemSetsMine => 'My sets';
+
+  @override
+  String get itemSetsBuiltin => 'Ready-made sets';
+
+  @override
+  String get itemSetsPersonal => 'Personal';
+
+  @override
+  String get itemSetsAlready => 'Already in the list';
+
+  @override
+  String itemSetsAddCount(int count) {
+    return 'Add $count';
+  }
+
+  @override
+  String itemSetsAdded(int count) {
+    return 'Items added: $count';
+  }
+
+  @override
+  String get itemSetsName => 'Name';
+
+  @override
+  String get itemSetsItems => 'Items, separated by commas';
+
+  @override
+  String get itemSetsSaveAction => 'Save';
+
+  @override
+  String get itemSetsEdit => 'Edit';
+
+  @override
+  String get itemSetsDelete => 'Delete';
+
+  @override
+  String itemSetsDeleteConfirm(String name) {
+    return 'Delete the set “$name”?';
+  }
+
+  @override
+  String get itemSetsLimit =>
+      'You already have 50 sets: delete the ones you don’t need';
+
+  @override
+  String get itemSetsSaved => 'Set saved';
+
+  @override
+  String get itemSetsEmpty => 'No sets of your own yet';
+
+  @override
+  String get itemSetsLoadFailed => 'Couldn’t load your sets';
+
+  @override
+  String get setBbqName => 'Barbecue';
+
+  @override
+  String get setBbqItems =>
+      'Meat 1 kg, Onions 500 g, Charcoal 1 pack, Ketchup, Flatbread, Vegetables';
+
+  @override
+  String get setBreakfastName => 'Breakfasts for the week';
+
+  @override
+  String get setBreakfastItems =>
+      'Eggs 10 pcs, Milk 2 l, Bread, Cheese, Cottage cheese, Fruit';
+
+  @override
+  String get setCleaningName => 'Cleaning';
+
+  @override
+  String get setCleaningItems =>
+      'Dish soap, Sponges 1 pack, Bin bags 1 pack, Paper towels, Floor cleaner';
+
+  @override
+  String get setBakingName => 'Baking';
+
+  @override
+  String get setBakingItems =>
+      'Flour 1 kg, Sugar 1 kg, Eggs 10 pcs, Butter, Baking powder';
+
+  @override
+  String get setTripName => 'For the road';
+
+  @override
+  String get setTripItems => 'Water 2 l, Sandwiches, Fruit, Wet wipes, Snacks';
+
+  @override
   String get joinListTitle => 'Invite code';
 
   @override
@@ -1279,11 +1380,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign in on a new device and Premium turns on by itself';
 
   @override
-  String get premiumHowPersonal => 'Just for your account';
+  String get premiumHowPersonal => 'Premium for you or your family';
 
   @override
   String get premiumHowPersonalSub =>
-      'Your family keeps using shared lists for free';
+      'The family plan also covers the members of your family. Shared lists stay free for everyone on any plan';
 
   @override
   String get aiLimitReached =>
@@ -1549,7 +1650,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordSignInTitle => 'Login and password';
 
   @override
-  String get passwordSignInSubtitle => 'Sign in without a code.';
+  String get passwordSignInSubtitle => 'Enter your login and password.';
 
   @override
   String get passwordSignInButton => 'Sign in';
@@ -1704,4 +1805,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiBudgetExceeded =>
       'You’ve used up this month’s AI Pora allowance. It renews on the first day of next month';
+
+  @override
+  String get insightsEntrySubtitle => 'What you buy most and how often';
+
+  @override
+  String searchAddItem(String name) {
+    return 'Add “$name”';
+  }
+
+  @override
+  String get renameList => 'Rename list';
+
+  @override
+  String get premiumHowCancelSubNeutral =>
+      'Where you subscribed. Premium stays on until the end of the paid period';
+
+  @override
+  String get premiumPaymentProblemSubNeutral =>
+      'Update your payment method where you subscribed to keep Premium';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return 'Premium for the family: up to $count people, shared AI allowance';
+  }
+
+  @override
+  String get premiumShared =>
+      'A member of your family pays for this subscription';
+
+  @override
+  String get premiumChangePlan => 'Change plan';
+
+  @override
+  String get premiumChangePlanHint =>
+      'The new plan starts right away. Google Play credits the time you have already paid for';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '“$feature” is not included in your plan';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return 'Only in plans: $plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle =>
+      'This subscription belongs to another Google account. You can change the plan only from that account';
 }

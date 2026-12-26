@@ -34,7 +34,12 @@ const SCENES: Record<PaintedScene, string> = {
       return v;
     }
     vec3 paint(vec2 p) {
-      if (p.y < hill(p.x)) return ramp(noise(p * vec2(5., 16.)), vec3(.05, .10, .27), vec3(.07, .19, .36), vec3(.12, .30, .38), vec3(.22, .40, .33));
+      if (p.y < hill(p.x)) {
+        float n = noise(p * vec2(5., 16.));
+        vec3 grass = ramp(n, vec3(.05, .10, .27), vec3(.07, .19, .36), vec3(.12, .30, .38), vec3(.22, .40, .33));
+        vec3 snow = ramp(n, vec3(.36, .50, .76), vec3(.56, .69, .87), vec3(.75, .84, .94), vec3(.93, .95, .96));
+        return mix(grass, snow, winter);
+      }
       float s = .5 + .5 * sin(psi(p) * 26. - t * .22 + noise(p * 5.) * 2.2);
       vec3 c = ramp(s, vec3(.06, .12, .40), vec3(.10, .23, .62), vec3(.21, .42, .79), vec3(.52, .70, .88));
       c = mix(c, vec3(.86, .88, .72), smoothstep(.90, 1., s) * noise(p * 7. + 3.) * .8);
@@ -90,7 +95,7 @@ const SCENES: Record<PaintedScene, string> = {
 
 const field = (scene: PaintedScene) => `${COMMON}
 uniform vec2 size; uniform float t; uniform float aspect;
-uniform vec3 halos[${MAX_HALOS}]; uniform vec4 calm; uniform vec4 quiet;
+uniform vec3 halos[${MAX_HALOS}]; uniform vec4 calm; uniform vec4 quiet; uniform vec3 stir; uniform float winter;
 float swirl(vec2 p, vec2 c, float r, float k) { vec2 d = (p - c) / r; return k * exp(-dot(d, d)); }
 vec3 ramp(float x, vec3 a, vec3 b, vec3 c, vec3 d) {
   x = clamp(x, 0., 1.) * 3.;
@@ -99,10 +104,14 @@ vec3 ramp(float x, vec3 a, vec3 b, vec3 c, vec3 d) {
 ${SCENES[scene]}
 void main() {
   vec2 p = gl_FragCoord.xy / size * vec2(aspect, 1.);
+  // Под указателем краска закручивается: там берём точку, повёрнутую вокруг него.
+  vec2 away = p - stir.xy;
+  float spin = stir.z * exp(-dot(away, away) / .028), c = cos(spin), n = sin(spin);
+  vec2 w = stir.xy + vec2(c * away.x - n * away.y, n * away.x + c * away.y);
   float e = .004;
-  float dx = psi(p + vec2(e, 0.)) - psi(p - vec2(e, 0.)), dy = psi(p + vec2(0., e)) - psi(p - vec2(0., e));
-  float angle = turn(p, atan(-dx, dy));
-  vec3 color = paint(p);
+  float dx = psi(w + vec2(e, 0.)) - psi(w - vec2(e, 0.)), dy = psi(w + vec2(0., e)) - psi(w - vec2(0., e));
+  float angle = turn(w, atan(-dx, dy)) - spin;
+  vec3 color = paint(w);
   for (int i = 0; i < ${MAX_HALOS}; i++) {
     if (halos[i].z <= 0.) continue;
     vec2 d = p - halos[i].xy; float r = length(d) / halos[i].z;
@@ -116,7 +125,7 @@ void main() {
   // Под текстом краска спокойнее, чтобы буквы читались.
   vec2 q = max(abs(p - calm.xy) - calm.zw, 0.);
   color = mix(color, quiet.rgb, quiet.a * smoothstep(.16, 0., length(q)));
-  gl_FragColor = vec4(color, fract(angle / 3.14159265 + 1.));
+  gl_FragColor = vec4(color, fract(angle / 3.14159265 + 4.));
 }`;
 
 const STROKES = `${COMMON}
@@ -186,50 +195,124 @@ function program(gl: WebGLRenderingContext, fragment: string): WebGLProgram {
   return result;
 }
 
-/** Оживляет холст; вокруг `[data-halo]` соседей краска светится, под `[data-calm]` — стихает. Возвращает остановку. */
-export function startPainting(canvas: HTMLCanvasElement, scene: PaintedScene): () => void {
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
-  if (!gl) return () => undefined;
-  const root = canvas.parentElement!;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+interface Box { x: number; y: number; w: number; h: number }
+/** Вихрь под указателем: место в долях высоты холста и сила. */
+export interface Stir { x: number; y: number; force: number }
+
+/** Программы и текстуры одного контекста. После потери контекста создаётся заново. */
+function createBrush(gl: WebGLRenderingContext, scene: PaintedScene, winter: boolean) {
+  const { canvas } = gl;
   const fieldProgram = program(gl, field(scene));
   const strokes = program(gl, STROKES);
   const at = (p: WebGLProgram, name: string) => gl.getUniformLocation(p, name);
-  const f = { size: at(fieldProgram, 'size'), t: at(fieldProgram, 't'), aspect: at(fieldProgram, 'aspect'), halos: at(fieldProgram, 'halos'), calm: at(fieldProgram, 'calm'), quiet: at(fieldProgram, 'quiet') };
+  const f = { size: at(fieldProgram, 'size'), t: at(fieldProgram, 't'), aspect: at(fieldProgram, 'aspect'), halos: at(fieldProgram, 'halos'), calm: at(fieldProgram, 'calm'), quiet: at(fieldProgram, 'quiet'), stir: at(fieldProgram, 'stir'), winter: at(fieldProgram, 'winter') };
   const s = { size: at(strokes, 'size'), cells: at(strokes, 'cells'), t: at(strokes, 't'), unit: at(strokes, 'unit') };
 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
   // NEAREST: в альфе лежит угол, усреднять его нельзя.
   for (const key of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, key, gl.NEAREST);
   for (const key of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, key, gl.CLAMP_TO_EDGE);
   const target = gl.createFramebuffer();
   const map = { width: 0, height: FIELD_HEIGHT };
+
+  return {
+    resize(aspect: number): void {
+      map.width = Math.max(1, Math.round(FIELD_HEIGHT * aspect));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, map.width, map.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+    },
+    draw(time: number, aspect: number, unit: number, halos: Float32Array, calm: Box, stir: Stir): void {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+      gl.viewport(0, 0, map.width, map.height);
+      gl.useProgram(fieldProgram);
+      gl.uniform2f(f.size, map.width, map.height);
+      gl.uniform1f(f.t, time);
+      gl.uniform1f(f.aspect, aspect);
+      gl.uniform3fv(f.halos, halos);
+      gl.uniform4f(f.calm, calm.x, calm.y, calm.w, calm.h);
+      gl.uniform4f(f.quiet, ...QUIET[scene]);
+      gl.uniform3f(f.stir, stir.x, stir.y, stir.force);
+      gl.uniform1f(f.winter, winter ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(strokes);
+      gl.uniform2f(s.size, canvas.width, canvas.height);
+      gl.uniform2f(s.cells, map.width, map.height);
+      gl.uniform1f(s.t, time);
+      gl.uniform1f(s.unit, unit);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+  };
+}
+
+const MAX_STIR = 1.5;
+
+/** Следит за указателем над `root`: чем резче движение, тем сильнее вихрь; потом он затихает. */
+function trackPointer(root: HTMLElement, canvas: HTMLCanvasElement, signal: AbortSignal) {
+  const stir: Stir = { x: 0, y: 0, force: 0 };
+  let goal = 0;
+  const follow = (e: PointerEvent, push: number) => {
+    const box = canvas.getBoundingClientRect();
+    if (!box.height) return;
+    const x = (e.clientX - box.left) / box.height;
+    const y = 1 - (e.clientY - box.top) / box.height;
+    if (Math.abs(stir.force) < 0.05) Object.assign(stir, { x, y });
+    else Object.assign(stir, { x: stir.x + (x - stir.x) * 0.35, y: stir.y + (y - stir.y) * 0.35 });
+    goal = Math.max(-MAX_STIR, Math.min(MAX_STIR, goal + push));
+  };
+  root.addEventListener('pointermove', (e) => follow(e, (e.movementX - e.movementY) * 0.02), { signal, passive: true });
+  root.addEventListener('pointerdown', (e) => follow(e, MAX_STIR), { signal, passive: true });
+  return () => {
+    goal *= 0.965;
+    stir.force += (goal - stir.force) * 0.12;
+    return stir;
+  };
+}
+
+interface PaintingOptions {
+  /** Холмы под снегом. */
+  winter?: boolean;
+  /** Полотно нарисовано или пропало: без него под холстом виден цвет сцены. */
+  onChange: (painted: boolean) => void;
+}
+
+/** Оживляет холст; вокруг `[data-halo]` в той же секции краска светится, под `[data-calm]` — стихает. Возвращает остановку. */
+export function startPainting(canvas: HTMLCanvasElement, scene: PaintedScene, { winter = false, onChange }: PaintingOptions): () => void {
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
+  if (!gl) return () => undefined;
+  const root = canvas.parentElement!.parentElement!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const stop = new AbortController();
+  const stirred = trackPointer(root, canvas, stop.signal);
+  let brush: ReturnType<typeof createBrush> | undefined = createBrush(gl, scene, winter);
   let unit = 1;
 
   function resize(): void {
     const { clientWidth: width, clientHeight: height } = canvas;
-    if (!width || !height) return;
+    if (!width || !height || !brush) return;
     const scale = Math.min(devicePixelRatio, 1.25, Math.sqrt(MAX_PIXELS / (width * height)));
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     // На телефоне мазки мельче: иначе картина рассыпается на пятна.
     unit = scale * Math.min(1, Math.max(0.62, width / 1100));
-    map.width = Math.max(1, Math.round((FIELD_HEIGHT * width) / height));
-    gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, map.width, map.height, 0, gl!.RGBA, gl!.UNSIGNED_BYTE, null);
-    gl!.bindFramebuffer(gl!.FRAMEBUFFER, target);
-    gl!.framebufferTexture2D(gl!.FRAMEBUFFER, gl!.COLOR_ATTACHMENT0, gl!.TEXTURE_2D, gl!.getParameter(gl!.TEXTURE_BINDING_2D), 0);
+    brush.resize(width / height);
     draw();
+    onChange(true);
   }
 
   function draw(): void {
     const box = canvas.getBoundingClientRect();
-    if (!box.height || !map.width) return;
+    if (!box.height || !brush) return;
     const time = still.matches ? STILL_TIME : STILL_TIME + performance.now() / 1000;
-    const place = (e: Element) => {
+    const place = (e: Element): Box => {
       const r = e.getBoundingClientRect();
       return { x: (r.left + r.width / 2 - box.left) / box.height, y: 1 - (r.top + r.height / 2 - box.top) / box.height, w: r.width / 2 / box.height, h: r.height / 2 / box.height };
     };
@@ -240,26 +323,7 @@ export function startPainting(canvas: HTMLCanvasElement, scene: PaintedScene): (
     });
     const text = root.querySelector('[data-calm]');
     const calm = text ? place(text) : { x: -9, y: -9, w: 0, h: 0 };
-
-    gl!.bindFramebuffer(gl!.FRAMEBUFFER, target);
-    gl!.viewport(0, 0, map.width, map.height);
-    gl!.useProgram(fieldProgram);
-    gl!.uniform2f(f.size, map.width, map.height);
-    gl!.uniform1f(f.t, time);
-    gl!.uniform1f(f.aspect, box.width / box.height);
-    gl!.uniform3fv(f.halos, halos);
-    gl!.uniform4f(f.calm, calm.x, calm.y, calm.w, calm.h);
-    gl!.uniform4f(f.quiet, ...QUIET[scene]);
-    gl!.drawArrays(gl!.TRIANGLES, 0, 3);
-
-    gl!.bindFramebuffer(gl!.FRAMEBUFFER, null);
-    gl!.viewport(0, 0, canvas.width, canvas.height);
-    gl!.useProgram(strokes);
-    gl!.uniform2f(s.size, canvas.width, canvas.height);
-    gl!.uniform2f(s.cells, map.width, map.height);
-    gl!.uniform1f(s.t, time);
-    gl!.uniform1f(s.unit, unit);
-    gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+    brush.draw(time, box.width / box.height, unit, halos, calm, still.matches ? { x: 0, y: 0, force: 0 } : stirred());
   }
 
   let visible = false;
@@ -274,7 +338,7 @@ export function startPainting(canvas: HTMLCanvasElement, scene: PaintedScene): (
   /** Кадры идут, только пока холст видно и анимации не выключены. */
   function sync(): void {
     cancelAnimationFrame(frame);
-    if (!visible || gl!.isContextLost()) return;
+    if (!visible || !brush) return;
     if (still.matches) draw();
     else frame = requestAnimationFrame(tick);
   }
@@ -285,16 +349,25 @@ export function startPainting(canvas: HTMLCanvasElement, scene: PaintedScene): (
   const sized = new ResizeObserver(resize);
   seen.observe(canvas);
   sized.observe(canvas);
-  still.addEventListener('change', sync);
-  canvas.addEventListener('webglcontextlost', sync);
+  still.addEventListener('change', sync, { signal: stop.signal });
+  // Браузер забирает контекст, когда вкладка долго в фоне или мало памяти.
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    brush = undefined;
+    onChange(false);
+    sync();
+  }, { signal: stop.signal });
+  canvas.addEventListener('webglcontextrestored', () => {
+    brush = createBrush(gl, scene, winter);
+    resize();
+    sync();
+  }, { signal: stop.signal });
 
   return () => {
-    visible = false;
-    sync();
+    stop.abort();
+    cancelAnimationFrame(frame);
     seen.disconnect();
     sized.disconnect();
-    still.removeEventListener('change', sync);
-    canvas.removeEventListener('webglcontextlost', sync);
     gl.getExtension('WEBGL_lose_context')?.loseContext();
   };
 }

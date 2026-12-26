@@ -39,6 +39,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commonError => 'Fehler';
 
   @override
+  String get authEmailSubtitle =>
+      'Gib deine E-Mail ein, wir senden dir einen Code.';
+
+  @override
+  String get authErrorInvalidEmail => 'Ungültige E-Mail-Adresse';
+
+  @override
   String get authErrorInvalidPhone =>
       'Ungültige Telefonnummer / E-Mail-Adresse!';
 
@@ -72,9 +79,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get authSwitchToEmail => 'Mit E-Mail anmelden';
-
-  @override
-  String get authSwitchToPhone => 'Mit Telefonnummer anmelden';
 
   @override
   String get listUrgent => 'Dringend';
@@ -1142,6 +1146,104 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get itemSetsAdd => 'Set hinzufügen';
+
+  @override
+  String get itemSetsSave => 'Als Set speichern';
+
+  @override
+  String get itemSetsTitle => 'Sets';
+
+  @override
+  String get itemSetsMine => 'Meine Sets';
+
+  @override
+  String get itemSetsBuiltin => 'Fertige Sets';
+
+  @override
+  String get itemSetsPersonal => 'Persönlich';
+
+  @override
+  String get itemSetsAlready => 'Schon in der Liste';
+
+  @override
+  String itemSetsAddCount(int count) {
+    return '$count hinzufügen';
+  }
+
+  @override
+  String itemSetsAdded(int count) {
+    return 'Hinzugefügt: $count';
+  }
+
+  @override
+  String get itemSetsName => 'Name';
+
+  @override
+  String get itemSetsItems => 'Artikel, durch Kommas getrennt';
+
+  @override
+  String get itemSetsSaveAction => 'Speichern';
+
+  @override
+  String get itemSetsEdit => 'Bearbeiten';
+
+  @override
+  String get itemSetsDelete => 'Löschen';
+
+  @override
+  String itemSetsDeleteConfirm(String name) {
+    return 'Set „$name“ löschen?';
+  }
+
+  @override
+  String get itemSetsLimit => 'Du hast schon 50 Sets: lösche nicht benötigte';
+
+  @override
+  String get itemSetsSaved => 'Set gespeichert';
+
+  @override
+  String get itemSetsEmpty => 'Noch keine eigenen Sets';
+
+  @override
+  String get itemSetsLoadFailed => 'Sets konnten nicht geladen werden';
+
+  @override
+  String get setBbqName => 'Grillen';
+
+  @override
+  String get setBbqItems =>
+      'Fleisch 1 kg, Zwiebeln 500 g, Grillkohle 1 pack, Ketchup, Fladenbrot, Gemüse';
+
+  @override
+  String get setBreakfastName => 'Frühstück für die Woche';
+
+  @override
+  String get setBreakfastItems =>
+      'Eier 10 stk, Milch 2 l, Brot, Käse, Quark, Obst';
+
+  @override
+  String get setCleaningName => 'Putzen';
+
+  @override
+  String get setCleaningItems =>
+      'Spülmittel, Schwämme 1 pack, Müllbeutel 1 pack, Küchenrolle, Bodenreiniger';
+
+  @override
+  String get setBakingName => 'Backen';
+
+  @override
+  String get setBakingItems =>
+      'Mehl 1 kg, Zucker 1 kg, Eier 10 stk, Butter, Backpulver';
+
+  @override
+  String get setTripName => 'Für unterwegs';
+
+  @override
+  String get setTripItems =>
+      'Wasser 2 l, Belegte Brote, Obst, Feuchttücher, Snacks';
+
+  @override
   String get joinListTitle => 'Einladungscode';
 
   @override
@@ -1304,11 +1406,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Melde dich auf einem neuen Gerät an – Premium wird automatisch aktiviert';
 
   @override
-  String get premiumHowPersonal => 'Nur für dein Konto';
+  String get premiumHowPersonal => 'Premium für dich oder deine Familie';
 
   @override
   String get premiumHowPersonalSub =>
-      'Deine Familie nutzt gemeinsame Listen weiterhin kostenlos';
+      'Der Familientarif gilt auch für die Mitglieder deiner Familie. Gemeinsame Listen bleiben mit jedem Tarif kostenlos';
 
   @override
   String get aiLimitReached =>
@@ -1577,7 +1679,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get passwordSignInTitle => 'Login und Passwort';
 
   @override
-  String get passwordSignInSubtitle => 'Anmeldung ohne Code.';
+  String get passwordSignInSubtitle => 'Gib Login und Passwort ein.';
 
   @override
   String get passwordSignInButton => 'Anmelden';
@@ -1735,4 +1837,56 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get aiBudgetExceeded =>
       'Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert';
+
+  @override
+  String get insightsEntrySubtitle => 'Was du am meisten kaufst und wie oft';
+
+  @override
+  String searchAddItem(String name) {
+    return '„$name“ hinzufügen';
+  }
+
+  @override
+  String get renameList => 'Liste umbenennen';
+
+  @override
+  String get premiumHowCancelSubNeutral =>
+      'Dort, wo du das Abo abgeschlossen hast. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv';
+
+  @override
+  String get premiumPaymentProblemSubNeutral =>
+      'Aktualisiere deine Zahlungsmethode dort, wo du das Abo abgeschlossen hast, um Premium zu behalten';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      'Dein Profil, deine persönlichen Listen und Nutzungsdaten werden dauerhaft gelöscht. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Dies kann nicht rückgängig gemacht werden. Die Verlängerung des Abos wird deaktiviert.';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return 'Premium für die Familie: bis zu $count Personen, gemeinsames AI-Kontingent';
+  }
+
+  @override
+  String get premiumShared => 'Ein Mitglied deiner Familie bezahlt dieses Abo';
+
+  @override
+  String get premiumChangePlan => 'Tarif wechseln';
+
+  @override
+  String get premiumChangePlanHint =>
+      'Der neue Tarif gilt sofort. Google Play rechnet die bereits bezahlte Zeit an';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '„$feature“ ist in deinem Tarif nicht enthalten';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return 'Nur in den Tarifen: $plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle =>
+      'Dieses Abo gehört zu einem anderen Google-Konto. Der Tarif lässt sich nur dort wechseln';
 }

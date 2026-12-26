@@ -10,6 +10,7 @@ import 'package:pora/core/features/predictions_ai/presentation/ai_feedback.dart'
 import 'package:pora/core/features/recipe/domain/entity/recipe.dart';
 import 'package:pora/core/features/recipe/presentation/import_recipe.dart';
 import 'package:pora/core/features/recipe/presentation/widgets/ingredient_row.dart';
+import 'package:pora/core/features/subscription/domain/entity/premium_feature.dart';
 import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/features/week_menu/domain/week_menu.dart';
 import 'package:pora/core/features/week_menu/presentation/store/week_menu_store.dart';
@@ -56,7 +57,12 @@ class _WeekMenuPageState extends State<WeekMenuPage> {
 
   Future<void> _generate({bool resume = false}) async {
     FocusScope.of(context).unfocus();
-    if (!await ensurePremium(context, source: 'week_menu') || !mounted) return;
+    final allowed = await ensurePremium(
+      context,
+      source: 'week_menu',
+      feature: PremiumFeature.weekMenu,
+    );
+    if (!allowed || !mounted) return;
     if (!await ConnectivityGuard.checkWrite(context) || !mounted) return;
     setState(() => _reported = false);
     await _store.generate(

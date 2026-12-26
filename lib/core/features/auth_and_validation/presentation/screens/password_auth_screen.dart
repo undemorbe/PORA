@@ -6,14 +6,17 @@ import 'package:pora/core/features/auth_and_validation/presentation/controller/p
 import 'package:pora/core/features/auth_and_validation/presentation/open_app.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_layout.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/password_fields.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/widgets/privacy_link.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/widgets/quick_sign_in_button.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 
-/// Вход и регистрация по логину и паролю.
+/// Первый экран без сессии: вход и регистрация по логину и паролю.
 @RoutePage()
 class PasswordAuthPage extends StatefulWidget {
   const PasswordAuthPage({super.key});
@@ -72,10 +75,16 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
       builder: (_) {
         final registering = _store.isRegistering;
         return AuthLayout(
-          title: registering ? l.passwordRegisterTitle : l.passwordSignInTitle,
+          title: registering ? l.passwordRegisterTitle : l.authTitle,
           subtitle: registering
               ? l.passwordRegisterSubtitle
               : l.passwordSignInSubtitle,
+          logo: Image.asset(
+            'assets/app_logo.png',
+            width: 104,
+            height: 104,
+            excludeFromSemantics: true,
+          ),
           action: PoraPrimaryButton(
             isLoading: _store.isLoading,
             label: registering
@@ -83,14 +92,27 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
                 : l.passwordSignInButton,
             onPressed: _submit,
           ),
-          footer: TextButton(
-            onPressed: _store.isLoading ? null : _toggleMode,
-            child: Text(
-              registering ? l.passwordToSignIn : l.passwordToRegister,
-              textAlign: TextAlign.center,
-            ),
+          footer: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextButton(
+                onPressed: _store.isLoading ? null : _toggleMode,
+                child: Text(
+                  registering ? l.passwordToSignIn : l.passwordToRegister,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              TextButton(
+                onPressed: _store.isLoading
+                    ? null
+                    : () => context.router.push(const AuthRoute()),
+                child: Text(l.authSwitchToEmail, textAlign: TextAlign.center),
+              ),
+              const PrivacyLink(),
+            ],
           ),
           children: [
+            if (!registering) const QuickSignInButton(),
             Form(
               key: _form,
               child: AutofillGroup(

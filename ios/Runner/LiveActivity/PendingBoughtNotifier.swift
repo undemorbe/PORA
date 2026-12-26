@@ -1,5 +1,5 @@
 import Flutter
-import Foundation
+import UIKit
 
 /// Говорит Dart, что в `PendingBought` что-то появилось. KVO, потому что
 /// кнопка виджета пишет туда из процесса extension.
@@ -23,6 +23,21 @@ final class PendingBoughtNotifier: NSObject {
         change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?
     ) {
         guard let ids = change?[.newKey] as? String, !ids.isEmpty else { return }
-        DispatchQueue.main.async { self.channel?.invokeMethod("changed", arguments: nil) }
+        DispatchQueue.main.async { self.notify() }
+    }
+
+    /// Кнопка будит приложение на мгновение: просим не усыплять его, пока Dart
+    /// не отправит отметку на сервер.
+    private func notify() {
+        guard let channel else { return }
+        let app = UIApplication.shared
+        var task = UIBackgroundTaskIdentifier.invalid
+        let finish = {
+            guard task != .invalid else { return }
+            app.endBackgroundTask(task)
+            task = .invalid
+        }
+        task = app.beginBackgroundTask(withName: "pending-bought", expirationHandler: finish)
+        channel.invokeMethod("changed", arguments: nil) { _ in finish() }
     }
 }

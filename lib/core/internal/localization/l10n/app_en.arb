@@ -35,6 +35,14 @@
     "@commonError": {
         "description": "commonError"
     },
+    "authEmailSubtitle": "Enter your email and we'll send a code.",
+    "@authEmailSubtitle": {
+        "description": "Subtitle of the email code screen in the app"
+    },
+    "authErrorInvalidEmail": "Invalid email address",
+    "@authErrorInvalidEmail": {
+        "description": "Invalid email on the email code screen"
+    },
     "authErrorInvalidPhone": "Invalid phone / email!",
     "@authErrorInvalidPhone": {
         "description": "Invalid phone on auth screen"
@@ -76,10 +84,6 @@
     "authSwitchToEmail": "Sign in with email",
     "@authSwitchToEmail": {
         "description": "authSwitchToEmail"
-    },
-    "authSwitchToPhone": "Sign in with phone",
-    "@authSwitchToPhone": {
-        "description": "authSwitchToPhone"
     },
     "listUrgent": "Urgent",
     "@listUrgent": {
@@ -1362,6 +1366,56 @@
             }
         }
     },
+    "itemSetsAdd": "Add a set",
+    "itemSetsSave": "Save as a set",
+    "itemSetsTitle": "Sets",
+    "itemSetsMine": "My sets",
+    "itemSetsBuiltin": "Ready-made sets",
+    "itemSetsPersonal": "Personal",
+    "itemSetsAlready": "Already in the list",
+    "itemSetsAddCount": "Add {count}",
+    "@itemSetsAddCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsAdded": "Items added: {count}",
+    "@itemSetsAdded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsName": "Name",
+    "itemSetsItems": "Items, separated by commas",
+    "itemSetsSaveAction": "Save",
+    "itemSetsEdit": "Edit",
+    "itemSetsDelete": "Delete",
+    "itemSetsDeleteConfirm": "Delete the set “{name}”?",
+    "@itemSetsDeleteConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "itemSetsLimit": "You already have 50 sets: delete the ones you don’t need",
+    "itemSetsSaved": "Set saved",
+    "itemSetsEmpty": "No sets of your own yet",
+    "itemSetsLoadFailed": "Couldn’t load your sets",
+    "setBbqName": "Barbecue",
+    "setBbqItems": "Meat 1 kg, Onions 500 g, Charcoal 1 pack, Ketchup, Flatbread, Vegetables",
+    "setBreakfastName": "Breakfasts for the week",
+    "setBreakfastItems": "Eggs 10 pcs, Milk 2 l, Bread, Cheese, Cottage cheese, Fruit",
+    "setCleaningName": "Cleaning",
+    "setCleaningItems": "Dish soap, Sponges 1 pack, Bin bags 1 pack, Paper towels, Floor cleaner",
+    "setBakingName": "Baking",
+    "setBakingItems": "Flour 1 kg, Sugar 1 kg, Eggs 10 pcs, Butter, Baking powder",
+    "setTripName": "For the road",
+    "setTripItems": "Water 2 l, Sandwiches, Fruit, Wet wipes, Snacks",
     "joinListTitle": "Invite code",
     "joinListHint": "The person inviting you finds it in the list menu under “Invite”.",
     "joinListFailed": "That code didn't work. Check it and try again.",
@@ -1458,8 +1512,8 @@
     "premiumHowCancelSub": "In Google Play. Premium stays on until the end of the paid period",
     "premiumHowAccount": "Linked to your Pora account",
     "premiumHowAccountSub": "Sign in on a new device and Premium turns on by itself",
-    "premiumHowPersonal": "Just for your account",
-    "premiumHowPersonalSub": "Your family keeps using shared lists for free",
+    "premiumHowPersonal": "Premium for you or your family",
+    "premiumHowPersonalSub": "The family plan also covers the members of your family. Shared lists stay free for everyone on any plan",
     "aiLimitReached": "You’ve reached today’s AI Pora limit. Come back tomorrow",
     "aiPremiumRequired": "AI Pora is available with Premium",
     "periodDays": "{count, plural, =1{day} other{{count} days}}",
@@ -1616,7 +1670,7 @@
     "helpFaqDeleteAccountA": "Open the Profile tab and tap Delete account at the bottom.",
     "authPasswordSignIn": "Sign in with login and password",
     "passwordSignInTitle": "Login and password",
-    "passwordSignInSubtitle": "Sign in without a code.",
+    "passwordSignInSubtitle": "Enter your login and password.",
     "passwordSignInButton": "Sign in",
     "passwordRegisterTitle": "New account",
     "passwordRegisterSubtitle": "Choose a login and a password. No phone or email needed.",
@@ -1692,5 +1746,46 @@
             }
         }
     },
-    "aiBudgetExceeded": "You’ve used up this month’s AI Pora allowance. It renews on the first day of next month"
+    "aiBudgetExceeded": "You’ve used up this month’s AI Pora allowance. It renews on the first day of next month",
+    "insightsEntrySubtitle": "What you buy most and how often",
+    "searchAddItem": "Add “{name}”",
+    "@searchAddItem": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "renameList": "Rename list",
+    "premiumHowCancelSubNeutral": "Where you subscribed. Premium stays on until the end of the paid period",
+    "premiumPaymentProblemSubNeutral": "Update your payment method where you subscribed to keep Premium",
+    "deleteAccountBodyNeutral": "Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.",
+    "premiumPlanFamily": "Premium for the family: up to {count} people, shared AI allowance",
+    "@premiumPlanFamily": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "premiumShared": "A member of your family pays for this subscription",
+    "premiumChangePlan": "Change plan",
+    "premiumChangePlanHint": "The new plan starts right away. Google Play credits the time you have already paid for",
+    "premiumNotInPlan": "“{feature}” is not included in your plan",
+    "@premiumNotInPlan": {
+        "placeholders": {
+            "feature": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumOnlyInPlans": "Only in plans: {plans}",
+    "@premiumOnlyInPlans": {
+        "placeholders": {
+            "plans": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumNoticeOtherGoogle": "This subscription belongs to another Google account. You can change the plan only from that account"
 }

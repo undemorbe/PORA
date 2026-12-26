@@ -37,6 +37,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get commonError => 'Ошибка';
 
   @override
+  String get authEmailSubtitle => 'Введите почту — пришлём код.';
+
+  @override
+  String get authErrorInvalidEmail => 'Неверный адрес почты';
+
+  @override
   String get authErrorInvalidPhone => 'Неверный телефон или email!';
 
   @override
@@ -69,9 +75,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authSwitchToEmail => 'Войти по почте';
-
-  @override
-  String get authSwitchToPhone => 'Войти по телефону';
 
   @override
   String get listUrgent => 'Срочно';
@@ -1135,6 +1138,104 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get itemSetsAdd => 'Добавить набор';
+
+  @override
+  String get itemSetsSave => 'Сохранить как набор';
+
+  @override
+  String get itemSetsTitle => 'Наборы';
+
+  @override
+  String get itemSetsMine => 'Мои наборы';
+
+  @override
+  String get itemSetsBuiltin => 'Готовые наборы';
+
+  @override
+  String get itemSetsPersonal => 'Личный';
+
+  @override
+  String get itemSetsAlready => 'Уже в списке';
+
+  @override
+  String itemSetsAddCount(int count) {
+    return 'Добавить $count';
+  }
+
+  @override
+  String itemSetsAdded(int count) {
+    return 'Добавлено товаров: $count';
+  }
+
+  @override
+  String get itemSetsName => 'Название';
+
+  @override
+  String get itemSetsItems => 'Товары через запятую';
+
+  @override
+  String get itemSetsSaveAction => 'Сохранить';
+
+  @override
+  String get itemSetsEdit => 'Изменить';
+
+  @override
+  String get itemSetsDelete => 'Удалить';
+
+  @override
+  String itemSetsDeleteConfirm(String name) {
+    return 'Удалить набор «$name»?';
+  }
+
+  @override
+  String get itemSetsLimit => 'Наборов уже 50: удалите ненужные';
+
+  @override
+  String get itemSetsSaved => 'Набор сохранён';
+
+  @override
+  String get itemSetsEmpty => 'Своих наборов пока нет';
+
+  @override
+  String get itemSetsLoadFailed => 'Не удалось загрузить наборы';
+
+  @override
+  String get setBbqName => 'Шашлыки';
+
+  @override
+  String get setBbqItems =>
+      'Мясо 1 кг, Лук 500 г, Уголь 1 уп, Кетчуп, Лаваш, Овощи';
+
+  @override
+  String get setBreakfastName => 'Завтраки на неделю';
+
+  @override
+  String get setBreakfastItems =>
+      'Яйца 10 шт, Молоко 2 л, Хлеб, Сыр, Творог, Фрукты';
+
+  @override
+  String get setCleaningName => 'Уборка';
+
+  @override
+  String get setCleaningItems =>
+      'Средство для посуды, Губки 1 уп, Мусорные пакеты 1 уп, Бумажные полотенца, Средство для пола';
+
+  @override
+  String get setBakingName => 'Выпечка';
+
+  @override
+  String get setBakingItems =>
+      'Мука 1 кг, Сахар 1 кг, Яйца 10 шт, Масло сливочное, Разрыхлитель';
+
+  @override
+  String get setTripName => 'В дорогу';
+
+  @override
+  String get setTripItems =>
+      'Вода 2 л, Бутерброды, Фрукты, Влажные салфетки, Перекус';
+
+  @override
   String get joinListTitle => 'Код приглашения';
 
   @override
@@ -1294,11 +1395,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Войдите на новом устройстве — Premium включится сам';
 
   @override
-  String get premiumHowPersonal => 'Только для вашего аккаунта';
+  String get premiumHowPersonal => 'Premium — личный или семейный';
 
   @override
   String get premiumHowPersonalSub =>
-      'Семья по-прежнему бесплатно пользуется общими списками';
+      'Семейный тариф действует и на участников вашей семьи. Общими списками семья пользуется бесплатно с любым тарифом';
 
   @override
   String get aiLimitReached =>
@@ -1572,7 +1673,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get passwordSignInTitle => 'Логин и пароль';
 
   @override
-  String get passwordSignInSubtitle => 'Вход без кода.';
+  String get passwordSignInSubtitle => 'Введите логин и пароль.';
 
   @override
   String get passwordSignInButton => 'Войти';
@@ -1728,4 +1829,56 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get aiBudgetExceeded =>
       'Лимит AI Pora на этот месяц исчерпан. Он обновится первого числа';
+
+  @override
+  String get insightsEntrySubtitle => 'Что вы покупаете чаще всего и как часто';
+
+  @override
+  String searchAddItem(String name) {
+    return 'Добавить «$name»';
+  }
+
+  @override
+  String get renameList => 'Переименовать список';
+
+  @override
+  String get premiumHowCancelSubNeutral =>
+      'Там же, где оформляли подписку. Premium работает до конца оплаченного периода';
+
+  @override
+  String get premiumPaymentProblemSubNeutral =>
+      'Обновите способ оплаты там, где оформляли подписку, чтобы сохранить Premium';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      'Профиль, личные списки и статистика будут удалены безвозвратно. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Действие нельзя отменить. Автопродление подписки будет отключено.';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return 'Premium для семьи: до $count человек, лимит AI общий';
+  }
+
+  @override
+  String get premiumShared => 'Подписку оформил участник вашей семьи';
+
+  @override
+  String get premiumChangePlan => 'Сменить тариф';
+
+  @override
+  String get premiumChangePlanHint =>
+      'Новый тариф начнёт действовать сразу. Остаток оплаченного времени Google Play зачтёт';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '«$feature» не входит в ваш тариф';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return 'Только в тарифах: $plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle =>
+      'Подписка оформлена с другого аккаунта Google. Сменить тариф можно только с него';
 }

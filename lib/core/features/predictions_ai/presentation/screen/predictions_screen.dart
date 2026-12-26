@@ -2,10 +2,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/add_item/domain/add_item_defaults.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
 import 'package:pora/core/features/insights/presentation/store/statistics_store.dart';
+import 'package:pora/core/features/insights/presentation/widgets/insights_entry_card.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';
 import 'package:pora/core/features/lists/presentation/widgets/list_picker_sheet.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
@@ -82,22 +82,7 @@ class _PredictionsPageState extends State<PredictionsPage> {
                 PoraSpacing.xxl,
               ),
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l.predictionsSectionSoon,
-                        style: PoraText.display,
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () =>
-                          context.router.push(const InsightsRoute()),
-                      tooltip: l.insightsTitle,
-                      icon: const Icon(PhosphorIconsRegular.chartBar),
-                    ),
-                  ],
-                ),
+                Text(l.predictionsSectionSoon, style: PoraText.display),
                 const SizedBox(height: PoraSpacing.lg),
                 SoonProducts(
                   products: _soonProducts,
@@ -106,6 +91,8 @@ class _PredictionsPageState extends State<PredictionsPage> {
                   onDismiss: _dismiss,
                   onAdd: _addToList,
                 ),
+                const SizedBox(height: PoraSpacing.lg),
+                const InsightsEntryCard(),
                 const SizedBox(height: PoraSpacing.lg),
                 const AiTipOfDayCard(),
                 const SizedBox(height: PoraSpacing.lg),

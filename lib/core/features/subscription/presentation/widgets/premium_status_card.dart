@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/subscription/domain/entity/subscription.dart';
+import 'package:pora/core/features/subscription/presentation/store_texts.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
@@ -36,7 +37,7 @@ class PremiumStatusCard extends StatelessWidget {
               PoraSettingRow(
                 icon: PhosphorIconsRegular.warningCircle,
                 label: l.premiumPaymentProblem,
-                subtitle: l.premiumPaymentProblemSub,
+                subtitle: l.paymentProblemHint,
                 danger: true,
               )
             else
@@ -45,7 +46,9 @@ class PremiumStatusCard extends StatelessWidget {
                 label: status.planName == null
                     ? l.premiumActive
                     : l.premiumActivePlan(status.planName!),
-                subtitle: date == null
+                subtitle: status.shared
+                    ? l.premiumShared
+                    : date == null
                     ? null
                     : status.autoRenewing
                     ? l.premiumRenewsOn(date)
@@ -59,7 +62,7 @@ class PremiumStatusCard extends StatelessWidget {
               ),
           ],
         ),
-        if (status.isFromGooglePlay) ...[
+        if (status.isFromGooglePlay && mentionsGooglePlay) ...[
           const SizedBox(height: PoraSpacing.md),
           PoraOutlineButton(label: l.premiumManage, onPressed: onManage),
         ],

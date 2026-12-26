@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 import { usageSummary, type UsageSummary } from '../domain/assistant';
 import { formatDate, sectionName, t, type MessageKey } from '../i18n';
+import { useSession } from '../stores/session';
 import { useStatistics } from '../stores/statistics';
 import { dayKey, useUsage } from '../stores/usage';
 import ActivityChart from '../ui/ActivityChart.vue';
@@ -12,12 +14,31 @@ import { errorText } from '../ui/feedback';
 
 const PERIODS = [7, 30, 90];
 const WEEKS = 4;
+const router = useRouter();
+const session = useSession();
 const statistics = useStatistics();
 const usage = useUsage();
 const period = ref(7);
 const summary = ref<UsageSummary | null>(null);
 const error = ref('');
-void statistics.load();
+const ready = ref(false);
+const blocked = ref('');
+
+/** Инсайты открываются только с Premium, где они есть. */
+async function open(): Promise<void> {
+  blocked.value = '';
+  try {
+    if (!(await session.hasPremium('insights'))) {
+      await router.replace({ name: 'PremiumRoute', query: { from: 'insights' } });
+      return;
+    }
+    ready.value = true;
+    void statistics.load();
+  } catch (e) {
+    blocked.value = errorText(e);
+  }
+}
+void open();
 
 async function calculate(): Promise<void> {
   error.value = '';
@@ -97,11 +118,12 @@ const popular = computed(() => statistics.popular.slice(0, 6).map((p) => ({ name
 <template>
   <div class="page narrow stack">
     <PageHeader up="/pora" :title="t('insightsTitle')" />
-    <div class="wrap">
+    <div v-if="ready" class="wrap">
       <button v-for="days in PERIODS" :key="days" class="chip" type="button" :aria-pressed="days === period" @click="period = days">{{ t('insightsPeriodDays', { days }) }}</button>
     </div>
-    <div v-if="error" class="stack center"><p class="danger">{{ error }}</p><button class="btn" type="button" @click="calculate">{{ t('retry') }}</button></div>
-    <div v-else-if="!summary" class="spinner" role="status" />
+    <div v-if="blocked" class="stack center" role="alert"><p class="danger">{{ blocked }}</p><button class="btn" type="button" @click="open">{{ t('retry') }}</button></div>
+    <div v-else-if="error" class="stack center"><p class="danger">{{ error }}</p><button class="btn" type="button" @click="calculate">{{ t('retry') }}</button></div>
+    <div v-else-if="!ready || !summary" class="spinner" role="status" />
     <template v-else>
       <section class="card">
         <h2>{{ summary.currentStreak ? t('insightsStreakDays', { days: summary.currentStreak }) : t('insightsStreakStart') }}</h2>

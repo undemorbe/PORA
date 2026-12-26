@@ -19,7 +19,11 @@ SubscriptionModel _$SubscriptionModelFromJson(Map<String, dynamic> json) =>
           ? null
           : DateTime.parse(json['expires-at'] as String),
       listsLimit: (json['lists-limit'] as num?)?.toInt(),
+      plan: json['plan'] as String?,
       planName: json['plan-name'] as String?,
+      weekMenu: json['week-menu'] as bool? ?? true,
+      insights: json['insights'] as bool? ?? true,
+      shared: json['shared'] as bool? ?? false,
       aiBudgetLeft: (json['ai-budget-left'] as num?)?.toInt(),
     );
 
@@ -33,7 +37,11 @@ Map<String, dynamic> _$SubscriptionModelToJson(SubscriptionModel instance) =>
       'expires-at': instance.expiresAt?.toIso8601String(),
       'lists-used': instance.listsUsed,
       'lists-limit': instance.listsLimit,
+      'plan': instance.plan,
       'plan-name': instance.planName,
+      'week-menu': instance.weekMenu,
+      'insights': instance.insights,
+      'shared': instance.shared,
       'ai-budget-left': instance.aiBudgetLeft,
       'billing-account-id': instance.billingAccountId,
     };

@@ -18,6 +18,12 @@ class ListsService implements ListsRepository {
   }) => listsRemote.createList(name: name, fid: fid);
 
   @override
+  Future<Either<Failure, Success>> renameList({
+    required String lid,
+    required String name,
+  }) => listsRemote.renameList(lid: lid, name: name);
+
+  @override
   Future<Either<Failure, Success>> deleteList({required String lid}) =>
       listsRemote.deleteList(lid: lid);
 

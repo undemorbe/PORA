@@ -44,6 +44,7 @@ class GenerateWeekMenuUseCase {
 
       final res = await repository.chat(
         maxTokens: 4000,
+        feature: 'week-menu',
         messages: [
           AiMessage.system(_system(languageCode, context, products)),
           AiMessage.user(_request(slots, cuisine, wishes, menu.values)),

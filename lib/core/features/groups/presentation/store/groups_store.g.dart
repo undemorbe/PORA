@@ -131,6 +131,16 @@ mixin _$GroupsStore on _GroupsStoreBase, Store {
     );
   }
 
+  late final _$renameListAsyncAction = AsyncAction(
+    '_GroupsStoreBase.renameList',
+    context: context,
+  );
+
+  @override
+  Future<Failure?> renameList(String lid, String name) {
+    return _$renameListAsyncAction.run(() => super.renameList(lid, name));
+  }
+
   late final _$deleteGroupAsyncAction = AsyncAction(
     '_GroupsStoreBase.deleteGroup',
     context: context,

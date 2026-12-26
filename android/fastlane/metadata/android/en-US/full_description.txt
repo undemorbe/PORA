@@ -23,11 +23,11 @@ PORA AI ASSISTANT
 • AI answers can contain mistakes — check important information. You can report any answer right in the chat.
 
 PORA PREMIUM
-Shared lists, shop mode, reminders and sync are free. A Premium subscription adds:
-• The Pora AI assistant and the weekly menu
-• Smart recipe import: AI tidies up and translates the ingredients
-• Unlimited lists (without a subscription the number of your own lists is limited)
-Premium belongs to your Pora account and turns on on any device after you sign in. You subscribe through Google Play and it renews automatically; cancel anytime in Google Play and Premium stays on until the end of the paid period.
+Shared lists, shop mode, reminders and sync are free. Premium comes in three plans:
+• Solo: the Pora AI assistant, smart recipe import (AI tidies up and translates the ingredients) and unlimited lists
+• Plus: everything in Solo, the weekly menu, shopping insights and more AI requests
+• Family: everything in Plus for you and your family, up to 6 people, with a shared AI allowance
+Without a subscription the number of your own lists is limited. Premium is tied to your Pora account and turns on on any device after you sign in. You subscribe through Google Play and it renews automatically; cancel anytime in Google Play and Premium stays on until the end of the paid period.
 
 ALSO
 • Home screen widget and app shortcuts

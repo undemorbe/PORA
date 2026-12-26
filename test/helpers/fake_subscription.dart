@@ -18,15 +18,22 @@ SubscriptionModel subscription({
   int used = 2,
   bool autoRenewing = true,
   String? plan,
+  bool weekMenu = true,
+  bool insights = true,
+  String provider = 'google_play',
   int? aiLeft,
 }) => SubscriptionModel.fromJson({
   'premium': premium,
   'state': state ?? (premium ? 'active' : 'none'),
-  if (premium) 'provider': 'google_play',
-  if (premium) 'product-id': 'pora_premium',
+  if (premium) 'provider': provider,
+  if (premium && provider == 'google_play') 'product-id': 'pora_premium',
   if (premium) 'expires-at': '2027-01-15T12:00:00Z',
   'auto-renewing': premium && autoRenewing,
+  'plan': ?plan?.toLowerCase(),
   'plan-name': ?plan,
+  'week-menu': premium && weekMenu,
+  'insights': premium && insights,
+  'shared': provider == 'family',
   'ai-budget-left': ?aiLeft,
   'lists-used': used,
   'lists-limit': premium ? null : 5,
@@ -77,6 +84,9 @@ class FakeBilling implements InAppPurchase {
   final completed = <PurchaseDetails>[];
   int restored = 0;
 
+  /// Что этот аккаунт Google купил раньше.
+  List<GooglePlayPurchaseDetails> past = [];
+
   @override
   Stream<List<PurchaseDetails>> get purchaseStream => stream.stream;
 
@@ -102,8 +112,50 @@ class FakeBilling implements InAppPurchase {
       completed.add(purchase);
 
   @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      invocation.memberName == #getPlatformAddition
+      ? _FakeAndroidAddition(past)
+      : super.noSuchMethod(invocation);
+}
+
+class _FakeAndroidAddition implements InAppPurchaseAndroidPlatformAddition {
+  _FakeAndroidAddition(this.past);
+
+  final List<GooglePlayPurchaseDetails> past;
+
+  @override
+  Future<QueryPurchaseDetailsResponse> queryPastPurchases({
+    String? applicationUserName,
+  }) async => QueryPurchaseDetailsResponse(pastPurchases: past);
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
+
+/// Действующая подписка в Google Play.
+GooglePlayPurchaseDetails pastPurchase(String token) =>
+    GooglePlayPurchaseDetails(
+      productID: 'pora_premium',
+      status: PurchaseStatus.purchased,
+      transactionDate: null,
+      verificationData: PurchaseVerificationData(
+        localVerificationData: '',
+        serverVerificationData: token,
+        source: 'google_play',
+      ),
+      billingClientPurchase: PurchaseWrapper(
+        orderId: 'order',
+        packageName: 'com.boris.pora',
+        purchaseTime: 0,
+        purchaseToken: token,
+        signature: '',
+        products: const ['pora_premium'],
+        isAutoRenewing: true,
+        originalJson: '',
+        isAcknowledged: true,
+        purchaseState: PurchaseStateWrapper.purchased,
+      ),
+    );
 
 PurchaseDetails purchase(
   PurchaseStatus status, {
@@ -156,16 +208,19 @@ SubscriptionOfferDetailsWrapper _offer(
 /// Ответ `GET /subscription/plans`.
 final tierDetails = PlanDetailsListModel.fromJson({
   'plans': [
-    for (final (code, name, requests) in [
-      ('start', 'Start', 500),
-      ('plus', 'Plus', 1400),
-      ('max', 'Max', 3000),
+    for (final (code, name, requests, full, members) in [
+      ('solo', 'Solo', 180, false, 1),
+      ('plus', 'Plus', 900, true, 1),
+      ('family', 'Family', 2700, true, 6),
     ])
       {
         'code': code,
         'name': name,
         'play-ids': [code],
         'ai-requests': requests,
+        'week-menu': full,
+        'insights': full,
+        'members': members,
       },
   ],
 }).plans;
@@ -180,9 +235,9 @@ List<ProductDetails> tierProducts() =>
         productId: 'pora_premium',
         productType: ProductType.subs,
         subscriptionOfferDetails: [
-          _offer('max', [_phase('P1M', 799000000)]),
+          _offer('family', [_phase('P1M', 599000000)]),
           _offer('monthly', [_phase('P1M', 299000000)]),
-          _offer('start', [_phase('P1M', 199000000)]),
+          _offer('solo', [_phase('P1M', 199000000)]),
           _offer('plus', [_phase('P1M', 399000000)]),
         ],
       ),

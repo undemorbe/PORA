@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pora/core/features/subscription/presentation/store_texts.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
@@ -18,7 +19,7 @@ Future<bool> confirmDeleteAccount(BuildContext context) async {
           style: PoraText.title.copyWith(color: c.ink),
         ),
         content: Text(
-          l.deleteAccountBody,
+          l.deleteAccountWarning,
           style: PoraText.body.copyWith(color: c.ink),
         ),
         actions: [

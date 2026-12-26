@@ -15,6 +15,10 @@ abstract class ListsRepository {
     String? fid,
   });
   Future<Either<Failure, ListEntity>> getList({required String lid});
+  Future<Either<Failure, Success>> renameList({
+    required String lid,
+    required String name,
+  });
   Future<Either<Failure, Success>> deleteList({required String lid});
 
   /// Просит семью дополнить список. Возвращает, скольким дошло.

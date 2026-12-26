@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/subscription/domain/entity/plan_details.dart';
 import 'package:pora/core/features/subscription/domain/entity/premium_plan.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/localization/l10n/generated/app_localizations.dart';
@@ -20,7 +21,8 @@ String periodText(AppLocalizations l, String period) {
   };
 }
 
-/// Карточка тарифа: название, цена за период, запас запросов к AI и бесплатный период, если он есть.
+/// Карточка тарифа: название, цена за период, что входит и бесплатный период,
+/// если он есть.
 class PlanTile extends StatelessWidget {
   const PlanTile({
     super.key,
@@ -40,7 +42,6 @@ class PlanTile extends StatelessWidget {
     final trial = plan.trialPeriod;
     final details = plan.details;
     final price = '${plan.price} / ${periodText(l, plan.period)}';
-    final muted = PoraText.small.copyWith(color: c.textMuted);
     return Semantics(
       button: true,
       selected: selected,
@@ -76,19 +77,54 @@ class PlanTile extends StatelessWidget {
                     ),
                     if (details != null) ...[
                       Text(price, style: PoraText.body.copyWith(color: c.ink)),
-                      Text(l.premiumPlanAi(details.aiRequests), style: muted),
                     ],
                     if (trial != null)
                       Text(
                         l.premiumTrial(periodText(l, trial)),
                         style: PoraText.small.copyWith(color: c.primary),
                       ),
+                    if (details != null)
+                      for (final line in _included(l, details)) _Included(line),
                   ],
                 ),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  static List<String> _included(AppLocalizations l, PlanDetails details) => [
+    l.premiumPlanAi(details.aiRequests),
+    if (details.weekMenu) l.premiumFeatureWeekMenu,
+    if (details.insights) l.insightsTitle,
+    if (details.members > 1) l.premiumPlanFamily(details.members),
+  ];
+}
+
+class _Included extends StatelessWidget {
+  const _Included(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.only(top: PoraSpacing.xs),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          PhosphorIcon(PhosphorIconsBold.check, size: 16, color: c.primary),
+          const SizedBox(width: PoraSpacing.sm),
+          Expanded(
+            child: Text(
+              text,
+              style: PoraText.small.copyWith(color: c.textMuted),
+            ),
+          ),
+        ],
       ),
     );
   }

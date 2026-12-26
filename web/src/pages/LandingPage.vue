@@ -6,25 +6,32 @@ import bouquet from '../assets/art/bouquet.webp';
 import cafe from '../assets/art/cafe.webp';
 import chair from '../assets/art/chair.webp';
 import cypress from '../assets/art/cypress.webp';
+import fir from '../assets/art/fir.webp';
 import moon from '../assets/art/moon.webp';
 import painter from '../assets/art/painter.webp';
+import party from '../assets/art/party.webp';
 import star from '../assets/art/star.webp';
 import village from '../assets/art/village.webp';
 import { useContent } from '../content';
+import { isWinter } from '../domain/season';
 import DemoList from '../landing/DemoList.vue';
 import PaintedCanvas from '../landing/PaintedCanvas.vue';
 import { vReveal } from '../landing/reveal';
+import { vTilt } from '../landing/tilt';
 import ScenePlaque from '../landing/ScenePlaque.vue';
 import ShopCard from '../landing/ShopCard.vue';
 import { useSession } from '../stores/session';
+import LightGarland from '../ui/LightGarland.vue';
 import ProductArt from '../ui/ProductArt.vue';
 import SiteFooter from '../ui/SiteFooter.vue';
 import SiteHeader from '../ui/SiteHeader.vue';
+import SnowFall from '../ui/SnowFall.vue';
 import { useTitle } from '../ui/title';
 
 const STARS = 5;
 /** Картинки к `recipe.ingredients` по порядку. */
 const INGREDIENTS = ['onion', 'cheese', 'bread', 'butter'];
+const winter = isWinter();
 const content = useContent();
 const session = useSession();
 const text = computed(() => content.value?.landing);
@@ -42,16 +49,18 @@ function lean(e: PointerEvent): void {
 
 <template>
   <div v-if="text" class="landing">
+    <SnowFall v-if="winter" />
     <section class="scene hero" :style="{ '--x': tilt.x, '--y': tilt.y }" @pointermove="lean" @pointerleave="tilt = { x: 0, y: 0 }">
-      <PaintedCanvas scene="night" />
-      <SiteHeader over />
+      <PaintedCanvas scene="night" :winter="winter" />
+      <LightGarland v-if="winter" />
+      <SiteHeader over :class="{ lit: winter }" />
       <div class="sky" aria-hidden="true">
         <span class="layer moon"><img :src="moon" data-halo="1.02" width="960" height="960" alt="" /></span>
         <span v-for="n in STARS" :key="n" class="layer star" :class="`s${n}`"><img :src="star" data-halo="1.35" width="420" height="420" alt="" /></span>
       </div>
       <span class="layer village" aria-hidden="true"><img :src="village" width="1200" height="561" alt="" /></span>
-      <span class="layer cypress" aria-hidden="true"><img :src="cypress" width="960" height="960" alt="" /></span>
-      <span class="layer bouquet" aria-hidden="true"><img :src="bouquet" width="1200" height="1200" alt="" fetchpriority="high" /></span>
+      <span class="layer cypress" :class="{ fir: winter }" aria-hidden="true"><img :src="winter ? fir : cypress" width="960" height="960" alt="" /></span>
+      <span class="layer bouquet" aria-hidden="true"><img :src="winter ? party : bouquet" width="1200" height="1200" alt="" fetchpriority="high" /></span>
       <div class="copy" data-calm>
         <h1>{{ text.hero.title }}</h1>
         <p>{{ text.hero.text }}</p>
@@ -68,19 +77,19 @@ function lean(e: PointerEvent): void {
           <p>{{ text.demo.text }}</p>
           <ScenePlaque :text="text.demo.plaque" />
         </div>
-        <DemoList v-reveal :text="text.demo" />
+        <DemoList v-reveal v-tilt="3" :text="text.demo" />
       </div>
     </section>
 
     <section class="scene shop">
       <div class="split">
-        <img v-reveal class="art chair" :src="chair" width="960" height="960" alt="" loading="lazy" />
+        <img v-reveal v-tilt class="art chair" :src="chair" width="960" height="960" alt="" decoding="async" />
         <div class="copy">
           <h2 v-reveal>{{ text.shop.title }}</h2>
           <p v-reveal>{{ text.shop.text }}</p>
           <ScenePlaque v-reveal :text="text.shop.plaque" />
         </div>
-        <ShopCard v-reveal :text="text.shop" />
+        <ShopCard v-reveal v-tilt="7" :text="text.shop" :items="text.demo.items" />
       </div>
     </section>
 
@@ -97,7 +106,7 @@ function lean(e: PointerEvent): void {
           <ul>
             <li v-for="(name, i) in text.recipe.ingredients" :key="i" v-reveal :style="{ '--i': i + 1 }"><ProductArt :art="INGREDIENTS[i]" />{{ name }}</li>
           </ul>
-          <img v-reveal class="art" :src="cafe" width="960" height="960" alt="" loading="lazy" />
+          <img v-reveal v-tilt class="art" :src="cafe" width="960" height="960" alt="" decoding="async" />
         </figure>
       </div>
     </section>
@@ -105,7 +114,7 @@ function lean(e: PointerEvent): void {
     <section class="scene helper">
       <PaintedCanvas scene="portrait" />
       <div class="split">
-        <img v-reveal class="art painter" :src="painter" width="960" height="960" alt="" loading="lazy" />
+        <img v-reveal v-tilt class="art painter" :src="painter" width="960" height="960" alt="" decoding="async" />
         <div class="talk">
           <div v-reveal class="copy" data-calm>
             <h2>{{ text.helper.title }}</h2>
@@ -120,8 +129,8 @@ function lean(e: PointerEvent): void {
 
     <section class="scene family">
       <PaintedCanvas scene="almond" />
-      <img class="branch left" :src="almond" width="960" height="960" alt="" loading="lazy" />
-      <img class="branch right" :src="almond" width="960" height="960" alt="" loading="lazy" />
+      <img class="branch left" :src="almond" width="960" height="960" alt="" decoding="async" />
+      <img class="branch right" :src="almond" width="960" height="960" alt="" decoding="async" />
       <div v-reveal class="copy" data-calm>
         <h2>{{ text.family.title }}</h2>
         <p>{{ text.family.text }}</p>
@@ -136,6 +145,7 @@ function lean(e: PointerEvent): void {
 </template>
 
 <style scoped>
+.landing ::selection { background: #ffd03b; color: #191919; }
 .wait { min-height: 100svh; background: #1a3591; }
 .landing { overflow: hidden; color: #191919; }
 .scene { position: relative; isolation: isolate; overflow: hidden; }
@@ -159,6 +169,9 @@ h2 { font-size: clamp(2.125rem, 4.6vw, 3.75rem); }
 .hero .copy { z-index: 2; margin: 0 20px; padding-top: 104px; animation: rise 0.9s var(--ease-out) backwards; }
 .layer { position: absolute; display: block; transform: translate3d(calc(var(--x) * var(--far, 6) * -1px), calc(var(--y) * var(--far, 6) * -1px), 0); transition: transform 0.9s var(--ease-out); }
 .layer img { width: 100%; height: auto; }
+/* Шапка — под гирляндой. */
+.hero .lit { top: 34px; }
+.hero .lit ~ .copy { padding-top: 132px; }
 .moon { top: 9%; right: -8%; width: 34vw; max-width: 200px; --far: 10; }
 .moon img { animation: sway 9s ease-in-out infinite alternate; }
 .star { width: 32px; --far: 16; }
@@ -193,7 +206,8 @@ figure { position: relative; display: grid; justify-items: center; width: 100%; 
 figcaption { z-index: 1; padding: 10px 18px; border-radius: 14px; background: #fff; color: #191919; font-size: 1.125rem; font-weight: 700; }
 figure ul { z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; margin-top: 14px; }
 figure li { display: grid; justify-items: center; gap: 4px; padding: 12px 4px; border-radius: 18px; background: #fff; color: #191919; font-weight: 500; text-align: center; }
-figure li img { width: 72%; }
+figure li img { width: 72%; transition: transform 0.45s var(--ease-spring); }
+@media (hover: hover) { figure li:hover img { transform: translateY(-8px) scale(1.16) rotate(-6deg); } }
 figure .art { margin-top: -6%; }
 
 /* Автопортрет */
@@ -222,6 +236,8 @@ figure .art { margin-top: -6%; }
   .hero { display: grid; min-height: max(100svh, 700px); }
   .hero .copy { width: min(50vw, 660px); margin: 0 0 0 max(40px, calc((100vw - 1160px) / 2)); padding: 40px 0 150px; }
   .hero h1 { font-size: clamp(3rem, 5.4vw, 5.25rem); }
+  .hero .lit { top: 48px; }
+  .hero .lit ~ .copy { padding-top: 40px; }
   .moon { top: 9%; right: 27%; width: 17vw; max-width: 270px; }
   .star { width: 44px; }
   .s1 { top: 14%; left: 34%; }

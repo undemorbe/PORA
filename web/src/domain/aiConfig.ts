@@ -26,13 +26,14 @@ export const aiConfig = {
   },
   reset: () => localStorage.removeItem(KEY),
 
-  async complete(purpose: 'chat' | 'tips', body: object): Promise<string> {
+  async complete(purpose: 'chat' | 'tips', { feature, ...body }: { feature?: string }): Promise<string> {
     const own = this.read();
+    // По `feature` тариф проверяет только сервер Pora, OpenRouter это поле не знает.
     // Как в приложении: AI входит в Premium и со своим ключом. Запросы через сервер он проверяет сам.
     if (own.key && !(await useSession().hasPremium())) throw new ApiError(403, 'PREMIUM_REQUIRED', 'premium');
     const result: Completion = own.key
       ? await openRouter(own.key, { ...body, model: own[purpose] || own.chat || DEFAULT_MODEL })
-      : await pora.aiChat({ ...body, model: purpose === 'chat' ? 'pora-chat' : 'pora-tips' });
+      : await pora.aiChat({ ...body, ...(feature && { feature }), model: purpose === 'chat' ? 'pora-chat' : 'pora-tips' });
     return result.choices?.[0]?.message?.content ?? '';
   },
 };

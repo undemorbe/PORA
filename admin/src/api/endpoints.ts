@@ -19,6 +19,7 @@ import type {
   AdminSections,
   AdminSeries,
   AdminSession,
+  AdminSite,
   AdminTopProducts,
   AdminSubscription,
   AdminSubscriptions,
@@ -67,6 +68,7 @@ export const adminApi = {
     apiFetch<AdminTopProducts>('/api/admin/products/top', { query: { ...p, kind, limit: 20 } }),
   sections: (p: Period) => apiFetch<AdminSections>('/api/admin/products/sections', { query: { ...p } }),
   platforms: (p: Period) => apiFetch<AdminPlatforms>('/api/admin/platforms', { query: { ...p } }),
+  site: (p: Period) => apiFetch<AdminSite>('/api/admin/site', { query: { ...p } }),
 
   users: (q: string, page: number) => apiFetch<AdminUsersPage>('/api/admin/users', { query: { q, page } }),
   user: (id: string) => apiFetch<AdminUserDetail>(userPath(id)),

@@ -28,6 +28,7 @@ struct TakeItemIntent: LiveActivityIntent {
                 return (trip, state)
             }
         for (trip, state) in trips where state.isFinished { ActivityFinale.begin(trip.id) }
+        TakenItems.current.take(itemId)
         PendingBought.add(itemId)
         for (trip, state) in trips { await show(state, on: trip) }
         return .result()

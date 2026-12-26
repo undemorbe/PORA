@@ -8,9 +8,11 @@ import 'package:pora/core/internal/extensions/either.dart';
 abstract class AiRepository {
   /// Выполняет chat-completions запрос с переданным набором сообщений.
   /// [maxTokens]/[temperature] — управляемая длина/температура.
+  /// [feature] — функция, для которой сервер Pora проверяет тариф.
   Future<Either<Failure, AiCompletionEntity>> chat({
     required List<AiMessage> messages,
     int maxTokens,
     double temperature,
+    String? feature,
   });
 }

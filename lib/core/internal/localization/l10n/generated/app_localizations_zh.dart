@@ -36,6 +36,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonError => '错误';
 
   @override
+  String get authEmailSubtitle => '输入邮箱，我们会发送验证码。';
+
+  @override
+  String get authErrorInvalidEmail => '邮箱地址无效';
+
+  @override
   String get authErrorInvalidPhone => '手机号或邮箱无效！';
 
   @override
@@ -68,9 +74,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get authSwitchToEmail => '使用邮箱登录';
-
-  @override
-  String get authSwitchToPhone => '使用手机号登录';
 
   @override
   String get listUrgent => '紧急';
@@ -1078,6 +1081,99 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get itemSetsAdd => '添加组合';
+
+  @override
+  String get itemSetsSave => '保存为组合';
+
+  @override
+  String get itemSetsTitle => '组合';
+
+  @override
+  String get itemSetsMine => '我的组合';
+
+  @override
+  String get itemSetsBuiltin => '现成组合';
+
+  @override
+  String get itemSetsPersonal => '个人';
+
+  @override
+  String get itemSetsAlready => '已在清单中';
+
+  @override
+  String itemSetsAddCount(int count) {
+    return '添加 $count 项';
+  }
+
+  @override
+  String itemSetsAdded(int count) {
+    return '已添加：$count';
+  }
+
+  @override
+  String get itemSetsName => '名称';
+
+  @override
+  String get itemSetsItems => '商品，用逗号分隔';
+
+  @override
+  String get itemSetsSaveAction => '保存';
+
+  @override
+  String get itemSetsEdit => '编辑';
+
+  @override
+  String get itemSetsDelete => '删除';
+
+  @override
+  String itemSetsDeleteConfirm(String name) {
+    return '删除组合“$name”？';
+  }
+
+  @override
+  String get itemSetsLimit => '组合已有 50 个：请删除不需要的';
+
+  @override
+  String get itemSetsSaved => '组合已保存';
+
+  @override
+  String get itemSetsEmpty => '还没有自己的组合';
+
+  @override
+  String get itemSetsLoadFailed => '无法加载组合';
+
+  @override
+  String get setBbqName => '烧烤';
+
+  @override
+  String get setBbqItems => '肉 1 公斤, 洋葱 500 克, 木炭 1 包, 番茄酱, 饼, 蔬菜';
+
+  @override
+  String get setBreakfastName => '一周早餐';
+
+  @override
+  String get setBreakfastItems => '鸡蛋 10 个, 牛奶 2 升, 面包, 奶酪, 酸奶, 水果';
+
+  @override
+  String get setCleaningName => '打扫';
+
+  @override
+  String get setCleaningItems => '洗洁精, 海绵 1 包, 垃圾袋 1 包, 厨房纸, 地板清洁剂';
+
+  @override
+  String get setBakingName => '烘焙';
+
+  @override
+  String get setBakingItems => '面粉 1 公斤, 糖 1 公斤, 鸡蛋 10 个, 黄油, 泡打粉';
+
+  @override
+  String get setTripName => '出行';
+
+  @override
+  String get setTripItems => '水 2 升, 三明治, 水果, 湿巾, 零食';
+
+  @override
   String get joinListTitle => '邀请码';
 
   @override
@@ -1225,10 +1321,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumHowAccountSub => '在新设备上登录，Premium 会自动开启';
 
   @override
-  String get premiumHowPersonal => '仅限你的账户';
+  String get premiumHowPersonal => '个人或家庭 Premium';
 
   @override
-  String get premiumHowPersonalSub => '家人仍可免费使用共享清单';
+  String get premiumHowPersonalSub => '家庭套餐也适用于你的家庭成员。无论哪种套餐，共享清单始终免费';
 
   @override
   String get aiLimitReached => '今日 AI Pora 使用次数已达上限，请明天再来';
@@ -1479,7 +1575,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordSignInTitle => '用户名和密码';
 
   @override
-  String get passwordSignInSubtitle => '无需验证码即可登录。';
+  String get passwordSignInSubtitle => '输入用户名和密码。';
 
   @override
   String get passwordSignInButton => '登录';
@@ -1625,4 +1721,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiBudgetExceeded => '本月 AI Pora 额度已用完，将于下月 1 日恢复';
+
+  @override
+  String get insightsEntrySubtitle => '您最常买什么、多久买一次';
+
+  @override
+  String searchAddItem(String name) {
+    return '添加“$name”';
+  }
+
+  @override
+  String get renameList => '重命名清单';
+
+  @override
+  String get premiumHowCancelSubNeutral => '在你订阅的地方取消，Premium 可用至已付费周期结束';
+
+  @override
+  String get premiumPaymentProblemSubNeutral => '请在你订阅的地方更新付款方式以保留 Premium';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      '你的个人资料、个人清单和使用数据将被永久删除。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。此操作无法撤销。订阅的自动续订将被关闭。';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return '家庭 Premium：最多 $count 人，共享 AI 额度';
+  }
+
+  @override
+  String get premiumShared => '此订阅由你的家庭成员支付';
+
+  @override
+  String get premiumChangePlan => '更换套餐';
+
+  @override
+  String get premiumChangePlanHint => '新套餐立即生效，Google Play 会折算已付费的剩余时间';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '你的套餐不包含“$feature”';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return '仅限套餐：$plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle => '此订阅属于另一个 Google 账号，只能使用该账号更换套餐';
 }

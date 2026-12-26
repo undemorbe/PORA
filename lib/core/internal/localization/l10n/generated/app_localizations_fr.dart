@@ -39,6 +39,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonError => 'Erreur';
 
   @override
+  String get authEmailSubtitle =>
+      'Saisissez votre e-mail, nous enverrons un code.';
+
+  @override
+  String get authErrorInvalidEmail => 'Adresse e-mail invalide';
+
+  @override
   String get authErrorInvalidPhone => 'Téléphone ou e-mail invalide !';
 
   @override
@@ -71,9 +78,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authSwitchToEmail => 'Se connecter avec un e-mail';
-
-  @override
-  String get authSwitchToPhone => 'Se connecter avec un numéro de téléphone';
 
   @override
   String get listUrgent => 'Urgent';
@@ -1139,6 +1143,104 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get itemSetsAdd => 'Ajouter un ensemble';
+
+  @override
+  String get itemSetsSave => 'Enregistrer comme ensemble';
+
+  @override
+  String get itemSetsTitle => 'Ensembles';
+
+  @override
+  String get itemSetsMine => 'Mes ensembles';
+
+  @override
+  String get itemSetsBuiltin => 'Ensembles prêts';
+
+  @override
+  String get itemSetsPersonal => 'Personnel';
+
+  @override
+  String get itemSetsAlready => 'Déjà dans la liste';
+
+  @override
+  String itemSetsAddCount(int count) {
+    return 'Ajouter $count';
+  }
+
+  @override
+  String itemSetsAdded(int count) {
+    return 'Articles ajoutés : $count';
+  }
+
+  @override
+  String get itemSetsName => 'Nom';
+
+  @override
+  String get itemSetsItems => 'Articles séparés par des virgules';
+
+  @override
+  String get itemSetsSaveAction => 'Enregistrer';
+
+  @override
+  String get itemSetsEdit => 'Modifier';
+
+  @override
+  String get itemSetsDelete => 'Supprimer';
+
+  @override
+  String itemSetsDeleteConfirm(String name) {
+    return 'Supprimer l’ensemble « $name » ?';
+  }
+
+  @override
+  String get itemSetsLimit =>
+      'Vous avez déjà 50 ensembles : supprimez ceux qui ne servent plus';
+
+  @override
+  String get itemSetsSaved => 'Ensemble enregistré';
+
+  @override
+  String get itemSetsEmpty => 'Pas encore d’ensembles à vous';
+
+  @override
+  String get itemSetsLoadFailed => 'Impossible de charger vos ensembles';
+
+  @override
+  String get setBbqName => 'Barbecue';
+
+  @override
+  String get setBbqItems =>
+      'Viande 1 kg, Oignons 500 g, Charbon 1 pack, Ketchup, Galettes, Légumes';
+
+  @override
+  String get setBreakfastName => 'Petits-déjeuners de la semaine';
+
+  @override
+  String get setBreakfastItems =>
+      'Œufs 10 pcs, Lait 2 l, Pain, Fromage, Fromage blanc, Fruits';
+
+  @override
+  String get setCleaningName => 'Ménage';
+
+  @override
+  String get setCleaningItems =>
+      'Liquide vaisselle, Éponges 1 pack, Sacs poubelle 1 pack, Essuie-tout, Nettoyant sol';
+
+  @override
+  String get setBakingName => 'Pâtisserie';
+
+  @override
+  String get setBakingItems =>
+      'Farine 1 kg, Sucre 1 kg, Œufs 10 pcs, Beurre, Levure chimique';
+
+  @override
+  String get setTripName => 'Pour la route';
+
+  @override
+  String get setTripItems => 'Eau 2 l, Sandwichs, Fruits, Lingettes, En-cas';
+
+  @override
   String get joinListTitle => 'Code d’invitation';
 
   @override
@@ -1299,11 +1401,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Connectez-vous sur un nouvel appareil : Premium s’active tout seul';
 
   @override
-  String get premiumHowPersonal => 'Uniquement pour votre compte';
+  String get premiumHowPersonal => 'Premium pour vous ou votre famille';
 
   @override
   String get premiumHowPersonalSub =>
-      'Votre famille continue d’utiliser les listes partagées gratuitement';
+      'Le forfait familial couvre aussi les membres de votre famille. Les listes partagées restent gratuites avec tous les forfaits';
 
   @override
   String get aiLimitReached =>
@@ -1572,7 +1674,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get passwordSignInTitle => 'Identifiant et mot de passe';
 
   @override
-  String get passwordSignInSubtitle => 'Connexion sans code.';
+  String get passwordSignInSubtitle =>
+      'Saisissez votre identifiant et votre mot de passe.';
 
   @override
   String get passwordSignInButton => 'Se connecter';
@@ -1729,4 +1832,57 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get aiBudgetExceeded =>
       'Le quota AI Pora de ce mois est épuisé. Il sera renouvelé le premier jour du mois prochain';
+
+  @override
+  String get insightsEntrySubtitle =>
+      'Ce que vous achetez le plus et à quelle fréquence';
+
+  @override
+  String searchAddItem(String name) {
+    return 'Ajouter « $name »';
+  }
+
+  @override
+  String get renameList => 'Renommer la liste';
+
+  @override
+  String get premiumHowCancelSubNeutral =>
+      'Là où vous vous êtes abonné. Premium reste actif jusqu’à la fin de la période payée';
+
+  @override
+  String get premiumPaymentProblemSubNeutral =>
+      'Mettez à jour votre moyen de paiement là où vous vous êtes abonné pour garder Premium';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      'Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement sera désactivé.';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return 'Premium pour la famille : jusqu’à $count personnes, quota AI commun';
+  }
+
+  @override
+  String get premiumShared => 'Un membre de votre famille paie cet abonnement';
+
+  @override
+  String get premiumChangePlan => 'Changer de forfait';
+
+  @override
+  String get premiumChangePlanHint =>
+      'Le nouveau forfait prend effet immédiatement. Google Play déduit le temps déjà payé';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '« $feature » n’est pas inclus dans votre forfait';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return 'Seulement avec les forfaits : $plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle =>
+      'Cet abonnement est lié à un autre compte Google. Le forfait ne peut être changé que depuis ce compte';
 }

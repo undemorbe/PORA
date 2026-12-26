@@ -1,8 +1,15 @@
 /** Методы API бэкенда Pora. */
+import { signUpAttribution, type Attribution } from '../domain/attribution';
 import { api, type Tokens } from './client';
-import type { BriefItem, Family, Item, ListInfo, NewItem, Person, PopularProduct, Subscription } from './types';
+import type { BriefItem, Family, Item, ListInfo, NewItem, PasswordLogin, Person, Plan, PopularProduct, Subscription } from './types';
 
 const id = encodeURIComponent;
+
+/** Источник перехода для регистрации; неизвестный не отправляется. */
+function signUpSource(): { attribution?: Attribution } {
+  const attribution = signUpAttribution();
+  return Object.keys(attribution).length ? { attribution } : {};
+}
 
 /** Телефон и почта уходят в разных полях. */
 export function destinationBody(destination: string): { phone: string } | { email: string } {
@@ -22,8 +29,15 @@ export const pora = {
     api<Tokens & { status: string }>('/authorize/verify-otp', {
       method: 'POST',
       auth: false,
-      body: { ...destinationBody(destination), otp, client: 'web' },
+      body: { ...destinationBody(destination), otp, client: 'web', ...signUpSource() },
     }),
+  passwordLogin: (body: PasswordLogin) =>
+    api<Tokens>('/authorize/login', { method: 'POST', auth: false, body: { ...body, client: 'web' } }),
+  passwordRegister: (body: PasswordLogin) =>
+    api<Tokens>('/authorize/register', { method: 'POST', auth: false, body: { ...body, client: 'web', ...signUpSource() } }),
+  /** Пустой логин — пароль ещё не задан. */
+  passwordInfo: () => api<{ login: string }>('/authorize/password'),
+  setPassword: (body: PasswordLogin & { 'current-password'?: string }) => api('/authorize/password', { method: 'PUT', body }),
   logout: () => api('/authorize/logout', { method: 'POST' }),
 
   me: () => api<Person>('/user/me'),
@@ -48,6 +62,9 @@ export const pora = {
     api<{ id: string }>('/lists/create-list', { method: 'POST', body: { name, 'family-id': family } }),
   deleteList: (list: string) => api(`/lists/${id(list)}`, { method: 'DELETE' }),
 
+  /** Сообщает семье, что вы идёте в магазин. */
+  callFamily: (list: string) => api<{ notified: number }>(`/lists/${id(list)}/shopping-trip`, { method: 'POST' }),
+
   addItem: (list: string, body: NewItem) => api(`/lists/${id(list)}/item`, { method: 'POST', body }),
   item: (item: string) => api<Item>(`/items/${id(item)}`),
   changeItem: (item: string, body: NewItem) => api(`/items/${id(item)}`, { method: 'PUT', body }),
@@ -63,9 +80,12 @@ export const pora = {
   brief: () => api<{ 'brief-items': BriefItem[] | null }>('/user/statistics/get_brief'),
 
   subscription: () => api<Subscription>('/subscription'),
+  plans: () => api<{ plans: Plan[] | null }>('/subscription/plans'),
   support: (title: string, message: string) => api('/help/message', { method: 'POST', body: { title, message } }),
   aiChat: (body: object) =>
     api<{ choices: { message: { content: string } }[] }>('/ai/chat/completions', { method: 'POST', body }),
+  productIcon: (name: string) => api<{ icon: string; section: string }>('/ai/icon', { method: 'POST', body: { name } }),
   recipePage: (body: object) => api<object>('/recipes/page', { method: 'POST', body }),
   events: (events: object[]) => api('/analytics/events', { method: 'POST', body: { events } }),
+  visits: (events: object[]) => api('/visits', { method: 'POST', auth: false, keepalive: true, body: { events } }),
 };

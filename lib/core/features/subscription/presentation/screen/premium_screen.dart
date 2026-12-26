@@ -6,7 +6,9 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/subscription/domain/entity/premium_feature.dart';
 import 'package:pora/core/features/subscription/domain/entity/premium_plan.dart';
+import 'package:pora/core/features/subscription/domain/entity/subscription.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/features/subscription/presentation/widgets/plan_tile.dart';
 import 'package:pora/core/features/subscription/presentation/widgets/premium_how_card.dart';
@@ -24,15 +26,18 @@ import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
+import 'package:pora/core/internal/widgets/section_label.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 
 /// Экран подписки: возможности Premium, тарифы и состояние подписки.
-/// [source] — что привело на экран, для аналитики.
+/// [source] — что привело на экран, для аналитики; [feature] — функция,
+/// которой не хватило.
 @RoutePage()
 class PremiumPage extends StatefulWidget {
-  const PremiumPage({super.key, this.source = 'link'});
+  const PremiumPage({super.key, this.source = 'link', this.feature});
 
   final String source;
+  final PremiumFeature? feature;
 
   @override
   State<PremiumPage> createState() => _PremiumPageState();
@@ -71,11 +76,13 @@ class _PremiumPageState extends State<PremiumPage> {
         PremiumNotice.delayed => l.premiumNoticeDelayed,
         PremiumNotice.otherAccount => l.premiumNoticeOtherAccount,
         PremiumNotice.nothingToRestore => l.premiumNoticeNothing,
+        PremiumNotice.otherGoogleAccount => l.premiumNoticeOtherGoogle,
         PremiumNotice.failed => l.premiumNoticeFailed,
       },
       type: switch (notice) {
         PremiumNotice.activated => PoraSnackType.success,
         PremiumNotice.failed ||
+        PremiumNotice.otherGoogleAccount ||
         PremiumNotice.otherAccount => PoraSnackType.failure,
         _ => PoraSnackType.info,
       },
@@ -144,12 +151,23 @@ class _PremiumPageState extends State<PremiumPage> {
                     PoraSettingRow(
                       icon: PhosphorIconsRegular.calendarDots,
                       label: l.premiumFeatureWeekMenu,
-                      subtitle: l.premiumFeatureWeekMenuSub,
+                      subtitle: _withPlans(
+                        l.premiumFeatureWeekMenuSub,
+                        PremiumFeature.weekMenu,
+                      ),
                     ),
                     PoraSettingRow(
                       icon: PhosphorIconsRegular.cookingPot,
                       label: l.premiumFeatureRecipes,
                       subtitle: l.premiumFeatureRecipesSub,
+                    ),
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.chartBar,
+                      label: l.insightsTitle,
+                      subtitle: _withPlans(
+                        l.insightsEntrySubtitle,
+                        PremiumFeature.insights,
+                      ),
                     ),
                   ],
                 ),
@@ -158,9 +176,10 @@ class _PremiumPageState extends State<PremiumPage> {
                   Text(l.premiumFreeKept, style: muted),
                 ],
                 const SizedBox(height: PoraSpacing.xl),
-                if (showStatus)
-                  PremiumStatusCard(status: status, onManage: _manage)
-                else
+                if (showStatus) ...[
+                  PremiumStatusCard(status: status, onManage: _manage),
+                  ..._changePlan(context, status, muted),
+                ] else
                   ..._offer(context, muted),
                 const SizedBox(height: PoraSpacing.xl),
                 const PremiumHowCard(),
@@ -195,10 +214,90 @@ class _PremiumPageState extends State<PremiumPage> {
         PoraOutlineButton(label: l.retry, onPressed: _store.loadPlans),
       ];
     }
-    final PremiumPlan plan = plans.firstWhere(
-      (p) => p.id == _selectedId,
-      orElse: () => plans.first,
-    );
+    return [
+      ..._choice(
+        plans,
+        muted,
+        label: (plan) =>
+            plan.trialPeriod == null ? l.premiumSubscribe : l.premiumTryFree,
+      ),
+      TextButton(
+        onPressed: _store.busy ? null : _store.restore,
+        child: Text(l.premiumRestore),
+      ),
+    ];
+  }
+
+  /// Чего не хватает в действующем тарифе и на какой его можно сменить.
+  List<Widget> _changePlan(
+    BuildContext context,
+    SubscriptionEntity status,
+    TextStyle muted,
+  ) {
+    final l = context.l10n;
+    final feature = widget.feature;
+    final lacking = feature != null && !status.allows(feature);
+    // Выданный вручную Premium меняем, только если он чего-то не даёт.
+    final canChange =
+        !status.shared &&
+        !status.hasPaymentProblem &&
+        status.plan != null &&
+        (status.isFromGooglePlay || lacking);
+    final plans = canChange && _store.billing != null
+        ? _store.plans
+              .where((p) => p.details != null && p.details!.code != status.plan)
+              .toList()
+        : const <PremiumPlan>[];
+    return [
+      if (lacking && status.premium) ...[
+        const SizedBox(height: PoraSpacing.lg),
+        Text(
+          l.premiumNotInPlan(switch (feature) {
+            PremiumFeature.weekMenu => l.premiumFeatureWeekMenu,
+            PremiumFeature.insights => l.insightsTitle,
+          }),
+          style: PoraText.body,
+        ),
+      ],
+      if (plans.isNotEmpty) ...[
+        const SizedBox(height: PoraSpacing.xl),
+        SectionLabel(l.premiumChangePlan),
+        ..._choice(plans, muted, label: (_) => l.premiumChangePlan),
+        if (status.isFromGooglePlay) ...[
+          const SizedBox(height: PoraSpacing.sm),
+          Text(
+            l.premiumChangePlanHint,
+            style: muted,
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ],
+    ];
+  }
+
+  /// Подпись функции и тарифы, в которых она есть, если она есть не во всех.
+  String _withPlans(String text, PremiumFeature feature) {
+    final details = _store.plans.map((p) => p.details).nonNulls.toList();
+    final names = [
+      for (final d in details)
+        if (d.includes(feature)) d.name,
+    ];
+    return names.isEmpty || names.length == details.length
+        ? text
+        : '$text\n${context.l10n.premiumOnlyInPlans(names.join(', '))}';
+  }
+
+  /// Выбор тарифа. Заранее отмечен самый дешёвый из тех, где есть всё.
+  List<Widget> _choice(
+    List<PremiumPlan> plans,
+    TextStyle muted, {
+    required String Function(PremiumPlan) label,
+  }) {
+    final l = context.l10n;
+    final plan =
+        plans.where((p) => p.id == _selectedId).firstOrNull ??
+        plans.where((p) => p.includesEverything).firstOrNull ??
+        plans.first;
     final price = '${plan.price} / ${periodText(l, plan.period)}';
     return [
       for (final p in plans) ...[
@@ -211,7 +310,7 @@ class _PremiumPageState extends State<PremiumPage> {
       ],
       const SizedBox(height: PoraSpacing.sm),
       PoraPrimaryButton(
-        label: plan.trialPeriod == null ? l.premiumSubscribe : l.premiumTryFree,
+        label: label(plan),
         isLoading: _store.busy,
         onPressed: _store.busy ? null : () => _store.buy(plan),
       ),
@@ -222,10 +321,6 @@ class _PremiumPageState extends State<PremiumPage> {
             : l.premiumTermsTrial(periodText(l, plan.trialPeriod!), price),
         style: muted,
         textAlign: TextAlign.center,
-      ),
-      TextButton(
-        onPressed: _store.busy ? null : _store.restore,
-        child: Text(l.premiumRestore),
       ),
     ];
   }

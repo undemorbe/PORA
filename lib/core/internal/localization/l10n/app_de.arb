@@ -36,6 +36,14 @@
     "@commonError": {
         "description": "commonError"
     },
+    "authEmailSubtitle": "Gib deine E-Mail ein, wir senden dir einen Code.",
+    "@authEmailSubtitle": {
+        "description": "Subtitle of the email code screen in the app"
+    },
+    "authErrorInvalidEmail": "Ungültige E-Mail-Adresse",
+    "@authErrorInvalidEmail": {
+        "description": "Invalid email on the email code screen"
+    },
     "authErrorInvalidPhone": "Ungültige Telefonnummer / E-Mail-Adresse!",
     "@authErrorInvalidPhone": {
         "description": "Invalid phone on auth screen"
@@ -77,10 +85,6 @@
     "authSwitchToEmail": "Mit E-Mail anmelden",
     "@authSwitchToEmail": {
         "description": "authSwitchToEmail"
-    },
-    "authSwitchToPhone": "Mit Telefonnummer anmelden",
-    "@authSwitchToPhone": {
-        "description": "authSwitchToPhone"
     },
     "listUrgent": "Dringend",
     "@listUrgent": {
@@ -1045,6 +1049,56 @@
             }
         }
     },
+    "itemSetsAdd": "Set hinzufügen",
+    "itemSetsSave": "Als Set speichern",
+    "itemSetsTitle": "Sets",
+    "itemSetsMine": "Meine Sets",
+    "itemSetsBuiltin": "Fertige Sets",
+    "itemSetsPersonal": "Persönlich",
+    "itemSetsAlready": "Schon in der Liste",
+    "itemSetsAddCount": "{count} hinzufügen",
+    "@itemSetsAddCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsAdded": "Hinzugefügt: {count}",
+    "@itemSetsAdded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemSetsName": "Name",
+    "itemSetsItems": "Artikel, durch Kommas getrennt",
+    "itemSetsSaveAction": "Speichern",
+    "itemSetsEdit": "Bearbeiten",
+    "itemSetsDelete": "Löschen",
+    "itemSetsDeleteConfirm": "Set „{name}“ löschen?",
+    "@itemSetsDeleteConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "itemSetsLimit": "Du hast schon 50 Sets: lösche nicht benötigte",
+    "itemSetsSaved": "Set gespeichert",
+    "itemSetsEmpty": "Noch keine eigenen Sets",
+    "itemSetsLoadFailed": "Sets konnten nicht geladen werden",
+    "setBbqName": "Grillen",
+    "setBbqItems": "Fleisch 1 kg, Zwiebeln 500 g, Grillkohle 1 pack, Ketchup, Fladenbrot, Gemüse",
+    "setBreakfastName": "Frühstück für die Woche",
+    "setBreakfastItems": "Eier 10 stk, Milch 2 l, Brot, Käse, Quark, Obst",
+    "setCleaningName": "Putzen",
+    "setCleaningItems": "Spülmittel, Schwämme 1 pack, Müllbeutel 1 pack, Küchenrolle, Bodenreiniger",
+    "setBakingName": "Backen",
+    "setBakingItems": "Mehl 1 kg, Zucker 1 kg, Eier 10 stk, Butter, Backpulver",
+    "setTripName": "Für unterwegs",
+    "setTripItems": "Wasser 2 l, Belegte Brote, Obst, Feuchttücher, Snacks",
     "joinListTitle": "Einladungscode",
     "joinListHint": "Die einladende Person findet ihn im Listenmenü unter „Einladen“.",
     "joinListFailed": "Der Code passt nicht. Prüfe ihn und versuche es noch einmal.",
@@ -1093,8 +1147,8 @@
     "premiumHowCancelSub": "In Google Play. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv",
     "premiumHowAccount": "Mit deinem Pora-Konto verknüpft",
     "premiumHowAccountSub": "Melde dich auf einem neuen Gerät an – Premium wird automatisch aktiviert",
-    "premiumHowPersonal": "Nur für dein Konto",
-    "premiumHowPersonalSub": "Deine Familie nutzt gemeinsame Listen weiterhin kostenlos",
+    "premiumHowPersonal": "Premium für dich oder deine Familie",
+    "premiumHowPersonalSub": "Der Familientarif gilt auch für die Mitglieder deiner Familie. Gemeinsame Listen bleiben mit jedem Tarif kostenlos",
     "aiLimitReached": "Das heutige Limit für AI Pora ist erreicht. Komm morgen wieder",
     "aiPremiumRequired": "AI Pora ist mit Premium verfügbar",
     "periodDays": "{count, plural, =1{Tag} other{{count} Tage}}",
@@ -1220,7 +1274,7 @@
     "helpFaqDeleteAccountA": "Öffne den Tab Profil und tippe unten auf Konto löschen.",
     "authPasswordSignIn": "Mit Login und Passwort anmelden",
     "passwordSignInTitle": "Login und Passwort",
-    "passwordSignInSubtitle": "Anmeldung ohne Code.",
+    "passwordSignInSubtitle": "Gib Login und Passwort ein.",
     "passwordSignInButton": "Anmelden",
     "passwordRegisterTitle": "Neues Konto",
     "passwordRegisterSubtitle": "Wähle Login und Passwort. Telefon und E-Mail sind nicht nötig.",
@@ -1261,5 +1315,18 @@
     "premiumAiLeft": "Verbleibendes AI-Kontingent: {percent} %",
     "premiumAiLeftSub": "Wird am Ersten des nächsten Monats erneuert",
     "premiumPlanAi": "Etwa {count} AI-Anfragen pro Monat",
-    "aiBudgetExceeded": "Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert"
+    "aiBudgetExceeded": "Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert",
+    "insightsEntrySubtitle": "Was du am meisten kaufst und wie oft",
+    "searchAddItem": "„{name}“ hinzufügen",
+    "renameList": "Liste umbenennen",
+    "premiumHowCancelSubNeutral": "Dort, wo du das Abo abgeschlossen hast. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv",
+    "premiumPaymentProblemSubNeutral": "Aktualisiere deine Zahlungsmethode dort, wo du das Abo abgeschlossen hast, um Premium zu behalten",
+    "deleteAccountBodyNeutral": "Dein Profil, deine persönlichen Listen und Nutzungsdaten werden dauerhaft gelöscht. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Dies kann nicht rückgängig gemacht werden. Die Verlängerung des Abos wird deaktiviert.",
+    "premiumPlanFamily": "Premium für die Familie: bis zu {count} Personen, gemeinsames AI-Kontingent",
+    "premiumShared": "Ein Mitglied deiner Familie bezahlt dieses Abo",
+    "premiumChangePlan": "Tarif wechseln",
+    "premiumChangePlanHint": "Der neue Tarif gilt sofort. Google Play rechnet die bereits bezahlte Zeit an",
+    "premiumNotInPlan": "„{feature}“ ist in deinem Tarif nicht enthalten",
+    "premiumOnlyInPlans": "Nur in den Tarifen: {plans}",
+    "premiumNoticeOtherGoogle": "Dieses Abo gehört zu einem anderen Google-Konto. Der Tarif lässt sich nur dort wechseln"
 }

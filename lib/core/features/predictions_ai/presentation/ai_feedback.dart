@@ -11,6 +11,9 @@ String? aiErrorText(BuildContext context, ApiErrorCode? code) => switch (code) {
   ApiErrorCode.aiLimitReached => context.l10n.aiLimitReached,
   ApiErrorCode.aiBudgetExceeded => context.l10n.aiBudgetExceeded,
   ApiErrorCode.premiumRequired => context.l10n.aiPremiumRequired,
+  ApiErrorCode.planUpgradeRequired => context.l10n.premiumNotInPlan(
+    context.l10n.premiumFeatureWeekMenu,
+  ),
   _ => null,
 };
 

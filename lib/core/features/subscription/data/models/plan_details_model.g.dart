@@ -14,6 +14,9 @@ PlanDetailsModel _$PlanDetailsModelFromJson(Map<String, dynamic> json) =>
           .map((e) => e as String)
           .toList(),
       aiRequests: (json['ai-requests'] as num).toInt(),
+      weekMenu: json['week-menu'] as bool? ?? true,
+      insights: json['insights'] as bool? ?? true,
+      members: (json['members'] as num?)?.toInt() ?? 1,
     );
 
 PlanDetailsListModel _$PlanDetailsListModelFromJson(

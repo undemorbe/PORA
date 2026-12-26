@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router';
 import { track } from './api/events';
 import { hasSession } from './api/client';
+import { trackGuestPage } from './api/visits';
 
 /** Имена маршрутов — как у экранов приложения: по ним считается статистика. */
 export const router = createRouter({
@@ -13,6 +14,7 @@ export const router = createRouter({
     })),
     { path: '/support', name: 'SupportRoute', component: () => import('./pages/SupportPage.vue'), meta: { public: true, bare: true } },
     { path: '/login', name: 'AuthRoute', component: () => import('./pages/LoginPage.vue'), meta: { public: true, bare: true } },
+    { path: '/login/password', name: 'PasswordAuthRoute', component: () => import('./pages/PasswordLoginPage.vue'), meta: { public: true, bare: true } },
     { path: '/welcome', name: 'UserCreateProfileRoute', component: () => import('./pages/ProfilePage.vue'), meta: { bare: true } },
     { path: '/', name: 'GroupsRoute', component: () => import('./pages/ListsPage.vue') },
     { path: '/lists/:id', name: 'ListRoute', component: () => import('./pages/ListPage.vue'), props: true },
@@ -23,11 +25,14 @@ export const router = createRouter({
     { path: '/join/:code?', name: 'InvitationConnectRoute', component: () => import('./pages/JoinPage.vue'), props: true },
     { path: '/pora', name: 'PredictionsRoute', component: () => import('./pages/PoraPage.vue') },
     { path: '/pora/chat', name: 'ChatRoute', component: () => import('./pages/ChatPage.vue') },
+    { path: '/pora/menu', name: 'WeekMenuRoute', component: () => import('./pages/WeekMenuPage.vue') },
     { path: '/insights', name: 'InsightsRoute', component: () => import('./pages/InsightsPage.vue') },
     { path: '/notifications', name: 'NotificationsRoute', component: () => import('./pages/NotificationsPage.vue') },
     { path: '/settings', name: 'SettingsRoute', component: () => import('./pages/SettingsPage.vue') },
     { path: '/settings/profile', name: 'ProfileEditRoute', component: () => import('./pages/ProfilePage.vue'), props: { editing: true } },
     { path: '/settings/assistant', name: 'AdvancedSettingsRoute', component: () => import('./pages/AssistantSettingsPage.vue') },
+    { path: '/settings/password', name: 'PasswordSettingsRoute', component: () => import('./pages/PasswordSettingsPage.vue') },
+    { path: '/settings/help', name: 'HelpRoute', component: () => import('./pages/HelpPage.vue') },
     { path: '/premium', name: 'PremiumRoute', component: () => import('./pages/PremiumPage.vue') },
     { path: '/:path(.*)*', name: 'NotFound', component: () => import('./pages/NotFoundPage.vue') },
   ],
@@ -45,10 +50,13 @@ router.beforeEach((to) => {
     if (to.path === '/') return { name: 'LandingRoute' };
     return { name: 'AuthRoute', query: { next: to.fullPath } };
   }
-  if (to.name === 'AuthRoute' && hasSession()) return nextPath(to);
+  if ((to.name === 'AuthRoute' || to.name === 'PasswordAuthRoute') && hasSession()) return nextPath(to);
   return true;
 });
 
 router.afterEach((to, from, failure) => {
-  if (!failure && to.name !== from.name) track('screen_view', { screen: String(to.name) });
+  if (failure || to.name === from.name) return;
+  const page = String(to.name);
+  track('screen_view', { screen: page });
+  trackGuestPage(page);
 });

@@ -56,6 +56,7 @@ export 'package:pora/core/features/lists/data/service/lists_service.dart';
 export 'package:pora/core/features/lists/domain/repository/lists_repository.dart';
 export 'package:pora/core/features/lists/domain/usecase/create_list.dart';
 export 'package:pora/core/features/lists/domain/usecase/delete_list.dart';
+export 'package:pora/core/features/lists/domain/usecase/rename_list.dart';
 export 'package:pora/core/features/lists/domain/usecase/start_shopping_trip.dart';
 export 'package:pora/core/features/lists/domain/usecase/get_families_lists.dart';
 export 'package:pora/core/features/item_detail/data/datasource/items_remote.dart';
@@ -115,3 +116,5 @@ export 'package:pora/core/features/insights/domain/usecase/get_all_user_products
 export 'package:pora/core/features/insights/domain/usecase/get_login_times.dart';
 export 'package:pora/core/features/insights/domain/usecase/get_popular_products.dart';
 export 'package:pora/core/features/insights/presentation/store/statistics_store.dart';
+export 'package:pora/core/features/item_sets/data/item_sets_remote.dart';
+export 'package:pora/core/features/item_sets/presentation/item_sets_store.dart';

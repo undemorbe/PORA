@@ -42,6 +42,7 @@ const add = () =>
       </label>
       <button type="submit" class="btn btn-primary" :disabled="action.busy || !dollars">Изменить бюджет</button>
     </form>
+    <p class="muted">В семейном тарифе бюджет общий: изменение увидят все участники.</p>
     <p v-if="!data.plan" class="muted">Добавленный бюджет заработает, когда у пользователя будет Premium.</p>
     <p v-if="action.done" class="success-text" role="status">Бюджет изменён</p>
     <p v-if="action.error" class="error-text" role="alert">{{ action.error }}</p>

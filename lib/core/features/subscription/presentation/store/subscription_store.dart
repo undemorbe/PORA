@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:mobx/mobx.dart';
+import 'package:pora/core/features/subscription/domain/entity/premium_feature.dart';
 import 'package:pora/core/features/subscription/domain/entity/premium_plan.dart';
 import 'package:pora/core/features/subscription/domain/entity/subscription.dart';
 import 'package:pora/core/features/subscription/domain/repository/subscription_repository.dart';
@@ -27,6 +30,9 @@ enum PremiumNotice {
   /// Покупка уже привязана к другому аккаунту Pora.
   otherAccount,
   nothingToRestore,
+
+  /// Действующую подписку оплатили с другого аккаунта Google.
+  otherGoogleAccount,
   failed,
 }
 
@@ -128,10 +134,11 @@ abstract class _SubscriptionStoreBase with Store {
     if (status != null && !isPremium) await _checkPurchases();
   }
 
-  /// Есть ли Premium; если состояние ещё не загружено — загружает.
-  Future<bool> hasPremium() async {
+  /// Есть ли Premium (и входит ли в тариф [feature]); если состояние ещё не
+  /// загружено — загружает.
+  Future<bool> hasPremium([PremiumFeature? feature]) async {
     if (status == null) await refresh();
-    return isPremium;
+    return status?.allows(feature) ?? false;
   }
 
   /// Можно ли создать ещё один список. Без связи с сервером не мешаем:
@@ -172,13 +179,24 @@ abstract class _SubscriptionStoreBase with Store {
     notice = null;
     try {
       if (status == null) await refresh();
-      final account = status?.billingAccountId;
+      final current = status;
+      ChangeSubscriptionParam? change;
+      if (current != null && current.premium && current.isFromGooglePlay) {
+        final old = await _currentPurchase();
+        // Без старой покупки Google оформил бы вторую подписку рядом с первой.
+        if (old == null) return _finish(PremiumNotice.otherGoogleAccount);
+        change = ChangeSubscriptionParam(
+          oldPurchaseDetails: old,
+          replacementMode: ReplacementMode.withTimeProration,
+        );
+      }
       final started =
-          account != null &&
+          current != null &&
           await billing!.buyNonConsumable(
-            purchaseParam: PurchaseParam(
+            purchaseParam: GooglePlayPurchaseParam(
               productDetails: plan.product,
-              applicationUserName: account,
+              applicationUserName: current.billingAccountId,
+              changeSubscriptionParam: change,
             ),
           );
       // Результат придёт в [onPurchases].
@@ -187,6 +205,17 @@ abstract class _SubscriptionStoreBase with Store {
       Logger.talker.warning('Purchase failed to start', e, s);
       _finish(PremiumNotice.failed);
     }
+  }
+
+  /// Действующая подписка в Google Play на этом устройстве.
+  Future<GooglePlayPurchaseDetails?> _currentPurchase() async {
+    final response = await billing!
+        .getPlatformAddition<InAppPurchaseAndroidPlatformAddition>()
+        .queryPastPurchases();
+    if (response.error != null) throw response.error!;
+    return response.pastPurchases
+        .where((p) => p.productID == premiumProductId)
+        .firstOrNull;
   }
 
   @action

@@ -121,4 +121,80 @@ void main() {
     await t.pumpAndSettle();
     expect(await prefs.hasSeen(HintTour.list), isFalse);
   });
+
+  group('while the page is still sliding in', () {
+    /// Открывает экран с целью и запускает тур посреди перехода.
+    Future<void> openPage(WidgetTester t, HintTourPrefs prefs) async {
+      await pumpTargets(t);
+      Navigator.of(screenContext).push(
+        MaterialPageRoute<void>(
+          builder: (_) => Scaffold(
+            body: Builder(
+              builder: (context) {
+                screenContext = context;
+                return Align(
+                  alignment: Alignment.topLeft,
+                  child: SizedBox(key: detached, width: 100, height: 60),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 50));
+      runHintTour(screenContext, HintTour.list, [
+        CoachMarkStep(target: detached, title: 'Tile', body: 'Tile body'),
+      ], prefs: prefs);
+      await t.pump();
+    }
+
+    testWidgets('the frame lands on the settled target', (t) async {
+      await openPage(t, HintTourPrefs(FakeLocalDB()));
+      await t.pumpAndSettle();
+
+      expect(find.text('Tile'), findsOneWidget);
+      expect(
+        find
+            .descendant(
+              of: find.byType(CoachMarks),
+              matching: find.byType(CustomPaint),
+            )
+            .first,
+        paints..rrect(
+          rrect: RRect.fromRectAndRadius(
+            t.getRect(find.byKey(detached)).inflate(6),
+            const Radius.circular(16),
+          ),
+        ),
+      );
+
+      await t.tap(find.byKey(CoachMarks.nextKey));
+      await t.pumpAndSettle();
+    }, variant: TargetPlatformVariant.mobile());
+
+    testWidgets('leaving before it settles shows nothing', (t) async {
+      final prefs = HintTourPrefs(FakeLocalDB());
+      await openPage(t, prefs);
+      Navigator.of(screenContext).pop();
+      await t.pumpAndSettle();
+
+      expect(find.text('Tile'), findsNothing);
+      expect(await prefs.hasSeen(HintTour.list), isFalse);
+    });
+
+    testWidgets('a page removed at once does not block the tour', (t) async {
+      final prefs = HintTourPrefs(FakeLocalDB());
+      await openPage(t, prefs);
+      final navigator = Navigator.of(screenContext);
+      navigator.removeRoute(ModalRoute.of(screenContext)!);
+      await t.pumpAndSettle();
+
+      await openPage(t, prefs);
+      await t.pumpAndSettle();
+      expect(find.text('Tile'), findsOneWidget);
+      await t.tap(find.byKey(CoachMarks.nextKey));
+      await t.pumpAndSettle();
+    });
+  });
 }

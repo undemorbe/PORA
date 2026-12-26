@@ -63,6 +63,12 @@ import 'package:pora/core/internal/theme/store/theme_store.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/recipe/presentation/screen/recipe_import_screen.dart';
+import 'package:pora/core/features/insights/presentation/widgets/insights_entry_card.dart';
+import 'package:pora/core/features/invitation/data/models/link_code_model.dart';
+import 'package:pora/core/features/invitation/domain/entity/link_code.dart';
+import 'package:pora/core/features/invitation/domain/repository/invitations_repository.dart';
+import 'package:pora/core/features/invitation/domain/usecase/get_invite_code.dart';
+import 'package:pora/core/features/invitation/presentation/screen/household_screen.dart';
 
 import '../helpers/fake_ai.dart';
 import '../helpers/fake_local_db.dart';
@@ -87,6 +93,21 @@ class _Groups extends GroupsStore {
   }
 
   final created = <String>[];
+  final renamed = <(String, String)>[];
+  Failure? renameFailure;
+
+  @override
+  Future<Failure?> renameList(String lid, String name) async {
+    if (renameFailure != null) return renameFailure;
+    renamed.add((lid, name));
+    final i = groups.indexWhere((g) => g.list.id == lid);
+    groups[i] = GroupEntity(
+      list: ListModel(id: lid, name: name, sections: const []),
+      familyId: groups[i].familyId,
+      members: groups[i].members,
+    );
+    return null;
+  }
 
   @override
   Future<void> load() async {}
@@ -105,6 +126,21 @@ class _Users implements UserRepository {
   @override
   Future<Either<Failure, UserEntity>> getUser() async => Right(
     const UserEntity(id: 'u-1', name: 'Аня', email: 'anya@example.com'),
+  );
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _Invitations implements InvitationsRepository {
+  @override
+  Future<Either<Failure, LinkCodeEntity>> getInviteCode({
+    required String familyId,
+  }) async => Right(
+    const LinkCodeModel(
+      linkCode: 'aB3dE5fG7hJ9',
+      linkUrl: 'https://example.com/invite/aB3dE5fG7hJ9',
+    ),
   );
 
   @override
@@ -155,10 +191,13 @@ void main() {
         ),
       ),
     );
-    premium = FakeSubscriptionRepository();
+    premium = FakeSubscriptionRepository()..plansResult = Right(tierDetails);
     GetIt.I
       ..registerSingleton(
-        SubscriptionStore(repository: premium, billing: FakeBilling()),
+        SubscriptionStore(
+          repository: premium,
+          billing: FakeBilling()..products = tierProducts(),
+        ),
       )
       ..registerSingleton<GroupsStore>(
         _Groups([
@@ -183,6 +222,9 @@ void main() {
       ..registerSingleton(LastListPrefs(FakeLocalDB()))
       ..registerSingleton(await _seenHints())
       ..registerFactory(() => GetUserUseCase(_Users()))
+      ..registerFactory(
+        () => GetInviteCodeUseCase(invitationsRepository: _Invitations()),
+      )
       ..registerFactory(
         () => GetPasswordLoginUseCase(
           repository: FakePasswordAuth()..login = 'anya',
@@ -239,6 +281,9 @@ void main() {
       destination: 'anya@example.com',
     ),
     'name': () => const UserCreateProfilePage(),
+    'invite': () => const InvitePage(familyId: 'f'),
+    'insights-entry': () =>
+        Scaffold(body: ListView(children: const [InsightsEntryCard()])),
     'join': () => const InvitationConnectPage(linkCode: ''),
     'week-menu': () => const WeekMenuPage(),
     'chat-empty': () => Scaffold(
@@ -385,6 +430,73 @@ void main() {
     });
   }
 
+  testWidgets('home: a list is renamed from its menu', (t) async {
+    final groups = GetIt.I<GroupsStore>() as _Groups;
+    await pumpScreen(t, const GroupsPage());
+    await t.tap(find.byTooltip('Ещё: Дача'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Переименовать список'));
+    await t.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'Дача'), findsOne);
+
+    // Без связи с сервером шторка остаётся открытой с набранным названием.
+    groups.renameFailure = const NetworkFailure();
+    await t.enterText(find.byType(TextField), ' Гараж ');
+    await t.tap(find.text('Сохранить'));
+    await t.pumpAndSettle();
+    expect(find.text(' Гараж '), findsOne);
+    expect(groups.renamed, isEmpty);
+    await shot(t, 'rename-failed');
+
+    groups.renameFailure = null;
+    await t.tap(find.text('Сохранить'));
+    await t.pumpAndSettle();
+    expect(groups.renamed, [('l-2', 'Гараж')]);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Гараж'), findsOne);
+  });
+
+  testWidgets('list: the title follows the rename', (t) async {
+    await pumpScreen(t, const ListPage(listId: 'l-1', listName: 'Продукты'));
+    await t.tap(find.byTooltip('Ещё'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Переименовать список'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField).last, 'Гараж');
+    await t.tap(find.text('Сохранить'));
+    await t.pumpAndSettle();
+    expect(find.text('Гараж'), findsOne);
+    expect(find.text('Продукты'), findsNothing);
+  });
+
+  for (final active in [false, true]) {
+    testWidgets('insights entry: Premium $active', (t) async {
+      premium.statusResult = Right(subscription(premium: active));
+      await GetIt.I<SubscriptionStore>().refresh();
+      await pumpScreen(t, const Scaffold(body: InsightsEntryCard()));
+      expect(
+        find.byIcon(PhosphorIconsBold.lockSimple),
+        active ? findsNothing : findsOne,
+      );
+      await t.tap(find.text('Инсайты'));
+      await t.pumpAndSettle();
+      expect(find.text('premium-screen'), active ? findsNothing : findsOne);
+      expect(find.text('insights-screen'), active ? findsOne : findsNothing);
+    });
+  }
+
+  testWidgets('insights entry: locked in a plan without insights', (t) async {
+    premium.statusResult = Right(
+      subscription(premium: true, plan: 'Solo', insights: false),
+    );
+    await GetIt.I<SubscriptionStore>().refresh();
+    await pumpScreen(t, const Scaffold(body: InsightsEntryCard()));
+    expect(find.byIcon(PhosphorIconsBold.lockSimple), findsOne);
+    await t.tap(find.text('Инсайты'));
+    await t.pumpAndSettle();
+    expect(find.text('premium-screen'), findsOne);
+  });
+
   testWidgets('shop mode: the big button stays in place', (t) async {
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       SystemChannels.platform,
@@ -437,6 +549,78 @@ void main() {
     await t.pumpAndSettle();
     final screen = t.view.physicalSize.height / t.view.devicePixelRatio;
     expect(t.getRect(input).bottom, lessThanOrEqualTo(screen - 300));
+  });
+
+  testWidgets('list: search opens on top and offers to add what is missing', (
+    t,
+  ) async {
+    await loadedStore(t);
+    await pumpScreen(t, const ListPage(listId: 'l-1', listName: 'Продукты'));
+    await t.pumpAndSettle();
+    await t.tap(find.byIcon(PhosphorIconsRegular.magnifyingGlass));
+    await t.pumpAndSettle();
+    expect(find.byType(QuickAddBar), findsNothing);
+    final field = find.byType(TextField);
+    expect(t.getRect(field).top, lessThan(80));
+
+    await t.enterText(field, 'мол');
+    await t.pumpAndSettle();
+    expect(find.byType(ProductTile), findsOne);
+
+    await t.enterText(field, 'Кефир');
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.text('Добавить «Кефир»'));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(shop.items.map((i) => i['name']), contains('Кефир'));
+    // Поиск закрылся, весь список снова на экране.
+    expect(find.byType(QuickAddBar), findsOne);
+  });
+
+  testWidgets('list: system back closes the search first', (t) async {
+    await loadedStore(t);
+    await pumpScreen(t, const ListPage(listId: 'l-1', listName: 'Продукты'));
+    await t.tap(find.byIcon(PhosphorIconsRegular.magnifyingGlass));
+    await t.pump();
+    await t.binding.handlePopRoute();
+    await t.pump();
+    expect(find.byType(QuickAddBar), findsOne);
+  });
+
+  testWidgets('list: the recipe button is always visible', (t) async {
+    await loadedStore(t);
+    await pumpScreen(t, const ListPage(listId: 'l-1', listName: 'Продукты'));
+    expect(find.text('Добавить из рецепта').hitTestable(), findsOne);
+  });
+
+  testWidgets('home: the menu lists everything a shared list can do', (
+    t,
+  ) async {
+    await pumpScreen(t, const GroupsPage(), size: const Size(390, 844));
+    await t.tap(find.byIcon(PhosphorIconsBold.dotsThree).first);
+    await t.pumpAndSettle();
+    await shot(t, 'home-menu');
+    for (final label in [
+      'Добавить',
+      'В магазин',
+      'Добавить из рецепта',
+      'Участники',
+      'Пригласить',
+      'Удалить список',
+    ]) {
+      expect(find.text(label), findsOne, reason: label);
+    }
+  });
+
+  testWidgets('home: a personal empty list has no shop, no family items', (
+    t,
+  ) async {
+    await pumpScreen(t, const GroupsPage(), size: const Size(390, 844));
+    await t.tap(find.byIcon(PhosphorIconsBold.dotsThree).at(3));
+    await t.pumpAndSettle();
+    expect(find.text('Добавить из рецепта'), findsOne);
+    for (final label in ['В магазин', 'Участники', 'Пригласить']) {
+      expect(find.text(label), findsNothing, reason: label);
+    }
   });
 
   testWidgets('recipe import: no add button before a recipe is parsed', (

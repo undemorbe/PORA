@@ -38,6 +38,7 @@ class AiRemoteImpl implements AiRemote {
     required List<AiMessageModel> messages,
     required int maxTokens,
     required double temperature,
+    String? feature,
   }) async {
     if (hasAccess != null && !await hasAccess!()) {
       return Left(const PremiumRequiredFailure());
@@ -51,6 +52,7 @@ class AiRemoteImpl implements AiRemote {
       'messages': messages.map((m) => m.toJson()).toList(),
       'temperature': temperature,
       'max_tokens': maxTokens,
+      'feature': ?feature,
     };
     for (var attempt = 0; ; attempt++) {
       try {

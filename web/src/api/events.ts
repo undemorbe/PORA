@@ -7,16 +7,20 @@ const MAX_QUEUE = 100;
 let queue: object[] = [];
 let timer: ReturnType<typeof setTimeout> | undefined;
 
-export function track(name: string, props: Record<string, string | boolean> = {}): void {
+export type EventProps = Record<string, string | boolean>;
+
+export const newEvent = (name: string, props: EventProps): object => ({
+  id: crypto.randomUUID(),
+  name,
+  props,
+  platform: 'web',
+  'app-version': __APP_VERSION__,
+  'occurred-at': new Date().toISOString(),
+});
+
+export function track(name: string, props: EventProps = {}): void {
   if (!hasSession() || !crypto.randomUUID) return;
-  queue.push({
-    id: crypto.randomUUID(),
-    name,
-    props,
-    platform: 'web',
-    'app-version': __APP_VERSION__,
-    'occurred-at': new Date().toISOString(),
-  });
+  queue.push(newEvent(name, props));
   queue = queue.slice(-MAX_QUEUE);
   timer ??= setTimeout(flush, SEND_DELAY);
 }

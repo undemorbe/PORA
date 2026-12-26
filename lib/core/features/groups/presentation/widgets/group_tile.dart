@@ -9,29 +9,40 @@ import 'package:pora/core/internal/feedback/app_feedback.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/pora_menu.dart';
 import 'package:pora/core/internal/widgets/press_scale.dart';
 
 /// Плитка списка: картинки того, что осталось купить, название и счётчик.
-class GroupTile extends StatelessWidget {
+class GroupTile extends StatefulWidget {
   const GroupTile({
     super.key,
     required this.group,
     required this.onOpen,
-    this.onInvite,
-    this.onLeave,
-    this.onDelete,
+    this.actions = const [],
   });
 
   final GroupEntity group;
   final VoidCallback onOpen;
-  final VoidCallback? onInvite;
-  final VoidCallback? onLeave;
-  final VoidCallback? onDelete;
+
+  /// Меню «…»; оно же открывается долгим нажатием на плитку.
+  final List<PoraMenuAction> actions;
+
+  @override
+  State<GroupTile> createState() => _GroupTileState();
+}
+
+class _GroupTileState extends State<GroupTile> {
+  final _menu = GlobalKey<PopupMenuButtonState<PoraMenuAction>>();
+
+  void _openMenu() => _menu.currentState?.showButtonMenu();
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final c = context.colors;
+    final group = widget.group;
+    final onOpen = widget.onOpen;
+    final onLongPress = widget.actions.isEmpty ? null : _openMenu;
     final items = group.list.sections.expand((s) => s.items).toList();
     final toBuy = items.where((p) => !p.checked).toList();
     final status = items.isEmpty
@@ -50,6 +61,7 @@ class GroupTile extends StatelessWidget {
             label: '${group.list.name}, $status',
             excludeSemantics: true,
             onTap: onOpen,
+            onLongPress: onLongPress,
             child: ProductKinds(
               names: [for (final p in toBuy.take(4)) p.name],
               builder: (context, kinds) => PressBounce(
@@ -61,6 +73,7 @@ class GroupTile extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: onOpen,
+                    onLongPress: onLongPress,
                     child: Padding(
                       padding: const EdgeInsets.all(PoraSpacing.md),
                       child: _Mosaic(kinds),
@@ -82,6 +95,7 @@ class GroupTile extends StatelessWidget {
                   AppFeedback.instance.tap();
                   onOpen();
                 },
+                onLongPress: onLongPress,
                 excludeFromSemantics: true,
                 child: ExcludeSemantics(
                   child: Padding(
@@ -121,28 +135,12 @@ class GroupTile extends StatelessWidget {
                 ),
               ),
             ),
-            if (onInvite != null || onLeave != null || onDelete != null)
-              PopupMenuButton<VoidCallback>(
+            if (widget.actions.isNotEmpty)
+              PoraMenuButton(
+                menuKey: _menu,
+                actions: () => widget.actions,
                 tooltip: '${l.more}: ${group.list.name}',
-                onSelected: (action) => action(),
-                icon: const Icon(PhosphorIconsBold.dotsThree, size: 24),
-                itemBuilder: (_) => [
-                  if (onInvite != null)
-                    PopupMenuItem(
-                      value: onInvite,
-                      child: Text(l.settingsInvitePill),
-                    ),
-                  if (onLeave != null)
-                    PopupMenuItem(value: onLeave, child: Text(l.leaveList)),
-                  if (onDelete != null)
-                    PopupMenuItem(
-                      value: onDelete,
-                      child: Text(
-                        l.deleteList,
-                        style: TextStyle(color: c.danger),
-                      ),
-                    ),
-                ],
+                iconSize: 24,
               ),
           ],
         ),

@@ -16,12 +16,14 @@ class AiService implements AiRepository {
     required List<AiMessage> messages,
     int maxTokens = 2048,
     double temperature = 0.6,
+    String? feature,
   }) async {
     final dtos = messages.map(AiMessageModel.fromEntity).toList();
     final res = await remote.chat(
       messages: dtos,
       maxTokens: maxTokens,
       temperature: temperature,
+      feature: feature,
     );
     if (res.isLeft) return Left(res.left);
     return Right(res.right.toEntity());

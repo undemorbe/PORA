@@ -18,7 +18,7 @@ class AuthGuard extends AutoRouteGuard {
       // Уводим на экран входа и запоминаем исходный маршрут:
       // как только _auth станет authenticated и сработает reevaluate,
       // навигация доведётся до изначальной цели автоматически.
-      resolver.redirectUntil(const AuthRoute());
+      resolver.redirectUntil(const PasswordAuthRoute());
     }
   }
 }
