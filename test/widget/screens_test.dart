@@ -191,10 +191,13 @@ void main() {
         ),
       ),
     );
-    premium = FakeSubscriptionRepository();
+    premium = FakeSubscriptionRepository()..plansResult = Right(tierDetails);
     GetIt.I
       ..registerSingleton(
-        SubscriptionStore(repository: premium, billing: FakeBilling()),
+        SubscriptionStore(
+          repository: premium,
+          billing: FakeBilling()..products = tierProducts(),
+        ),
       )
       ..registerSingleton<GroupsStore>(
         _Groups([
@@ -481,6 +484,18 @@ void main() {
       expect(find.text('insights-screen'), active ? findsOne : findsNothing);
     });
   }
+
+  testWidgets('insights entry: locked in a plan without insights', (t) async {
+    premium.statusResult = Right(
+      subscription(premium: true, plan: 'Solo', insights: false),
+    );
+    await GetIt.I<SubscriptionStore>().refresh();
+    await pumpScreen(t, const Scaffold(body: InsightsEntryCard()));
+    expect(find.byIcon(PhosphorIconsBold.lockSimple), findsOne);
+    await t.tap(find.text('Инсайты'));
+    await t.pumpAndSettle();
+    expect(find.text('premium-screen'), findsOne);
+  });
 
   testWidgets('shop mode: the big button stays in place', (t) async {
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(

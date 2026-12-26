@@ -53,7 +53,7 @@ const sections = computed(() =>
 async function open(): Promise<void> {
   blocked.value = '';
   try {
-    if (!(await session.hasPremium())) {
+    if (!(await session.hasPremium('week-menu'))) {
       await router.replace({ name: 'PremiumRoute', query: { from: 'week_menu' } });
       return;
     }

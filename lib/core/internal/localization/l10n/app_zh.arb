@@ -1097,8 +1097,8 @@
     "premiumHowCancelSub": "在 Google Play 中取消，Premium 可用至已付费周期结束",
     "premiumHowAccount": "与 Pora 账户绑定",
     "premiumHowAccountSub": "在新设备上登录，Premium 会自动开启",
-    "premiumHowPersonal": "仅限你的账户",
-    "premiumHowPersonalSub": "家人仍可免费使用共享清单",
+    "premiumHowPersonal": "个人或家庭 Premium",
+    "premiumHowPersonalSub": "家庭套餐也适用于你的家庭成员。无论哪种套餐，共享清单始终免费",
     "aiLimitReached": "今日 AI Pora 使用次数已达上限，请明天再来",
     "aiPremiumRequired": "AI Pora 需要 Premium 订阅",
     "periodDays": "{count, plural, other{{count} 天}}",
@@ -1271,5 +1271,12 @@
     "renameList": "重命名清单",
     "premiumHowCancelSubNeutral": "在你订阅的地方取消，Premium 可用至已付费周期结束",
     "premiumPaymentProblemSubNeutral": "请在你订阅的地方更新付款方式以保留 Premium",
-    "deleteAccountBodyNeutral": "你的个人资料、个人清单和使用数据将被永久删除。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。此操作无法撤销。订阅的自动续订将被关闭。"
+    "deleteAccountBodyNeutral": "你的个人资料、个人清单和使用数据将被永久删除。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。此操作无法撤销。订阅的自动续订将被关闭。",
+    "premiumPlanFamily": "家庭 Premium：最多 {count} 人，共享 AI 额度",
+    "premiumShared": "此订阅由你的家庭成员支付",
+    "premiumChangePlan": "更换套餐",
+    "premiumChangePlanHint": "新套餐立即生效，Google Play 会折算已付费的剩余时间",
+    "premiumNotInPlan": "你的套餐不包含“{feature}”",
+    "premiumOnlyInPlans": "仅限套餐：{plans}",
+    "premiumNoticeOtherGoogle": "此订阅属于另一个 Google 账号，只能使用该账号更换套餐"
 }

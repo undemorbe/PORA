@@ -46,7 +46,9 @@ class PremiumStatusCard extends StatelessWidget {
                 label: status.planName == null
                     ? l.premiumActive
                     : l.premiumActivePlan(status.planName!),
-                subtitle: date == null
+                subtitle: status.shared
+                    ? l.premiumShared
+                    : date == null
                     ? null
                     : status.autoRenewing
                     ? l.premiumRenewsOn(date)

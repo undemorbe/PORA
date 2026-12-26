@@ -1282,11 +1282,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign in on a new device and Premium turns on by itself';
 
   @override
-  String get premiumHowPersonal => 'Just for your account';
+  String get premiumHowPersonal => 'Premium for you or your family';
 
   @override
   String get premiumHowPersonalSub =>
-      'Your family keeps using shared lists for free';
+      'The family plan also covers the members of your family. Shared lists stay free for everyone on any plan';
 
   @override
   String get aiLimitReached =>
@@ -1730,4 +1730,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountBodyNeutral =>
       'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return 'Premium for the family: up to $count people, shared AI allowance';
+  }
+
+  @override
+  String get premiumShared =>
+      'A member of your family pays for this subscription';
+
+  @override
+  String get premiumChangePlan => 'Change plan';
+
+  @override
+  String get premiumChangePlanHint =>
+      'The new plan starts right away. Google Play credits the time you have already paid for';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '“$feature” is not included in your plan';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return 'Only in plans: $plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle =>
+      'This subscription belongs to another Google account. You can change the plan only from that account';
 }

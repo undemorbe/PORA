@@ -1228,10 +1228,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumHowAccountSub => '在新设备上登录，Premium 会自动开启';
 
   @override
-  String get premiumHowPersonal => '仅限你的账户';
+  String get premiumHowPersonal => '个人或家庭 Premium';
 
   @override
-  String get premiumHowPersonalSub => '家人仍可免费使用共享清单';
+  String get premiumHowPersonalSub => '家庭套餐也适用于你的家庭成员。无论哪种套餐，共享清单始终免费';
 
   @override
   String get aiLimitReached => '今日 AI Pora 使用次数已达上限，请明天再来';
@@ -1649,4 +1649,31 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get deleteAccountBodyNeutral =>
       '你的个人资料、个人清单和使用数据将被永久删除。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。此操作无法撤销。订阅的自动续订将被关闭。';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return '家庭 Premium：最多 $count 人，共享 AI 额度';
+  }
+
+  @override
+  String get premiumShared => '此订阅由你的家庭成员支付';
+
+  @override
+  String get premiumChangePlan => '更换套餐';
+
+  @override
+  String get premiumChangePlanHint => '新套餐立即生效，Google Play 会折算已付费的剩余时间';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '你的套餐不包含“$feature”';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return '仅限套餐：$plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle => '此订阅属于另一个 Google 账号，只能使用该账号更换套餐';
 }

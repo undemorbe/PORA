@@ -95,11 +95,13 @@ class _JsAi implements AiRepository {
     required List<AiMessage> messages,
     int maxTokens = 600,
     double temperature = 0.7,
+    String? feature,
   }) async {
     final answer = await _callJson(_ask, {
       'messages': [for (final m in messages) m.toJson()],
       'max_tokens': maxTokens,
       'temperature': temperature,
+      'feature': ?feature,
     });
     final content = answer['content'] as String?;
     if (content == null) return Left(const ServerFailure('AI unavailable'));

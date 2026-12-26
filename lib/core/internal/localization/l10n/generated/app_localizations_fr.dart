@@ -1303,11 +1303,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Connectez-vous sur un nouvel appareil : Premium s’active tout seul';
 
   @override
-  String get premiumHowPersonal => 'Uniquement pour votre compte';
+  String get premiumHowPersonal => 'Premium pour vous ou votre famille';
 
   @override
   String get premiumHowPersonalSub =>
-      'Votre famille continue d’utiliser les listes partagées gratuitement';
+      'Le forfait familial couvre aussi les membres de votre famille. Les listes partagées restent gratuites avec tous les forfaits';
 
   @override
   String get aiLimitReached =>
@@ -1758,4 +1758,33 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get deleteAccountBodyNeutral =>
       'Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement sera désactivé.';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return 'Premium pour la famille : jusqu’à $count personnes, quota AI commun';
+  }
+
+  @override
+  String get premiumShared => 'Un membre de votre famille paie cet abonnement';
+
+  @override
+  String get premiumChangePlan => 'Changer de forfait';
+
+  @override
+  String get premiumChangePlanHint =>
+      'Le nouveau forfait prend effet immédiatement. Google Play déduit le temps déjà payé';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '« $feature » n’est pas inclus dans votre forfait';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return 'Seulement avec les forfaits : $plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle =>
+      'Cet abonnement est lié à un autre compte Google. Le forfait ne peut être changé que depuis ce compte';
 }

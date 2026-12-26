@@ -5,7 +5,7 @@ import { clearEvents, track } from '../api/events';
 import { clearTokens, hasSession, setSessionLostHandler, setTokens } from '../api/client';
 import { pora } from '../api/pora';
 import { startSocket, stopSocket } from '../api/socket';
-import type { PasswordLogin, Person, Subscription } from '../api/types';
+import type { PasswordLogin, Person, PremiumFeature, Subscription } from '../api/types';
 import { resetIcons } from '../domain/productIcons';
 import { clearAccountData } from '../domain/storage';
 import { useGroups } from './groups';
@@ -26,8 +26,10 @@ export const useSession = defineStore('session', () => {
     return (subscription.value = await pora.subscription());
   }
 
-  async function hasPremium(): Promise<boolean> {
-    return (subscription.value ?? (await loadSubscription())).premium;
+  /** Есть ли Premium, а с `feature` — входит ли она в тариф. */
+  async function hasPremium(feature?: PremiumFeature): Promise<boolean> {
+    const current = subscription.value ?? (await loadSubscription());
+    return current.premium && (!feature || current[feature] !== false);
   }
 
   /** Запускает всё, что работает, пока пользователь в аккаунте. */

@@ -128,7 +128,7 @@ const RETRIES = 2;
 /** Запрос к AI с повтором временных сбоев; ошибку отдаёт через onError. */
 function asker(model: 'chat' | 'tips', onError: (e: unknown) => void = () => undefined): Ask {
   return async (request) => {
-    const body = JSON.parse(request) as object;
+    const body = JSON.parse(request) as { feature?: string };
     for (let attempt = 0; ; attempt++) {
       try {
         return JSON.stringify({ content: await aiConfig.complete(model, body) });

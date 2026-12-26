@@ -24,11 +24,11 @@ const error = ref('');
 const ready = ref(false);
 const blocked = ref('');
 
-/** Инсайты открываются только с Premium. */
+/** Инсайты открываются только с Premium, где они есть. */
 async function open(): Promise<void> {
   blocked.value = '';
   try {
-    if (!(await session.hasPremium())) {
+    if (!(await session.hasPremium('insights'))) {
       await router.replace({ name: 'PremiumRoute', query: { from: 'insights' } });
       return;
     }

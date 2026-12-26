@@ -10,6 +10,9 @@ class PlanDetailsModel extends PlanDetails {
     required super.name,
     required super.playIds,
     required super.aiRequests,
+    super.weekMenu = true,
+    super.insights = true,
+    super.members = 1,
   });
 
   factory PlanDetailsModel.fromJson(Map<String, dynamic> json) =>

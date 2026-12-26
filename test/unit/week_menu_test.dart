@@ -122,6 +122,7 @@ void main() {
       final (failure, menu) = await run(ai);
       expect(failure, isNull);
       expect(menu.map((m) => m.slot), weekSlots);
+      expect(ai.features, ['week-menu', 'week-menu']);
       expect(ai.requests, hasLength(2));
       expect(ai.requests.first.first.content, contains('Тыква 1 шт'));
       expect(ai.requests.first.last.content, contains('Итальянская'));

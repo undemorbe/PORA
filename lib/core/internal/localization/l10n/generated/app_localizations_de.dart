@@ -1308,11 +1308,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Melde dich auf einem neuen Gerät an – Premium wird automatisch aktiviert';
 
   @override
-  String get premiumHowPersonal => 'Nur für dein Konto';
+  String get premiumHowPersonal => 'Premium für dich oder deine Familie';
 
   @override
   String get premiumHowPersonalSub =>
-      'Deine Familie nutzt gemeinsame Listen weiterhin kostenlos';
+      'Der Familientarif gilt auch für die Mitglieder deiner Familie. Gemeinsame Listen bleiben mit jedem Tarif kostenlos';
 
   @override
   String get aiLimitReached =>
@@ -1762,4 +1762,33 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get deleteAccountBodyNeutral =>
       'Dein Profil, deine persönlichen Listen und Nutzungsdaten werden dauerhaft gelöscht. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Dies kann nicht rückgängig gemacht werden. Die Verlängerung des Abos wird deaktiviert.';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return 'Premium für die Familie: bis zu $count Personen, gemeinsames AI-Kontingent';
+  }
+
+  @override
+  String get premiumShared => 'Ein Mitglied deiner Familie bezahlt dieses Abo';
+
+  @override
+  String get premiumChangePlan => 'Tarif wechseln';
+
+  @override
+  String get premiumChangePlanHint =>
+      'Der neue Tarif gilt sofort. Google Play rechnet die bereits bezahlte Zeit an';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '„$feature“ ist in deinem Tarif nicht enthalten';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return 'Nur in den Tarifen: $plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle =>
+      'Dieses Abo gehört zu einem anderen Google-Konto. Der Tarif lässt sich nur dort wechseln';
 }

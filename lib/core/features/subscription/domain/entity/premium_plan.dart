@@ -2,6 +2,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:pora/core/features/subscription/domain/entity/plan_details.dart';
+import 'package:pora/core/features/subscription/domain/entity/premium_feature.dart';
 
 /// Тариф подписки из Google Play (base plan).
 class PremiumPlan {
@@ -32,6 +33,9 @@ class PremiumPlan {
 
   /// `null` — сервер не рассказал о тарифе: показываем только цену.
   final PlanDetails? details;
+
+  bool get includesEverything =>
+      PremiumFeature.values.every((f) => details?.includes(f) ?? true);
 
   /// Google Play возвращает каждое предложение отдельным продуктом. Для
   /// тарифа берём предложение с бесплатным периодом, иначе — обычную цену.

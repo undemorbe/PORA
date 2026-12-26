@@ -31,6 +31,12 @@ const tokens = { status: 'registered', 'access-token': 'a', 'refresh-token': 'r'
 const refusal = (status: number, code: string) => new Response(JSON.stringify({ code }), { status });
 const subscription = { premium: true, state: 'active', 'auto-renewing': false, 'lists-used': 1, 'lists-limit': null };
 
+const plans = [
+  { code: 'solo', name: 'Solo', 'ai-requests': 180, 'week-menu': false, insights: false, members: 1 },
+  { code: 'plus', name: 'Plus', 'ai-requests': 900, 'week-menu': true, insights: true, members: 1 },
+  { code: 'family', name: 'Family', 'ai-requests': 2700, 'week-menu': true, insights: true, members: 6 },
+];
+
 describe('вход по паролю', () => {
   it('объясняет ошибки и пускает на нужную страницу', async () => {
     clearTokens();
@@ -205,6 +211,20 @@ describe('инсайты', () => {
     page.unmount();
   });
 
+  it('тариф без инсайтов ведёт на страницу подписки и объясняет почему', async () => {
+    backend({
+      'GET /subscription': () => ({ ...subscription, 'plan-name': 'Solo', insights: false, 'week-menu': false }),
+      'GET /subscription/plans': () => ({ plans }),
+    });
+    const page = await open(InsightsPage, '/insights');
+    await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/premium?from=insights'));
+    page.unmount();
+    const premium = await open(PremiumPage, '/premium?from=insights');
+    expect(premium.text()).toContain('не входит в ваш тариф');
+    expect(premium.text()).toContain('Только в тарифах: Plus, Family');
+    premium.unmount();
+  });
+
   it('с Premium показывают статистику', async () => {
     backend({ 'GET /subscription': () => subscription });
     const page = await open(InsightsPage, '/insights');
@@ -219,6 +239,13 @@ describe('меню на неделю', () => {
 
   it('без Premium ведёт на страницу подписки', async () => {
     backend({ 'GET /subscription': () => ({ ...subscription, premium: false }) });
+    const page = await open(WeekMenuPage, '/pora/menu');
+    await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/premium?from=week_menu'));
+    page.unmount();
+  });
+
+  it('тариф без меню ведёт на страницу подписки', async () => {
+    backend({ 'GET /subscription': () => ({ ...subscription, 'week-menu': false }) });
     const page = await open(WeekMenuPage, '/pora/menu');
     await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/premium?from=week_menu'));
     page.unmount();
@@ -269,16 +296,19 @@ describe('меню на неделю', () => {
 
 it('Premium показывает тарифы, а с подпиской — остаток AI', async () => {
   let current: object = { ...subscription, premium: false, 'lists-limit': 3 };
-  backend({ 'GET /subscription': () => current, 'GET /subscription/plans': () => ({ plans: [{ code: 'plus', name: 'Plus', 'ai-requests': 200 }] }) });
+  backend({ 'GET /subscription': () => current, 'GET /subscription/plans': () => ({ plans }) });
   const free = await open(PremiumPage, '/premium');
   expect(free.text()).toContain('Plus');
-  expect(free.text()).toContain('200');
+  expect(free.text()).toContain('900');
+  expect(free.text()).toContain('до 6 человек');
   free.unmount();
-  current = { ...subscription, 'plan-name': 'Family', 'ai-budget-left': 40 };
+  current = { ...subscription, 'plan-name': 'Family', 'ai-budget-left': 40, provider: 'google_play', shared: true };
   const paid = await open(PremiumPage, '/premium');
   expect(paid.text()).toContain('Family');
   expect(paid.text()).toContain('40');
-  expect(paid.text()).not.toContain('Plus');
+  expect(paid.text()).not.toContain('900');
+  expect(paid.text()).toContain('Подписку оформил участник вашей семьи');
+  expect(paid.text()).not.toContain('Управлять в Google Play');
   paid.unmount();
 });
 

@@ -4,7 +4,7 @@ import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { track } from '../api/events';
 import { pora } from '../api/pora';
-import type { Plan } from '../api/types';
+import type { Plan, PremiumFeature } from '../api/types';
 import { formatDate, t } from '../i18n';
 import { useSession } from '../stores/session';
 import ClipArt from '../ui/ClipArt.vue';
@@ -22,6 +22,22 @@ const plans = ref<Plan[]>([]);
 void pora.plans().then((r) => (plans.value = r.plans ?? [])).catch(() => undefined);
 
 const status = computed(() => session.subscription);
+/** Возможность, за которой пришли, если тариф её не включает. */
+const missing = computed(() => {
+  const feature = ({ week_menu: 'week-menu', insights: 'insights' } as Record<string, PremiumFeature>)[from];
+  return feature && status.value?.premium && status.value[feature] === false ? feature : null;
+});
+const featureName = (feature: PremiumFeature) => t(feature === 'insights' ? 'insightsTitle' : 'premiumFeatureWeekMenu');
+/** «Только в тарифах: …», если возможность есть не во всех. */
+function onlyIn(feature: PremiumFeature): string {
+  const names = plans.value.filter((p) => p[feature] !== false).map((p) => p.name);
+  return names.length && names.length < plans.value.length ? t('premiumOnlyInPlans', { plans: names.join(', ') }) : '';
+}
+const included = (plan: Plan) => [
+  t('premiumPlanAi', { count: plan['ai-requests'] }),
+  ...(['week-menu', 'insights'] as const).filter((f) => plan[f]).map(featureName),
+  ...((plan.members ?? 1) > 1 ? [t('premiumPlanFamily', { count: plan.members! })] : []),
+];
 const problem = computed(() => ['grace_period', 'on_hold'].includes(status.value?.state ?? ''));
 const until = computed(() => {
   const s = status.value;
@@ -41,20 +57,21 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
       <li class="line"><PhChatCircle :size="26" /><span>{{ t('premiumFeatureAi') }}<br /><span class="small muted">{{ t('premiumFeatureAiSub') }}</span></span></li>
       <li class="line"><PhListChecks :size="26" /><span>{{ t('premiumFeatureLists') }}<template v-if="status && status['lists-limit'] !== null"><br /><span class="small muted">{{ t('premiumListsUsage', { used: status['lists-used'], limit: status['lists-limit'] }) }}</span></template></span></li>
       <li class="line"><PhCookingPot :size="26" /><span>{{ t('premiumFeatureRecipes') }}<br /><span class="small muted">{{ t('premiumFeatureRecipesSub') }}</span></span></li>
-      <li class="line"><PhCalendarDots :size="26" /><span>{{ t('premiumFeatureWeekMenu') }}<br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}</span></span></li>
-      <li class="line"><PhChartBar :size="26" /><span>{{ t('insightsTitle') }}<br /><span class="small muted">{{ t('insightsEntrySubtitle') }}</span></span></li>
+      <li class="line"><PhCalendarDots :size="26" /><span>{{ t('premiumFeatureWeekMenu') }}<br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}<template v-if="onlyIn('week-menu')"><br />{{ onlyIn('week-menu') }}</template></span></span></li>
+      <li class="line"><PhChartBar :size="26" /><span>{{ t('insightsTitle') }}<br /><span class="small muted">{{ t('insightsEntrySubtitle') }}<template v-if="onlyIn('insights')"><br />{{ onlyIn('insights') }}</template></span></span></li>
     </ul>
     <section v-if="status && (status.premium || problem)" class="card stack">
       <div>
         <h3>{{ problem ? t('premiumPaymentProblem') : status['plan-name'] ? t('premiumActivePlan', { plan: status['plan-name'] }) : t('premiumActive') }}</h3>
-        <p class="muted">{{ problem ? t('premiumPaymentProblemSub') : until }}</p>
+        <p class="muted">{{ problem ? t('premiumPaymentProblemSub') : status.shared ? t('premiumShared') : until }}</p>
       </div>
+      <p v-if="missing">{{ t('premiumNotInPlan', { feature: featureName(missing) }) }}<template v-if="onlyIn(missing)"><br /><span class="small muted">{{ onlyIn(missing) }}</span></template></p>
       <p v-if="status['ai-budget-left'] !== undefined">{{ t('premiumAiLeft', { percent: status['ai-budget-left'] }) }}<br /><span class="small muted">{{ t('premiumAiLeftSub') }}</span></p>
-      <a v-if="status.provider === 'google_play'" class="btn primary" :href="manage" target="_blank" rel="noopener noreferrer">{{ t('premiumManage') }}</a>
+      <a v-if="status.provider === 'google_play' && !status.shared" class="btn primary" :href="manage" target="_blank" rel="noopener noreferrer">{{ t('premiumManage') }}</a>
     </section>
     <template v-else>
       <ul v-if="plans.length" class="rows">
-        <li v-for="plan in plans" :key="plan.code" class="line"><span>{{ plan.name }}<br /><span class="small muted">{{ t('premiumPlanAi', { count: plan['ai-requests'] }) }}</span></span></li>
+        <li v-for="plan in plans" :key="plan.code" class="line"><span>{{ plan.name }}<template v-for="line in included(plan)" :key="line"><br /><span class="small muted">{{ line }}</span></template></span></li>
       </ul>
       <p class="card">{{ t('premiumInApp') }}</p>
       <p class="small muted">{{ t('premiumFreeKept') }}</p>

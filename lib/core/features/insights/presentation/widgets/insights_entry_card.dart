@@ -3,6 +3,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/subscription/domain/entity/premium_feature.dart';
 import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
@@ -13,13 +14,18 @@ import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_card.dart';
 import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 
-/// Вход в инсайты. Они открываются только с Premium: без него карточка
+/// Вход в инсайты. Они входят не в каждый тариф Premium: без доступа карточка
 /// отмечена замком и ведёт на экран подписки.
 class InsightsEntryCard extends StatelessWidget {
   const InsightsEntryCard({super.key});
 
   Future<void> _open(BuildContext context) async {
-    if (!await ensurePremium(context, source: 'insights')) return;
+    final allowed = await ensurePremium(
+      context,
+      source: 'insights',
+      feature: PremiumFeature.insights,
+    );
+    if (!allowed) return;
     if (context.mounted) await context.router.push(const InsightsRoute());
   }
 
@@ -59,7 +65,7 @@ class InsightsEntryCard extends StatelessWidget {
             builder: (_) {
               // Пока подписка неизвестна, замок не показываем.
               final status = GetIt.I<SubscriptionStore>().status;
-              return status == null || status.premium
+              return status == null || status.allows(PremiumFeature.insights)
                   ? const PoraChevron()
                   : Icon(
                       PhosphorIconsBold.lockSimple,

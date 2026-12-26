@@ -14,16 +14,19 @@ import '../helpers/fake_local_db.dart';
 
 class _FakeDirect implements OpenRouterApiClient {
   final models = <Object?>[];
+  final features = <Object?>[];
 
   @override
   Future<AiCompletionModel> chatCompletions(Map<String, dynamic> body) async {
     models.add(body['model']);
+    features.add(body['feature']);
     return const AiCompletionModel(content: 'direct');
   }
 }
 
 class _FakeApi implements ApiClient {
   final models = <Object?>[];
+  final features = <Object?>[];
 
   @override
   Future<AiCompletionModel> aiChat({
@@ -31,6 +34,7 @@ class _FakeApi implements ApiClient {
     Options? options,
   }) async {
     models.add(body['model']);
+    features.add(body['feature']);
     return const AiCompletionModel(content: 'server');
   }
 
@@ -86,5 +90,22 @@ void main() {
     expect(res.left, isA<PremiumRequiredFailure>());
     expect(direct.models, isEmpty);
     expect(api.models, isEmpty);
+  });
+
+  test('only the Pora server gets the week menu mark', () async {
+    Future<dynamic> menu() => remote().chat(
+      messages: const [],
+      maxTokens: 10,
+      temperature: 0,
+      feature: 'week-menu',
+    );
+    await ask();
+    await menu();
+    expect(api.features, [null, 'week-menu']);
+
+    await prefs.save(apiKey: 'K', poraModel: '', tipsModel: '');
+    await config.reload();
+    await menu();
+    expect(direct.features, [null]);
   });
 }

@@ -87,10 +87,18 @@ describe('AI', () => {
     expect(calls).toHaveLength(1);
     premium = true;
     setActivePinia(createPinia());
-    expect(await aiConfig.complete('tips', { messages: [] })).toBe('да');
+    expect(await aiConfig.complete('tips', { messages: [], feature: 'week-menu' } as object)).toBe('да');
     expect(calls.at(-1)).toEqual({ key: 'POST https://openrouter.ai/api/v1/chat/completions', body: { messages: [], model: 'm' } });
     const headers = vi.mocked(fetch).mock.calls.at(-1)![1]!.headers as Record<string, string>;
     expect(headers.Authorization).toBe('Bearer sk');
+  });
+
+  it('серверу Pora сообщает функцию для проверки тарифа', async () => {
+    const calls = backend({ 'POST /ai/chat/completions': () => ({ choices: [{ message: { content: 'да' } }] }) });
+    await aiConfig.complete('chat', { feature: 'week-menu' });
+    expect(calls[0]!.body).toEqual({ feature: 'week-menu', model: 'pora-chat' });
+    await aiConfig.complete('chat', {});
+    expect(calls[1]!.body).toEqual({ model: 'pora-chat' });
   });
 
   it('без Premium совет дня готовый, AI не спрашивают', async () => {

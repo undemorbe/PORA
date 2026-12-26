@@ -1297,11 +1297,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Войдите на новом устройстве — Premium включится сам';
 
   @override
-  String get premiumHowPersonal => 'Только для вашего аккаунта';
+  String get premiumHowPersonal => 'Premium — личный или семейный';
 
   @override
   String get premiumHowPersonalSub =>
-      'Семья по-прежнему бесплатно пользуется общими списками';
+      'Семейный тариф действует и на участников вашей семьи. Общими списками семья пользуется бесплатно с любым тарифом';
 
   @override
   String get aiLimitReached =>
@@ -1754,4 +1754,33 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get deleteAccountBodyNeutral =>
       'Профиль, личные списки и статистика будут удалены безвозвратно. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Действие нельзя отменить. Автопродление подписки будет отключено.';
+
+  @override
+  String premiumPlanFamily(int count) {
+    return 'Premium для семьи: до $count человек, лимит AI общий';
+  }
+
+  @override
+  String get premiumShared => 'Подписку оформил участник вашей семьи';
+
+  @override
+  String get premiumChangePlan => 'Сменить тариф';
+
+  @override
+  String get premiumChangePlanHint =>
+      'Новый тариф начнёт действовать сразу. Остаток оплаченного времени Google Play зачтёт';
+
+  @override
+  String premiumNotInPlan(String feature) {
+    return '«$feature» не входит в ваш тариф';
+  }
+
+  @override
+  String premiumOnlyInPlans(String plans) {
+    return 'Только в тарифах: $plans';
+  }
+
+  @override
+  String get premiumNoticeOtherGoogle =>
+      'Подписка оформлена с другого аккаунта Google. Сменить тариф можно только с него';
 }

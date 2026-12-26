@@ -1462,8 +1462,8 @@
     "premiumHowCancelSub": "In Google Play. Premium stays on until the end of the paid period",
     "premiumHowAccount": "Linked to your Pora account",
     "premiumHowAccountSub": "Sign in on a new device and Premium turns on by itself",
-    "premiumHowPersonal": "Just for your account",
-    "premiumHowPersonalSub": "Your family keeps using shared lists for free",
+    "premiumHowPersonal": "Premium for you or your family",
+    "premiumHowPersonalSub": "The family plan also covers the members of your family. Shared lists stay free for everyone on any plan",
     "aiLimitReached": "You’ve reached today’s AI Pora limit. Come back tomorrow",
     "aiPremiumRequired": "AI Pora is available with Premium",
     "periodDays": "{count, plural, =1{day} other{{count} days}}",
@@ -1709,5 +1709,33 @@
     "renameList": "Rename list",
     "premiumHowCancelSubNeutral": "Where you subscribed. Premium stays on until the end of the paid period",
     "premiumPaymentProblemSubNeutral": "Update your payment method where you subscribed to keep Premium",
-    "deleteAccountBodyNeutral": "Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off."
+    "deleteAccountBodyNeutral": "Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.",
+    "premiumPlanFamily": "Premium for the family: up to {count} people, shared AI allowance",
+    "@premiumPlanFamily": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "premiumShared": "A member of your family pays for this subscription",
+    "premiumChangePlan": "Change plan",
+    "premiumChangePlanHint": "The new plan starts right away. Google Play credits the time you have already paid for",
+    "premiumNotInPlan": "“{feature}” is not included in your plan",
+    "@premiumNotInPlan": {
+        "placeholders": {
+            "feature": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumOnlyInPlans": "Only in plans: {plans}",
+    "@premiumOnlyInPlans": {
+        "placeholders": {
+            "plans": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumNoticeOtherGoogle": "This subscription belongs to another Google account. You can change the plan only from that account"
 }

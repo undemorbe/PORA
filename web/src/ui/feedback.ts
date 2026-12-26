@@ -18,6 +18,8 @@ export function errorText(error: unknown, fallback: MessageKey = 'commonError'):
   if (error.status === 0) return t('noInternet');
   if (error.code === 'AI_LIMIT_REACHED') return t('aiLimitReached');
   if (error.code === 'PREMIUM_REQUIRED') return t('aiPremiumRequired');
+  // Сервер отказывает так только меню на неделю.
+  if (error.code === 'PLAN_UPGRADE_REQUIRED') return t('premiumNotInPlan', { feature: t('premiumFeatureWeekMenu') });
   return t(fallback);
 }
 

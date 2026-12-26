@@ -3,7 +3,7 @@
 ///   INVALID_CREDENTIALS / LOGIN_TAKEN / UNAUTHORIZED / ACCESS_TOKEN_EXPIRED / REFRESH_TOKEN_EXPIRED /
 ///   NOT_FOUND / FORBIDDEN / CONFLICT / FILE_TOO_LARGE / INTERNAL_ERROR /
 ///   PREMIUM_REQUIRED / LIST_LIMIT_REACHED / AI_LIMIT_REACHED /
-///   AI_BUDGET_EXCEEDED
+///   AI_BUDGET_EXCEEDED / PLAN_UPGRADE_REQUIRED
 ///
 /// Приходит в теле ответа `{"code": "…", "message": "…"}`.
 enum ApiErrorCode {
@@ -25,6 +25,7 @@ enum ApiErrorCode {
   listLimitReached('LIST_LIMIT_REACHED'),
   aiLimitReached('AI_LIMIT_REACHED'),
   aiBudgetExceeded('AI_BUDGET_EXCEEDED'),
+  planUpgradeRequired('PLAN_UPGRADE_REQUIRED'),
   unknown('UNKNOWN');
 
   const ApiErrorCode(this.wire);

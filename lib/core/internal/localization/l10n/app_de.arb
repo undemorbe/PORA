@@ -1097,8 +1097,8 @@
     "premiumHowCancelSub": "In Google Play. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv",
     "premiumHowAccount": "Mit deinem Pora-Konto verknüpft",
     "premiumHowAccountSub": "Melde dich auf einem neuen Gerät an – Premium wird automatisch aktiviert",
-    "premiumHowPersonal": "Nur für dein Konto",
-    "premiumHowPersonalSub": "Deine Familie nutzt gemeinsame Listen weiterhin kostenlos",
+    "premiumHowPersonal": "Premium für dich oder deine Familie",
+    "premiumHowPersonalSub": "Der Familientarif gilt auch für die Mitglieder deiner Familie. Gemeinsame Listen bleiben mit jedem Tarif kostenlos",
     "aiLimitReached": "Das heutige Limit für AI Pora ist erreicht. Komm morgen wieder",
     "aiPremiumRequired": "AI Pora ist mit Premium verfügbar",
     "periodDays": "{count, plural, =1{Tag} other{{count} Tage}}",
@@ -1271,5 +1271,12 @@
     "renameList": "Liste umbenennen",
     "premiumHowCancelSubNeutral": "Dort, wo du das Abo abgeschlossen hast. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv",
     "premiumPaymentProblemSubNeutral": "Aktualisiere deine Zahlungsmethode dort, wo du das Abo abgeschlossen hast, um Premium zu behalten",
-    "deleteAccountBodyNeutral": "Dein Profil, deine persönlichen Listen und Nutzungsdaten werden dauerhaft gelöscht. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Dies kann nicht rückgängig gemacht werden. Die Verlängerung des Abos wird deaktiviert."
+    "deleteAccountBodyNeutral": "Dein Profil, deine persönlichen Listen und Nutzungsdaten werden dauerhaft gelöscht. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Dies kann nicht rückgängig gemacht werden. Die Verlängerung des Abos wird deaktiviert.",
+    "premiumPlanFamily": "Premium für die Familie: bis zu {count} Personen, gemeinsames AI-Kontingent",
+    "premiumShared": "Ein Mitglied deiner Familie bezahlt dieses Abo",
+    "premiumChangePlan": "Tarif wechseln",
+    "premiumChangePlanHint": "Der neue Tarif gilt sofort. Google Play rechnet die bereits bezahlte Zeit an",
+    "premiumNotInPlan": "„{feature}“ ist in deinem Tarif nicht enthalten",
+    "premiumOnlyInPlans": "Nur in den Tarifen: {plans}",
+    "premiumNoticeOtherGoogle": "Dieses Abo gehört zu einem anderen Google-Konto. Der Tarif lässt sich nur dort wechseln"
 }

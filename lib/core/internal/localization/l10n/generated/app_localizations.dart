@@ -2348,13 +2348,13 @@ abstract class AppLocalizations {
   /// No description provided for @premiumHowPersonal.
   ///
   /// In en, this message translates to:
-  /// **'Just for your account'**
+  /// **'Premium for you or your family'**
   String get premiumHowPersonal;
 
   /// No description provided for @premiumHowPersonalSub.
   ///
   /// In en, this message translates to:
-  /// **'Your family keeps using shared lists for free'**
+  /// **'The family plan also covers the members of your family. Shared lists stay free for everyone on any plan'**
   String get premiumHowPersonalSub;
 
   /// No description provided for @aiLimitReached.
@@ -3052,6 +3052,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.'**
   String get deleteAccountBodyNeutral;
+
+  /// No description provided for @premiumPlanFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium for the family: up to {count} people, shared AI allowance'**
+  String premiumPlanFamily(int count);
+
+  /// No description provided for @premiumShared.
+  ///
+  /// In en, this message translates to:
+  /// **'A member of your family pays for this subscription'**
+  String get premiumShared;
+
+  /// No description provided for @premiumChangePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change plan'**
+  String get premiumChangePlan;
+
+  /// No description provided for @premiumChangePlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The new plan starts right away. Google Play credits the time you have already paid for'**
+  String get premiumChangePlanHint;
+
+  /// No description provided for @premiumNotInPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'“{feature}” is not included in your plan'**
+  String premiumNotInPlan(String feature);
+
+  /// No description provided for @premiumOnlyInPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Only in plans: {plans}'**
+  String premiumOnlyInPlans(String plans);
+
+  /// No description provided for @premiumNoticeOtherGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription belongs to another Google account. You can change the plan only from that account'**
+  String get premiumNoticeOtherGoogle;
 }
 
 class _AppLocalizationsDelegate

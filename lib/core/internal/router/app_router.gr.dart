@@ -42,7 +42,7 @@ import 'package:pora/core/features/lists/presentation/screen/concrete_list_scree
 import 'package:pora/core/features/lists/presentation/screen/shop_mode_screen.dart'
     as _i21;
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart'
-    as _i31;
+    as _i32;
 import 'package:pora/core/features/notifications/presentation/screen/notifications_screen.dart'
     as _i13;
 import 'package:pora/core/features/onboarding/presentation/screen/help_screen.dart'
@@ -61,6 +61,8 @@ import 'package:pora/core/features/shell/presentation/screen/main_shell_screen.d
     as _i11;
 import 'package:pora/core/features/splash/presentation/screen/splash.dart'
     as _i22;
+import 'package:pora/core/features/subscription/domain/entity/premium_feature.dart'
+    as _i31;
 import 'package:pora/core/features/subscription/presentation/screen/premium_screen.dart'
     as _i18;
 import 'package:pora/core/features/user/presentation/screens/user_create_profile_screen.dart'
@@ -619,10 +621,11 @@ class PremiumRoute extends _i25.PageRouteInfo<PremiumRouteArgs> {
   PremiumRoute({
     _i26.Key? key,
     String source = 'link',
+    _i31.PremiumFeature? feature,
     List<_i25.PageRouteInfo>? children,
   }) : super(
          PremiumRoute.name,
-         args: PremiumRouteArgs(key: key, source: source),
+         args: PremiumRouteArgs(key: key, source: source, feature: feature),
          initialChildren: children,
        );
 
@@ -634,32 +637,40 @@ class PremiumRoute extends _i25.PageRouteInfo<PremiumRouteArgs> {
       final args = data.argsAs<PremiumRouteArgs>(
         orElse: () => const PremiumRouteArgs(),
       );
-      return _i18.PremiumPage(key: args.key, source: args.source);
+      return _i18.PremiumPage(
+        key: args.key,
+        source: args.source,
+        feature: args.feature,
+      );
     },
   );
 }
 
 class PremiumRouteArgs {
-  const PremiumRouteArgs({this.key, this.source = 'link'});
+  const PremiumRouteArgs({this.key, this.source = 'link', this.feature});
 
   final _i26.Key? key;
 
   final String source;
 
+  final _i31.PremiumFeature? feature;
+
   @override
   String toString() {
-    return 'PremiumRouteArgs{key: $key, source: $source}';
+    return 'PremiumRouteArgs{key: $key, source: $source, feature: $feature}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! PremiumRouteArgs) return false;
-    return key == other.key && source == other.source;
+    return key == other.key &&
+        source == other.source &&
+        feature == other.feature;
   }
 
   @override
-  int get hashCode => key.hashCode ^ source.hashCode;
+  int get hashCode => key.hashCode ^ source.hashCode ^ feature.hashCode;
 }
 
 /// generated route for
@@ -733,7 +744,7 @@ class SettingsRoute extends _i25.PageRouteInfo<void> {
 class ShopModeRoute extends _i25.PageRouteInfo<ShopModeRouteArgs> {
   ShopModeRoute({
     _i26.Key? key,
-    required _i31.ListStore store,
+    required _i32.ListStore store,
     List<_i25.PageRouteInfo>? children,
   }) : super(
          ShopModeRoute.name,
@@ -757,7 +768,7 @@ class ShopModeRouteArgs {
 
   final _i26.Key? key;
 
-  final _i31.ListStore store;
+  final _i32.ListStore store;
 
   @override
   String toString() {

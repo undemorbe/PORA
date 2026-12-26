@@ -73,7 +73,8 @@ describe('логика из Dart', () => {
     vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
       if (fail) return new Response('{"code":"AI_LIMIT_REACHED"}', { status: 429 });
       fail = asked.length === 0;
-      const { messages } = JSON.parse(String(init.body)) as { messages: { content: string }[] };
+      const { messages, feature } = JSON.parse(String(init.body)) as { messages: { content: string }[]; feature?: string };
+      expect(feature).toBe('week-menu');
       asked.push(messages[1]!.content);
       const slots = [...messages[1]!.content.split('\n')[0]!.matchAll(/(\d) (breakfast|lunch|dinner)/g)];
       const content = slots.map(([, day, type]) => `${day}|${type}|Каша|300|рис=80 g;молоко=200 ml`).join('\n');

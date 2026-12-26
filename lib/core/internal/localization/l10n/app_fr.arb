@@ -1097,8 +1097,8 @@
     "premiumHowCancelSub": "Dans Google Play. Premium reste actif jusqu’à la fin de la période payée",
     "premiumHowAccount": "Lié à votre compte Pora",
     "premiumHowAccountSub": "Connectez-vous sur un nouvel appareil : Premium s’active tout seul",
-    "premiumHowPersonal": "Uniquement pour votre compte",
-    "premiumHowPersonalSub": "Votre famille continue d’utiliser les listes partagées gratuitement",
+    "premiumHowPersonal": "Premium pour vous ou votre famille",
+    "premiumHowPersonalSub": "Le forfait familial couvre aussi les membres de votre famille. Les listes partagées restent gratuites avec tous les forfaits",
     "aiLimitReached": "Limite quotidienne d’AI Pora atteinte. Revenez demain",
     "aiPremiumRequired": "AI Pora est disponible avec Premium",
     "periodDays": "{count, plural, =1{jour} other{{count} jours}}",
@@ -1271,5 +1271,12 @@
     "renameList": "Renommer la liste",
     "premiumHowCancelSubNeutral": "Là où vous vous êtes abonné. Premium reste actif jusqu’à la fin de la période payée",
     "premiumPaymentProblemSubNeutral": "Mettez à jour votre moyen de paiement là où vous vous êtes abonné pour garder Premium",
-    "deleteAccountBodyNeutral": "Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement sera désactivé."
+    "deleteAccountBodyNeutral": "Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement sera désactivé.",
+    "premiumPlanFamily": "Premium pour la famille : jusqu’à {count} personnes, quota AI commun",
+    "premiumShared": "Un membre de votre famille paie cet abonnement",
+    "premiumChangePlan": "Changer de forfait",
+    "premiumChangePlanHint": "Le nouveau forfait prend effet immédiatement. Google Play déduit le temps déjà payé",
+    "premiumNotInPlan": "« {feature} » n’est pas inclus dans votre forfait",
+    "premiumOnlyInPlans": "Seulement avec les forfaits : {plans}",
+    "premiumNoticeOtherGoogle": "Cet abonnement est lié à un autre compte Google. Le forfait ne peut être changé que depuis ce compte"
 }
