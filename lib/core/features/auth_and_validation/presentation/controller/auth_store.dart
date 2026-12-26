@@ -27,10 +27,7 @@ abstract class _AuthStoreBase with Store {
 
   @action
   bool isValid({required String text}) {
-    if (text.isValidEmail() || text.isValidPhone()) {
-      return true;
-    }
-    return false;
+    return text.isValidEmail();
   }
 
   @action

@@ -6,14 +6,6 @@ extension Validating on String {
     return emailRegExp.hasMatch(this);
   }
 
-  bool isValidPhone() {
-    final cleanPhone = replaceAll(RegExp(r'[\s\-()]'), '');
-
-    final phoneRegExp = RegExp(r"^\+?[1-9]\d{9,14}$");
-
-    return phoneRegExp.hasMatch(cleanPhone);
-  }
-
   bool get isValidNumbers => RegExp(r'^\d+$').hasMatch(this);
 }
 

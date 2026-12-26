@@ -36,6 +36,14 @@
     "@commonError": {
         "description": "commonError"
     },
+    "authEmailSubtitle": "输入邮箱，我们会发送验证码。",
+    "@authEmailSubtitle": {
+        "description": "Subtitle of the email code screen in the app"
+    },
+    "authErrorInvalidEmail": "邮箱地址无效",
+    "@authErrorInvalidEmail": {
+        "description": "Invalid email on the email code screen"
+    },
     "authErrorInvalidPhone": "手机号或邮箱无效！",
     "@authErrorInvalidPhone": {
         "description": "Invalid phone on auth screen"
@@ -77,10 +85,6 @@
     "authSwitchToEmail": "使用邮箱登录",
     "@authSwitchToEmail": {
         "description": "authSwitchToEmail"
-    },
-    "authSwitchToPhone": "使用手机号登录",
-    "@authSwitchToPhone": {
-        "description": "authSwitchToPhone"
     },
     "listUrgent": "紧急",
     "@listUrgent": {
@@ -1220,7 +1224,7 @@
     "helpFaqDeleteAccountA": "打开“个人资料”标签页，点按底部的“删除账户”。",
     "authPasswordSignIn": "使用用户名和密码登录",
     "passwordSignInTitle": "用户名和密码",
-    "passwordSignInSubtitle": "无需验证码即可登录。",
+    "passwordSignInSubtitle": "输入用户名和密码。",
     "passwordSignInButton": "登录",
     "passwordRegisterTitle": "新账号",
     "passwordRegisterSubtitle": "设置用户名和密码，无需手机号或邮箱。",

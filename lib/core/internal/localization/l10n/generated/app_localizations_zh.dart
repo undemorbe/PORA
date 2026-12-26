@@ -36,6 +36,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonError => '错误';
 
   @override
+  String get authEmailSubtitle => '输入邮箱，我们会发送验证码。';
+
+  @override
+  String get authErrorInvalidEmail => '邮箱地址无效';
+
+  @override
   String get authErrorInvalidPhone => '手机号或邮箱无效！';
 
   @override
@@ -68,9 +74,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get authSwitchToEmail => '使用邮箱登录';
-
-  @override
-  String get authSwitchToPhone => '使用手机号登录';
 
   @override
   String get listUrgent => '紧急';
@@ -1479,7 +1482,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordSignInTitle => '用户名和密码';
 
   @override
-  String get passwordSignInSubtitle => '无需验证码即可登录。';
+  String get passwordSignInSubtitle => '输入用户名和密码。';
 
   @override
   String get passwordSignInButton => '登录';

@@ -8,5 +8,5 @@ PageRouteInfo startRoute([AuthState? auth]) {
   final status = (auth ?? GetIt.I<AuthState>()).status;
   return status == AuthStatus.authenticated
       ? const MainShellRoute()
-      : const AuthRoute();
+      : const PasswordAuthRoute();
 }

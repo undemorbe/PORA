@@ -38,6 +38,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonError => 'Error';
 
   @override
+  String get authEmailSubtitle => 'Enter your email and we\'ll send a code.';
+
+  @override
+  String get authErrorInvalidEmail => 'Invalid email address';
+
+  @override
   String get authErrorInvalidPhone => 'Invalid phone / email!';
 
   @override
@@ -70,9 +76,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authSwitchToEmail => 'Sign in with email';
-
-  @override
-  String get authSwitchToPhone => 'Sign in with phone';
 
   @override
   String get listUrgent => 'Urgent';
@@ -1549,7 +1552,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordSignInTitle => 'Login and password';
 
   @override
-  String get passwordSignInSubtitle => 'Sign in without a code.';
+  String get passwordSignInSubtitle => 'Enter your login and password.';
 
   @override
   String get passwordSignInButton => 'Sign in';

@@ -13,6 +13,7 @@ import 'package:pora/core/features/settings/presentation/widgets/logout_dialog.d
 import 'package:pora/core/features/settings/presentation/widgets/sign_in_settings_card.dart';
 import 'package:pora/core/internal/errors/api_error_code.dart';
 import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/router/guard/auth_state.dart';
 
 import '../helpers/fake_password_auth.dart';
 import '../helpers/fake_quick_sign_in.dart';
@@ -35,6 +36,7 @@ void main() {
     device = FakeDeviceAuth();
     tokens = FakeTokens();
     GetIt.I
+      ..registerSingleton<AuthState>(AuthState())
       ..registerFactory(() => SignInWithPasswordUseCase(repository: server))
       ..registerFactory(() => RegisterWithPasswordUseCase(repository: server))
       ..registerFactory(() => GetPasswordLoginUseCase(repository: server))
@@ -82,6 +84,61 @@ void main() {
     expect(server.lastLogin, 'anya');
     expect(find.text('Неверный логин или пароль'), findsOne);
     await t.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('the right password saves the session and opens the app', (
+    t,
+  ) async {
+    await pumpScreen(t, const PasswordAuthPage(), size: _phone);
+    await t.enterText(field('Логин'), 'Anya');
+    await t.enterText(field('Пароль'), 'x' * 8);
+    await t.tap(find.text('Войти'));
+    await t.pumpAndSettle();
+
+    expect(server.lastCall, 'signIn');
+    expect(server.lastLogin, 'anya');
+    expect(tokens.saved?.refreshToken, 'new-refresh');
+    expect(GetIt.I<AuthState>().status, AuthStatus.authenticated);
+    expect(find.text('main-screen'), findsOne);
+  });
+
+  testWidgets('email code is the second way in, phone is not offered', (
+    t,
+  ) async {
+    await pumpScreen(t, const PasswordAuthPage(), size: _phone);
+    expect(find.textContaining('телефон'), findsNothing);
+    await t.tap(find.text('Войти по почте'));
+    await t.pumpAndSettle();
+    expect(find.text('email-code-screen'), findsOne);
+  });
+
+  testWidgets('biometrics on the first screen open the app', (t) async {
+    sessions
+      ..enabled = true
+      ..session = 's';
+    await pumpScreen(t, const PasswordAuthPage(), size: _phone);
+    await t.tap(find.text('Войти по отпечатку или лицу'));
+    await t.pumpAndSettle();
+
+    expect(device.prompts, 1);
+    expect(tokens.refreshed, ['s']);
+    expect(server.lastCall, isNull);
+    expect(GetIt.I<AuthState>().status, AuthStatus.authenticated);
+    expect(find.text('main-screen'), findsOne);
+  });
+
+  testWidgets('denied biometrics leave the user signed out', (t) async {
+    sessions
+      ..enabled = true
+      ..session = 's';
+    device.result = DeviceAuthResult.cancelled;
+    await pumpScreen(t, const PasswordAuthPage(), size: _phone);
+    await t.tap(find.text('Войти по отпечатку или лицу'));
+    await settle(t);
+
+    expect(tokens.refreshed, isEmpty);
+    expect(GetIt.I<AuthState>().status, isNot(AuthStatus.authenticated));
+    expect(field('Пароль'), findsOne);
   });
 
   testWidgets('registration applies password rules', (t) async {

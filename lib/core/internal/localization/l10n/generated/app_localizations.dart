@@ -149,6 +149,18 @@ abstract class AppLocalizations {
   /// **'Error'**
   String get commonError;
 
+  /// Subtitle of the email code screen in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send a code.'**
+  String get authEmailSubtitle;
+
+  /// Invalid email on the email code screen
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email address'**
+  String get authErrorInvalidEmail;
+
   /// Invalid phone on auth screen
   ///
   /// In en, this message translates to:
@@ -202,12 +214,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in with email'**
   String get authSwitchToEmail;
-
-  /// authSwitchToPhone
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with phone'**
-  String get authSwitchToPhone;
 
   /// listUrgent
   ///
@@ -2762,7 +2768,7 @@ abstract class AppLocalizations {
   /// No description provided for @passwordSignInSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in without a code.'**
+  /// **'Enter your login and password.'**
   String get passwordSignInSubtitle;
 
   /// No description provided for @passwordSignInButton.

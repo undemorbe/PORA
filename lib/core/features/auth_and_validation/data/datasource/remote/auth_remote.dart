@@ -33,13 +33,6 @@ class AuthRemoteImpl implements AuthRemote {
               return const ServerSuccess();
             });
         return Right(val);
-      } else if (destination.isValidPhone()) {
-        final val = await apiClient
-            .sendOtp(destination: {'phone': destination})
-            .then((_) {
-              return const ServerSuccess();
-            });
-        return Right(val);
       }
       return Left(const NetworkFailure('Invalid destination'));
 
@@ -65,11 +58,6 @@ class AuthRemoteImpl implements AuthRemote {
       if (destination.isValidEmail()) {
         final value = await apiClient.verifyOtp(
           body: {...baseBody(), 'email': destination},
-        );
-        return Right(value);
-      } else if (destination.isValidPhone()) {
-        final value = await apiClient.verifyOtp(
-          body: {...baseBody(), 'phone': destination},
         );
         return Right(value);
       } else {

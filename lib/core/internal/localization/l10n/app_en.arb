@@ -35,6 +35,14 @@
     "@commonError": {
         "description": "commonError"
     },
+    "authEmailSubtitle": "Enter your email and we'll send a code.",
+    "@authEmailSubtitle": {
+        "description": "Subtitle of the email code screen in the app"
+    },
+    "authErrorInvalidEmail": "Invalid email address",
+    "@authErrorInvalidEmail": {
+        "description": "Invalid email on the email code screen"
+    },
     "authErrorInvalidPhone": "Invalid phone / email!",
     "@authErrorInvalidPhone": {
         "description": "Invalid phone on auth screen"
@@ -76,10 +84,6 @@
     "authSwitchToEmail": "Sign in with email",
     "@authSwitchToEmail": {
         "description": "authSwitchToEmail"
-    },
-    "authSwitchToPhone": "Sign in with phone",
-    "@authSwitchToPhone": {
-        "description": "authSwitchToPhone"
     },
     "listUrgent": "Urgent",
     "@listUrgent": {
@@ -1616,7 +1620,7 @@
     "helpFaqDeleteAccountA": "Open the Profile tab and tap Delete account at the bottom.",
     "authPasswordSignIn": "Sign in with login and password",
     "passwordSignInTitle": "Login and password",
-    "passwordSignInSubtitle": "Sign in without a code.",
+    "passwordSignInSubtitle": "Enter your login and password.",
     "passwordSignInButton": "Sign in",
     "passwordRegisterTitle": "New account",
     "passwordRegisterSubtitle": "Choose a login and a password. No phone or email needed.",

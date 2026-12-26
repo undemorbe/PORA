@@ -35,6 +35,14 @@
     "@commonError": {
         "description": "commonError"
     },
+    "authEmailSubtitle": "Saisissez votre e-mail, nous enverrons un code.",
+    "@authEmailSubtitle": {
+        "description": "Subtitle of the email code screen in the app"
+    },
+    "authErrorInvalidEmail": "Adresse e-mail invalide",
+    "@authErrorInvalidEmail": {
+        "description": "Invalid email on the email code screen"
+    },
     "authErrorInvalidPhone": "Téléphone ou e-mail invalide !",
     "@authErrorInvalidPhone": {
         "description": "Invalid phone on auth screen"
@@ -77,10 +85,6 @@
     "authSwitchToEmail": "Se connecter avec un e-mail",
     "@authSwitchToEmail": {
         "description": "authSwitchToEmail"
-    },
-    "authSwitchToPhone": "Se connecter avec un numéro de téléphone",
-    "@authSwitchToPhone": {
-        "description": "authSwitchToPhone"
     },
     "listUrgent": "Urgent",
     "@listUrgent": {
@@ -1220,7 +1224,7 @@
     "helpFaqDeleteAccountA": "Ouvrez l’onglet Profil et touchez Supprimer le compte en bas.",
     "authPasswordSignIn": "Se connecter avec identifiant et mot de passe",
     "passwordSignInTitle": "Identifiant et mot de passe",
-    "passwordSignInSubtitle": "Connexion sans code.",
+    "passwordSignInSubtitle": "Saisissez votre identifiant et votre mot de passe.",
     "passwordSignInButton": "Se connecter",
     "passwordRegisterTitle": "Nouveau compte",
     "passwordRegisterSubtitle": "Choisissez un identifiant et un mot de passe. Ni téléphone ni e-mail requis.",

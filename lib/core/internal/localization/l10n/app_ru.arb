@@ -35,6 +35,14 @@
     "@commonError": {
         "description": "commonError"
     },
+    "authEmailSubtitle": "Введите почту — пришлём код.",
+    "@authEmailSubtitle": {
+        "description": "Subtitle of the email code screen in the app"
+    },
+    "authErrorInvalidEmail": "Неверный адрес почты",
+    "@authErrorInvalidEmail": {
+        "description": "Invalid email on the email code screen"
+    },
     "authErrorInvalidPhone": "Неверный телефон или email!",
     "@authErrorInvalidPhone": {
         "description": "Invalid phone on auth screen"
@@ -76,10 +84,6 @@
     "authSwitchToEmail": "Войти по почте",
     "@authSwitchToEmail": {
         "description": "authSwitchToEmail"
-    },
-    "authSwitchToPhone": "Войти по телефону",
-    "@authSwitchToPhone": {
-        "description": "authSwitchToPhone"
     },
     "listUrgent": "Срочно",
     "@listUrgent": {
@@ -1220,7 +1224,7 @@
     "helpFaqDeleteAccountA": "Откройте вкладку «Профиль» и нажмите «Удалить аккаунт» внизу.",
     "authPasswordSignIn": "Войти по логину и паролю",
     "passwordSignInTitle": "Логин и пароль",
-    "passwordSignInSubtitle": "Вход без кода.",
+    "passwordSignInSubtitle": "Введите логин и пароль.",
     "passwordSignInButton": "Войти",
     "passwordRegisterTitle": "Новый аккаунт",
     "passwordRegisterSubtitle": "Придумайте логин и пароль. Телефон и почта не нужны.",

@@ -37,6 +37,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get commonError => 'Ошибка';
 
   @override
+  String get authEmailSubtitle => 'Введите почту — пришлём код.';
+
+  @override
+  String get authErrorInvalidEmail => 'Неверный адрес почты';
+
+  @override
   String get authErrorInvalidPhone => 'Неверный телефон или email!';
 
   @override
@@ -69,9 +75,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authSwitchToEmail => 'Войти по почте';
-
-  @override
-  String get authSwitchToPhone => 'Войти по телефону';
 
   @override
   String get listUrgent => 'Срочно';
@@ -1572,7 +1575,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get passwordSignInTitle => 'Логин и пароль';
 
   @override
-  String get passwordSignInSubtitle => 'Вход без кода.';
+  String get passwordSignInSubtitle => 'Введите логин и пароль.';
 
   @override
   String get passwordSignInButton => 'Войти';
