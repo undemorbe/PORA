@@ -93,6 +93,21 @@ class _Groups extends GroupsStore {
   }
 
   final created = <String>[];
+  final renamed = <(String, String)>[];
+  Failure? renameFailure;
+
+  @override
+  Future<Failure?> renameList(String lid, String name) async {
+    if (renameFailure != null) return renameFailure;
+    renamed.add((lid, name));
+    final i = groups.indexWhere((g) => g.list.id == lid);
+    groups[i] = GroupEntity(
+      list: ListModel(id: lid, name: name, sections: const []),
+      familyId: groups[i].familyId,
+      members: groups[i].members,
+    );
+    return null;
+  }
 
   @override
   Future<void> load() async {}
@@ -264,9 +279,8 @@ void main() {
     ),
     'name': () => const UserCreateProfilePage(),
     'invite': () => const InvitePage(familyId: 'f'),
-    'insights-entry': () => Scaffold(
-      body: ListView(children: [InsightsEntryCard(onTap: () {})]),
-    ),
+    'insights-entry': () =>
+        Scaffold(body: ListView(children: const [InsightsEntryCard()])),
     'join': () => const InvitationConnectPage(linkCode: ''),
     'week-menu': () => const WeekMenuPage(),
     'chat-empty': () => Scaffold(
@@ -410,6 +424,61 @@ void main() {
         opensPremium ? findsOne : findsNothing,
       );
       expect(groups.created, opensPremium ? isEmpty : ['Дача']);
+    });
+  }
+
+  testWidgets('home: a list is renamed from its menu', (t) async {
+    final groups = GetIt.I<GroupsStore>() as _Groups;
+    await pumpScreen(t, const GroupsPage());
+    await t.tap(find.byTooltip('Ещё: Дача'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Переименовать список'));
+    await t.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'Дача'), findsOne);
+
+    // Без связи с сервером шторка остаётся открытой с набранным названием.
+    groups.renameFailure = const NetworkFailure();
+    await t.enterText(find.byType(TextField), ' Гараж ');
+    await t.tap(find.text('Сохранить'));
+    await t.pumpAndSettle();
+    expect(find.text(' Гараж '), findsOne);
+    expect(groups.renamed, isEmpty);
+    await shot(t, 'rename-failed');
+
+    groups.renameFailure = null;
+    await t.tap(find.text('Сохранить'));
+    await t.pumpAndSettle();
+    expect(groups.renamed, [('l-2', 'Гараж')]);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Гараж'), findsOne);
+  });
+
+  testWidgets('list: the title follows the rename', (t) async {
+    await pumpScreen(t, const ListPage(listId: 'l-1', listName: 'Продукты'));
+    await t.tap(find.byTooltip('Ещё'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Переименовать список'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField).last, 'Гараж');
+    await t.tap(find.text('Сохранить'));
+    await t.pumpAndSettle();
+    expect(find.text('Гараж'), findsOne);
+    expect(find.text('Продукты'), findsNothing);
+  });
+
+  for (final active in [false, true]) {
+    testWidgets('insights entry: Premium $active', (t) async {
+      premium.statusResult = Right(subscription(premium: active));
+      await GetIt.I<SubscriptionStore>().refresh();
+      await pumpScreen(t, const Scaffold(body: InsightsEntryCard()));
+      expect(
+        find.byIcon(PhosphorIconsBold.lockSimple),
+        active ? findsNothing : findsOne,
+      );
+      await t.tap(find.text('Инсайты'));
+      await t.pumpAndSettle();
+      expect(find.text('premium-screen'), active ? findsNothing : findsOne);
+      expect(find.text('insights-screen'), active ? findsOne : findsNothing);
     });
   }
 

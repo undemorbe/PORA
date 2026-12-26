@@ -17,6 +17,7 @@ import 'package:pora/core/features/lists/domain/create_shared_list.dart';
 import 'package:pora/core/features/lists/domain/usecase/create_list.dart';
 import 'package:pora/core/features/lists/domain/repository/lists_repository.dart';
 import 'package:pora/core/features/lists/domain/usecase/delete_list.dart';
+import 'package:pora/core/features/lists/domain/usecase/rename_list.dart';
 import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
 import 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
 import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
@@ -150,6 +151,18 @@ class _FakeListsRepository implements ListsRepository {
     required String name,
     String? fid,
   }) async => createResult;
+
+  Either<Failure, Success> renameResult = Right(const ServerSuccess());
+  final renamed = <(String, String)>[];
+
+  @override
+  Future<Either<Failure, Success>> renameList({
+    required String lid,
+    required String name,
+  }) async {
+    renamed.add((lid, name));
+    return renameResult;
+  }
 
   final deleted = <String>[];
 
@@ -356,6 +369,43 @@ void main() {
 
       expect(failure, isA<NetworkFailure>());
       expect(store.groups.map((g) => g.list.id), ['l-1', 'l-2', 'l-3']);
+    });
+  });
+
+  group('rename', () {
+    late _FakeListsRepository lists;
+
+    setUp(() {
+      lists = _FakeListsRepository();
+      GetIt.I.registerFactory(() => RenameListUseCase(listsRepository: lists));
+    });
+
+    test('changes the name in place and in the offline snapshot', () async {
+      final store = GroupsStore();
+      await store.load();
+
+      expect(await store.renameList('l-1', 'Дача'), isNull);
+
+      expect(lists.renamed, [('l-1', 'Дача')]);
+      expect(store.groups.map((g) => g.list.name), ['Дача', 'Party', 'Mine']);
+      // Товары и участники на месте.
+      expect(store.groups.first.list.sections.single.items.single.name, 'Milk');
+      expect(store.groups.first.familyId, 'fam-1');
+      expect(store.groups.first.members, hasLength(2));
+
+      repo.result = Left(const NetworkFailure());
+      final offline = GroupsStore();
+      await offline.load();
+      expect(offline.groups.first.list.name, 'Дача');
+    });
+
+    test('a refused rename keeps the old name', () async {
+      final store = GroupsStore();
+      await store.load();
+      lists.renameResult = Left(_forbidden);
+
+      expect(await store.renameList('l-1', 'Дача'), _forbidden);
+      expect(store.groups.first.list.name, 'Groceries');
     });
   });
 }

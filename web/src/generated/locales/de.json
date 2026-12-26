@@ -485,5 +485,9 @@
  "premiumPlanAi": "Etwa {count} AI-Anfragen pro Monat",
  "aiBudgetExceeded": "Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert",
  "insightsEntrySubtitle": "Was du am meisten kaufst und wie oft",
- "searchAddItem": "„{name}“ hinzufügen"
+ "searchAddItem": "„{name}“ hinzufügen",
+ "renameList": "Liste umbenennen",
+ "premiumHowCancelSubNeutral": "Dort, wo du das Abo abgeschlossen hast. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv",
+ "premiumPaymentProblemSubNeutral": "Aktualisiere deine Zahlungsmethode dort, wo du das Abo abgeschlossen hast, um Premium zu behalten",
+ "deleteAccountBodyNeutral": "Dein Profil, deine persönlichen Listen und Nutzungsdaten werden dauerhaft gelöscht. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Dies kann nicht rückgängig gemacht werden. Die Verlängerung des Abos wird deaktiviert."
 }

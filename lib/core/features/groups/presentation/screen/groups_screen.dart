@@ -9,6 +9,7 @@ import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
 import 'package:pora/core/features/groups/presentation/widgets/group_tile.dart';
+import 'package:pora/core/features/groups/presentation/widgets/rename_list_sheet.dart';
 import 'package:pora/core/features/groups/presentation/widgets/notif_bell.dart';
 import 'package:pora/core/features/lists/domain/list_entry.dart';
 import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
@@ -330,6 +331,15 @@ class _GroupsPageState extends State<GroupsPage> {
           icon: PhosphorIconsRegular.cookingPot,
           label: l.addFromRecipe,
           onTap: () => _importRecipe(g),
+        ),
+        PoraMenuAction(
+          icon: PhosphorIconsRegular.pencilSimple,
+          label: l.renameList,
+          onTap: () => showRenameListSheet(
+            context,
+            listId: g.list.id,
+            name: g.list.name,
+          ),
         ),
         if (g.members.isNotEmpty)
           PoraMenuAction(

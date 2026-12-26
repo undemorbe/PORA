@@ -3,6 +3,7 @@ import { clearTokens, hasSession } from '../api/client';
 import type { Item } from '../api/types';
 import { requestIcon, resetIcons } from '../domain/productIcons';
 import HelpPage from '../pages/HelpPage.vue';
+import InsightsPage from '../pages/InsightsPage.vue';
 import ListPage from '../pages/ListPage.vue';
 import ListsPage from '../pages/ListsPage.vue';
 import PasswordLoginPage from '../pages/PasswordLoginPage.vue';
@@ -192,6 +193,24 @@ describe('картинки незнакомых товаров', () => {
     requestIcon('Шмякодявка');
     await flushPromises();
     expect(calls).toHaveLength(0);
+  });
+});
+
+describe('инсайты', () => {
+  it('без Premium ведут на страницу подписки', async () => {
+    backend({ 'GET /subscription': () => ({ ...subscription, premium: false }) });
+    const page = await open(InsightsPage, '/insights');
+    await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/premium?from=insights'));
+    expect(page.find('.chip').exists()).toBe(false);
+    page.unmount();
+  });
+
+  it('с Premium показывают статистику', async () => {
+    backend({ 'GET /subscription': () => subscription });
+    const page = await open(InsightsPage, '/insights');
+    await vi.waitFor(() => expect(page.findAll('.tiles').length).toBeGreaterThan(0));
+    expect(router.currentRoute.value.fullPath).toBe('/insights');
+    page.unmount();
   });
 });
 

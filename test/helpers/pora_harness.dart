@@ -74,6 +74,11 @@ class _Router extends RootStackRouter {
       path: '/premium',
       builder: (_, _) => const Scaffold(body: Text('premium-screen')),
     ),
+    NamedRouteDef(
+      name: InsightsRoute.name,
+      path: '/insights',
+      builder: (_, _) => const Scaffold(body: Text('insights-screen')),
+    ),
   ];
 }
 

@@ -1633,4 +1633,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String searchAddItem(String name) {
     return '添加“$name”';
   }
+
+  @override
+  String get renameList => '重命名清单';
+
+  @override
+  String get premiumHowCancelSubNeutral => '在你订阅的地方取消，Premium 可用至已付费周期结束';
+
+  @override
+  String get premiumPaymentProblemSubNeutral => '请在你订阅的地方更新付款方式以保留 Premium';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      '你的个人资料、个人清单和使用数据将被永久删除。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。此操作无法撤销。订阅的自动续订将被关闭。';
 }

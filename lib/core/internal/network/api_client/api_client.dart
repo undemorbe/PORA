@@ -154,6 +154,12 @@ abstract class ApiClient {
 
   //TODO Add more than 1 add to list. /lists/{lid}/items
 
+  @PATCH('/lists/{lid}')
+  Future<void> renameList({
+    @Path('lid') required String listId,
+    @Body() required Map<String, dynamic> body,
+  });
+
   @DELETE('/lists/{lid}')
   Future<void> deleteList({@Path('lid') required String listId});
 

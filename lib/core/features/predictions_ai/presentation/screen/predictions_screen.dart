@@ -92,9 +92,7 @@ class _PredictionsPageState extends State<PredictionsPage> {
                   onAdd: _addToList,
                 ),
                 const SizedBox(height: PoraSpacing.lg),
-                InsightsEntryCard(
-                  onTap: () => context.router.push(const InsightsRoute()),
-                ),
+                const InsightsEntryCard(),
                 const SizedBox(height: PoraSpacing.lg),
                 const AiTipOfDayCard(),
                 const SizedBox(height: PoraSpacing.lg),

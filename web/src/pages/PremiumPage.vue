@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhCalendarDots, PhCalendarX, PhChatCircle, PhCookingPot, PhListChecks, PhUser, PhUserCircle } from '@phosphor-icons/vue';
+import { PhCalendarDots, PhCalendarX, PhChartBar, PhChatCircle, PhCookingPot, PhListChecks, PhUser, PhUserCircle } from '@phosphor-icons/vue';
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { track } from '../api/events';
@@ -10,7 +10,7 @@ import { useSession } from '../stores/session';
 import ClipArt from '../ui/ClipArt.vue';
 import PageHeader from '../ui/PageHeader.vue';
 
-const SOURCES = ['settings', 'list_limit', 'ai_chat', 'ai_config', 'week_menu'];
+const SOURCES = ['settings', 'list_limit', 'ai_chat', 'ai_config', 'week_menu', 'insights'];
 const session = useSession();
 const route = useRoute();
 const from = String(route.query.from ?? '');
@@ -42,6 +42,7 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
       <li class="line"><PhListChecks :size="26" /><span>{{ t('premiumFeatureLists') }}<template v-if="status && status['lists-limit'] !== null"><br /><span class="small muted">{{ t('premiumListsUsage', { used: status['lists-used'], limit: status['lists-limit'] }) }}</span></template></span></li>
       <li class="line"><PhCookingPot :size="26" /><span>{{ t('premiumFeatureRecipes') }}<br /><span class="small muted">{{ t('premiumFeatureRecipesSub') }}</span></span></li>
       <li class="line"><PhCalendarDots :size="26" /><span>{{ t('premiumFeatureWeekMenu') }}<br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}</span></span></li>
+      <li class="line"><PhChartBar :size="26" /><span>{{ t('insightsTitle') }}<br /><span class="small muted">{{ t('insightsEntrySubtitle') }}</span></span></li>
     </ul>
     <section v-if="status && (status.premium || problem)" class="card stack">
       <div>

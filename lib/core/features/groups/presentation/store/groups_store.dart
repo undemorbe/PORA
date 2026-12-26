@@ -14,6 +14,7 @@ import 'package:pora/core/features/lists/data/models/lists/list_model.dart';
 import 'package:pora/core/features/lists/domain/usecase/create_list.dart';
 import 'package:pora/core/features/lists/domain/usecase/delete_list.dart';
 import 'package:pora/core/features/lists/domain/usecase/get_families_lists.dart';
+import 'package:pora/core/features/lists/domain/usecase/rename_list.dart';
 import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
 import 'package:pora/core/internal/cache/hive_json_cache.dart';
 import 'package:pora/core/internal/errors/failure.dart';
@@ -250,6 +251,30 @@ abstract class _GroupsStoreBase with Store {
       errorMessage = e.toString();
       return null;
     }
+  }
+
+  /// Переименовать список. `null` — успех, иначе [Failure] для UI.
+  @action
+  Future<Failure?> renameList(String lid, String name) async {
+    final res = await GetIt.I<RenameListUseCase>().call(lid: lid, name: name);
+    if (res.isLeft) {
+      Logger.talker.warning('renameList failed: ${res.left.message}');
+      return res.left;
+    }
+    // Список могли открыть по ссылке раньше, чем загрузились группы.
+    final i = groups.indexWhere((g) => g.list.id == lid);
+    if (i < 0) return null;
+    final g = groups[i];
+    groups[i] = GroupEntity(
+      list: ListModel(id: lid, name: name, sections: g.list.sections),
+      members: g.members,
+      ownerId: g.ownerId,
+      familyId: g.familyId,
+    );
+    final next = groups.toList();
+    await _writeSnapshot(next);
+    _updateHomeWidget(next);
+    return null;
   }
 
   /// Удалить группу. `null` — успех, иначе [Failure] для UI.

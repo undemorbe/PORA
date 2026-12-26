@@ -1743,4 +1743,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String searchAddItem(String name) {
     return '„$name“ hinzufügen';
   }
+
+  @override
+  String get renameList => 'Liste umbenennen';
+
+  @override
+  String get premiumHowCancelSubNeutral =>
+      'Dort, wo du das Abo abgeschlossen hast. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv';
+
+  @override
+  String get premiumPaymentProblemSubNeutral =>
+      'Aktualisiere deine Zahlungsmethode dort, wo du das Abo abgeschlossen hast, um Premium zu behalten';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      'Dein Profil, deine persönlichen Listen und Nutzungsdaten werden dauerhaft gelöscht. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Dies kann nicht rückgängig gemacht werden. Die Verlängerung des Abos wird deaktiviert.';
 }

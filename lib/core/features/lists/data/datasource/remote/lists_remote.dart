@@ -17,6 +17,10 @@ abstract class ListsRemote {
     String? fid,
   });
   Future<Either<Failure, ListEntity>> getList({required String lid});
+  Future<Either<Failure, Success>> renameList({
+    required String lid,
+    required String name,
+  });
   Future<Either<Failure, Success>> deleteList({required String lid});
 
   /// Просит семью дополнить список. Возвращает, скольким дошло.
@@ -42,6 +46,19 @@ class ListsRemoteImpl implements ListsRemote {
         return Left(const ServerFailure('create-list: no id in response'));
       }
       return Right(id);
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Success>> renameList({
+    required String lid,
+    required String name,
+  }) async {
+    try {
+      await apiClient.renameList(listId: lid, body: {'name': name});
+      return Right(const ServerSuccess());
     } catch (e, s) {
       return Left(FailureMapper.map(e, s));
     }

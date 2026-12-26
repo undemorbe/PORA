@@ -7,7 +7,9 @@ import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
+import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
+import 'package:pora/core/features/groups/presentation/widgets/rename_list_sheet.dart';
 import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/domain/list_entry.dart';
@@ -169,11 +171,16 @@ class _ListPageState extends State<ListPage> {
     });
   }
 
-  /// Семья списка — для приглашения. У личного списка её нет.
-  String? get _familyId => GetIt.I<GroupsStore>().groups
+  GroupEntity? get _group => GetIt.I<GroupsStore>().groups
       .where((g) => g.list.id == widget.listId)
-      .firstOrNull
-      ?.familyId;
+      .firstOrNull;
+
+  /// Семья списка — для приглашения. У личного списка её нет.
+  String? get _familyId => _group?.familyId;
+
+  /// Свежее название: список могли переименовать, пока он открыт.
+  String get _name =>
+      _group?.list.name ?? listStore.list?.name ?? widget.listName ?? '';
 
   /// Есть ли в семье списка кто-то, кроме пользователя.
   bool get _canCallFamily => GetIt.I<GroupsStore>().groups.any(
@@ -238,6 +245,15 @@ class _ListPageState extends State<ListPage> {
     if (mounted) await _refresh();
   }
 
+  Future<void> _rename() async {
+    final renamed = await showRenameListSheet(
+      context,
+      listId: widget.listId,
+      name: _name,
+    );
+    if (renamed && mounted) await _refresh();
+  }
+
   List<PoraMenuAction> _menuActions() {
     final l = context.l10n;
     final fid = _familyId;
@@ -246,6 +262,11 @@ class _ListPageState extends State<ListPage> {
         icon: PhosphorIconsRegular.cookingPot,
         label: l.addFromRecipe,
         onTap: _importRecipe,
+      ),
+      PoraMenuAction(
+        icon: PhosphorIconsRegular.pencilSimple,
+        label: l.renameList,
+        onTap: _rename,
       ),
       if (_members.isNotEmpty)
         PoraMenuAction(
@@ -434,7 +455,7 @@ class _ListPageState extends State<ListPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                widget.listName ?? listStore.list?.name ?? '',
+                _name,
                 style: PoraText.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
@@ -6,6 +9,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:pora/core/features/settings/presentation/widgets/delete_account_dialog.dart';
 import 'package:pora/core/features/subscription/presentation/screen/premium_screen.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
 import 'package:pora/core/internal/extensions/either.dart';
@@ -128,4 +132,33 @@ void main() {
     );
     expect(find.text('Восстановить покупки'), findsNothing);
   });
+
+  // App Store не принимает упоминания другого магазина.
+  for (final (state, visible) in [
+    ('none', 'Отмена в любой момент'),
+    ('active', 'Premium подключён'),
+    ('grace_period', 'Проблема с оплатой'),
+  ]) {
+    testWidgets('iOS never mentions Google Play: $state', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        repo.statusResult = Right(
+          subscription(premium: state != 'none', state: state),
+        );
+        await open(tester, android: false);
+        expect(find.text(visible), findsOne);
+        expect(find.textContaining('Google'), findsNothing);
+        expect(find.textContaining('Там же, где оформляли'), findsOne);
+
+        unawaited(
+          confirmDeleteAccount(tester.element(find.byType(PremiumPage))),
+        );
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Автопродление подписки'), findsOne);
+        expect(find.textContaining('Google'), findsNothing);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+  }
 }

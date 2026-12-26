@@ -312,6 +312,9 @@ class InjectionContainer {
     _getIt.registerFactory<CreateListUseCase>(
       () => CreateListUseCase(listsRepository: _getIt<ListsRepository>()),
     );
+    _getIt.registerFactory<RenameListUseCase>(
+      () => RenameListUseCase(listsRepository: _getIt<ListsRepository>()),
+    );
     _getIt.registerFactory<DeleteListUseCase>(
       () => DeleteListUseCase(listsRepository: _getIt<ListsRepository>()),
     );

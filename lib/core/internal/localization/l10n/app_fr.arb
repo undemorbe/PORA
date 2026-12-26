@@ -1263,5 +1263,9 @@
     "premiumPlanAi": "Environ {count} requêtes AI par mois",
     "aiBudgetExceeded": "Le quota AI Pora de ce mois est épuisé. Il sera renouvelé le premier jour du mois prochain",
     "insightsEntrySubtitle": "Ce que vous achetez le plus et à quelle fréquence",
-    "searchAddItem": "Ajouter « {name} »"
+    "searchAddItem": "Ajouter « {name} »",
+    "renameList": "Renommer la liste",
+    "premiumHowCancelSubNeutral": "Là où vous vous êtes abonné. Premium reste actif jusqu’à la fin de la période payée",
+    "premiumPaymentProblemSubNeutral": "Mettez à jour votre moyen de paiement là où vous vous êtes abonné pour garder Premium",
+    "deleteAccountBodyNeutral": "Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement sera désactivé."
 }

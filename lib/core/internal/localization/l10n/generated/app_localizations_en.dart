@@ -1712,4 +1712,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String searchAddItem(String name) {
     return 'Add “$name”';
   }
+
+  @override
+  String get renameList => 'Rename list';
+
+  @override
+  String get premiumHowCancelSubNeutral =>
+      'Where you subscribed. Premium stays on until the end of the paid period';
+
+  @override
+  String get premiumPaymentProblemSubNeutral =>
+      'Update your payment method where you subscribed to keep Premium';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.';
 }

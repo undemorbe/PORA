@@ -3022,6 +3022,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add “{name}”'**
   String searchAddItem(String name);
+
+  /// No description provided for @renameList.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename list'**
+  String get renameList;
+
+  /// No description provided for @premiumHowCancelSubNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you subscribed. Premium stays on until the end of the paid period'**
+  String get premiumHowCancelSubNeutral;
+
+  /// No description provided for @premiumPaymentProblemSubNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your payment method where you subscribed to keep Premium'**
+  String get premiumPaymentProblemSubNeutral;
+
+  /// No description provided for @deleteAccountBodyNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.'**
+  String get deleteAccountBodyNeutral;
 }
 
 class _AppLocalizationsDelegate

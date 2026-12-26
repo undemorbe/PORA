@@ -1738,4 +1738,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String searchAddItem(String name) {
     return 'Ajouter « $name »';
   }
+
+  @override
+  String get renameList => 'Renommer la liste';
+
+  @override
+  String get premiumHowCancelSubNeutral =>
+      'Là où vous vous êtes abonné. Premium reste actif jusqu’à la fin de la période payée';
+
+  @override
+  String get premiumPaymentProblemSubNeutral =>
+      'Mettez à jour votre moyen de paiement là où vous vous êtes abonné pour garder Premium';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      'Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement sera désactivé.';
 }

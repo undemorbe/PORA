@@ -151,6 +151,11 @@ class _PremiumPageState extends State<PremiumPage> {
                       label: l.premiumFeatureRecipes,
                       subtitle: l.premiumFeatureRecipesSub,
                     ),
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.chartBar,
+                      label: l.insightsTitle,
+                      subtitle: l.insightsEntrySubtitle,
+                    ),
                   ],
                 ),
                 if (!showStatus) ...[

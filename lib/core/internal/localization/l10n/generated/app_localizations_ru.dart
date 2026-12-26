@@ -1736,4 +1736,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String searchAddItem(String name) {
     return 'Добавить «$name»';
   }
+
+  @override
+  String get renameList => 'Переименовать список';
+
+  @override
+  String get premiumHowCancelSubNeutral =>
+      'Там же, где оформляли подписку. Premium работает до конца оплаченного периода';
+
+  @override
+  String get premiumPaymentProblemSubNeutral =>
+      'Обновите способ оплаты там, где оформляли подписку, чтобы сохранить Premium';
+
+  @override
+  String get deleteAccountBodyNeutral =>
+      'Профиль, личные списки и статистика будут удалены безвозвратно. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Действие нельзя отменить. Автопродление подписки будет отключено.';
 }
