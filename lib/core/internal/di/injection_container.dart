@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:pora/core/features/predictions_ai/data/datasource/pora_ai_client.dart';
+import 'package:pora/core/features/catalog/data/product_icon_service.dart';
+import 'package:pora/core/features/catalog/domain/product_icons.dart';
 import 'package:pora/core/features/subscription/data/service/subscription_service.dart';
 import 'package:pora/core/features/subscription/domain/repository/subscription_repository.dart';
 import 'package:pora/core/features/subscription/presentation/store/subscription_store.dart';
@@ -517,6 +519,13 @@ class InjectionContainer {
         billing: defaultTargetPlatform == TargetPlatform.android
             ? InAppPurchase.instance
             : null,
+      ),
+    );
+
+    //! Картинки незнакомых товаров — одна очередь запросов на приложение.
+    _getIt.registerLazySingleton<ProductIcons>(
+      () => ProductIcons(
+        repository: ProductIconService(apiClient: _getIt<ApiClient>()),
       ),
     );
 

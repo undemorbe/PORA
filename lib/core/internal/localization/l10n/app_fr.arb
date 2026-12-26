@@ -1256,5 +1256,10 @@
     "logoutTitle": "Se déconnecter ?",
     "logoutKeepBody": "La connexion rapide est activée : vous pourrez revenir sans mot de passe ni code. Oubliez le compte si une autre personne utilise l'appareil.",
     "logoutKeep": "Se déconnecter",
-    "logoutForget": "Se déconnecter et oublier le compte"
+    "logoutForget": "Se déconnecter et oublier le compte",
+    "premiumActivePlan": "Premium est actif : {plan}",
+    "premiumAiLeft": "Quota AI restant : {percent} %",
+    "premiumAiLeftSub": "Renouvelé le premier jour du mois prochain",
+    "premiumPlanAi": "Environ {count} requêtes AI par mois",
+    "aiBudgetExceeded": "Le quota AI Pora de ce mois est épuisé. Il sera renouvelé le premier jour du mois prochain"
 }

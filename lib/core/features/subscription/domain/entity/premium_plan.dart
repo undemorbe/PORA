@@ -1,6 +1,7 @@
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:pora/core/features/subscription/domain/entity/plan_details.dart';
 
 /// Тариф подписки из Google Play (base plan).
 class PremiumPlan {
@@ -11,6 +12,7 @@ class PremiumPlan {
     required this.period,
     required this.product,
     this.trialPeriod,
+    this.details,
   });
 
   final String id;
@@ -27,6 +29,9 @@ class PremiumPlan {
 
   /// Что отправить в Google Play при покупке.
   final ProductDetails product;
+
+  /// `null` — сервер не рассказал о тарифе: показываем только цену.
+  final PlanDetails? details;
 
   /// Google Play возвращает каждое предложение отдельным продуктом. Для
   /// тарифа берём предложение с бесплатным периодом, иначе — обычную цену.
@@ -58,4 +63,28 @@ class PremiumPlan {
     return plans.values.toList()
       ..sort((a, b) => b.priceMicros.compareTo(a.priceMicros));
   }
+
+  /// Дополняет тарифы Google Play описанием с сервера и ставит в его порядке.
+  /// Когда описания есть, тарифы без описания (снятые с продажи) не нужны.
+  static List<PremiumPlan> describe(
+    List<PremiumPlan> plans,
+    List<PlanDetails> details,
+  ) {
+    final described = [
+      for (final d in details)
+        for (final plan in plans)
+          if (d.playIds.contains(plan.id)) plan._withDetails(d),
+    ];
+    return described.isEmpty ? plans : described;
+  }
+
+  PremiumPlan _withDetails(PlanDetails details) => PremiumPlan(
+    id: id,
+    price: price,
+    priceMicros: priceMicros,
+    period: period,
+    trialPeriod: trialPeriod,
+    product: product,
+    details: details,
+  );
 }

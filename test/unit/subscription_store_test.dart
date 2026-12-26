@@ -47,6 +47,20 @@ void main() {
     );
   });
 
+  test('plans are described and ordered by the server', () async {
+    billing.products = tierProducts();
+    repo.plansResult = Right(tierDetails);
+    await store.loadPlans();
+    expect(store.plans.map((p) => p.id), ['start', 'plus', 'max']);
+    expect(store.plans.map((p) => p.details?.aiRequests), [500, 1400, 3000]);
+  });
+
+  test('plans are sold even if the server does not describe them', () async {
+    await store.loadPlans();
+    expect(store.plans.map((p) => p.id), ['yearly', 'monthly']);
+    expect(store.plans.first.details, isNull);
+  });
+
   test('purchase is tied to the account, verified and acknowledged', () async {
     await store.loadPlans();
     await store.buy(store.plans.first);

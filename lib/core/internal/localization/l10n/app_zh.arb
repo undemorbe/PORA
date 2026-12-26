@@ -1256,5 +1256,10 @@
     "logoutTitle": "要退出登录吗？",
     "logoutKeepBody": "快捷登录已开启：无需密码或验证码即可重新登录。如果其他人将使用此设备，请忘记此账号。",
     "logoutKeep": "退出",
-    "logoutForget": "退出并忘记账号"
+    "logoutForget": "退出并忘记账号",
+    "premiumActivePlan": "Premium 已开通：{plan}",
+    "premiumAiLeft": "AI 剩余额度：{percent}%",
+    "premiumAiLeftSub": "下月 1 日恢复",
+    "premiumPlanAi": "每月约 {count} 次 AI 请求",
+    "aiBudgetExceeded": "本月 AI Pora 额度已用完，将于下月 1 日恢复"
 }

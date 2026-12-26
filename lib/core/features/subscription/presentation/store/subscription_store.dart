@@ -149,8 +149,14 @@ abstract class _SubscriptionStoreBase with Store {
     plansLoading = true;
     try {
       if (await billing.isAvailable()) {
-        final response = await billing.queryProductDetails({premiumProductId});
-        plans = PremiumPlan.fromProducts(response.productDetails);
+        final (response, details) = await (
+          billing.queryProductDetails({premiumProductId}),
+          repository.getPlans(),
+        ).wait;
+        plans = PremiumPlan.describe(
+          PremiumPlan.fromProducts(response.productDetails),
+          details.isRight ? details.right : const [],
+        );
       }
     } catch (e, s) {
       Logger.talker.warning('Premium plans failed to load', e, s);

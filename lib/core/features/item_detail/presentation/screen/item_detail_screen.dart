@@ -10,8 +10,8 @@ import 'package:pora/core/features/add_item/presentation/item_labels.dart';
 import 'package:pora/core/features/add_item/presentation/widgets/quantity_stepper.dart';
 import 'package:pora/core/features/add_item/presentation/widgets/section_selector.dart';
 import 'package:pora/core/features/add_item/presentation/widgets/unit_selector.dart';
-import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/catalog/presentation/product_kinds.dart';
 import 'package:pora/core/features/item_detail/domain/item_draft.dart';
 import 'package:pora/core/features/item_detail/presentation/store/item_details_store.dart';
 import 'package:pora/core/features/item_detail/presentation/widgets/delete_confirmation_dialog.dart';
@@ -201,7 +201,6 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
     final l = context.l10n;
     final c = context.colors;
     final item = d.source;
-    final kind = ProductCatalog.match(item.name);
     final author = item.addedBy?.name ?? '';
     const gap = SizedBox(height: PoraSpacing.xxl);
 
@@ -215,15 +214,18 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
         const SizedBox(height: PoraSpacing.sm),
         Row(
           children: [
-            Container(
-              width: 92,
-              height: 92,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: productTint(context, kind),
-                borderRadius: PoraRadii.card,
+            ProductKinds(
+              names: [item.name],
+              builder: (context, kinds) => Container(
+                width: 92,
+                height: 92,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: productTint(context, kinds.single),
+                  borderRadius: PoraRadii.card,
+                ),
+                child: ProductArt(kinds.single, size: 60),
               ),
-              child: ProductArt(kind, size: 60),
             ),
             const SizedBox(width: PoraSpacing.lg),
             Expanded(

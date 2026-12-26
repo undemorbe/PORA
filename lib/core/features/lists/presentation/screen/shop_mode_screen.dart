@@ -6,8 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:mobx/mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/catalog/presentation/product_kinds.dart';
 import 'package:pora/core/features/lists/domain/added_items.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/lists/domain/shop_queue.dart';
@@ -246,9 +246,9 @@ class _Current extends StatelessWidget {
             children: [
               ProductSwap(
                 id: product.id,
-                child: ProductArt(
-                  ProductCatalog.match(product.name),
-                  size: 168,
+                child: ProductKinds(
+                  names: [product.name],
+                  builder: (_, kinds) => ProductArt(kinds.single, size: 168),
                 ),
               ),
               const SizedBox(height: PoraSpacing.xl),

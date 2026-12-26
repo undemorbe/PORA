@@ -50,17 +50,36 @@ abstract class ProductCatalog {
   static final _notLetter = RegExp(r'[^\p{L}]+', unicode: true);
   static final _han = RegExp(r'\p{Script=Han}', unicode: true);
   static final _cache = <String, ProductKind>{};
+
+  /// Картинки, которые для незнакомых названий выбрал AI.
+  static final _learned = <String, ProductKind>{};
+  static final _byArt = {
+    for (final kind in [...kinds, fallback]) kind.art: kind,
+  };
   static final _index = <(String, ProductKind)>[
     for (final kind in kinds)
       for (final stem in kind.stems.split('|')) (stem, kind),
   ];
 
   static ProductKind match(String name) {
-    final key = name.trim().toLowerCase().replaceAll('ё', 'е');
+    final key = keyOf(name);
     final cached = _cache[key];
     if (cached != null) return cached;
     if (_cache.length >= _cacheLimit) _cache.clear();
     return _cache[key] = _find(key);
+  }
+
+  static String keyOf(String name) =>
+      name.trim().toLowerCase().replaceAll('ё', 'е');
+
+  /// Запоминает картинку для названия, которое каталог не узнаёт сам.
+  /// `false` — такой картинки в этой версии приложения нет.
+  static bool learn(String key, String art) {
+    final kind = _byArt[art];
+    if (kind == null) return false;
+    _learned[key] = kind;
+    _cache.remove(key);
+    return true;
   }
 
   static ProductKind _find(String name) {
@@ -75,7 +94,7 @@ abstract class ProductCatalog {
         bestScore = score;
       }
     }
-    return best ?? fallback;
+    return best ?? _learned[name] ?? fallback;
   }
 
   static bool _matches(String stem, String name, List<String> words) {

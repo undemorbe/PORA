@@ -2,7 +2,8 @@
 ///   INVALID_INPUT / INVALID_PHONE / OTP_EXPIRED / OTP_INCORRECT /
 ///   INVALID_CREDENTIALS / LOGIN_TAKEN / UNAUTHORIZED / ACCESS_TOKEN_EXPIRED / REFRESH_TOKEN_EXPIRED /
 ///   NOT_FOUND / FORBIDDEN / CONFLICT / FILE_TOO_LARGE / INTERNAL_ERROR /
-///   PREMIUM_REQUIRED / LIST_LIMIT_REACHED / AI_LIMIT_REACHED
+///   PREMIUM_REQUIRED / LIST_LIMIT_REACHED / AI_LIMIT_REACHED /
+///   AI_BUDGET_EXCEEDED
 ///
 /// Приходит в теле ответа `{"code": "…", "message": "…"}`.
 enum ApiErrorCode {
@@ -23,6 +24,7 @@ enum ApiErrorCode {
   premiumRequired('PREMIUM_REQUIRED'),
   listLimitReached('LIST_LIMIT_REACHED'),
   aiLimitReached('AI_LIMIT_REACHED'),
+  aiBudgetExceeded('AI_BUDGET_EXCEEDED'),
   unknown('UNKNOWN');
 
   const ApiErrorCode(this.wire);

@@ -1604,4 +1604,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get logoutForget => '退出并忘记账号';
+
+  @override
+  String premiumActivePlan(String plan) {
+    return 'Premium 已开通：$plan';
+  }
+
+  @override
+  String premiumAiLeft(int percent) {
+    return 'AI 剩余额度：$percent%';
+  }
+
+  @override
+  String get premiumAiLeftSub => '下月 1 日恢复';
+
+  @override
+  String premiumPlanAi(int count) {
+    return '每月约 $count 次 AI 请求';
+  }
+
+  @override
+  String get aiBudgetExceeded => '本月 AI Pora 额度已用完，将于下月 1 日恢复';
 }

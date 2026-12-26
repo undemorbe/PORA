@@ -4,6 +4,7 @@ import 'package:pora/core/features/add_item/domain/add_item_defaults.dart';
 import 'package:pora/core/features/add_item/presentation/item_labels.dart';
 import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/catalog/presentation/product_kinds.dart';
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
@@ -32,12 +33,16 @@ class ProductTile extends StatelessWidget {
   static const _radius = BorderRadius.all(Radius.circular(16));
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ProductKinds(
+    names: [product.name],
+    builder: (context, kinds) => _tile(context, kinds.single),
+  );
+
+  Widget _tile(BuildContext context, ProductKind kind) {
     final c = context.colors;
     final l = context.l10n;
     final done = product.checked;
     final urgent = product.urgent && !done;
-    final kind = ProductCatalog.match(product.name);
     final ink = done ? c.textSubtle : productTileInk;
     final amount = amountLabel(context, product);
 

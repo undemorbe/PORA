@@ -1666,5 +1666,31 @@
     "logoutTitle": "Sign out?",
     "logoutKeepBody": "Quick sign-in is on: you can come back without a password or code. Forget the account if someone else will use this device.",
     "logoutKeep": "Sign out",
-    "logoutForget": "Sign out and forget account"
+    "logoutForget": "Sign out and forget account",
+    "premiumActivePlan": "Premium is active: {plan}",
+    "@premiumActivePlan": {
+        "placeholders": {
+            "plan": {
+                "type": "String"
+            }
+        }
+    },
+    "premiumAiLeft": "AI allowance left: {percent}%",
+    "@premiumAiLeft": {
+        "placeholders": {
+            "percent": {
+                "type": "int"
+            }
+        }
+    },
+    "premiumAiLeftSub": "Renews on the first day of next month",
+    "premiumPlanAi": "About {count} AI requests per month",
+    "@premiumPlanAi": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "aiBudgetExceeded": "You’ve used up this month’s AI Pora allowance. It renews on the first day of next month"
 }

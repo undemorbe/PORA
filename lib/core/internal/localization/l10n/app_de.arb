@@ -1256,5 +1256,10 @@
     "logoutTitle": "Abmelden?",
     "logoutKeepBody": "Die Schnellanmeldung ist aktiv: Du kommst ohne Passwort und Code zurück. Vergiss das Konto, wenn jemand anderes das Gerät nutzt.",
     "logoutKeep": "Abmelden",
-    "logoutForget": "Abmelden und Konto vergessen"
+    "logoutForget": "Abmelden und Konto vergessen",
+    "premiumActivePlan": "Premium ist aktiv: {plan}",
+    "premiumAiLeft": "Verbleibendes AI-Kontingent: {percent} %",
+    "premiumAiLeftSub": "Wird am Ersten des nächsten Monats erneuert",
+    "premiumPlanAi": "Etwa {count} AI-Anfragen pro Monat",
+    "aiBudgetExceeded": "Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert"
 }

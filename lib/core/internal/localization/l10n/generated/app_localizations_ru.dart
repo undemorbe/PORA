@@ -1706,4 +1706,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get logoutForget => 'Выйти и забыть аккаунт';
+
+  @override
+  String premiumActivePlan(String plan) {
+    return 'Premium подключён: $plan';
+  }
+
+  @override
+  String premiumAiLeft(int percent) {
+    return 'Осталось лимита AI: $percent%';
+  }
+
+  @override
+  String get premiumAiLeftSub => 'Обновится первого числа следующего месяца';
+
+  @override
+  String premiumPlanAi(int count) {
+    return 'Около $count запросов к AI в месяц';
+  }
+
+  @override
+  String get aiBudgetExceeded =>
+      'Лимит AI Pora на этот месяц исчерпан. Он обновится первого числа';
 }

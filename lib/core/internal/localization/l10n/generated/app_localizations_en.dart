@@ -1682,4 +1682,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutForget => 'Sign out and forget account';
+
+  @override
+  String premiumActivePlan(String plan) {
+    return 'Premium is active: $plan';
+  }
+
+  @override
+  String premiumAiLeft(int percent) {
+    return 'AI allowance left: $percent%';
+  }
+
+  @override
+  String get premiumAiLeftSub => 'Renews on the first day of next month';
+
+  @override
+  String premiumPlanAi(int count) {
+    return 'About $count AI requests per month';
+  }
+
+  @override
+  String get aiBudgetExceeded =>
+      'You’ve used up this month’s AI Pora allowance. It renews on the first day of next month';
 }

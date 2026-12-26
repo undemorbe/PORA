@@ -20,7 +20,7 @@ String periodText(AppLocalizations l, String period) {
   };
 }
 
-/// Карточка тарифа: цена за период и бесплатный период, если он есть.
+/// Карточка тарифа: название, цена за период, запас запросов к AI и бесплатный период, если он есть.
 class PlanTile extends StatelessWidget {
   const PlanTile({
     super.key,
@@ -38,6 +38,9 @@ class PlanTile extends StatelessWidget {
     final l = context.l10n;
     final c = context.colors;
     final trial = plan.trialPeriod;
+    final details = plan.details;
+    final price = '${plan.price} / ${periodText(l, plan.period)}';
+    final muted = PoraText.small.copyWith(color: c.textMuted);
     return Semantics(
       button: true,
       selected: selected,
@@ -68,9 +71,13 @@ class PlanTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${plan.price} / ${periodText(l, plan.period)}',
+                      details?.name ?? price,
                       style: PoraText.itemTitle.copyWith(color: c.ink),
                     ),
+                    if (details != null) ...[
+                      Text(price, style: PoraText.body.copyWith(color: c.ink)),
+                      Text(l.premiumPlanAi(details.aiRequests), style: muted),
+                    ],
                     if (trial != null)
                       Text(
                         l.premiumTrial(periodText(l, trial)),

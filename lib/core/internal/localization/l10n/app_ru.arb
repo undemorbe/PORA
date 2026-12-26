@@ -1256,5 +1256,10 @@
     "logoutTitle": "Выйти?",
     "logoutKeepBody": "Быстрый вход включён: вернуться можно без пароля и кода. Если устройством будет пользоваться кто-то другой, забудьте аккаунт.",
     "logoutKeep": "Выйти",
-    "logoutForget": "Выйти и забыть аккаунт"
+    "logoutForget": "Выйти и забыть аккаунт",
+    "premiumActivePlan": "Premium подключён: {plan}",
+    "premiumAiLeft": "Осталось лимита AI: {percent}%",
+    "premiumAiLeftSub": "Обновится первого числа следующего месяца",
+    "premiumPlanAi": "Около {count} запросов к AI в месяц",
+    "aiBudgetExceeded": "Лимит AI Pora на этот месяц исчерпан. Он обновится первого числа"
 }

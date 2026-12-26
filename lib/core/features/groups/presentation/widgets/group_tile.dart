@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/catalog/domain/product_catalog.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
+import 'package:pora/core/features/catalog/presentation/product_kinds.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/feedback/app_feedback.dart';
@@ -33,9 +34,6 @@ class GroupTile extends StatelessWidget {
     final c = context.colors;
     final items = group.list.sections.expand((s) => s.items).toList();
     final toBuy = items.where((p) => !p.checked).toList();
-    final kinds = [for (final p in toBuy) ProductCatalog.match(p.name)]
-        .take(4)
-        .toList();
     final status = items.isEmpty
         ? l.listEmpty
         : toBuy.isEmpty
@@ -52,18 +50,21 @@ class GroupTile extends StatelessWidget {
             label: '${group.list.name}, $status',
             excludeSemantics: true,
             onTap: onOpen,
-            child: PressBounce(
-              child: Material(
-                color: kinds.isEmpty
-                    ? c.surface
-                    : productTint(context, kinds.first),
-                borderRadius: PoraRadii.tile,
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: onOpen,
-                  child: Padding(
-                    padding: const EdgeInsets.all(PoraSpacing.md),
-                    child: _Mosaic(kinds),
+            child: ProductKinds(
+              names: [for (final p in toBuy.take(4)) p.name],
+              builder: (context, kinds) => PressBounce(
+                child: Material(
+                  color: kinds.isEmpty
+                      ? c.surface
+                      : productTint(context, kinds.first),
+                  borderRadius: PoraRadii.tile,
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: onOpen,
+                    child: Padding(
+                      padding: const EdgeInsets.all(PoraSpacing.md),
+                      child: _Mosaic(kinds),
+                    ),
                   ),
                 ),
               ),

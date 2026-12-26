@@ -19,6 +19,8 @@ SubscriptionModel _$SubscriptionModelFromJson(Map<String, dynamic> json) =>
           ? null
           : DateTime.parse(json['expires-at'] as String),
       listsLimit: (json['lists-limit'] as num?)?.toInt(),
+      planName: json['plan-name'] as String?,
+      aiBudgetLeft: (json['ai-budget-left'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$SubscriptionModelToJson(SubscriptionModel instance) =>
@@ -31,5 +33,7 @@ Map<String, dynamic> _$SubscriptionModelToJson(SubscriptionModel instance) =>
       'expires-at': instance.expiresAt?.toIso8601String(),
       'lists-used': instance.listsUsed,
       'lists-limit': instance.listsLimit,
+      'plan-name': instance.planName,
+      'ai-budget-left': instance.aiBudgetLeft,
       'billing-account-id': instance.billingAccountId,
     };

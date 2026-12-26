@@ -2980,6 +2980,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out and forget account'**
   String get logoutForget;
+
+  /// No description provided for @premiumActivePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is active: {plan}'**
+  String premiumActivePlan(String plan);
+
+  /// No description provided for @premiumAiLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'AI allowance left: {percent}%'**
+  String premiumAiLeft(int percent);
+
+  /// No description provided for @premiumAiLeftSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on the first day of next month'**
+  String get premiumAiLeftSub;
+
+  /// No description provided for @premiumPlanAi.
+  ///
+  /// In en, this message translates to:
+  /// **'About {count} AI requests per month'**
+  String premiumPlanAi(int count);
+
+  /// No description provided for @aiBudgetExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve used up this month’s AI Pora allowance. It renews on the first day of next month'**
+  String get aiBudgetExceeded;
 }
 
 class _AppLocalizationsDelegate
