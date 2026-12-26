@@ -25,7 +25,9 @@ onMounted(() => dialog.value?.showModal());
 
 <style scoped>
 .sheet { width: min(100%, 520px); max-width: none; max-height: 92dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: var(--bg); color: var(--ink); }
-.sheet::backdrop { background: rgb(0 0 0 / 50%); }
+.sheet { animation: sheet-in 0.4s var(--ease-out); }
+.sheet::backdrop { background: rgb(0 0 0 / 50%); animation: fade-in 0.25s ease-out; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(48px); } }
 .body { padding: 16px 20px calc(20px + env(safe-area-inset-bottom)); }
 @media (min-width: 600px) { .sheet { margin: auto; border-radius: 24px; } }
 </style>

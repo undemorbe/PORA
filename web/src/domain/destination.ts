@@ -3,8 +3,6 @@
 const EMAIL = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const PHONE = /^\+?[1-9]\d{9,14}$/;
 
-export const PRIVACY_URL = 'https://www.termsfeed.com/live/79b76242-cc24-4d5c-8fd6-1319afe8625d';
-
 /** Буквы или @ — значит, вводят почту. */
 export const looksLikeEmail = (value: string): boolean => /[@\p{L}]/u.test(value);
 

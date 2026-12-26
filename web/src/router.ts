@@ -5,8 +5,13 @@ import { hasSession } from './api/client';
 /** Имена маршрутов — как у экранов приложения: по ним считается статистика. */
 export const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
+  scrollBehavior: (to, _from, saved) => saved ?? (to.hash ? { el: to.hash, top: 24 } : { top: 0 }),
   routes: [
+    { path: '/about', name: 'LandingRoute', component: () => import('./pages/LandingPage.vue'), meta: { public: true, bare: true } },
+    ...(['privacy', 'terms', 'rights'] as const).map((doc) => ({
+      path: `/${doc}`, name: `${doc[0]!.toUpperCase()}${doc.slice(1)}Route`, component: () => import('./pages/LegalPage.vue'), props: { doc }, meta: { public: true, bare: true },
+    })),
+    { path: '/support', name: 'SupportRoute', component: () => import('./pages/SupportPage.vue'), meta: { public: true, bare: true } },
     { path: '/login', name: 'AuthRoute', component: () => import('./pages/LoginPage.vue'), meta: { public: true, bare: true } },
     { path: '/welcome', name: 'UserCreateProfileRoute', component: () => import('./pages/ProfilePage.vue'), meta: { bare: true } },
     { path: '/', name: 'GroupsRoute', component: () => import('./pages/ListsPage.vue') },
@@ -36,7 +41,9 @@ export function nextPath(route: Pick<RouteLocationNormalized, 'query'>): string 
 
 router.beforeEach((to) => {
   if (!to.meta.public && !hasSession()) {
-    return { name: 'AuthRoute', query: to.fullPath === '/' ? {} : { next: to.fullPath } };
+    // Гостю главная рассказывает, что такое Pora; остальное — после входа.
+    if (to.path === '/') return { name: 'LandingRoute' };
+    return { name: 'AuthRoute', query: { next: to.fullPath } };
   }
   if (to.name === 'AuthRoute' && hasSession()) return nextPath(to);
   return true;

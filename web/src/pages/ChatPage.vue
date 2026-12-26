@@ -13,6 +13,7 @@ import { useSession } from '../stores/session';
 import { useStatistics } from '../stores/statistics';
 import { useUsage } from '../stores/usage';
 import { errorText, showError, showToast } from '../ui/feedback';
+import ClipArt from '../ui/ClipArt.vue';
 import ListPickerSheet from '../ui/ListPickerSheet.vue';
 import MarkdownText from '../ui/MarkdownText.vue';
 import PageHeader from '../ui/PageHeader.vue';
@@ -143,6 +144,7 @@ async function createFor(shared: boolean): Promise<void> {
     <PageHeader up="/pora" title="Pora AI" />
     <div v-if="ready" class="stack feed">
       <template v-if="!messages.length">
+        <ClipArt clip="helper" />
         <button v-for="key in samples" :key="key" class="card sample" type="button" @click="send(t(key))">{{ t(key) }}</button>
       </template>
       <div v-for="(message, i) in messages" :key="i" class="bubble" :class="message.role">
@@ -175,8 +177,8 @@ async function createFor(shared: boolean): Promise<void> {
 .chat { display: flex; flex-direction: column; min-height: calc(100dvh - 73px - env(safe-area-inset-bottom)); padding-bottom: 0; }
 .feed { padding-bottom: 16px; }
 .sample { width: 100%; text-align: left; }
-.bubble { max-width: 88%; padding: 12px 16px; border-radius: 18px; background: var(--surface); justify-self: start; overflow-wrap: anywhere; }
-.bubble.user { justify-self: end; background: var(--ink); color: var(--ink-inverse); white-space: pre-line; }
+.bubble { max-width: 88%; padding: 12px 16px; border-radius: 18px; background: var(--surface); justify-self: start; overflow-wrap: anywhere; transform-origin: bottom left; animation: pop-in 0.35s var(--ease-out) backwards; }
+.bubble.user { transform-origin: bottom right; justify-self: end; background: var(--ink); color: var(--ink-inverse); white-space: pre-line; }
 .tools { align-items: center; margin-top: 8px; }
 .tools .btn { min-height: 44px; padding: 8px 14px; font-size: 0.9375rem; }
 .tools .report { margin-left: -14px; color: var(--muted); font-weight: 400; }

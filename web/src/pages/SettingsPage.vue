@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { PhBell, PhCaretRight, PhChatCircle, PhCrown, PhGlobe, PhInfo, PhLifebuoy, PhLock, PhMoon, PhSignOut, PhTrash, PhWarning } from '@phosphor-icons/vue';
 import { ref } from 'vue';
-import { PRIVACY_URL } from '../domain/destination';
 import { personName } from '../domain/shopping';
 import { locale, locales, setLocale, t, type Locale } from '../i18n';
 import { useNotices } from '../stores/notices';
@@ -69,8 +68,8 @@ async function deleteAccount(): Promise<void> {
     </div>
     <div class="rows">
       <button class="line" type="button" @click="writing = true"><PhLifebuoy :size="24" />{{ t('supportMessage') }}</button>
-      <a class="line" :href="PRIVACY_URL" target="_blank" rel="noopener noreferrer"><PhLock :size="24" />{{ t('settingsPrivacy') }}</a>
-      <p class="line"><PhInfo :size="24" /><span class="grow">{{ t('settingsAboutPora') }}</span><span class="small muted">{{ version }}</span></p>
+      <RouterLink class="line" to="/privacy"><PhLock :size="24" /><span class="grow">{{ t('settingsPrivacy') }}</span><PhCaretRight :size="18" /></RouterLink>
+      <RouterLink class="line" to="/about"><PhInfo :size="24" /><span class="grow">{{ t('settingsAboutPora') }}</span><span class="small muted">{{ version }}</span><PhCaretRight :size="18" /></RouterLink>
     </div>
     <div class="rows">
       <button class="line" type="button" @click="logout"><PhSignOut :size="24" />{{ t('settingsLogout') }}</button>

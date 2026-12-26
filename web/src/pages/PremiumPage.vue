@@ -3,9 +3,9 @@ import { PhChatCircle, PhCookingPot, PhListChecks } from '@phosphor-icons/vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { track } from '../api/events';
-import { PRIVACY_URL } from '../domain/destination';
 import { formatDate, t } from '../i18n';
 import { useSession } from '../stores/session';
+import ClipArt from '../ui/ClipArt.vue';
 import PageHeader from '../ui/PageHeader.vue';
 
 const SOURCES = ['settings', 'list_limit', 'ai_chat', 'ai_config'];
@@ -29,6 +29,7 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
 <template>
   <div class="page narrow stack">
     <PageHeader up="/settings" :title="t('premiumTitle')" />
+    <ClipArt clip="premium" :size="184" />
     <h2>{{ t('premiumHeadline') }}</h2>
     <ul class="rows">
       <li class="line"><PhChatCircle :size="26" /><span>{{ t('premiumFeatureAi') }}<br /><span class="small muted">{{ t('premiumFeatureAiSub') }}</span></span></li>
@@ -43,7 +44,7 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
       <a v-if="status.provider === 'google_play'" class="btn primary" :href="manage" target="_blank" rel="noopener noreferrer">{{ t('premiumManage') }}</a>
     </section>
     <p v-else class="card">{{ t('premiumInApp') }}</p>
-    <a class="btn text" :href="PRIVACY_URL" target="_blank" rel="noopener noreferrer">{{ t('settingsPrivacy') }}</a>
+    <RouterLink class="btn text" to="/privacy">{{ t('settingsPrivacy') }}</RouterLink>
   </div>
 </template>
 

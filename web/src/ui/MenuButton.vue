@@ -48,7 +48,8 @@ onBeforeUnmount(close);
 
 <style scoped>
 .menu { position: relative; flex: none; }
-.list { position: absolute; z-index: 10; top: 100%; right: 0; width: max-content; min-width: 180px; max-width: 260px; padding: 6px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg); }
+.list { position: absolute; z-index: 10; top: 100%; right: 0; width: max-content; min-width: 180px; max-width: 260px; padding: 6px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg); transform-origin: top right; animation: menu-in 0.2s var(--ease-out); }
+@keyframes menu-in { from { opacity: 0; transform: scale(0.9) translateY(-6px); } }
 .item { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 11px; text-align: left; }
 @media (hover: hover) { .item:not(:disabled):hover { background: var(--surface); } }
 </style>
