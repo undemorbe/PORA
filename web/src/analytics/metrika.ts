@@ -1,9 +1,10 @@
 /**
  * Интеграция Яндекс.Метрики для SPA без inline-скриптов (совместимо со строгим CSP).
- * Номер счётчика передаётся через VITE_YANDEX_METRIKA_ID на этапе сборки.
+ * По умолчанию используется счётчик 115977721; переопределяется через VITE_YANDEX_METRIKA_ID.
  */
 
-const TAG_URL = 'https://mc.yandex.ru/metrika/tag.js';
+export const DEFAULT_METRIKA_ID = '115977721';
+const TAG_BASE = 'https://mc.yandex.ru/metrika/tag.js';
 const CRAWLER = /bot|crawl|spider|slurp|preview|headless|lighthouse/i;
 
 type YmFn = ((...args: unknown[]) => void) & { a?: unknown[][]; l?: number };
@@ -36,8 +37,8 @@ function ensureQueue(): YmFn {
 }
 
 export function initMetrika(
-  rawId: string | undefined = import.meta.env.VITE_YANDEX_METRIKA_ID,
-  webvisor = import.meta.env.VITE_YANDEX_METRIKA_WEBVISOR === 'true',
+  rawId: string | undefined = import.meta.env.VITE_YANDEX_METRIKA_ID ?? DEFAULT_METRIKA_ID,
+  webvisor = import.meta.env.VITE_YANDEX_METRIKA_WEBVISOR !== 'false',
 ): boolean {
   if (counterId !== null) return true;
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
@@ -49,17 +50,20 @@ export function initMetrika(
 
   const ym = ensureQueue();
   ym(id, 'init', {
-    clickmap: true,
-    trackLinks: true,
-    accurateTrackBounce: true,
+    ssr: true,
     webvisor,
+    clickmap: true,
+    ecommerce: 'dataLayer',
+    accurateTrackBounce: true,
+    trackLinks: true,
     defer: true,
   });
 
-  if (!document.querySelector(`script[src="${TAG_URL}"]`)) {
+  const tagUrl = `${TAG_BASE}?id=${id}`;
+  if (!document.querySelector(`script[src="${tagUrl}"]`)) {
     const script = document.createElement('script');
     script.async = true;
-    script.src = TAG_URL;
+    script.src = tagUrl;
     document.head.appendChild(script);
   }
 

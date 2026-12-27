@@ -120,24 +120,32 @@ describe('Яндекс.Метрика', () => {
     expect(document.querySelector('script[src*="mc.yandex.ru"]')).toBeNull();
   });
 
-  it('подключает tag.js, инициализирует счётчик в SPA-режиме и отправляет hit/reachGoal', () => {
-    expect(initMetrika('98765432')).toBe(true);
-    const script = document.querySelector('script[src="https://mc.yandex.ru/metrika/tag.js"]') as HTMLScriptElement | null;
+  it('подключает tag.js с ID 115977721 по умолчанию, инициализирует счётчик и отправляет hit/reachGoal', () => {
+    expect(initMetrika()).toBe(true);
+    const script = document.querySelector('script[src="https://mc.yandex.ru/metrika/tag.js?id=115977721"]') as HTMLScriptElement | null;
     expect(script).not.toBeNull();
     expect(script?.async).toBe(true);
 
     const calls = ((window as unknown as { ym?: { a?: unknown[][] } }).ym?.a) ?? [];
     expect(calls[0]).toEqual([
-      98765432,
+      115977721,
       'init',
-      { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false, defer: true },
+      {
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: 'dataLayer',
+        accurateTrackBounce: true,
+        trackLinks: true,
+        defer: true,
+      },
     ]);
 
     trackMetrikaHit('/about', { title: 'Pora', referer: `${ORIGIN}/` });
     reachMetrikaGoal('session_start', { screen: 'GroupsRoute' });
 
-    expect(calls[1]).toEqual([98765432, 'hit', '/about', { title: 'Pora', referer: `${ORIGIN}/` }]);
-    expect(calls[2]).toEqual([98765432, 'reachGoal', 'session_start', { screen: 'GroupsRoute' }]);
+    expect(calls[1]).toEqual([115977721, 'hit', '/about', { title: 'Pora', referer: `${ORIGIN}/` }]);
+    expect(calls[2]).toEqual([115977721, 'reachGoal', 'session_start', { screen: 'GroupsRoute' }]);
   });
 });
 
