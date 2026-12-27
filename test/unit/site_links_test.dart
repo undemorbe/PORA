@@ -22,4 +22,18 @@ void main() {
     expect(launcher.opened, [SiteLinks.privacy]);
     expect(SiteLinks.privacy, 'https://pora.milo-studio.org/privacy');
   });
+
+  test('условия и права открываются на сайте Pora', () async {
+    final launcher = _RecordingLauncher();
+    GetIt.I.registerSingleton<IUriLauncher>(launcher);
+    addTearDown(GetIt.I.reset);
+
+    await PrivacyStore().openTerms();
+    await PrivacyStore().openRights();
+
+    expect(launcher.opened, [
+      'https://pora.milo-studio.org/terms',
+      'https://pora.milo-studio.org/rights',
+    ]);
+  });
 }

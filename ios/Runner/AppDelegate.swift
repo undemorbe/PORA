@@ -25,5 +25,21 @@ import flutter_local_notifications
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PoraSounds") {
       InterfaceSounds.shared.register(with: registrar)
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PoraScreen") {
+      registerKeepScreenOn(with: registrar.messenger())
+    }
+  }
+
+  /// `KeepScreenOn` в Dart.
+  private func registerKeepScreenOn(with messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "pora/screen", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "keepOn", let on = call.arguments as? Bool else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      UIApplication.shared.isIdleTimerDisabled = on
+      result(nil)
+    }
   }
 }

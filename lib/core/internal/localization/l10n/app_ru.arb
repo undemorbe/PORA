@@ -1371,5 +1371,7 @@
     "premiumChangePlanHint": "Новый тариф начнёт действовать сразу. Остаток оплаченного времени Google Play зачтёт",
     "premiumNotInPlan": "«{feature}» не входит в ваш тариф",
     "premiumOnlyInPlans": "Только в тарифах: {plans}",
-    "premiumNoticeOtherGoogle": "Подписка оформлена с другого аккаунта Google. Сменить тариф можно только с него"
+    "premiumNoticeOtherGoogle": "Подписка оформлена с другого аккаунта Google. Сменить тариф можно только с него",
+    "legalTerms": "Условия использования",
+    "legalRights": "Авторские права"
 }

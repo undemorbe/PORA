@@ -1830,5 +1830,7 @@
             }
         }
     },
-    "premiumNoticeOtherGoogle": "This subscription belongs to another Google account. You can change the plan only from that account"
+    "premiumNoticeOtherGoogle": "This subscription belongs to another Google account. You can change the plan only from that account",
+    "legalTerms": "Terms of use",
+    "legalRights": "Copyright"
 }

@@ -552,5 +552,7 @@
  "premiumChangePlanHint": "The new plan starts right away. Google Play credits the time you have already paid for",
  "premiumNotInPlan": "“{feature}” is not included in your plan",
  "premiumOnlyInPlans": "Only in plans: {plans}",
- "premiumNoticeOtherGoogle": "This subscription belongs to another Google account. You can change the plan only from that account"
+ "premiumNoticeOtherGoogle": "This subscription belongs to another Google account. You can change the plan only from that account",
+ "legalTerms": "Terms of use",
+ "legalRights": "Copyright"
 }

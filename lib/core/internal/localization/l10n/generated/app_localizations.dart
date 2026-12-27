@@ -3424,6 +3424,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This subscription belongs to another Google account. You can change the plan only from that account'**
   String get premiumNoticeOtherGoogle;
+
+  /// No description provided for @legalTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get legalTerms;
+
+  /// No description provided for @legalRights.
+  ///
+  /// In en, this message translates to:
+  /// **'Copyright'**
+  String get legalRights;
 }
 
 class _AppLocalizationsDelegate

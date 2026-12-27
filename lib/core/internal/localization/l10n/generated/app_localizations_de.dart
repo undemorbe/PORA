@@ -1980,4 +1980,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get premiumNoticeOtherGoogle =>
       'Dieses Abo gehört zu einem anderen Google-Konto. Der Tarif lässt sich nur dort wechseln';
+
+  @override
+  String get legalTerms => 'Nutzungsbedingungen';
+
+  @override
+  String get legalRights => 'Urheberrecht';
 }

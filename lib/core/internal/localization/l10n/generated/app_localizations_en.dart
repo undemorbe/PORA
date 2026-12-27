@@ -1949,4 +1949,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get premiumNoticeOtherGoogle =>
       'This subscription belongs to another Google account. You can change the plan only from that account';
+
+  @override
+  String get legalTerms => 'Terms of use';
+
+  @override
+  String get legalRights => 'Copyright';
 }

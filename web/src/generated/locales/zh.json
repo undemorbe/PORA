@@ -552,5 +552,7 @@
  "premiumChangePlanHint": "新套餐立即生效，Google Play 会折算已付费的剩余时间",
  "premiumNotInPlan": "你的套餐不包含“{feature}”",
  "premiumOnlyInPlans": "仅限套餐：{plans}",
- "premiumNoticeOtherGoogle": "此订阅属于另一个 Google 账号，只能使用该账号更换套餐"
+ "premiumNoticeOtherGoogle": "此订阅属于另一个 Google 账号，只能使用该账号更换套餐",
+ "legalTerms": "服务条款",
+ "legalRights": "版权"
 }

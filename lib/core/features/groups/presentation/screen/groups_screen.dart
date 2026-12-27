@@ -34,6 +34,8 @@ import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
+import 'package:pora/core/internal/widgets/winter/winter_season.dart';
+import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
 /// Главный экран: все списки плитками. Группа = список.
 @RoutePage()
@@ -195,50 +197,54 @@ class _GroupsPageState extends State<GroupsPage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: AdaptiveContainer(
-          child: RefreshIndicator.adaptive(
-            onRefresh: store.load,
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(
-                    PoraSpacing.lg,
-                    PoraSpacing.sm,
-                    PoraSpacing.xs,
-                    PoraSpacing.md,
-                  ),
-                  sliver: SliverToBoxAdapter(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(l.homeTitle, style: PoraText.display),
-                        ),
-                        NotifBell(
-                          key: _bellKey,
-                          onTap: () =>
-                              context.router.push(const NotificationsRoute()),
-                        ),
-                      ],
+      body: WinterFrame(
+        child: SafeArea(
+          bottom: false,
+          child: AdaptiveContainer(
+            child: RefreshIndicator.adaptive(
+              onRefresh: store.load,
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(
+                      PoraSpacing.lg,
+                      PoraSpacing.sm,
+                      PoraSpacing.xs,
+                      PoraSpacing.md,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(l.homeTitle, style: PoraText.display),
+                          ),
+                          NotifBell(
+                            key: _bellKey,
+                            onTap: () =>
+                                context.router.push(const NotificationsRoute()),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                const SliverPadding(
-                  padding: EdgeInsets.symmetric(horizontal: PoraSpacing.lg),
-                  sliver: SliverToBoxAdapter(child: OfflineNote()),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(
-                    PoraSpacing.lg,
-                    0,
-                    PoraSpacing.lg,
-                    PoraSpacing.xxl,
+                  const SliverPadding(
+                    padding: EdgeInsets.symmetric(horizontal: PoraSpacing.lg),
+                    sliver: SliverToBoxAdapter(child: OfflineNote()),
                   ),
-                  sliver: Observer(builder: _grid),
-                ),
-              ],
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(
+                      PoraSpacing.lg,
+                      0,
+                      PoraSpacing.lg,
+                      PoraSpacing.xxl,
+                    ),
+                    sliver: Observer(builder: _grid),
+                  ),
+                  if (WinterSeason.isNow)
+                    const SliverToBoxAdapter(child: _Party()),
+                ],
+              ),
             ),
           ),
         ),
@@ -385,4 +391,22 @@ class _GroupsPageState extends State<GroupsPage> {
       ],
     );
   }
+}
+
+/// Праздничная картинка под списками.
+class _Party extends StatelessWidget {
+  const _Party();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: PoraSpacing.xxl),
+    child: Center(
+      child: Image.asset(
+        'assets/winter/party.webp',
+        width: 220,
+        cacheWidth: 660,
+        excludeFromSemantics: true,
+      ),
+    ),
+  );
 }

@@ -1854,4 +1854,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get premiumNoticeOtherGoogle => '此订阅属于另一个 Google 账号，只能使用该账号更换套餐';
+
+  @override
+  String get legalTerms => '服务条款';
+
+  @override
+  String get legalRights => '版权';
 }

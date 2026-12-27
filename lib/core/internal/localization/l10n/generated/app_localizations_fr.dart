@@ -1977,4 +1977,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get premiumNoticeOtherGoogle =>
       'Cet abonnement est lié à un autre compte Google. Le forfait ne peut être changé que depuis ce compte';
+
+  @override
+  String get legalTerms => 'Conditions d’utilisation';
+
+  @override
+  String get legalRights => 'Droits d’auteur';
 }

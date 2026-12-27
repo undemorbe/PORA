@@ -53,6 +53,19 @@ class FakeShop implements ItemsRepository, ListsRepository {
   int loads = 0;
   Either<Failure, int> tripResult = Right(1);
 
+  /// Получатели уведомлений о товаре; `null` — вся семья.
+  final notified = <List<String>?>[];
+
+  @override
+  Future<Either<Failure, Success>> notify({
+    required String itemId,
+    required List<String>? to,
+    required String message,
+  }) async {
+    notified.add(to);
+    return Right(const ServerSuccess());
+  }
+
   @override
   Future<Either<Failure, int>> startShoppingTrip({required String lid}) async =>
       tripResult;

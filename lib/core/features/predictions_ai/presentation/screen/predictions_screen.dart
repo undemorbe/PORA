@@ -18,6 +18,7 @@ import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
 @RoutePage()
 class PredictionsPage extends StatefulWidget {
@@ -68,44 +69,46 @@ class _PredictionsPageState extends State<PredictionsPage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator.adaptive(
-          // Жест пользователя — минуя throttle.
-          onRefresh: () => _store.loadAll(force: true),
-          child: Observer(
-            builder: (_) => ListView(
-              padding: const EdgeInsets.fromLTRB(
-                PoraSpacing.lg,
-                PoraSpacing.sm,
-                PoraSpacing.lg,
-                PoraSpacing.xxl,
+      body: WinterFrame(
+        child: SafeArea(
+          bottom: false,
+          child: RefreshIndicator.adaptive(
+            // Жест пользователя — минуя throttle.
+            onRefresh: () => _store.loadAll(force: true),
+            child: Observer(
+              builder: (_) => ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  PoraSpacing.lg,
+                  PoraSpacing.sm,
+                  PoraSpacing.lg,
+                  PoraSpacing.xxl,
+                ),
+                children: [
+                  Text(l.predictionsSectionSoon, style: PoraText.display),
+                  const SizedBox(height: PoraSpacing.lg),
+                  SoonProducts(
+                    products: _soonProducts,
+                    isLoading: _store.isPopularLoading,
+                    errorMessage: _store.popularError,
+                    onDismiss: _dismiss,
+                    onAdd: _addToList,
+                  ),
+                  const SizedBox(height: PoraSpacing.lg),
+                  const InsightsEntryCard(),
+                  const SizedBox(height: PoraSpacing.lg),
+                  const AiTipOfDayCard(),
+                  const SizedBox(height: PoraSpacing.lg),
+                  FilledButton(
+                    onPressed: () => openPoraChatSheet(context),
+                    child: Text(l.aiCtaTitle),
+                  ),
+                  const SizedBox(height: PoraSpacing.md),
+                  PoraOutlineButton(
+                    label: l.weekMenuTitle,
+                    onPressed: () => context.router.push(const WeekMenuRoute()),
+                  ),
+                ],
               ),
-              children: [
-                Text(l.predictionsSectionSoon, style: PoraText.display),
-                const SizedBox(height: PoraSpacing.lg),
-                SoonProducts(
-                  products: _soonProducts,
-                  isLoading: _store.isPopularLoading,
-                  errorMessage: _store.popularError,
-                  onDismiss: _dismiss,
-                  onAdd: _addToList,
-                ),
-                const SizedBox(height: PoraSpacing.lg),
-                const InsightsEntryCard(),
-                const SizedBox(height: PoraSpacing.lg),
-                const AiTipOfDayCard(),
-                const SizedBox(height: PoraSpacing.lg),
-                FilledButton(
-                  onPressed: () => openPoraChatSheet(context),
-                  child: Text(l.aiCtaTitle),
-                ),
-                const SizedBox(height: PoraSpacing.md),
-                PoraOutlineButton(
-                  label: l.weekMenuTitle,
-                  onPressed: () => context.router.push(const WeekMenuRoute()),
-                ),
-              ],
             ),
           ),
         ),

@@ -43,6 +43,7 @@ import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
+import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
 /// Экран списка: плитки товаров, строка добавления, кнопка «В магазин».
 ///
@@ -211,7 +212,9 @@ class _ListPageState extends State<ListPage> {
   }
 
   Future<void> _edit(ProductEntity p) async {
-    await context.router.push(ItemDetailRoute(itemId: p.id));
+    await context.router.push(
+      ItemDetailRoute(itemId: p.id, listId: widget.listId),
+    );
     if (mounted) await _refresh();
   }
 
@@ -315,46 +318,48 @@ class _ListPageState extends State<ListPage> {
         if (!popped) _closeSearch();
       },
       child: Scaffold(
-        body: SafeArea(
-          child: AdaptiveContainer(
-            child: Column(
-              children: [
-                _searchOpen ? _searchBar(context) : _topBar(context),
-                Expanded(
-                  child: RefreshIndicator.adaptive(
-                    onRefresh: _refresh,
-                    child: CustomScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      slivers: [
-                        SliverPadding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: PoraSpacing.lg,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: Column(
-                              children: [
-                                if (!_searchOpen) _header(context),
-                                const OfflineNote(),
-                              ],
+        body: WinterFrame(
+          child: SafeArea(
+            child: AdaptiveContainer(
+              child: Column(
+                children: [
+                  _searchOpen ? _searchBar(context) : _topBar(context),
+                  Expanded(
+                    child: RefreshIndicator.adaptive(
+                      onRefresh: _refresh,
+                      child: CustomScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
+                        slivers: [
+                          SliverPadding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: PoraSpacing.lg,
+                            ),
+                            sliver: SliverToBoxAdapter(
+                              child: Column(
+                                children: [
+                                  if (!_searchOpen) _header(context),
+                                  const OfflineNote(),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(
-                            PoraSpacing.lg,
-                            0,
-                            PoraSpacing.lg,
-                            PoraSpacing.lg,
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(
+                              PoraSpacing.lg,
+                              0,
+                              PoraSpacing.lg,
+                              PoraSpacing.lg,
+                            ),
+                            sliver: Observer(builder: _tiles),
                           ),
-                          sliver: Observer(builder: _tiles),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

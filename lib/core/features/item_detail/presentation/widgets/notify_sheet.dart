@@ -10,17 +10,12 @@ import 'package:pora/core/internal/widgets/pora_avatar.dart';
 
 /// Bottom-sheet отправки уведомления о товаре.
 ///
-/// Backend требует **user_id** — свободный ввод превращается в suggestion
-/// по [candidates]. Если ничего не выбрано и `to == null` — шлём всем.
-///
-/// [fixedRecipients] — фиксированный список получателей, UI выбора не
-/// показывается. Используется в item detail (уведомляем только `addedBy`).
+/// Никого из [candidates] не выбрали — уведомление получат все.
 Future<bool?> showNotifySheet(
   BuildContext context, {
   required ItemDetailsStore store,
   required String itemName,
-  List<MemberEntity> candidates = const [],
-  List<String>? fixedRecipients,
+  required List<MemberEntity> candidates,
 }) {
   return showModalBottomSheet<bool>(
     context: context,
@@ -29,12 +24,8 @@ Future<bool?> showNotifySheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
-    builder: (_) => _NotifySheet(
-      store: store,
-      itemName: itemName,
-      candidates: candidates,
-      fixedRecipients: fixedRecipients,
-    ),
+    builder: (_) =>
+        _NotifySheet(store: store, itemName: itemName, candidates: candidates),
   );
 }
 
@@ -43,13 +34,11 @@ class _NotifySheet extends StatefulWidget {
     required this.store,
     required this.itemName,
     required this.candidates,
-    required this.fixedRecipients,
   });
 
   final ItemDetailsStore store;
   final String itemName;
   final List<MemberEntity> candidates;
-  final List<String>? fixedRecipients;
 
   @override
   State<_NotifySheet> createState() => _NotifySheetState();
@@ -57,33 +46,15 @@ class _NotifySheet extends StatefulWidget {
 
 class _NotifySheetState extends State<_NotifySheet> {
   final TextEditingController _messageController = TextEditingController();
-  final TextEditingController _searchController = TextEditingController();
 
   /// user id → отмечен.
   final Set<String> _selectedIds = <String>{};
   bool _busy = false;
-  String _query = '';
-
-  bool get _isFixed => widget.fixedRecipients != null;
 
   @override
   void dispose() {
     _messageController.dispose();
-    _searchController.dispose();
     super.dispose();
-  }
-
-  List<MemberEntity> get _suggestions {
-    final q = _query.trim().toLowerCase();
-    if (q.isEmpty) return const [];
-    return widget.candidates
-        .where(
-          (m) =>
-              !_selectedIds.contains(m.id) &&
-              (m.name.toLowerCase().contains(q) ||
-                  (m.surname ?? '').toLowerCase().contains(q)),
-        )
-        .toList();
   }
 
   void _toggleMember(MemberEntity m) {
@@ -96,20 +67,10 @@ class _NotifySheetState extends State<_NotifySheet> {
     });
   }
 
-  void _pickSuggestion(MemberEntity m) {
-    setState(() {
-      _selectedIds.add(m.id);
-      _searchController.clear();
-      _query = '';
-    });
-  }
-
   Future<void> _send() async {
     if (_busy) return;
     setState(() => _busy = true);
-    final List<String>? to = _isFixed
-        ? widget.fixedRecipients
-        : (_selectedIds.isEmpty ? null : _selectedIds.toList());
+    final to = _selectedIds.isEmpty ? null : _selectedIds.toList();
     final ok = await widget.store.notify(
       to: to,
       message: _messageController.text.trim(),
@@ -139,90 +100,32 @@ class _NotifySheetState extends State<_NotifySheet> {
               Text(l.notify, style: PoraText.title),
               const SizedBox(height: PoraSpacing.lg),
 
-              if (!_isFixed) ...[
-                Text(
-                  l.notifyRecipients,
-                  style: PoraText.overline.copyWith(
-                    color: context.colors.textMuted,
-                  ),
+              Text(
+                l.notifyRecipients,
+                style: PoraText.overline.copyWith(
+                  color: context.colors.textMuted,
                 ),
-                const SizedBox(height: PoraSpacing.sm),
-                _EveryoneChip(
-                  selected: _selectedIds.isEmpty,
-                  onTap: () => setState(_selectedIds.clear),
-                  label: l.notifyEveryone,
-                ),
-                if (widget.candidates.isNotEmpty) ...[
-                  const SizedBox(height: PoraSpacing.sm),
-                  Wrap(
-                    spacing: PoraSpacing.sm,
-                    runSpacing: PoraSpacing.sm,
-                    children: [
-                      for (final m in widget.candidates)
-                        _MemberChip(
-                          member: m,
-                          selected: _selectedIds.contains(m.id),
-                          onTap: () => _toggleMember(m),
-                        ),
-                    ],
-                  ),
+              ),
+              const SizedBox(height: PoraSpacing.sm),
+              _EveryoneChip(
+                selected: _selectedIds.isEmpty,
+                onTap: () => setState(_selectedIds.clear),
+                label: l.notifyEveryone,
+              ),
+              const SizedBox(height: PoraSpacing.sm),
+              Wrap(
+                spacing: PoraSpacing.sm,
+                runSpacing: PoraSpacing.sm,
+                children: [
+                  for (final m in widget.candidates)
+                    _MemberChip(
+                      member: m,
+                      selected: _selectedIds.contains(m.id),
+                      onTap: () => _toggleMember(m),
+                    ),
                 ],
-                const SizedBox(height: PoraSpacing.md),
-                TextField(
-                  controller: _searchController,
-                  onChanged: (v) => setState(() => _query = v),
-                  decoration: InputDecoration(
-                    hintText: l.notifyAddCustom,
-                    isCollapsed: true,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: PoraSpacing.md,
-                      vertical: PoraSpacing.md,
-                    ),
-                  ),
-                ),
-                if (_suggestions.isNotEmpty)
-                  Container(
-                    margin: const EdgeInsets.only(top: PoraSpacing.xs),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.surface,
-                      borderRadius: PoraRadii.input,
-                      border: Border.all(color: context.colors.border),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (final m in _suggestions)
-                          InkWell(
-                            onTap: () => _pickSuggestion(m),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: PoraSpacing.md,
-                                vertical: PoraSpacing.sm,
-                              ),
-                              child: Row(
-                                children: [
-                                  PoraAvatar(
-                                    initial: m.name.isEmpty ? '?' : m.name[0],
-                                    color: memberColor(m, 0),
-                                    size: 24,
-                                    imageUrl: m.imageUrl,
-                                  ),
-                                  const SizedBox(width: PoraSpacing.sm),
-                                  Text(
-                                    m.surname == null
-                                        ? m.name
-                                        : '${m.name} ${m.surname}',
-                                    style: PoraText.body,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                const SizedBox(height: PoraSpacing.lg),
-              ],
+              ),
+              const SizedBox(height: PoraSpacing.lg),
 
               Text(
                 l.notifyMessageLabel,

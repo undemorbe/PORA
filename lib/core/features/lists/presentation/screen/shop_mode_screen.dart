@@ -15,6 +15,7 @@ import 'package:pora/core/features/lists/domain/shopping_trip.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_swap.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
+import 'package:pora/core/internal/device/keep_screen_on.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/feedback/app_feedback.dart';
 import 'package:pora/core/internal/feedback/feedback_cue.dart';
@@ -50,6 +51,7 @@ class _ShopModePageState extends State<ShopModePage> {
   @override
   void initState() {
     super.initState();
+    unawaited(KeepScreenOn.set(true));
     _added = AddedItems(widget.store.items);
     _addedReaction = reaction((_) => widget.store.items.toList(), (items) {
       setState(() => _added.update(items));
@@ -93,6 +95,7 @@ class _ShopModePageState extends State<ShopModePage> {
 
   @override
   void dispose() {
+    unawaited(KeepScreenOn.set(false));
     _addedReaction();
     unawaited(ShoppingTripService.instance.end());
     super.dispose();

@@ -552,5 +552,7 @@
  "premiumChangePlanHint": "Le nouveau forfait prend effet immédiatement. Google Play déduit le temps déjà payé",
  "premiumNotInPlan": "« {feature} » n’est pas inclus dans votre forfait",
  "premiumOnlyInPlans": "Seulement avec les forfaits : {plans}",
- "premiumNoticeOtherGoogle": "Cet abonnement est lié à un autre compte Google. Le forfait ne peut être changé que depuis ce compte"
+ "premiumNoticeOtherGoogle": "Cet abonnement est lié à un autre compte Google. Le forfait ne peut être changé que depuis ce compte",
+ "legalTerms": "Conditions d’utilisation",
+ "legalRights": "Droits d’auteur"
 }

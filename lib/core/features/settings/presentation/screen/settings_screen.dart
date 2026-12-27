@@ -23,6 +23,7 @@ import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 import 'package:talker_flutter/talker_flutter.dart';
+import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
 /// Профиль и все настройки на одном экране.
 @RoutePage()
@@ -119,174 +120,184 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator.adaptive(
-          onRefresh: settingsStore.getUserMe,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(
-              PoraSpacing.lg,
-              PoraSpacing.sm,
-              PoraSpacing.lg,
-              PoraSpacing.xxl,
-            ),
-            children: [
-              Text(l.navProfile, style: PoraText.display),
-              const SizedBox(height: PoraSpacing.lg),
-              Observer(
-                builder: (_) {
-                  final user = settingsStore.user;
-                  final name = '${user?.name ?? ''} ${user?.surname ?? ''}'
-                      .trim();
-                  return ProfileCard(
-                    settingsStore: settingsStore,
-                    name: name,
-                    email: user?.phone ?? user?.email ?? '',
-                    onTap: () async {
-                      await context.router.push(
-                        UserCreateProfileRoute(
-                          isUpdating: true,
-                          initialName: name,
-                        ),
-                      );
-                      if (mounted) await settingsStore.getUserMe();
-                    },
-                  );
-                },
+      body: WinterFrame(
+        child: SafeArea(
+          bottom: false,
+          child: RefreshIndicator.adaptive(
+            onRefresh: settingsStore.getUserMe,
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(
+                PoraSpacing.lg,
+                PoraSpacing.sm,
+                PoraSpacing.lg,
+                PoraSpacing.xxl,
               ),
-              const SizedBox(height: PoraSpacing.lg),
-              PoraRowsCard(
-                children: [
-                  Observer(
-                    builder: (_) {
-                      final status = GetIt.I<SubscriptionStore>().status;
-                      return PoraSettingRow(
-                        icon: PhosphorIconsRegular.crown,
-                        label: l.premiumTitle,
-                        subtitle: status == null
-                            ? null
-                            : status.premium
-                            ? l.premiumActive
-                            : l.premiumSettingsSubtitle,
-                        trailing: const PoraChevron(),
-                        onTap: () => context.router.push(
-                          PremiumRoute(source: 'settings'),
+              children: [
+                Text(l.navProfile, style: PoraText.display),
+                const SizedBox(height: PoraSpacing.lg),
+                Observer(
+                  builder: (_) {
+                    final user = settingsStore.user;
+                    final name = '${user?.name ?? ''} ${user?.surname ?? ''}'
+                        .trim();
+                    return ProfileCard(
+                      settingsStore: settingsStore,
+                      name: name,
+                      email: user?.phone ?? user?.email ?? '',
+                      onTap: () async {
+                        await context.router.push(
+                          UserCreateProfileRoute(
+                            isUpdating: true,
+                            initialName: name,
+                          ),
+                        );
+                        if (mounted) await settingsStore.getUserMe();
+                      },
+                    );
+                  },
+                ),
+                const SizedBox(height: PoraSpacing.lg),
+                PoraRowsCard(
+                  children: [
+                    Observer(
+                      builder: (_) {
+                        final status = GetIt.I<SubscriptionStore>().status;
+                        return PoraSettingRow(
+                          icon: PhosphorIconsRegular.crown,
+                          label: l.premiumTitle,
+                          subtitle: status == null
+                              ? null
+                              : status.premium
+                              ? l.premiumActive
+                              : l.premiumSettingsSubtitle,
+                          trailing: const PoraChevron(),
+                          onTap: () => context.router.push(
+                            PremiumRoute(source: 'settings'),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: PoraSpacing.lg),
+                PoraRowsCard(
+                  children: [
+                    const ThemeRow(),
+                    const LanguageRow(),
+                    const PushPermissionRow(),
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.speakerHigh,
+                      label: l.settingsSounds,
+                      trailing: Switch(
+                        value: AppFeedback.instance.soundEnabled,
+                        onChanged: _setSound,
+                      ),
+                    ),
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.vibrate,
+                      label: l.settingsHaptics,
+                      trailing: Switch(
+                        value: AppFeedback.instance.hapticsEnabled,
+                        onChanged: _setHaptics,
+                      ),
+                    ),
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.warning,
+                      label: l.askBeforeDelete,
+                      trailing: Switch(
+                        value: _askBeforeDelete,
+                        onChanged: _setAskBeforeDelete,
+                      ),
+                    ),
+                    // Кнопка «Назад» есть только на Android.
+                    if (defaultTargetPlatform == TargetPlatform.android)
+                      PoraSettingRow(
+                        icon: PhosphorIconsRegular.signOut,
+                        label: l.askBeforeExit,
+                        trailing: Switch(
+                          value: _askBeforeExit,
+                          onChanged: _setAskBeforeExit,
                         ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(height: PoraSpacing.lg),
-              PoraRowsCard(
-                children: [
-                  const ThemeRow(),
-                  const LanguageRow(),
-                  const PushPermissionRow(),
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.speakerHigh,
-                    label: l.settingsSounds,
-                    trailing: Switch(
-                      value: AppFeedback.instance.soundEnabled,
-                      onChanged: _setSound,
+                      ),
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.chatCircle,
+                      label: l.advancedSettings,
+                      trailing: const PoraChevron(),
+                      onTap: () =>
+                          context.router.push(const AdvancedSettingsRoute()),
                     ),
-                  ),
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.vibrate,
-                    label: l.settingsHaptics,
-                    trailing: Switch(
-                      value: AppFeedback.instance.hapticsEnabled,
-                      onChanged: _setHaptics,
+                  ],
+                ),
+                const SizedBox(height: PoraSpacing.lg),
+                const SignInSettingsCard(),
+                const SizedBox(height: PoraSpacing.lg),
+                PoraRowsCard(
+                  children: [
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.question,
+                      label: l.helpTitle,
+                      trailing: const PoraChevron(),
+                      onTap: () => context.router.push(const HelpRoute()),
                     ),
-                  ),
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.warning,
-                    label: l.askBeforeDelete,
-                    trailing: Switch(
-                      value: _askBeforeDelete,
-                      onChanged: _setAskBeforeDelete,
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.lifebuoy,
+                      label: l.supportMessage,
+                      onTap: () => showSupportMessageSheet(
+                        context,
+                        onSend: (kind, text) => settingsStore
+                            .sendSupportMessage(text: text, kind: kind),
+                      ),
                     ),
-                  ),
-                  // Кнопка «Назад» есть только на Android.
-                  if (defaultTargetPlatform == TargetPlatform.android)
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.lock,
+                      label: l.settingsPrivacy,
+                      onTap: privacyStore.openPrivacy,
+                    ),
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.fileText,
+                      label: l.legalTerms,
+                      onTap: privacyStore.openTerms,
+                    ),
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.copyright,
+                      label: l.legalRights,
+                      onTap: privacyStore.openRights,
+                    ),
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.info,
+                      label: l.settingsAboutPora,
+                      onTap: _about,
+                    ),
+                    if (_debugTools)
+                      PoraSettingRow(
+                        icon: PhosphorIconsRegular.bug,
+                        label: 'Talker',
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => TalkerScreen(talker: Logger.talker),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: PoraSpacing.lg),
+                PoraRowsCard(
+                  children: [
                     PoraSettingRow(
                       icon: PhosphorIconsRegular.signOut,
-                      label: l.askBeforeExit,
-                      trailing: Switch(
-                        value: _askBeforeExit,
-                        onChanged: _setAskBeforeExit,
-                      ),
+                      label: l.settingsLogout,
+                      onTap: _logout,
                     ),
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.chatCircle,
-                    label: l.advancedSettings,
-                    trailing: const PoraChevron(),
-                    onTap: () =>
-                        context.router.push(const AdvancedSettingsRoute()),
-                  ),
-                ],
-              ),
-              const SizedBox(height: PoraSpacing.lg),
-              const SignInSettingsCard(),
-              const SizedBox(height: PoraSpacing.lg),
-              PoraRowsCard(
-                children: [
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.question,
-                    label: l.helpTitle,
-                    trailing: const PoraChevron(),
-                    onTap: () => context.router.push(const HelpRoute()),
-                  ),
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.lifebuoy,
-                    label: l.supportMessage,
-                    onTap: () => showSupportMessageSheet(
-                      context,
-                      onSend: (kind, text) => settingsStore.sendSupportMessage(
-                        text: text,
-                        kind: kind,
-                      ),
-                    ),
-                  ),
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.lock,
-                    label: l.settingsPrivacy,
-                    onTap: privacyStore.openPrivacy,
-                  ),
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.info,
-                    label: l.settingsAboutPora,
-                    onTap: _about,
-                  ),
-                  if (_debugTools)
                     PoraSettingRow(
-                      icon: PhosphorIconsRegular.bug,
-                      label: 'Talker',
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => TalkerScreen(talker: Logger.talker),
-                        ),
-                      ),
+                      icon: PhosphorIconsRegular.trash,
+                      label: l.settingsDeleteAccount,
+                      danger: true,
+                      onTap: _deleteAccount,
                     ),
-                ],
-              ),
-              const SizedBox(height: PoraSpacing.lg),
-              PoraRowsCard(
-                children: [
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.signOut,
-                    label: l.settingsLogout,
-                    onTap: _logout,
-                  ),
-                  PoraSettingRow(
-                    icon: PhosphorIconsRegular.trash,
-                    label: l.settingsDeleteAccount,
-                    danger: true,
-                    onTap: _deleteAccount,
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

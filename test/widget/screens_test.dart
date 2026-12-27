@@ -54,6 +54,8 @@ import 'package:pora/core/features/subscription/presentation/store/subscription_
 import 'package:pora/core/features/user/domain/entity/user/user_entity.dart';
 import 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
 import 'package:pora/core/features/user/domain/usecase/user/get_user.dart';
+import 'package:pora/core/internal/device/keep_screen_on.dart';
+import 'package:pora/core/internal/widgets/winter/winter_season.dart';
 import 'package:pora/core/internal/errors/api_error_code.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/extensions/either.dart';
@@ -745,6 +747,93 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text(message), findsOne);
     });
+  }
+
+  testWidgets('item: the notification goes to everyone or to the chosen', (
+    t,
+  ) async {
+    final groups = GetIt.I<GroupsStore>().groups;
+    groups[0] = GroupEntity(
+      list: groups[0].list,
+      familyId: 'f',
+      members: [_member('u-1'), _member('Мама'), _member('Папа')],
+    );
+    Future<void> send({String? to}) async {
+      final row = find.text('Напомнить другим');
+      await t.scrollUntilVisible(
+        row,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.tap(row);
+      await t.pumpAndSettle();
+      expect(find.text('u-1'), findsNothing);
+      if (to != null) await t.tap(find.text(to));
+      await t.pump();
+      await t.tap(find.byType(ElevatedButton).last);
+      await t.pumpAndSettle();
+    }
+
+    await pumpScreen(t, const ItemDetailPage(itemId: '1', listId: 'l-1'));
+    await send();
+    await send(to: 'Мама');
+    expect(shop.notified, [
+      null,
+      ['Мама'],
+    ]);
+  });
+
+  testWidgets('item: no notification in a personal list', (t) async {
+    await pumpScreen(
+      t,
+      const ItemDetailPage(itemId: '1', listId: 'l-2'),
+      size: const Size(390, 1600),
+    );
+    expect(find.text('Удалить из списка'), findsOne);
+    expect(find.text('Напомнить другим'), findsNothing);
+  });
+
+  testWidgets('shop mode: the screen stays on until it closes', (t) async {
+    final calls = <Object?>[];
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      KeepScreenOn.channel,
+      (call) async {
+        calls.add(call.arguments);
+        return null;
+      },
+    );
+    final store = await loadedStore(t);
+    await pumpScreen(t, ShopModePage(store: store));
+    expect(calls, [true]);
+    await t.pumpWidget(const SizedBox());
+    expect(calls, [true, false]);
+  });
+
+  for (final name in ['home', 'list', 'settings', 'auth', 'password-auth']) {
+    for (final (mode, scale, dark, size) in [
+      ('light', 1.0, false, const Size(390, 844)),
+      ('dark', 1.0, true, const Size(390, 844)),
+      ('large', 1.6, false, const Size(320, 640)),
+    ]) {
+      testWidgets('$name fits in winter: $mode', (t) async {
+        final before = WinterSeason.now;
+        WinterSeason.now = () => DateTime(2026, 12, 27);
+        addTearDown(() => WinterSeason.now = before);
+        await pumpScreen(
+          t,
+          screens[name]!(),
+          size: size,
+          textScale: scale,
+          dark: dark,
+        );
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 300)),
+        );
+        await t.pump(const Duration(milliseconds: 300));
+        await shot(t, 'winter-$name-$mode');
+        expect(t.takeException(), isNull);
+      });
+    }
   }
 
   testWidgets('shop mode: shows what the family has just added', (t) async {

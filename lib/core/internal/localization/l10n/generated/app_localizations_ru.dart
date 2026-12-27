@@ -1972,4 +1972,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get premiumNoticeOtherGoogle =>
       'Подписка оформлена с другого аккаунта Google. Сменить тариф можно только с него';
+
+  @override
+  String get legalTerms => 'Условия использования';
+
+  @override
+  String get legalRights => 'Авторские права';
 }
