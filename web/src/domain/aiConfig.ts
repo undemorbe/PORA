@@ -2,6 +2,7 @@
 import { ApiError } from '../api/client';
 import { pora } from '../api/pora';
 import { useSession } from '../stores/session';
+import { cleanAnswer } from './aiAnswer';
 import { ACCOUNT_PREFIX, readJson, writeJson } from './storage';
 
 const KEY = `${ACCOUNT_PREFIX}ai`;
@@ -34,7 +35,7 @@ export const aiConfig = {
     const result: Completion = own.key
       ? await openRouter(own.key, { ...body, model: own[purpose] || own.chat || DEFAULT_MODEL })
       : await pora.aiChat({ ...body, ...(feature && { feature }), model: purpose === 'chat' ? 'pora-chat' : 'pora-tips' });
-    return result.choices?.[0]?.message?.content ?? '';
+    return cleanAnswer(result.choices?.[0]?.message?.content ?? '');
   },
 };
 

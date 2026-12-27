@@ -1,3 +1,4 @@
+import 'package:pora/core/features/predictions_ai/data/models/ai_answer.dart';
 import 'package:pora/core/features/predictions_ai/domain/entity/ai_completion.dart';
 
 /// DTO chat-completions ответа. Читает `choices[0].message.content`.
@@ -32,8 +33,9 @@ class AiCompletionModel {
       throw const FormatException('AI response contains an invalid choice');
     }
     final msg = first['message'];
-    final content = msg is Map ? msg['content'] as String? : null;
-    if (content == null || content.trim().isEmpty) {
+    final raw = msg is Map ? msg['content'] as String? : null;
+    final content = cleanAnswer(raw ?? '');
+    if (content.isEmpty) {
       final finishReason = first['finish_reason'];
       throw FormatException(
         finishReason == null
@@ -41,7 +43,7 @@ class AiCompletionModel {
             : 'AI response contains empty content (finish_reason: $finishReason)',
       );
     }
-    return AiCompletionModel(content: content.trim());
+    return AiCompletionModel(content: content);
   }
 
   static String? _providerError(Object? raw) {
