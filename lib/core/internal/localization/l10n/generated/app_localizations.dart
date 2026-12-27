@@ -1742,8 +1742,26 @@ abstract class AppLocalizations {
   /// deleteAccountBody
   ///
   /// In en, this message translates to:
-  /// **'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Google Play subscription renewal will be turned off.'**
+  /// **'You’ll be signed out on all devices right away, and after 7 days your profile, personal lists and usage data will be permanently deleted. To cancel, sign in within those 7 days. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. Google Play subscription renewal will be turned off.'**
   String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Really delete your account?'**
+  String get deleteAccountConfirmTitle;
+
+  /// No description provided for @deleteAccountConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'After 7 days the account and its data can’t be restored.'**
+  String get deleteAccountConfirmBody;
+
+  /// No description provided for @deleteAccountScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be deleted in 7 days. Sign in again to cancel'**
+  String get deleteAccountScheduled;
 
   /// deleteAccountFailed
   ///
@@ -2924,7 +2942,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpFaqDeleteAccountA.
   ///
   /// In en, this message translates to:
-  /// **'Open the Profile tab and tap Delete account at the bottom.'**
+  /// **'Open the Profile tab and tap Delete account at the bottom. Your data is deleted after 7 days. Sign in before then to cancel.'**
   String get helpFaqDeleteAccountA;
 
   /// No description provided for @authPasswordSignIn.
@@ -3104,8 +3122,14 @@ abstract class AppLocalizations {
   /// No description provided for @telegramLinkedHint.
   ///
   /// In en, this message translates to:
-  /// **'Linked. Tap to link another account'**
+  /// **'Tap to link another account'**
   String get telegramLinkedHint;
+
+  /// No description provided for @telegramLinkedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get telegramLinkedBadge;
 
   /// No description provided for @telegramLinked.
   ///
@@ -3350,7 +3374,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountBodyNeutral.
   ///
   /// In en, this message translates to:
-  /// **'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.'**
+  /// **'You’ll be signed out on all devices right away, and after 7 days your profile, personal lists and usage data will be permanently deleted. To cancel, sign in within those 7 days. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. Subscription renewal will be turned off.'**
   String get deleteAccountBodyNeutral;
 
   /// No description provided for @premiumPlanFamily.

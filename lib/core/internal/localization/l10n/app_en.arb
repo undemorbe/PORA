@@ -1183,10 +1183,13 @@
     "@deleteAccountTitle": {
         "description": "deleteAccountTitle"
     },
-    "deleteAccountBody": "Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Google Play subscription renewal will be turned off.",
+    "deleteAccountBody": "You’ll be signed out on all devices right away, and after 7 days your profile, personal lists and usage data will be permanently deleted. To cancel, sign in within those 7 days. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. Google Play subscription renewal will be turned off.",
     "@deleteAccountBody": {
         "description": "deleteAccountBody"
     },
+    "deleteAccountConfirmTitle": "Really delete your account?",
+    "deleteAccountConfirmBody": "After 7 days the account and its data can’t be restored.",
+    "deleteAccountScheduled": "Your account will be deleted in 7 days. Sign in again to cancel",
     "deleteAccountFailed": "Couldn't delete the account. Check your connection and try again.",
     "@deleteAccountFailed": {
         "description": "deleteAccountFailed"
@@ -1667,7 +1670,7 @@
     "helpFaqPoraQ": "What does the Pora tab show?",
     "helpFaqPoraA": "Products that are running out soon, based on how often you buy them. Add any of them to a list in one tap.",
     "helpFaqDeleteAccountQ": "How do I delete my account?",
-    "helpFaqDeleteAccountA": "Open the Profile tab and tap Delete account at the bottom.",
+    "helpFaqDeleteAccountA": "Open the Profile tab and tap Delete account at the bottom. Your data is deleted after 7 days. Sign in before then to cancel.",
     "authPasswordSignIn": "Sign in with login and password",
     "passwordSignInTitle": "Login and password",
     "passwordSignInSubtitle": "Enter your login and password.",
@@ -1711,7 +1714,8 @@
     "socialCancelled": "Sign-in was cancelled",
     "telegramRecovery": "Recovery through Telegram",
     "telegramLinkHint": "Link Telegram to reset a forgotten password",
-    "telegramLinkedHint": "Linked. Tap to link another account",
+    "telegramLinkedHint": "Tap to link another account",
+    "telegramLinkedBadge": "Linked",
     "telegramLinked": "Telegram linked",
     "passwordLoginLabel": "Login",
     "passwordLabel": "Password",
@@ -1794,7 +1798,7 @@
     "renameList": "Rename list",
     "premiumHowCancelSubNeutral": "Where you subscribed. Premium stays on until the end of the paid period",
     "premiumPaymentProblemSubNeutral": "Update your payment method where you subscribed to keep Premium",
-    "deleteAccountBodyNeutral": "Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.",
+    "deleteAccountBodyNeutral": "You’ll be signed out on all devices right away, and after 7 days your profile, personal lists and usage data will be permanently deleted. To cancel, sign in within those 7 days. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. Subscription renewal will be turned off.",
     "premiumPlanFamily": "Premium for the family: up to {count} people, shared AI allowance",
     "@premiumPlanFamily": {
         "placeholders": {

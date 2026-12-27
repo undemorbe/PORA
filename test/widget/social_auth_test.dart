@@ -185,6 +185,7 @@ void main() {
     passwords.login = 'anya';
     await pumpScreen(t, const PasswordSettingsPage(), size: _phone);
     await settle(t);
+    expect(find.text('Привязан'), findsNothing);
     final row = find.text('Восстановление через Telegram');
     await t.ensureVisible(row);
     await t.tap(row);
@@ -209,7 +210,8 @@ void main() {
     await t.pump(const Duration(milliseconds: 600));
     expect(social.calls.last, {'complete-link': 's', 'code': '123456'});
     expect(find.text('Telegram привязан'), findsOne);
-    expect(find.textContaining('Привязан. Нажмите'), findsOne);
+    expect(find.text('Привязан'), findsOne);
+    expect(find.textContaining('привязать другой'), findsOne);
     expect(tokens.saved, isNull, reason: 'the session stays the same');
     await t.pump(const Duration(seconds: 10));
   });
