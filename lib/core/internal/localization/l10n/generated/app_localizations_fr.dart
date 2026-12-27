@@ -1701,6 +1701,82 @@ class AppLocalizationsFr extends AppLocalizations {
       'Conservez votre mot de passe : sans lui, ce compte est irrécupérable.';
 
   @override
+  String get socialDivider => 'Ou continuer avec';
+
+  @override
+  String socialSignInWith(String provider) {
+    return 'Se connecter avec $provider';
+  }
+
+  @override
+  String get passwordForgot => 'Mot de passe oublié ?';
+
+  @override
+  String get passwordRecoverHint =>
+      'Conservez votre mot de passe. Pour pouvoir récupérer l’accès, associez ensuite Telegram : Profil, Identifiant et mot de passe.';
+
+  @override
+  String get socialTelegramSubtitle =>
+      'Appuyez sur Démarrer dans le bot Pora. Il enverra un code : revenez avec son bouton ou saisissez le code ici.';
+
+  @override
+  String get socialWaitSubtitle =>
+      'Confirmez la connexion dans le navigateur. Vous reviendrez ensuite ici.';
+
+  @override
+  String socialOpenAgain(String provider) {
+    return 'Rouvrir $provider';
+  }
+
+  @override
+  String get socialRecoverTitle => 'Récupérer l’accès';
+
+  @override
+  String get socialRecoverButton => 'Enregistrer et se connecter';
+
+  @override
+  String get socialLinkTitle => 'Associer Telegram';
+
+  @override
+  String get socialLinkButton => 'Associer';
+
+  @override
+  String get socialContinue => 'Continuer';
+
+  @override
+  String get socialCodeInvalid =>
+      'Le code est incorrect ou a expiré. Vérifiez-le ou recommencez';
+
+  @override
+  String get socialTaken =>
+      'Ce compte est déjà associé à un autre utilisateur Pora';
+
+  @override
+  String get socialNotLinked =>
+      'Ce Telegram n’est associé à aucun compte Pora. Connectez-vous autrement ou créez un compte';
+
+  @override
+  String get socialUnavailable =>
+      'Ce mode de connexion est indisponible pour le moment';
+
+  @override
+  String get socialCancelled => 'Connexion annulée';
+
+  @override
+  String get telegramRecovery => 'Récupération via Telegram';
+
+  @override
+  String get telegramLinkHint =>
+      'Associez Telegram pour réinitialiser un mot de passe oublié';
+
+  @override
+  String get telegramLinkedHint =>
+      'Associé. Appuyez pour associer un autre compte';
+
+  @override
+  String get telegramLinked => 'Telegram associé';
+
+  @override
   String get passwordLoginLabel => 'Identifiant';
 
   @override

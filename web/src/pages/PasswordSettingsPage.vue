@@ -9,6 +9,7 @@ import { errorText, showToast } from '../ui/feedback';
 import LoginField from '../ui/LoginField.vue';
 import PageHeader from '../ui/PageHeader.vue';
 import PasswordField from '../ui/PasswordField.vue';
+import TelegramLink from '../ui/TelegramLink.vue';
 
 const session = useSession();
 const router = useRouter();
@@ -69,5 +70,6 @@ async function save(): Promise<void> {
       <button class="btn" type="button" @click="load">{{ t('retry') }}</button>
     </div>
     <div v-else class="spinner" role="status" />
+    <TelegramLink v-if="loaded" :has-password="exists" />
   </div>
 </template>

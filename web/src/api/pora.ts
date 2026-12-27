@@ -1,7 +1,7 @@
 /** Методы API бэкенда Pora. */
 import { signUpAttribution, type Attribution } from '../domain/attribution';
 import { api, type Tokens } from './client';
-import type { BriefItem, Family, Item, ListInfo, NewItem, PasswordLogin, Person, Plan, PopularProduct, Subscription } from './types';
+import type { BriefItem, Family, Item, ListInfo, NewItem, PasswordLogin, Person, Plan, PopularProduct, SocialProof, SocialProvider, SocialPurpose, SocialStart, Subscription } from './types';
 
 const id = encodeURIComponent;
 
@@ -38,6 +38,19 @@ export const pora = {
   /** Пустой логин — пароль ещё не задан. */
   passwordInfo: () => api<{ login: string }>('/authorize/password'),
   setPassword: (body: PasswordLogin & { 'current-password'?: string }) => api('/authorize/password', { method: 'PUT', body }),
+  /** Включённые на сервере способы входа. */
+  socialProviders: () => api<{ providers: SocialProvider[] }>('/authorize/social/providers', { auth: false }),
+  socialStart: (provider: SocialProvider, purpose: Exclude<SocialPurpose, 'link'>) =>
+    api<SocialStart>('/authorize/social/start', { method: 'POST', auth: false, body: { provider, purpose, client: 'web' } }),
+  socialComplete: (proof: SocialProof) =>
+    api<Tokens & { status: string }>('/authorize/social/complete', { method: 'POST', auth: false, body: { ...proof, ...signUpSource() } }),
+  socialRecover: (body: SocialProof & { password: string }) =>
+    api<Tokens & { status: string }>('/authorize/social/recover', { method: 'POST', auth: false, body }),
+  /** Способы входа, привязанные к аккаунту. */
+  socialLinks: () => api<{ providers: SocialProvider[] }>('/authorize/social/links'),
+  socialLink: (provider: SocialProvider, password?: string) =>
+    api<SocialStart>('/authorize/social/link', { method: 'POST', body: { provider, client: 'web', 'current-password': password } }),
+  socialLinkComplete: (proof: SocialProof) => api('/authorize/social/link/complete', { method: 'POST', body: proof }),
   logout: () => api('/authorize/logout', { method: 'POST' }),
 
   me: () => api<Person>('/user/me'),

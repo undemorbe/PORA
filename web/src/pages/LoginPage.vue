@@ -3,14 +3,17 @@ import { computed, nextTick, onBeforeUnmount, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { pora } from '../api/pora';
 import { ApiError } from '../api/client';
+import type { SocialProvider } from '../api/types';
 import { useContent } from '../content';
 import { formatPhone, looksLikeEmail, parseDestination } from '../domain/destination';
+import { socialProviders } from '../domain/socialAuth';
 import { t } from '../i18n';
 import { nextPath } from '../router';
 import { useSession } from '../stores/session';
 import AuthFrame from '../ui/AuthFrame.vue';
 import { errorText } from '../ui/feedback';
 import { vFocus } from '../ui/focus';
+import SocialButtons from '../ui/SocialButtons.vue';
 
 const RESEND_SECONDS = 30;
 const CODE_LENGTH = 6;
@@ -25,6 +28,8 @@ const code = ref('');
 const error = ref('');
 const busy = ref(false);
 const wait = ref(0);
+const providers = ref<SocialProvider[]>([]);
+void socialProviders().then((enabled) => (providers.value = enabled));
 const codeField = ref<HTMLInputElement>();
 let timer: ReturnType<typeof setInterval> | undefined;
 onBeforeUnmount(() => clearInterval(timer));
@@ -117,6 +122,7 @@ function onCode(event: Event): void {
       <p v-if="error" id="login-error" class="danger" role="alert">{{ error }}</p>
       <button class="btn primary" :disabled="busy">{{ t('authJoinButton') }}</button>
       <RouterLink class="btn text" :to="{ name: 'PasswordAuthRoute', query: route.query }">{{ t('authPasswordSignIn') }}</RouterLink>
+      <SocialButtons :providers="providers" />
       <div class="small muted center terms">
         <p>{{ t('authPrivatePolicy') }}</p>
         <p v-if="content"><RouterLink to="/terms" target="_blank">{{ content.footer.terms }}</RouterLink><RouterLink to="/privacy" target="_blank">{{ content.footer.privacy }}</RouterLink></p>

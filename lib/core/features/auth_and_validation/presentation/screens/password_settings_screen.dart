@@ -6,6 +6,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/password_settings_store.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/password_fields.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/widgets/telegram_link_card.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
@@ -150,6 +151,8 @@ class _PasswordSettingsPageState extends State<PasswordSettingsPage> {
               label: l.save,
               onPressed: _save,
             ),
+            const SizedBox(height: PoraSpacing.xxl),
+            TelegramLinkCard(hasPassword: _store.hasPassword),
           ],
         ),
       ),

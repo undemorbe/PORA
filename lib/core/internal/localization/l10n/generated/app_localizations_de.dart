@@ -1705,6 +1705,81 @@ class AppLocalizationsDe extends AppLocalizations {
       'Merk dir das Passwort: Ohne es lässt sich dieses Konto nicht wiederherstellen.';
 
   @override
+  String get socialDivider => 'Oder weiter mit';
+
+  @override
+  String socialSignInWith(String provider) {
+    return 'Mit $provider anmelden';
+  }
+
+  @override
+  String get passwordForgot => 'Passwort vergessen?';
+
+  @override
+  String get passwordRecoverHint =>
+      'Merk dir das Passwort. Damit du den Zugang wiederherstellen kannst, verknüpfe danach Telegram: Profil, Login und Passwort.';
+
+  @override
+  String get socialTelegramSubtitle =>
+      'Tippe im Pora-Bot auf „Starten“. Er schickt einen Code: Kehre über seine Schaltfläche zurück oder gib den Code hier ein.';
+
+  @override
+  String get socialWaitSubtitle =>
+      'Bestätige die Anmeldung im Browser. Danach kommst du hierher zurück.';
+
+  @override
+  String socialOpenAgain(String provider) {
+    return '$provider erneut öffnen';
+  }
+
+  @override
+  String get socialRecoverTitle => 'Zugang wiederherstellen';
+
+  @override
+  String get socialRecoverButton => 'Speichern und anmelden';
+
+  @override
+  String get socialLinkTitle => 'Telegram verknüpfen';
+
+  @override
+  String get socialLinkButton => 'Verknüpfen';
+
+  @override
+  String get socialContinue => 'Weiter';
+
+  @override
+  String get socialCodeInvalid =>
+      'Der Code ist falsch oder abgelaufen. Prüfe ihn oder beginne von vorn';
+
+  @override
+  String get socialTaken =>
+      'Dieses Konto ist bereits mit einem anderen Pora-Nutzer verknüpft';
+
+  @override
+  String get socialNotLinked =>
+      'Dieses Telegram ist mit keinem Pora-Konto verknüpft. Melde dich anders an oder erstelle ein Konto';
+
+  @override
+  String get socialUnavailable => 'Diese Anmeldung ist gerade nicht verfügbar';
+
+  @override
+  String get socialCancelled => 'Anmeldung abgebrochen';
+
+  @override
+  String get telegramRecovery => 'Wiederherstellung über Telegram';
+
+  @override
+  String get telegramLinkHint =>
+      'Verknüpfe Telegram, um ein vergessenes Passwort zurückzusetzen';
+
+  @override
+  String get telegramLinkedHint =>
+      'Verknüpft. Tippe, um ein anderes Konto zu verknüpfen';
+
+  @override
+  String get telegramLinked => 'Telegram verknüpft';
+
+  @override
   String get passwordLoginLabel => 'Login';
 
   @override

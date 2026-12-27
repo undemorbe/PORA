@@ -76,6 +76,7 @@ const content: SiteContent = {
         body: ['We collect only what Pora needs to work, plus information on how it is used.'],
         list: [
           'Profile: phone number or email, and your first name, last name and photo if you add them.',
+          'Sign-in with Telegram, Google or Apple: your account ID in that service, plus your name and email if the service shares them. We never receive your password for it.',
           'Content: lists, items, reminders and members of shared lists.',
           'Technical data: IP address, sign-in times, platform, app version and a device identifier for notifications.',
           'Statistics: which screens you opened and how many items you added and bought.',
@@ -105,6 +106,7 @@ const content: SiteContent = {
           'Google Firebase: notifications, crash reports and statistics in the mobile app.',
           'Google Play: subscription payments.',
           'Message delivery services: sign-in codes and emails.',
+          'Telegram, Google and Apple: confirming your sign-in, if you choose that method.',
           'OpenRouter and model providers: the assistant’s answers.',
         ],
       },
@@ -121,7 +123,7 @@ const content: SiteContent = {
         'You can ask what data we hold about you, get a copy, correct it, delete it, restrict or object to its processing, or withdraw your consent.',
         `Write to ${SUPPORT_EMAIL} from your account email. If you’re not happy with our reply, you can contact the data protection authority in your country.`,
       ] },
-      { title: 'How we protect data', body: ['Connections to Pora are encrypted. You sign in with a one-time code, and we store no passwords. Access to the server is restricted. No service can guarantee complete security. If a breach affects your data, we’ll tell you as the law requires.'] },
+      { title: 'How we protect data', body: ['Connections to Pora are encrypted. You sign in with a one-time code, a password or a service you choose. We store only a hash of your password. Access to the server is restricted. No service can guarantee complete security. If a breach affects your data, we’ll tell you as the law requires.'] },
       { title: 'What is stored in your browser', body: ['The site keeps your sign-in, language, theme and notification history in the browser’s local storage. Before you sign in it remembers that you have visited and, for 30 days, the site or ad link you came from; when you create an account, that source is saved in its statistics. There are no advertising cookies or third-party trackers on the site. Account data is removed from the browser when you sign out.'] },
       { title: 'Children', body: ['Pora is not intended for children under 16, and we don’t knowingly collect their data. If a child has created an account, write to us and we’ll delete it.'] },
       { title: 'Changes and contact', body: [
@@ -139,7 +141,7 @@ const content: SiteContent = {
         `The service is provided by ${OWNER}, Kazakhstan. Contact: ${SUPPORT_EMAIL}.`,
       ] },
       { title: 'Your account', body: [
-        'You must be at least 16 to use Pora. To sign in, you need a phone number or email that you have access to.',
+        'You must be at least 16 to use Pora. To sign in, you need a phone number, an email, a username with a password, or a Telegram, Google or Apple account that you have access to.',
         'Don’t share your sign-in codes with anyone. If someone got into your account without permission, write to us right away.',
       ] },
       { title: 'Your lists', body: [

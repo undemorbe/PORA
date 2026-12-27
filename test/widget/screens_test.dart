@@ -18,7 +18,9 @@ import 'package:pora/core/features/auth_and_validation/presentation/screens/auth
 import 'package:pora/core/features/auth_and_validation/presentation/screens/password_auth_screen.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/password_settings_screen.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_otp_confirm.dart';
+import 'package:pora/core/features/auth_and_validation/domain/entity/social_auth.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/screens/social_auth_screen.dart';
 import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart';
 import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/list_actions_card.dart';
@@ -73,6 +75,7 @@ import 'package:pora/core/features/invitation/presentation/screen/household_scre
 import '../helpers/fake_ai.dart';
 import '../helpers/fake_local_db.dart';
 import '../helpers/fake_password_auth.dart';
+import '../helpers/fake_social_auth.dart';
 import '../helpers/fake_quick_sign_in.dart';
 import '../helpers/fake_repositories.dart';
 import '../helpers/fake_subscription.dart';
@@ -192,6 +195,7 @@ void main() {
       ),
     );
     premium = FakeSubscriptionRepository()..plansResult = Right(tierDetails);
+    FakeSocialAuth(available: SocialProvider.values).register();
     GetIt.I
       ..registerSingleton(
         SubscriptionStore(
@@ -274,6 +278,13 @@ void main() {
     'auth': () => const AuthPage(),
     'password-auth': () => const PasswordAuthPage(),
     'password-settings': () => const PasswordSettingsPage(),
+    'social-telegram': () =>
+        SocialAuthPage(auth: pendingSocial(SocialProvider.telegram)),
+    'social-recover': () => SocialAuthPage(
+      auth: pendingSocial(SocialProvider.telegram, SocialPurpose.recover),
+    ),
+    'social-google': () =>
+        SocialAuthPage(auth: pendingSocial(SocialProvider.google)),
     'settings': () => const SettingsPage(),
     'premium': () => const PremiumPage(),
     'otp': () => OTPConfirmationPage(

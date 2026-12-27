@@ -249,6 +249,16 @@ class InjectionContainer {
       ),
     );
 
+    //! Auth(social) feature
+    _getIt.registerFactory<SocialAuth>(
+      () => SocialAuth(
+        repository: _getIt<SocialAuthRepository>(),
+        pending: _getIt<PendingSocialAuthRepository>(),
+        returns: _getIt<SocialReturns>(),
+        browser: _getIt<SocialBrowser>(),
+      ),
+    );
+
     //! Auth(password) feature
     _getIt.registerFactory<SignInWithPasswordUseCase>(
       () => SignInWithPasswordUseCase(
@@ -267,6 +277,16 @@ class InjectionContainer {
     _getIt.registerFactory<SetPasswordUseCase>(
       () => SetPasswordUseCase(repository: _getIt<PasswordAuthRepository>()),
     );
+
+    //! Auth(social) feature
+    _getIt.registerLazySingleton<SocialAuthRepository>(
+      () => SocialAuthService(remote: SocialAuthRemote(_getIt<ApiClient>())),
+    );
+    _getIt.registerLazySingleton<PendingSocialAuthRepository>(
+      () => PendingSocialAuthPrefs(_getIt<ILocalDB<dynamic>>()),
+    );
+    _getIt.registerLazySingleton<SocialReturns>(SocialReturns.new);
+    _getIt.registerLazySingleton<SocialBrowser>(() => const UrlSocialBrowser());
 
     //! Auth(biometrics) feature
     _getIt.registerFactory<QuickSignIn>(

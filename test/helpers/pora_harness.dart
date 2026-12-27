@@ -12,6 +12,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/screens/social_auth_screen.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/get_item.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/mark_item_bought.dart';
@@ -83,6 +84,12 @@ class _Router extends RootStackRouter {
       name: AuthRoute.name,
       path: '/auth',
       builder: (_, _) => const Scaffold(body: Text('email-code-screen')),
+    ),
+    NamedRouteDef(
+      name: SocialAuthRoute.name,
+      path: '/social',
+      builder: (_, data) =>
+          SocialAuthPage(auth: data.argsAs<SocialAuthRouteArgs>().auth),
     ),
     NamedRouteDef(
       name: MainShellRoute.name,

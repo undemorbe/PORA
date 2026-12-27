@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:pora/core/features/auth_and_validation/data/models/jwt_models/tokens_model.dart';
 import 'package:pora/core/features/auth_and_validation/data/models/password_login_model.dart';
+import 'package:pora/core/features/auth_and_validation/data/models/social_auth_models.dart';
 import 'package:pora/core/features/brief/data/models/brief_product_model_list.dart';
 import 'package:pora/core/features/catalog/data/models/product_icon_model.dart';
 import 'package:pora/core/features/families/data/models/families_models.dart';
@@ -63,6 +64,35 @@ abstract class ApiClient {
 
   @PUT('/authorize/password')
   Future<void> setPassword({@Body() required Map<String, dynamic> body});
+
+  @GET('/authorize/social/providers')
+  Future<SocialProvidersModel> getSocialProviders();
+
+  @POST('/authorize/social/start')
+  Future<SocialStartModel> startSocialAuth({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @POST('/authorize/social/complete')
+  Future<TokensModel> completeSocialAuth({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @POST('/authorize/social/recover')
+  Future<TokensModel> recoverWithSocialAuth({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @GET('/authorize/social/links')
+  Future<SocialProvidersModel> getSocialLinks();
+
+  @POST('/authorize/social/link')
+  Future<SocialStartModel> startSocialLink({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @POST('/authorize/social/link/complete')
+  Future<void> completeSocialLink({@Body() required Map<String, dynamic> body});
 
   @POST('/authorize/logout')
   Future<void> logout();
