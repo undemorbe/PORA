@@ -22,6 +22,7 @@ import 'package:pora/core/internal/extensions/either.dart';
 import 'package:pora/core/internal/offline/outbox.dart';
 import 'package:pora/core/internal/offline/outbox_kinds.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
+import 'package:pora/core/features/notifications/data/notifications_remote.dart';
 import 'package:pora/core/features/settings/data/datasource/support_remote.dart';
 import 'package:pora/core/features/settings/data/service/support_service.dart';
 import 'package:pora/core/features/settings/domain/repository/support_repository.dart';
@@ -542,7 +543,9 @@ class InjectionContainer {
     //! Notifications store — singleton, чтобы bell на groups и NotificationsPage
     //! видели один и тот же live-стейт unreadCount.
     _getIt.registerLazySingleton<NotificationsStore>(
-      () => NotificationsStore()..load(),
+      () =>
+          NotificationsStore(remote: NotificationsRemote(_getIt<Dio>()))
+            ..load(),
     );
 
     //! Groups store — singleton чтобы recipe-import и другие фичи могли

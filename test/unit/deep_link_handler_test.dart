@@ -116,4 +116,18 @@ void main() {
     expect(route.routeName, MainShellRoute.name);
     expect(route.initialChildren?.single.routeName, PredictionsRoute.name);
   });
+
+  test('broadcast deeplinks route to premium, week_menu, and list', () async {
+    router.shellOpen = true;
+    await handler.handleDeeplink('premium');
+    await handler.handleDeeplink('pora://week_menu');
+    await handler.handleDeeplink('list:abc-123');
+
+    expect(router.opened.map((r) => r.routeName).toList(), [
+      PremiumRoute.name,
+      WeekMenuRoute.name,
+      ListRoute.name,
+    ]);
+    expect((router.opened.last.args! as ListRouteArgs).listId, 'abc-123');
+  });
 }

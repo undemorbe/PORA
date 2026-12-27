@@ -134,9 +134,14 @@ class _GroupedList extends StatelessWidget {
   const _GroupedList({required this.store});
   final NotificationsStore store;
 
-  /// Тап: помечаем прочитанным и роутим по payload (screen/list-id/item-id).
+  /// Тап: помечаем прочитанным и роутим по deeplink или payload (screen/list-id/item-id).
   Future<void> _open(NotificationEntity n) async {
     if (n.unread) await store.markRead(n.id);
+    final link = n.effectiveDeeplink;
+    if (link != null && link.isNotEmpty) {
+      await DeepLinkHandler.instance.handleDeeplink(link);
+      return;
+    }
     if (n.data.isNotEmpty) {
       await DeepLinkHandler.instance.handle(Map<String, dynamic>.from(n.data));
     }
@@ -236,6 +241,8 @@ class _SlidableRow extends StatelessWidget {
           body: notif.body ?? '',
           time: DateFormat.Hm().format(notif.receivedAt),
           unread: notif.unread,
+          deeplink: notif.effectiveDeeplink,
+          actionLabel: notif.actionLabel,
         ),
       ),
     );

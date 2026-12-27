@@ -249,6 +249,36 @@ export interface FinanceTotals {
   profit: number;
 }
 
+export type BroadcastChannel = 'push' | 'in_app' | 'email';
+
+export interface BroadcastRequest {
+  title: string;
+  body: string;
+  channels?: BroadcastChannel[];
+  deeplink?: string;
+  'action-label'?: string;
+  'email-subject'?: string;
+}
+
+export interface BroadcastItem {
+  id: string;
+  title: string;
+  body: string;
+  deeplink?: string;
+  'action-label'?: string;
+  'email-subject'?: string;
+  channels: BroadcastChannel[];
+  'push-sent': number;
+  'email-sent': number;
+  'email-failed': number;
+  'in-app-count': number;
+  'created-at': string;
+}
+
+export interface AdminBroadcasts {
+  broadcasts: BroadcastItem[] | null;
+}
+
 export interface FinanceDay {
   date: string;
   net: number;
