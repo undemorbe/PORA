@@ -90,7 +90,7 @@ async function submit() {
       </template>
 
       <label v-if="codeSent" :key="challenge ? 'totp' : 'mail'" class="field">
-        <span>{{ challenge ? 'Код из приложения' : 'Код из письма' }}</span>
+        <span>{{ challenge ? 'Код из приложения' : 'Код из письма или Telegram' }}</span>
         <input
           v-model="code"
           class="input"
@@ -100,7 +100,7 @@ async function submit() {
           @vue:mounted="($event: any) => $event.el.focus()"
         />
       </label>
-      <p v-if="codeSent && !challenge" class="muted">Письмо придёт, только если эта почта есть в списке администраторов.</p>
+      <p v-if="codeSent && !challenge" class="muted">Код придёт, только если эта почта есть в списке администраторов. В Telegram – если он привязан к вашему аккаунту Pora.</p>
       <p v-if="challenge && !challenge.secret" class="muted">Нет телефона? Введите резервный код.</p>
 
       <p v-if="error" class="error-text" role="alert">{{ error }}</p>

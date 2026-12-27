@@ -15,7 +15,7 @@ async function toSecondFactor(): Promise<HTMLElement> {
   const root = await render(App);
   type(root, 'input[type=email]', 'admin@example.com');
   submit(root);
-  await vi.waitFor(() => expect(root.textContent).toContain('Код из письма'));
+  await vi.waitFor(() => expect(root.textContent).toContain('Код из письма или Telegram'));
   type(root, 'input[autocomplete=one-time-code]', '111111');
   submit(root);
   await vi.waitFor(() => expect(root.textContent).toContain('Код из приложения'));
