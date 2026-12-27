@@ -2036,6 +2036,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This subscription belongs to another Google account. You can change the plan only from that account';
 
   @override
+  String get premiumPopular => 'Most popular';
+
+  @override
   String get legalTerms => 'Terms of use';
 
   @override

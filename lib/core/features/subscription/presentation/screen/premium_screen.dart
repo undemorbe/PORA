@@ -296,6 +296,7 @@ class _PremiumPageState extends State<PremiumPage> {
     final l = context.l10n;
     final plan =
         plans.where((p) => p.id == _selectedId).firstOrNull ??
+        plans.where((p) => p.isPopular).firstOrNull ??
         plans.where((p) => p.includesEverything).firstOrNull ??
         plans.first;
     final price = '${plan.price} / ${periodText(l, plan.period)}';
@@ -304,6 +305,7 @@ class _PremiumPageState extends State<PremiumPage> {
         PlanTile(
           plan: p,
           selected: p.id == plan.id,
+          popular: p.isPopular,
           onTap: () => setState(() => _selectedId = p.id),
         ),
         const SizedBox(height: PoraSpacing.sm),

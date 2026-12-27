@@ -1396,6 +1396,7 @@
     "premiumNotInPlan": "„{feature}“ ist in deinem Tarif nicht enthalten",
     "premiumOnlyInPlans": "Nur in den Tarifen: {plans}",
     "premiumNoticeOtherGoogle": "Dieses Abo gehört zu einem anderen Google-Konto. Der Tarif lässt sich nur dort wechseln",
+    "premiumPopular": "Am beliebtesten",
     "legalTerms": "Nutzungsbedingungen",
     "legalRights": "Urheberrecht"
 }

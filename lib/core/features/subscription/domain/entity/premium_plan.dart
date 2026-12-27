@@ -37,6 +37,9 @@ class PremiumPlan {
   bool get includesEverything =>
       PremiumFeature.values.every((f) => details?.includes(f) ?? true);
 
+  /// Тариф Plus выделяем как самый популярный.
+  bool get isPopular => (details?.code ?? id).toLowerCase() == 'plus';
+
   /// Google Play возвращает каждое предложение отдельным продуктом. Для
   /// тарифа берём предложение с бесплатным периодом, иначе — обычную цену.
   /// Предоплаченные тарифы и платные вводные цены не показываем: для них

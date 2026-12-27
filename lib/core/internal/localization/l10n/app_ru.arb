@@ -1396,6 +1396,7 @@
     "premiumNotInPlan": "«{feature}» не входит в ваш тариф",
     "premiumOnlyInPlans": "Только в тарифах: {plans}",
     "premiumNoticeOtherGoogle": "Подписка оформлена с другого аккаунта Google. Сменить тариф можно только с него",
+    "premiumPopular": "Самый популярный",
     "legalTerms": "Условия использования",
     "legalRights": "Авторские права"
 }

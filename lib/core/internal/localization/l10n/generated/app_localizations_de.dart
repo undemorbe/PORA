@@ -2067,6 +2067,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Abo gehört zu einem anderen Google-Konto. Der Tarif lässt sich nur dort wechseln';
 
   @override
+  String get premiumPopular => 'Am beliebtesten';
+
+  @override
   String get legalTerms => 'Nutzungsbedingungen';
 
   @override

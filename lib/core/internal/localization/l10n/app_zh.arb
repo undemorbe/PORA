@@ -1396,6 +1396,7 @@
     "premiumNotInPlan": "你的套餐不包含“{feature}”",
     "premiumOnlyInPlans": "仅限套餐：{plans}",
     "premiumNoticeOtherGoogle": "此订阅属于另一个 Google 账号，只能使用该账号更换套餐",
+    "premiumPopular": "最受欢迎",
     "legalTerms": "服务条款",
     "legalRights": "版权"
 }

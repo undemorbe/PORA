@@ -3569,6 +3569,12 @@ abstract class AppLocalizations {
   /// **'This subscription belongs to another Google account. You can change the plan only from that account'**
   String get premiumNoticeOtherGoogle;
 
+  /// No description provided for @premiumPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Most popular'**
+  String get premiumPopular;
+
   /// No description provided for @legalTerms.
   ///
   /// In en, this message translates to:

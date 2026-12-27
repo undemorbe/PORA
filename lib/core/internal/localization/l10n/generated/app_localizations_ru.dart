@@ -2059,6 +2059,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Подписка оформлена с другого аккаунта Google. Сменить тариф можно только с него';
 
   @override
+  String get premiumPopular => 'Самый популярный';
+
+  @override
   String get legalTerms => 'Условия использования';
 
   @override
