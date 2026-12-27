@@ -18,6 +18,7 @@ import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart'
 import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
 import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
 import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
+import 'package:pora/core/internal/app/app.dart';
 import 'package:pora/core/internal/device/keep_screen_on.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/feedback/app_feedback.dart';
@@ -169,7 +170,7 @@ class _ShopModePageState extends State<ShopModePage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: statusBarStyle(Brightness.dark),
       child: Scaffold(
         backgroundColor: PoraShopColors.bg,
         body: SafeArea(

@@ -23,16 +23,19 @@ import 'package:pora/core/internal/theme/store/theme_store.dart';
 import 'package:pora/core/internal/widgets/app_messenger.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
-/// Иконки статус-бара, видимые на фоне темы.
-SystemUiOverlayStyle statusBarStyle(Brightness theme) =>
-    (theme == Brightness.dark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark)
-        .copyWith(
-          statusBarColor: Colors.transparent,
-          systemNavigationBarColor: Colors.transparent,
-          systemNavigationBarContrastEnforced: false,
-        );
+/// Иконки системных панелей, видимые на фоне темы.
+/// Цвета панелей не задаём: прозрачность обеспечивает `enableEdgeToEdge()`
+/// в `MainActivity`, а `setStatusBarColor`/`setNavigationBarColor` устарели в Android 15.
+SystemUiOverlayStyle statusBarStyle(Brightness theme) {
+  final iconBrightness =
+      theme == Brightness.dark ? Brightness.light : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarIconBrightness: iconBrightness,
+    statusBarBrightness: theme,
+    systemNavigationBarIconBrightness: iconBrightness,
+    systemNavigationBarContrastEnforced: false,
+  );
+}
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key, required this.injectionContainer});

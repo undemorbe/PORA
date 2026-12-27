@@ -12,18 +12,7 @@ void main() {
     final injectionContainer = InjectionContainer();
     await injectionContainer.init();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    SystemChrome.setSystemUIOverlayStyle(
-      const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark,
-        systemNavigationBarColor: Colors.transparent,
-        systemNavigationBarContrastEnforced: false,
-      ),
-    );
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
+    SystemChrome.setSystemUIOverlayStyle(statusBarStyle(Brightness.light));
     AppBootstrap.instance.start(injectionContainer);
     runApp(MainApp(injectionContainer: injectionContainer));
   });
