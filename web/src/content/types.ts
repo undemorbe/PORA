@@ -45,5 +45,6 @@ export interface SiteContent {
   terms: LegalDoc;
   rights: LegalDoc;
   legal: { updated: string; contents: string; license: string };
-  footer: { privacy: string; terms: string; rights: string; support: string; reserved: string; madeBy: string; language: string };
+  cookies: { title: string; text: string; accept: string; necessary: string; policy: string };
+  footer: { privacy: string; terms: string; rights: string; cookies: string; support: string; reserved: string; madeBy: string; language: string };
 }

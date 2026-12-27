@@ -59,11 +59,12 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("release")
-            // Отключаем R8 — иначе Firebase/Hive reflection теряет классы, apk
-            // молча падает на устройстве. При необходимости — включить и
-            // добавить keep-rules в proguard-rules.pro.
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
         debug {
             signingConfig = signingConfigs.getByName("debug")

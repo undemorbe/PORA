@@ -4,7 +4,7 @@ import { readJson, writeJson } from './storage';
 /** Без приставки аккаунта: источник не относится к аккаунту и нужен до входа. */
 const KEY = 'pora-attribution';
 const KEEP_FOR = 30 * 24 * 60 * 60 * 1000;
-const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid', 'gclid', 'fbclid', 'ym_cid'];
 /** Столько же хранит сервер. */
 const MAX_LENGTH = 64;
 

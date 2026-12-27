@@ -16,6 +16,7 @@ import 'package:pora/core/features/auth_and_validation/presentation/screens/soci
 import 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/get_item.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/mark_item_bought.dart';
+import 'package:pora/core/features/item_detail/domain/usecase/notify_about_item.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/update_item.dart';
 import 'package:pora/core/features/lists/domain/usecase/get_list_data.dart';
 import 'package:pora/core/features/lists/domain/usecase/start_shopping_trip.dart';
@@ -33,6 +34,7 @@ void registerShop(FakeShop shop, {bool cache = false}) => GetIt.I
   ..registerFactory(() => AddItemUseCase(repository: shop))
   ..registerFactory(() => UpdateItemUseCase(repository: shop))
   ..registerFactory(() => MarkItemBoughtUseCase(repository: shop))
+  ..registerFactory(() => NotifyAboutItemUseCase(repository: shop))
   ..registerSingleton<ListCachePatcher>(
     cache ? const ListCachePatcher() : _NoCache(),
   );
@@ -74,6 +76,11 @@ class _Router extends RootStackRouter {
       name: PremiumRoute.name,
       path: '/premium',
       builder: (_, _) => const Scaffold(body: Text('premium-screen')),
+    ),
+    NamedRouteDef(
+      name: RecipeImportRoute.name,
+      path: '/recipe',
+      builder: (_, _) => const Scaffold(body: Text('recipe-screen')),
     ),
     NamedRouteDef(
       name: InsightsRoute.name,

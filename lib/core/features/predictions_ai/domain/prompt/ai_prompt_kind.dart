@@ -49,11 +49,14 @@ extension AiPromptKindMessages on AiPromptKind {
       ],
       AiPromptKind.tip => [
         AiMessage.system(
-          '$systemBase\n\nTask: give one concrete, non-obvious tip in 1-2 '
-          'sentences, tied to the user\'s items when relevant. Vary the angle: '
-          'preparation, heat, seasoning, storage, texture, or saving time. No intro.',
+          '$systemBase\n\nTask: give exactly 5 different tips spread across the '
+          'topics. Each tip is concrete, non-obvious, 1-2 sentences, under 30 '
+          'words, tied to the user\'s items when relevant. Vary the angle: '
+          'preparation, heat, seasoning, storage, texture, or saving time. '
+          'Format: one tip per line and nothing else — no intro, no numbering, '
+          'no topic names.',
         ),
-        AiMessage.user('Tip about: $query'),
+        AiMessage.user('Topics: $query'),
       ],
       AiPromptKind.suggestions => [
         AiMessage.system(

@@ -24,7 +24,11 @@ class PoraAiClient implements OpenRouterApiClient {
   Future<AiCompletionModel> chatCompletions(Map<String, dynamic> body) =>
       config.hasCustomKey
       ? // Провайдер не знает о функциях Pora.
-        direct.chatCompletions({...body}..remove('feature'))
+        direct.chatCompletions(
+          {...body}
+            ..remove('feature')
+            ..remove('cache-key'),
+        )
       : api.aiChat(
           body: body,
           options: Options(receiveTimeout: _timeout),

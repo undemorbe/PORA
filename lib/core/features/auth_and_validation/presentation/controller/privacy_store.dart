@@ -8,7 +8,14 @@ class PrivacyStore = _PrivacyStoreBase with _$PrivacyStore;
 
 abstract class _PrivacyStoreBase with Store {
   @action
-  Future<void> openPrivacy() async {
-    await GetIt.I.get<IUriLauncher>().launchUri(uri: SiteLinks.privacy);
-  }
+  Future<void> openPrivacy() => _open(SiteLinks.privacy);
+
+  @action
+  Future<void> openTerms() => _open(SiteLinks.terms);
+
+  @action
+  Future<void> openRights() => _open(SiteLinks.rights);
+
+  Future<void> _open(String uri) =>
+      GetIt.I.get<IUriLauncher>().launchUri(uri: uri);
 }

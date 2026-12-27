@@ -29,7 +29,7 @@ const content: SiteContent = {
     },
     recipe: {
       title: '从食谱直接到清单',
-      text: '粘贴食谱链接，Pora 会找出所需食材。你只需去掉家里已有的。',
+      text: '粘贴食谱链接，Pora 会找出所需食材。你只需去掉家里已有的。属于 Premium 功能。',
       plaque: '《夜晚露天咖啡座》，1888',
       dish: '洋葱汤',
       ingredients: ['洋葱', '奶酪', '面包', '黄油'],
@@ -124,7 +124,7 @@ const content: SiteContent = {
         `请用账户邮箱写信至 ${SUPPORT_EMAIL}。如果对答复不满意，你可以向所在国家的数据保护机构投诉。`,
       ] },
       { title: '我们如何保护数据', body: ['与 Pora 的连接经过加密。登录使用一次性验证码、密码或你选择的第三方服务。我们只保存密码的哈希值。服务器访问受到限制。没有任何服务能保证绝对安全。如果数据泄露影响到你，我们会依法通知你。'] },
-      { title: '浏览器中保存的内容', body: ['网站会在浏览器本地存储中保存登录状态、语言、主题和通知记录。登录前，网站会记住你曾经来访，并在 30 天内记住你来自哪个网站或广告链接；注册时，该来源会保存到账户的统计中。网站没有广告 Cookie，也没有第三方跟踪器。退出登录后，账户数据会从浏览器中清除。'] },
+      { title: '浏览器中保存的内容', body: ['网站会在浏览器本地存储中保存登录状态、语言、主题、Cookie 偏好和通知记录。登录前，网站会记住你曾经来访，并在 30 天内记住你来自哪个网站或广告链接；注册时，该来源会保存到账户的统计中。在获得你的同意后，网站会使用 Yandex Metrika 分析 Cookie 统计访问情况并改进体验。你可以随时通过页脚的“Cookie”链接更改选择。退出登录后，账户数据会从浏览器中清除。'] },
       { title: '儿童', body: ['Pora 不面向 16 岁以下儿童，我们也不会故意收集他们的数据。如果有儿童创建了账户，请写信给我们，我们会将其删除。'] },
       { title: '变更与联系', body: [
         '如果本政策发生变化，我们会更新页面顶部的日期。重要变更会通过应用或邮件通知。',
@@ -159,7 +159,7 @@ const content: SiteContent = {
         ],
       },
       { title: 'Pora Premium', body: [
-        '主要功能免费。Premium 提供 AI 助手、智能导入食谱和无限清单。价格、期限和试用期会在付款前显示。',
+        '主要功能免费。Premium 提供 AI 助手、食谱导入和无限清单。价格、期限和试用期会在付款前显示。',
         '订阅通过 Google Play 办理，并会自动续订，直到你取消。你可以在 Google Play 中取消，并继续使用到已付费周期结束。',
         '退款适用 Google Play 的规则和你所在国家的法律。不可通过合同放弃的消费者权利仍然有效。',
       ] },
@@ -221,7 +221,14 @@ const content: SiteContent = {
     ],
   },
   legal: { updated: '更新日期', contents: '目录', license: '许可证' },
-  footer: { privacy: '隐私', terms: '条款', rights: '版权', support: '支持', reserved: '保留所有权利。', madeBy: '制作：', language: '语言' },
+  cookies: {
+    title: 'Cookie 同意',
+    text: '我们使用必要的浏览器存储来保证网站运行，并在你同意后使用 Yandex Metrika 分析 Cookie。详情请参阅',
+    accept: '接受',
+    necessary: '仅必要项',
+    policy: '隐私政策',
+  },
+  footer: { privacy: '隐私', terms: '条款', rights: '版权', cookies: 'Cookie', support: '支持', reserved: '保留所有权利。', madeBy: '制作：', language: '语言' },
 };
 
 export default content;

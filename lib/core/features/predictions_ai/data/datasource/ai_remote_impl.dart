@@ -39,6 +39,7 @@ class AiRemoteImpl implements AiRemote {
     required int maxTokens,
     required double temperature,
     String? feature,
+    String? cacheKey,
   }) async {
     if (hasAccess != null && !await hasAccess!()) {
       return Left(const PremiumRequiredFailure());
@@ -53,6 +54,7 @@ class AiRemoteImpl implements AiRemote {
       'temperature': temperature,
       'max_tokens': maxTokens,
       'feature': ?feature,
+      'cache-key': ?cacheKey,
     };
     for (var attempt = 0; ; attempt++) {
       try {

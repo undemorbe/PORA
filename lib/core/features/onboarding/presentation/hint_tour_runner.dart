@@ -14,21 +14,50 @@ Future<void> runHintTour(
   HintTour tour,
   List<CoachMarkStep> steps, {
   HintTourPrefs? prefs,
+}) => runHintTours(context, {tour: steps}, prefs: prefs);
+
+/// Несколько туров одного экрана подряд, без уже просмотренных: новую
+/// подсказку увидит и тот, кто остальные смотрел раньше.
+Future<void> runHintTours(
+  BuildContext context,
+  Map<HintTour, List<CoachMarkStep>> tours, {
+  HintTourPrefs? prefs,
 }) async {
-  if (_running.contains(tour)) return;
+  if (tours.keys.any(_running.contains)) return;
   final store = prefs ?? GetIt.I<HintTourPrefs>();
-  _running.add(tour);
+  _running.addAll(tours.keys);
   try {
-    if (await store.hasSeen(tour)) return;
-    if (!context.mounted) return;
+    final unseen = [
+      for (final tour in tours.keys)
+        if (!await store.hasSeen(tour)) tour,
+    ];
+    if (unseen.isEmpty || !context.mounted) return;
     await _pageSettled(context);
-    if (!context.mounted) return;
-    // Поверх экрана уже другой (пуш, диалог) — не перекрываем его.
-    if (ModalRoute.of(context)?.isCurrent == false) return;
-    if (await showCoachMarks(context, steps)) await store.markSeen(tour);
+    if (!context.mounted || !_isOnTop(context)) return;
+    final shown = [
+      for (final tour in unseen)
+        if (tours[tour]!.any((step) => step.hasTarget)) tour,
+    ];
+    final steps = [for (final tour in shown) ...tours[tour]!];
+    if (!await showCoachMarks(context, steps)) return;
+    for (final tour in shown) {
+      await store.markSeen(tour);
+    }
   } finally {
-    _running.remove(tour);
+    _running.removeAll(tours.keys);
   }
+}
+
+/// Поверх экрана нет другого (пуш, диалог) — в том числе поверх вкладок,
+/// внутри которых он открыт.
+bool _isOnTop(BuildContext context) {
+  var route = ModalRoute.of(context);
+  while (route != null) {
+    if (!route.isCurrent) return false;
+    final navigator = route.navigator?.context;
+    route = navigator == null ? null : ModalRoute.of(navigator);
+  }
+  return true;
 }
 
 /// Ждёт конца перехода на экран: пока он едет, место целей ещё не то.

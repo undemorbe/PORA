@@ -120,9 +120,11 @@ class InjectionContainer {
       () => AiService(remote: _getIt<AiRemote>(instanceName: 'tips')),
       instanceName: 'tips',
     );
-    _getIt.registerFactory<GenerateTipUseCase>(
-      () => GenerateTipUseCase(
-        repository: _getIt<AiRepository>(instanceName: 'tips'),
+    _getIt.registerLazySingleton<TipQueue>(
+      () => TipQueue(
+        generate: GenerateTipsUseCase(
+          repository: _getIt<AiRepository>(instanceName: 'tips'),
+        ),
       ),
     );
     _getIt.registerFactory<ChatWithPoraUseCase>(

@@ -6,6 +6,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
@@ -43,6 +44,7 @@ import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
+import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
 /// Экран списка: плитки товаров, строка добавления, кнопка «В магазин».
 ///
@@ -82,6 +84,7 @@ class _ListPageState extends State<ListPage> {
 
   //! Цели подсказок
   final _addBarKey = GlobalKey();
+  final _recipeKey = GlobalKey();
   final _firstTileKey = GlobalKey();
   final _shopKey = GlobalKey();
   final _moreKey = GlobalKey();
@@ -148,28 +151,37 @@ class _ListPageState extends State<ListPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final l = context.l10n;
-      runHintTour(context, HintTour.list, [
-        CoachMarkStep(
-          target: _addBarKey,
-          title: l.hintListAddTitle,
-          body: l.hintListAddBody,
-        ),
-        CoachMarkStep(
-          target: _firstTileKey,
-          title: l.hintListTileTitle,
-          body: l.hintListTileBody,
-        ),
-        CoachMarkStep(
-          target: _shopKey,
-          title: l.hintListShopTitle,
-          body: l.hintListShopBody,
-        ),
-        CoachMarkStep(
-          target: _moreKey,
-          title: l.hintListMoreTitle,
-          body: l.hintListMoreBody,
-        ),
-      ]);
+      runHintTours(context, {
+        HintTour.list: [
+          CoachMarkStep(
+            target: _addBarKey,
+            title: l.hintListAddTitle,
+            body: l.hintListAddBody,
+          ),
+          CoachMarkStep(
+            target: _firstTileKey,
+            title: l.hintListTileTitle,
+            body: l.hintListTileBody,
+          ),
+          CoachMarkStep(
+            target: _shopKey,
+            title: l.hintListShopTitle,
+            body: l.hintListShopBody,
+          ),
+          CoachMarkStep(
+            target: _moreKey,
+            title: l.hintListMoreTitle,
+            body: l.hintListMoreBody,
+          ),
+        ],
+        HintTour.recipe: [
+          CoachMarkStep(
+            target: _recipeKey,
+            title: l.hintListRecipeTitle,
+            body: l.hintListRecipeBody,
+          ),
+        ],
+      });
     });
   }
 
@@ -211,7 +223,9 @@ class _ListPageState extends State<ListPage> {
   }
 
   Future<void> _edit(ProductEntity p) async {
-    await context.router.push(ItemDetailRoute(itemId: p.id));
+    await context.router.push(
+      ItemDetailRoute(itemId: p.id, listId: widget.listId),
+    );
     if (mounted) await _refresh();
   }
 
@@ -242,6 +256,8 @@ class _ListPageState extends State<ListPage> {
   }
 
   Future<void> _importRecipe() async {
+    if (!await ensurePremium(context, source: 'recipe_import')) return;
+    if (!mounted) return;
     await context.router.push(RecipeImportRoute(lid: widget.listId));
     // Импорт мог добавить часть товаров даже с ошибками.
     if (mounted) await _refresh();
@@ -315,46 +331,48 @@ class _ListPageState extends State<ListPage> {
         if (!popped) _closeSearch();
       },
       child: Scaffold(
-        body: SafeArea(
-          child: AdaptiveContainer(
-            child: Column(
-              children: [
-                _searchOpen ? _searchBar(context) : _topBar(context),
-                Expanded(
-                  child: RefreshIndicator.adaptive(
-                    onRefresh: _refresh,
-                    child: CustomScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      slivers: [
-                        SliverPadding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: PoraSpacing.lg,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: Column(
-                              children: [
-                                if (!_searchOpen) _header(context),
-                                const OfflineNote(),
-                              ],
+        body: WinterFrame(
+          child: SafeArea(
+            child: AdaptiveContainer(
+              child: Column(
+                children: [
+                  _searchOpen ? _searchBar(context) : _topBar(context),
+                  Expanded(
+                    child: RefreshIndicator.adaptive(
+                      onRefresh: _refresh,
+                      child: CustomScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
+                        slivers: [
+                          SliverPadding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: PoraSpacing.lg,
+                            ),
+                            sliver: SliverToBoxAdapter(
+                              child: Column(
+                                children: [
+                                  if (!_searchOpen) _header(context),
+                                  const OfflineNote(),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(
-                            PoraSpacing.lg,
-                            0,
-                            PoraSpacing.lg,
-                            PoraSpacing.lg,
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(
+                              PoraSpacing.lg,
+                              0,
+                              PoraSpacing.lg,
+                              PoraSpacing.lg,
+                            ),
+                            sliver: Observer(builder: _tiles),
                           ),
-                          sliver: Observer(builder: _tiles),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -445,6 +463,7 @@ class _ListPageState extends State<ListPage> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: PoraSpacing.lg),
           child: TextButton.icon(
+            key: _recipeKey,
             onPressed: _importRecipe,
             style: TextButton.styleFrom(
               backgroundColor: context.colors.primaryTint,

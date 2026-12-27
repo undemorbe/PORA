@@ -93,7 +93,7 @@ async function leave(group: Group): Promise<void> {
     <img v-if="winter && store.loaded" class="party" :src="party" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
   </div>
 
-  <HintTour v-if="store.loaded && !store.failed" tour="home" />
+  <HintTour v-if="store.loaded && !store.failed" :tours="['home']" />
   <NewListSheet v-if="creating" @close="creating = false" @created="(id) => router.push({ name: 'ListRoute', params: { id } })" />
   <InviteSheet v-if="inviting" :family="inviting.familyId!" @close="inviting = null" />
 </template>

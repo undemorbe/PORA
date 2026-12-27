@@ -12,7 +12,7 @@ import 'package:pora/core/features/predictions_ai/domain/entity/ai_message.dart'
 import 'package:pora/core/features/predictions_ai/domain/prompt/ai_context.dart';
 import 'package:pora/core/features/predictions_ai/domain/repository/ai_repository.dart';
 import 'package:pora/core/features/predictions_ai/domain/usecase/chat_with_pora.dart';
-import 'package:pora/core/features/predictions_ai/domain/usecase/generate_tip.dart';
+import 'package:pora/core/features/predictions_ai/domain/usecase/generate_tips.dart';
 import 'package:pora/core/features/recipe/data/datasource/ai_recipe_parser.dart';
 import 'package:pora/core/features/recipe/data/datasource/recipe_scraper.dart';
 import 'package:pora/core/features/recipe/domain/chat_recipe_extractor.dart';
@@ -30,7 +30,7 @@ extension type PoraAssistant._(JSObject _) implements JSObject {
     JSFunction scrapeRecipe,
     JSFunction extractRecipe,
     JSFunction chat,
-    JSFunction tip,
+    JSFunction tips,
     JSFunction weekMenu,
     JSFunction parseMenu,
     JSFunction menuPurchases,
@@ -96,12 +96,14 @@ class _JsAi implements AiRepository {
     int maxTokens = 600,
     double temperature = 0.7,
     String? feature,
+    String? cacheKey,
   }) async {
     final answer = await _callJson(_ask, {
       'messages': [for (final m in messages) m.toJson()],
       'max_tokens': maxTokens,
       'temperature': temperature,
       'feature': ?feature,
+      'cache-key': ?cacheKey,
     });
     final content = answer['content'] as String?;
     if (content == null) return Left(const ServerFailure('AI unavailable'));
@@ -217,15 +219,21 @@ JSPromise<JSString> _chat(String request, JSFunction ask) {
   ).toJS;
 }
 
-JSPromise<JSString> _tip(String request, JSFunction ask) {
-  final json = jsonDecode(request) as Map;
-  return _answer(
-    GenerateTipUseCase(repository: _JsAi(ask)).call(
-      topic: json['topic'] as String,
+/// Ответ: `{tips: string[]}`; при сбое список пуст.
+JSPromise<JSString> _tips(String request, JSFunction ask) {
+  Future<JSString> run() async {
+    final json = jsonDecode(request) as Map;
+    final result = await GenerateTipsUseCase(repository: _JsAi(ask)).call(
+      topics: (json['topics'] as List).cast<String>(),
       languageCode: json['language'] as String,
       context: _context(json),
-    ),
-  ).toJS;
+    );
+    return jsonEncode({
+      'tips': result.isRight ? result.right : const <String>[],
+    }).toJS;
+  }
+
+  return run().toJS;
 }
 
 List<MenuMeal> _meals(Map<dynamic, dynamic> json) => [
@@ -358,7 +366,7 @@ void main() {
     scrapeRecipe: _scrapeRecipe.toJS,
     extractRecipe: _extractRecipe.toJS,
     chat: _chat.toJS,
-    tip: _tip.toJS,
+    tips: _tips.toJS,
     weekMenu: _weekMenu.toJS,
     parseMenu: _parseMenu.toJS,
     menuPurchases: _menuPurchases.toJS,

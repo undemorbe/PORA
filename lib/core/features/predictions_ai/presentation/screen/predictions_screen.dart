@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -8,6 +10,9 @@ import 'package:pora/core/features/insights/presentation/store/statistics_store.
 import 'package:pora/core/features/insights/presentation/widgets/insights_entry_card.dart';
 import 'package:pora/core/features/item_detail/domain/usecase/add_item.dart';
 import 'package:pora/core/features/lists/presentation/widgets/list_picker_sheet.dart';
+import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
+import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
+import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
@@ -18,6 +23,7 @@ import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
 @RoutePage()
 class PredictionsPage extends StatefulWidget {
@@ -32,11 +38,55 @@ class _PredictionsPageState extends State<PredictionsPage> {
   final Set<String> _dismissed = <String>{};
   TabsRouter? _tabs;
   bool _wasActive = true;
+  final _soonKey = GlobalKey();
+  final _insightsKey = GlobalKey();
+  final _chatKey = GlobalKey();
+  final _menuKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
-    _store.loadAll();
+    unawaited(_load());
+  }
+
+  /// Подсказки — один раз и после загрузки: от неё зависит, где что стоит.
+  Future<void> _load() async {
+    await _store.loadAll();
+    await WidgetsBinding.instance.endOfFrame;
+    _showHints();
+  }
+
+  void _showHints() {
+    final tabs = _tabs;
+    if (!mounted ||
+        (tabs != null && tabs.current.name != PredictionsRoute.name)) {
+      return;
+    }
+    final l = context.l10n;
+    unawaited(
+      runHintTour(context, HintTour.pora, [
+        CoachMarkStep(
+          target: _soonKey,
+          title: l.hintPoraSoonTitle,
+          body: l.hintPoraSoonBody,
+        ),
+        CoachMarkStep(
+          target: _insightsKey,
+          title: l.hintPoraInsightsTitle,
+          body: l.hintPoraInsightsBody,
+        ),
+        CoachMarkStep(
+          target: _chatKey,
+          title: l.hintPoraChatTitle,
+          body: l.hintPoraChatBody,
+        ),
+        CoachMarkStep(
+          target: _menuKey,
+          title: l.hintPoraMenuTitle,
+          body: l.hintPoraMenuBody,
+        ),
+      ]),
+    );
   }
 
   @override
@@ -54,7 +104,7 @@ class _PredictionsPageState extends State<PredictionsPage> {
 
   void _onTabChanged() {
     final active = _tabs?.current.name == PredictionsRoute.name;
-    if (active && !_wasActive) _store.loadAll();
+    if (active && !_wasActive) unawaited(_load());
     _wasActive = active;
   }
 
@@ -68,44 +118,52 @@ class _PredictionsPageState extends State<PredictionsPage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator.adaptive(
-          // Жест пользователя — минуя throttle.
-          onRefresh: () => _store.loadAll(force: true),
-          child: Observer(
-            builder: (_) => ListView(
-              padding: const EdgeInsets.fromLTRB(
-                PoraSpacing.lg,
-                PoraSpacing.sm,
-                PoraSpacing.lg,
-                PoraSpacing.xxl,
+      body: WinterFrame(
+        child: SafeArea(
+          bottom: false,
+          child: RefreshIndicator.adaptive(
+            // Жест пользователя — минуя throttle.
+            onRefresh: () => _store.loadAll(force: true),
+            child: Observer(
+              builder: (_) => ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  PoraSpacing.lg,
+                  PoraSpacing.sm,
+                  PoraSpacing.lg,
+                  PoraSpacing.xxl,
+                ),
+                children: [
+                  Text(
+                    l.predictionsSectionSoon,
+                    key: _soonKey,
+                    style: PoraText.display,
+                  ),
+                  const SizedBox(height: PoraSpacing.lg),
+                  SoonProducts(
+                    products: _soonProducts,
+                    isLoading: _store.isPopularLoading,
+                    errorMessage: _store.popularError,
+                    onDismiss: _dismiss,
+                    onAdd: _addToList,
+                  ),
+                  const SizedBox(height: PoraSpacing.lg),
+                  InsightsEntryCard(key: _insightsKey),
+                  const SizedBox(height: PoraSpacing.lg),
+                  const AiTipOfDayCard(),
+                  const SizedBox(height: PoraSpacing.lg),
+                  FilledButton(
+                    key: _chatKey,
+                    onPressed: () => openPoraChatSheet(context),
+                    child: Text(l.aiCtaTitle),
+                  ),
+                  const SizedBox(height: PoraSpacing.md),
+                  PoraOutlineButton(
+                    key: _menuKey,
+                    label: l.weekMenuTitle,
+                    onPressed: () => context.router.push(const WeekMenuRoute()),
+                  ),
+                ],
               ),
-              children: [
-                Text(l.predictionsSectionSoon, style: PoraText.display),
-                const SizedBox(height: PoraSpacing.lg),
-                SoonProducts(
-                  products: _soonProducts,
-                  isLoading: _store.isPopularLoading,
-                  errorMessage: _store.popularError,
-                  onDismiss: _dismiss,
-                  onAdd: _addToList,
-                ),
-                const SizedBox(height: PoraSpacing.lg),
-                const InsightsEntryCard(),
-                const SizedBox(height: PoraSpacing.lg),
-                const AiTipOfDayCard(),
-                const SizedBox(height: PoraSpacing.lg),
-                FilledButton(
-                  onPressed: () => openPoraChatSheet(context),
-                  child: Text(l.aiCtaTitle),
-                ),
-                const SizedBox(height: PoraSpacing.md),
-                PoraOutlineButton(
-                  label: l.weekMenuTitle,
-                  onPressed: () => context.router.push(const WeekMenuRoute()),
-                ),
-              ],
             ),
           ),
         ),

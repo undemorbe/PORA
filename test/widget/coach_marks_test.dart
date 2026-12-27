@@ -122,6 +122,101 @@ void main() {
     expect(await prefs.hasSeen(HintTour.list), isFalse);
   });
 
+  testWidgets('tours of one screen run together, without the seen ones', (
+    t,
+  ) async {
+    final prefs = HintTourPrefs(FakeLocalDB());
+    await pumpTargets(t);
+    Map<HintTour, List<CoachMarkStep>> tours() => {
+      HintTour.list: [
+        CoachMarkStep(target: first, title: 'Old', body: 'Old body'),
+      ],
+      HintTour.recipe: [
+        CoachMarkStep(target: second, title: 'New', body: 'New body'),
+      ],
+      HintTour.shop: [
+        CoachMarkStep(target: detached, title: 'Ghost', body: 'Not on screen'),
+      ],
+    };
+
+    runHintTours(screenContext, tours(), prefs: prefs);
+    await t.pumpAndSettle();
+    expect(find.text('1 / 2'), findsOneWidget);
+    await t.tap(find.byKey(CoachMarks.skipKey));
+    await t.pumpAndSettle();
+    expect(await prefs.hasSeen(HintTour.list), isTrue);
+    expect(await prefs.hasSeen(HintTour.recipe), isTrue);
+    expect(await prefs.hasSeen(HintTour.shop), isFalse);
+
+    await prefs.reset();
+    await prefs.markSeen(HintTour.list);
+    runHintTours(screenContext, tours(), prefs: prefs);
+    await t.pumpAndSettle();
+    expect(find.text('New'), findsOneWidget);
+    expect(find.text('1 / 1'), findsOneWidget);
+    await t.tap(find.byKey(CoachMarks.nextKey));
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('a dialog over the page keeps the hints away', (t) async {
+    final prefs = HintTourPrefs(FakeLocalDB());
+    await pumpTargets(t);
+    showDialog<void>(
+      context: screenContext,
+      builder: (_) => const Text('dialog'),
+    );
+    await t.pumpAndSettle();
+    runHintTour(screenContext, HintTour.home, steps(), prefs: prefs);
+    await t.pumpAndSettle();
+    expect(find.text('First title'), findsNothing);
+    expect(await prefs.hasSeen(HintTour.home), isFalse);
+  });
+
+  testWidgets('the frame follows a target that moves', (t) async {
+    final target = GlobalKey();
+    final gap = ValueNotifier(0.0);
+    addTearDown(gap.dispose);
+    await pumpScreen(
+      t,
+      Scaffold(
+        body: ValueListenableBuilder(
+          valueListenable: gap,
+          builder: (context, value, _) {
+            screenContext = context;
+            return Column(
+              children: [
+                SizedBox(height: value),
+                SizedBox(key: target, width: 100, height: 60),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+    showCoachMarks(screenContext, [
+      CoachMarkStep(target: target, title: 'Tile', body: 'Tile body'),
+    ]);
+    await t.pumpAndSettle();
+    gap.value = 120;
+    await t.pumpAndSettle();
+    expect(
+      find
+          .descendant(
+            of: find.byType(CoachMarks),
+            matching: find.byType(CustomPaint),
+          )
+          .first,
+      paints..rrect(
+        rrect: RRect.fromRectAndRadius(
+          t.getRect(find.byKey(target)).inflate(6),
+          const Radius.circular(16),
+        ),
+      ),
+    );
+    await t.tap(find.byKey(CoachMarks.nextKey));
+    await t.pumpAndSettle();
+  });
+
   group('while the page is still sliding in', () {
     /// Открывает экран с целью и запускает тур посреди перехода.
     Future<void> openPage(WidgetTester t, HintTourPrefs prefs) async {

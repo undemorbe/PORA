@@ -277,10 +277,11 @@ class ItemDetailRoute extends _i26.PageRouteInfo<ItemDetailRouteArgs> {
   ItemDetailRoute({
     _i27.Key? key,
     required String itemId,
+    String? listId,
     List<_i26.PageRouteInfo>? children,
   }) : super(
          ItemDetailRoute.name,
-         args: ItemDetailRouteArgs(key: key, itemId: itemId),
+         args: ItemDetailRouteArgs(key: key, itemId: itemId, listId: listId),
          initialChildren: children,
        );
 
@@ -290,32 +291,38 @@ class ItemDetailRoute extends _i26.PageRouteInfo<ItemDetailRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<ItemDetailRouteArgs>();
-      return _i9.ItemDetailPage(key: args.key, itemId: args.itemId);
+      return _i9.ItemDetailPage(
+        key: args.key,
+        itemId: args.itemId,
+        listId: args.listId,
+      );
     },
   );
 }
 
 class ItemDetailRouteArgs {
-  const ItemDetailRouteArgs({this.key, required this.itemId});
+  const ItemDetailRouteArgs({this.key, required this.itemId, this.listId});
 
   final _i27.Key? key;
 
   final String itemId;
 
+  final String? listId;
+
   @override
   String toString() {
-    return 'ItemDetailRouteArgs{key: $key, itemId: $itemId}';
+    return 'ItemDetailRouteArgs{key: $key, itemId: $itemId, listId: $listId}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! ItemDetailRouteArgs) return false;
-    return key == other.key && itemId == other.itemId;
+    return key == other.key && itemId == other.itemId && listId == other.listId;
   }
 
   @override
-  int get hashCode => key.hashCode ^ itemId.hashCode;
+  int get hashCode => key.hashCode ^ itemId.hashCode ^ listId.hashCode;
 }
 
 /// generated route for

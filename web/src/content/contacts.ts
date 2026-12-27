@@ -4,4 +4,4 @@ export const OWNER = 'Boris Stankov';
 export const STUDIO_URL = 'https://milo-studio.org';
 export const LICENSE_URL = 'https://github.com/undemorbe/PORA/blob/main/LICENSE';
 /** Дата последней правки документов. */
-export const LEGAL_UPDATED = '2026-12-26';
+export const LEGAL_UPDATED = '2026-12-27';

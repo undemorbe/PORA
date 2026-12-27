@@ -1,6 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { clearTokens, hasSession } from '../api/client';
 import type { Item } from '../api/types';
+import { markSeen } from '../domain/hints';
 import { requestIcon, resetIcons } from '../domain/productIcons';
 import HelpPage from '../pages/HelpPage.vue';
 import InsightsPage from '../pages/InsightsPage.vue';
@@ -8,7 +9,9 @@ import ListPage from '../pages/ListPage.vue';
 import ListsPage from '../pages/ListsPage.vue';
 import PasswordLoginPage from '../pages/PasswordLoginPage.vue';
 import PasswordSettingsPage from '../pages/PasswordSettingsPage.vue';
+import PoraPage from '../pages/PoraPage.vue';
 import PremiumPage from '../pages/PremiumPage.vue';
+import RecipePage from '../pages/RecipePage.vue';
 import ShopPage from '../pages/ShopPage.vue';
 import WeekMenuPage from '../pages/WeekMenuPage.vue';
 import { router } from '../router';
@@ -165,12 +168,53 @@ it('подсказки показываются один раз, повтор �
   again.unmount();
 
   const help = await open(HelpPage, '/settings/help');
-  expect(help.findAll('details')).toHaveLength(6);
+  expect(help.findAll('details')).toHaveLength(9);
   await help.find('button.line').trigger('click');
   help.unmount();
   const replayed = await visit();
   expect(replayed.find('.tour').exists()).toBe(true);
   replayed.unmount();
+});
+
+describe('подсказки экранов', () => {
+  /** Проходит подсказки до конца и возвращает их заголовки. */
+  async function walk(...args: Parameters<typeof open>): Promise<string[]> {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const page = await open(...args);
+    await vi.advanceTimersByTimeAsync(1000);
+    vi.useRealTimers();
+    const titles: string[] = [];
+    while (page.find('.tour').exists()) {
+      titles.push(page.find('#hint-title').text());
+      await page.find('.tour .primary').trigger('click');
+      await flushPromises();
+    }
+    page.unmount();
+    return titles;
+  }
+
+  it('список показывает импорт рецепта и тем, кто остальное уже видел', async () => {
+    backend({ 'GET /lists/l': () => list(item('1')) });
+    const visit = () => walk(ListPage, '/lists/l', { id: 'l' });
+    const all = await visit();
+    expect(all).toHaveLength(5);
+    expect(all.at(-1)).toBe('Товары из рецепта');
+    expect(await visit()).toEqual([]);
+    localStorage.clear();
+    signIn();
+    markSeen('list');
+    expect(await visit()).toEqual(['Товары из рецепта']);
+  });
+
+  it('«В магазине» объясняет обе кнопки', async () => {
+    backend({ 'GET /lists/l': () => list(item('1'), item('2')) });
+    expect(await walk(ShopPage, '/lists/l/shop', { id: 'l' })).toEqual(['Взяли товар?', 'Ещё не дошли до полки?']);
+  });
+
+  it('вкладка Pora показывает, что на ней есть', async () => {
+    backend({ 'GET /user/statistics/popular-products': () => ({ items: [] }) });
+    expect(await walk(PoraPage, '/pora')).toEqual(['Что скоро закончится', 'Инсайты', 'Меню на неделю', 'Помощник']);
+  });
 });
 
 describe('картинки незнакомых товаров', () => {
@@ -290,6 +334,22 @@ describe('меню на неделю', () => {
     await vi.waitFor(() => expect(page.find('[role=alert]').exists()).toBe(true));
     expect(page.findAll('.meal').length).toBeGreaterThan(0);
     expect(page.find('form .primary').text()).toBe('Продолжить');
+    page.unmount();
+  });
+});
+
+describe('Импорт рецепта', () => {
+  it('без Premium ведёт на страницу подписки', async () => {
+    backend({ 'GET /subscription': () => ({ ...subscription, premium: false }) });
+    const page = await open(RecipePage, '/lists/l/recipe', { id: 'l' });
+    await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/premium?from=recipe_import'));
+    page.unmount();
+  });
+
+  it('с Premium открывает поле для ссылки', async () => {
+    backend({ 'GET /subscription': () => subscription });
+    const page = await open(RecipePage, '/lists/l/recipe', { id: 'l' });
+    await vi.waitFor(() => expect(page.find('input.field').exists()).toBe(true));
     page.unmount();
   });
 });

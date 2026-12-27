@@ -1,4 +1,5 @@
 /** События сайта для аналитики. Доменные события пишет сам сервер. */
+import { reachMetrikaGoal } from '../analytics/metrika';
 import { ApiError, hasSession } from './client';
 import { pora } from './pora';
 
@@ -20,6 +21,7 @@ export const newEvent = (name: string, props: EventProps): object => ({
 
 export function track(name: string, props: EventProps = {}): void {
   if (!hasSession() || !crypto.randomUUID) return;
+  if (name !== 'screen_view') reachMetrikaGoal(name, props);
   queue.push(newEvent(name, props));
   queue = queue.slice(-MAX_QUEUE);
   timer ??= setTimeout(flush, SEND_DELAY);

@@ -16,6 +16,9 @@ import 'package:pora/core/features/item_detail/domain/item_draft.dart';
 import 'package:pora/core/features/item_detail/presentation/store/item_details_store.dart';
 import 'package:pora/core/features/item_detail/presentation/widgets/delete_confirmation_dialog.dart';
 import 'package:pora/core/features/item_detail/presentation/widgets/notify_sheet.dart';
+import 'package:pora/core/features/families/domain/entity/member.dart';
+import 'package:pora/core/features/groups/domain/entity/group.dart';
+import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/feedback/app_feedback.dart';
 import 'package:pora/core/internal/feedback/feedback_cue.dart';
@@ -32,9 +35,12 @@ import 'package:pora/core/internal/widgets/screen_back_header.dart';
 /// Карточка товара: всё правится на месте, сохраняется одной кнопкой.
 @RoutePage()
 class ItemDetailPage extends StatefulWidget {
-  const ItemDetailPage({super.key, required this.itemId});
+  const ItemDetailPage({super.key, required this.itemId, this.listId});
 
   final String itemId;
+
+  /// Список, из которого открыли товар: по нему находим семью.
+  final String? listId;
 
   @override
   State<ItemDetailPage> createState() => _ItemDetailPageState();
@@ -105,11 +111,21 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
     PoraSnackbar.show(context, message: context.l10n.offlineSavedQueued);
   }
 
+  /// Семья списка; у личного списка — `null`.
+  GroupEntity? get _family => GetIt.I<GroupsStore>().groups
+      .where((g) => g.list.id == widget.listId && g.familyId != null)
+      .firstOrNull;
+
+  List<MemberEntity> get _otherMembers {
+    final me = GetIt.I<GroupsStore>().currentUserId;
+    return [...?_family?.members.where((m) => m.id != me)];
+  }
+
   Future<void> _notify() async {
     final it = store.item;
     if (it == null) return;
-    final added = it.addedBy;
-    if (added == null) {
+    final others = _otherMembers;
+    if (others.isEmpty) {
       PoraSnackbar.show(context, message: context.l10n.nooneToNotify);
       return;
     }
@@ -117,7 +133,7 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
       context,
       store: store,
       itemName: it.name,
-      fixedRecipients: [added.id],
+      candidates: others,
     );
     if (!mounted || sent != true) return;
     PoraSnackbar.show(
@@ -304,7 +320,7 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
           onChanged: (v) => setState(() => d.section = v),
         ),
         gap,
-        if (item.addedBy != null)
+        if (_family != null)
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(PhosphorIconsRegular.bell),

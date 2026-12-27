@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Pora — общий список покупок для дома. Один дописал молоко на кухне, другой уже видит его в магазине." />
+    <meta name="robots" content="index, follow" />
+    <meta name="yandex-verification" content="84f212391815d3cf" />
     <meta name="tdm-reservation" content="1" />
+    <link rel="canonical" href="https://pora.milo-studio.org/about" />
     <!-- Превью ссылки в мессенджерах: они не выполняют скрипты и ждут полные адреса. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Pora" />
@@ -19,9 +22,52 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Букет подсолнухов в сумке Pora на фоне ночного неба" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Пора за покупками. Всей семьёй." />
+    <meta name="twitter:description" content="Общий список продуктов для дома: один дописал молоко на кухне, другой уже видит его в магазине." />
+    <meta name="twitter:image" content="https://pora.milo-studio.org/og.jpg" />
+    <meta name="twitter:image:alt" content="Букет подсолнухов в сумке Pora на фоне ночного неба" />
     <link rel="icon" href="/icon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/icon.png" />
-    <title>Pora</title>
+    <title>Pora — общий список покупок для всей семьи</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://pora.milo-studio.org/#website",
+            "name": "Pora",
+            "url": "https://pora.milo-studio.org/",
+            "inLanguage": ["ru", "en", "de", "fr", "zh"],
+            "description": "Общий список покупок для дома: один дописал молоко на кухне, другой уже видит его в магазине."
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://pora.milo-studio.org/#organization",
+            "name": "Pora",
+            "url": "https://milo-studio.org",
+            "logo": "https://pora.milo-studio.org/icon.png",
+            "email": "demorbeun@gmail.com"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://pora.milo-studio.org/#app",
+            "name": "Pora",
+            "url": "https://pora.milo-studio.org/about",
+            "image": "https://pora.milo-studio.org/og.jpg",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web, Android, iOS",
+            "description": "Общий список покупок для всей семьи с синхронизацией в реальном времени, импортом рецептов и режимом магазина.",
+            "publisher": { "@id": "https://pora.milo-studio.org/#organization" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "RUB"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

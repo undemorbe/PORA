@@ -12,6 +12,9 @@ import 'package:pora/core/features/auth_and_validation/data/service/tokens_servi
 import 'package:pora/core/features/auth_and_validation/domain/entity/tokens_entity.dart';
 import 'package:pora/core/features/auth_and_validation/domain/usecase/quick_sign_in.dart';
 import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
+import 'package:pora/core/features/predictions_ai/domain/prompt/ai_context.dart';
+import 'package:pora/core/features/predictions_ai/domain/usecase/generate_tips.dart';
+import 'package:pora/core/features/predictions_ai/presentation/store/tip_queue.dart';
 import 'package:pora/core/features/settings/presentation/store/settings_store.dart';
 import 'package:pora/core/features/user/domain/repository/user/user_repository.dart';
 import 'package:pora/core/features/user/domain/usecase/user/delete_account.dart';
@@ -26,6 +29,7 @@ import 'package:pora/core/internal/platform/home_widget_service.dart';
 import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/router/guard/auth_state.dart';
 
+import '../helpers/fake_ai.dart';
 import '../helpers/fake_local_db.dart';
 import '../helpers/fake_quick_sign_in.dart';
 
@@ -213,6 +217,23 @@ void main() {
     await SettingsStore().logout();
 
     expect(await lastList.get(), isNull);
+  });
+
+  test('logout forgets tips made for the previous user', () async {
+    final ai = FakeAi(['Совет первого\nСовет первого 2\nСовет первого 3']);
+    final queue = TipQueue(generate: GenerateTipsUseCase(repository: ai));
+    GetIt.I.registerSingleton<TipQueue>(queue);
+    Future<void> next() => queue.next(
+      topics: const ['Супы'],
+      languageCode: 'ru',
+      loadContext: () async => const AiContext(),
+    );
+    await next();
+
+    await SettingsStore().logout();
+    await next();
+
+    expect(ai.requests, hasLength(2));
   });
 
   test('logout wipes the home widget and queued purchases', () async {

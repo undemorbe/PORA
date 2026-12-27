@@ -9,6 +9,7 @@ abstract class AiRemote {
     required int maxTokens,
     required double temperature,
     String? feature,
+    String? cacheKey,
   });
 
   void dispose();

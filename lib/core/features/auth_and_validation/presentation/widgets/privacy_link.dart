@@ -10,16 +10,27 @@ class PrivacyLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
-      onPressed: PrivacyStore().openPrivacy,
-      child: Text(
-        context.l10n.authPrivatePolicy,
-        textAlign: TextAlign.center,
-        style: PoraText.small.copyWith(
-          color: context.colors.textMuted,
-          decoration: TextDecoration.underline,
+    final l = context.l10n;
+    final muted = PoraText.small.copyWith(color: context.colors.textMuted);
+    final link = muted.copyWith(decoration: TextDecoration.underline);
+    final store = PrivacyStore();
+    return Column(
+      children: [
+        Text(l.authPrivatePolicy, textAlign: TextAlign.center, style: muted),
+        Wrap(
+          alignment: WrapAlignment.center,
+          children: [
+            TextButton(
+              onPressed: store.openTerms,
+              child: Text(l.legalTerms, style: link),
+            ),
+            TextButton(
+              onPressed: store.openPrivacy,
+              child: Text(l.settingsPrivacy, style: link),
+            ),
+          ],
         ),
-      ),
+      ],
     );
   }
 }

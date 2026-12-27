@@ -67,19 +67,17 @@ mixin _$AiTipStore on _AiTipStoreBase, Store {
 
   @override
   Future<void> load({
-    required String topic,
+    required List<String> topics,
     required String languageCode,
     required List<String> fallbackList,
-    AiContext context = const AiContext(),
-    AiPromptKind promptKind = AiPromptKind.tip,
+    required Future<AiContext> Function() loadContext,
   }) {
     return _$loadAsyncAction.run(
       () => super.load(
-        topic: topic,
+        topics: topics,
         languageCode: languageCode,
         fallbackList: fallbackList,
-        context: context,
-        promptKind: promptKind,
+        loadContext: loadContext,
       ),
     );
   }

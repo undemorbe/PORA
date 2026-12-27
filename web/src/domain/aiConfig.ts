@@ -2,6 +2,7 @@
 import { ApiError } from '../api/client';
 import { pora } from '../api/pora';
 import { useSession } from '../stores/session';
+import { cleanAnswer } from './aiAnswer';
 import { ACCOUNT_PREFIX, readJson, writeJson } from './storage';
 
 const KEY = `${ACCOUNT_PREFIX}ai`;
@@ -26,15 +27,15 @@ export const aiConfig = {
   },
   reset: () => localStorage.removeItem(KEY),
 
-  async complete(purpose: 'chat' | 'tips', { feature, ...body }: { feature?: string }): Promise<string> {
+  async complete(purpose: 'chat' | 'tips', { feature, 'cache-key': cacheKey, ...body }: { feature?: string; 'cache-key'?: string }): Promise<string> {
     const own = this.read();
-    // По `feature` тариф проверяет только сервер Pora, OpenRouter это поле не знает.
+    // `feature` и `cache-key` понимает только сервер Pora, OpenRouter эти поля не знает.
     // Как в приложении: AI входит в Premium и со своим ключом. Запросы через сервер он проверяет сам.
     if (own.key && !(await useSession().hasPremium())) throw new ApiError(403, 'PREMIUM_REQUIRED', 'premium');
     const result: Completion = own.key
       ? await openRouter(own.key, { ...body, model: own[purpose] || own.chat || DEFAULT_MODEL })
-      : await pora.aiChat({ ...body, ...(feature && { feature }), model: purpose === 'chat' ? 'pora-chat' : 'pora-tips' });
-    return result.choices?.[0]?.message?.content ?? '';
+      : await pora.aiChat({ ...body, ...(feature && { feature }), ...(cacheKey && { 'cache-key': cacheKey }), model: purpose === 'chat' ? 'pora-chat' : 'pora-tips' });
+    return cleanAnswer(result.choices?.[0]?.message?.content ?? '');
   },
 };
 

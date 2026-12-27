@@ -29,6 +29,7 @@ class FakeAi implements AiRepository {
   final List<String?> answers;
   final requests = <List<AiMessage>>[];
   final features = <String?>[];
+  final cacheKeys = <String?>[];
 
   @override
   Future<Either<Failure, AiCompletionEntity>> chat({
@@ -36,10 +37,12 @@ class FakeAi implements AiRepository {
     int maxTokens = 0,
     double temperature = 0,
     String? feature,
+    String? cacheKey,
   }) async {
     final answer = answers[requests.length % answers.length];
     requests.add(messages);
     features.add(feature);
+    cacheKeys.add(cacheKey);
     return answer == null
         ? Left(const NetworkFailure())
         : Right(AiCompletionEntity(content: answer));

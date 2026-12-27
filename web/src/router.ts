@@ -1,18 +1,20 @@
 import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router';
+import { trackMetrikaHit } from './analytics/metrika';
 import { track } from './api/events';
 import { hasSession } from './api/client';
 import { trackGuestPage } from './api/visits';
+import { syncRouteSeo } from './ui/seo';
 
 /** Имена маршрутов — как у экранов приложения: по ним считается статистика. */
 export const router = createRouter({
   history: createWebHistory(),
   scrollBehavior: (to, _from, saved) => saved ?? (to.hash ? { el: to.hash, top: 24 } : { top: 0 }),
   routes: [
-    { path: '/about', name: 'LandingRoute', component: () => import('./pages/LandingPage.vue'), meta: { public: true, bare: true } },
+    { path: '/about', name: 'LandingRoute', component: () => import('./pages/LandingPage.vue'), meta: { public: true, bare: true, indexable: true } },
     ...(['privacy', 'terms', 'rights'] as const).map((doc) => ({
-      path: `/${doc}`, name: `${doc[0]!.toUpperCase()}${doc.slice(1)}Route`, component: () => import('./pages/LegalPage.vue'), props: { doc }, meta: { public: true, bare: true },
+      path: `/${doc}`, name: `${doc[0]!.toUpperCase()}${doc.slice(1)}Route`, component: () => import('./pages/LegalPage.vue'), props: { doc }, meta: { public: true, bare: true, indexable: true },
     })),
-    { path: '/support', name: 'SupportRoute', component: () => import('./pages/SupportPage.vue'), meta: { public: true, bare: true } },
+    { path: '/support', name: 'SupportRoute', component: () => import('./pages/SupportPage.vue'), meta: { public: true, bare: true, indexable: true } },
     { path: '/login', name: 'AuthRoute', component: () => import('./pages/LoginPage.vue'), meta: { public: true, bare: true } },
     { path: '/login/password', name: 'PasswordAuthRoute', component: () => import('./pages/PasswordLoginPage.vue'), meta: { public: true, bare: true } },
     // Сюда возвращают Google, Apple и бот: код приходит в #code.
@@ -57,7 +59,15 @@ router.beforeEach((to) => {
 });
 
 router.afterEach((to, from, failure) => {
-  if (failure || to.name === from.name) return;
+  if (failure) return;
+  syncRouteSeo(to);
+  if (to.fullPath !== from.fullPath) {
+    trackMetrikaHit(to.fullPath, {
+      title: document.title,
+      referer: from.matched.length ? `${location.origin}${from.fullPath}` : document.referrer,
+    });
+  }
+  if (to.name === from.name) return;
   const page = String(to.name);
   track('screen_view', { screen: page });
   trackGuestPage(page);

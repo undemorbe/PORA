@@ -25,10 +25,15 @@ class HelpPage extends StatelessWidget {
 
   static List<(String, String)> _faq(AppLocalizations l) => [
     (l.helpFaqAddManyQ, l.helpFaqAddManyA),
+    (l.helpFaqRecipeQ, l.helpFaqRecipeA),
     (l.helpFaqBoughtQ, l.helpFaqBoughtA),
+    (l.helpFaqBoughtGoneQ, l.helpFaqBoughtGoneA),
+    (l.helpFaqSetsQ, l.helpFaqSetsA),
     (l.helpFaqShareQ, l.helpFaqShareA),
     (l.helpFaqShopModeQ, l.helpFaqShopModeA),
     (l.helpFaqPoraQ, l.helpFaqPoraA),
+    (l.helpFaqPremiumQ, l.helpFaqPremiumA),
+    (l.helpFaqOfflineQ, l.helpFaqOfflineA),
     (l.helpFaqDeleteAccountQ, l.helpFaqDeleteAccountA),
   ];
 
