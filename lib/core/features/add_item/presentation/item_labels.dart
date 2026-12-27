@@ -34,6 +34,7 @@ extension ItemLabelsX on AppLocalizations {
     return switch (s) {
       'Овощи и фрукты' => sectionProduce,
       'Молочное' => sectionDairy,
+      AddItemDefaults.meatSection => sectionMeat,
       'Бакалея' => sectionPantry,
       'Напитки' => sectionDrinks,
       'Хлеб' => sectionBread,

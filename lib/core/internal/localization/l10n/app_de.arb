@@ -966,6 +966,10 @@
     "@sectionDairy": {
         "description": "Display label of stored section 'Молочное'"
     },
+    "sectionMeat": "Fleisch & Fisch",
+    "@sectionMeat": {
+        "description": "Display label of stored section 'Мясо и рыба'"
+    },
     "sectionPantry": "Vorräte",
     "@sectionPantry": {
         "description": "Display label of stored section 'Бакалея'"

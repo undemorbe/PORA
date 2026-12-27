@@ -1877,6 +1877,12 @@ abstract class AppLocalizations {
   /// **'Dairy'**
   String get sectionDairy;
 
+  /// Display label of stored section 'Мясо и рыба'
+  ///
+  /// In en, this message translates to:
+  /// **'Meat & fish'**
+  String get sectionMeat;
+
   /// Display label of stored section 'Бакалея'
   ///
   /// In en, this message translates to:

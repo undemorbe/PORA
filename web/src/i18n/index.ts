@@ -48,6 +48,7 @@ const unitKeys: Record<string, MessageKey> = {
 const sectionKeys: Record<string, MessageKey> = {
   'Овощи и фрукты': 'sectionProduce',
   Молочное: 'sectionDairy',
+  'Мясо и рыба': 'sectionMeat',
   Бакалея: 'sectionPantry',
   Напитки: 'sectionDrinks',
   Хлеб: 'sectionBread',

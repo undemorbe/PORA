@@ -13,6 +13,7 @@ class AddItemDefaults {
   static const List<String> sections = [
     'Овощи и фрукты',
     'Молочное',
+    meatSection,
     'Бакалея',
     'Напитки',
     'Хлеб',
@@ -21,6 +22,7 @@ class AddItemDefaults {
 
   static const String defaultUnit = 'шт';
   static const String defaultSection = 'Разное';
+  static const String meatSection = 'Мясо и рыба';
 
   /// Секция, под которой backend группирует товары без секции
   /// (`entities.OthersSectionName`). Приходит только с сервера.

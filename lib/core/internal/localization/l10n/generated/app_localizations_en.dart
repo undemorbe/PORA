@@ -1008,6 +1008,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionDairy => 'Dairy';
 
   @override
+  String get sectionMeat => 'Meat & fish';
+
+  @override
   String get sectionPantry => 'Pantry';
 
   @override

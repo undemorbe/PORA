@@ -965,6 +965,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sectionDairy => '乳制品';
 
   @override
+  String get sectionMeat => '肉类和鱼类';
+
+  @override
   String get sectionPantry => '粮油干货';
 
   @override

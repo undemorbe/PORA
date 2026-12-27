@@ -1028,6 +1028,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sectionDairy => 'Milchprodukte';
 
   @override
+  String get sectionMeat => 'Fleisch & Fisch';
+
+  @override
   String get sectionPantry => 'Vorräte';
 
   @override
