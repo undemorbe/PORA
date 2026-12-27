@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router';
-import { initMetrika, trackMetrikaHit } from '../analytics/metrika';
+import { initMetrika } from '../analytics/metrika';
 import { useContent } from '../content';
 import { cookieConsent, setCookieConsent } from '../domain/consent';
 
@@ -9,9 +9,7 @@ const route = useRoute();
 
 function accept(): void {
   setCookieConsent('accepted');
-  if (initMetrika()) {
-    trackMetrikaHit(route.fullPath, { title: document.title, referer: document.referrer });
-  }
+  initMetrika();
 }
 
 function necessaryOnly(): void {

@@ -16,7 +16,7 @@ function readConsent(): CookieConsent | null {
 
 export const cookieConsent = ref<CookieConsent | null>(readConsent());
 
-export const hasAnalyticsConsent = (): boolean => cookieConsent.value === 'accepted';
+export const hasAnalyticsConsent = (): boolean => cookieConsent.value !== 'necessary';
 
 export function setCookieConsent(choice: CookieConsent): void {
   cookieConsent.value = choice;

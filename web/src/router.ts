@@ -64,7 +64,8 @@ export function nextPath(route: Pick<RouteLocationNormalized, 'query'>): string 
 router.beforeEach((to) => {
   if (!to.meta.public && !hasSession()) {
     // Гостю главная рассказывает, что такое Pora; остальное — после входа.
-    if (to.path === '/') return { name: 'LandingRoute' };
+    // Сохраняем query-параметры (UTM, _ym_status-check и т.п.) при переходе на /about.
+    if (to.path === '/') return { name: 'LandingRoute', query: to.query, hash: to.hash };
     return { name: 'AuthRoute', query: { next: to.fullPath } };
   }
   if ((to.name === 'AuthRoute' || to.name === 'PasswordAuthRoute') && hasSession()) return nextPath(to);
@@ -74,10 +75,10 @@ router.beforeEach((to) => {
 router.afterEach((to, from, failure) => {
   if (failure) return;
   syncRouteSeo(to);
-  if (to.fullPath !== from.fullPath) {
+  if (from.matched.length && to.fullPath !== from.fullPath) {
     trackMetrikaHit(to.fullPath, {
       title: document.title,
-      referer: from.matched.length ? `${location.origin}${from.fullPath}` : document.referrer,
+      referer: `${location.origin}${from.fullPath}`,
     });
   }
   if (to.name === from.name) return;
