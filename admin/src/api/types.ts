@@ -11,7 +11,7 @@ export interface NameCount {
   count: number;
 }
 
-/** Код из письма принят. secret и setup-url приходят, только пока 2FA не подключена. */
+/** Код из письма или Telegram принят. secret и setup-url приходят, только пока 2FA не подключена. */
 export interface AdminChallenge {
   challenge: string;
   secret?: string;

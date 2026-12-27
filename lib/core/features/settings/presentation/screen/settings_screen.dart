@@ -71,12 +71,16 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _deleteAccount() async {
     if (settingsStore.isDeletingAccount) return;
     if (!await confirmDeleteAccount(context)) return;
+    if (!mounted) return;
+    // После удаления открывается вход: сообщение должно пережить этот экран.
+    final messenger = ScaffoldMessenger.of(context);
+    final l = context.l10n;
     final ok = await settingsStore.deleteAccount();
-    if (!ok && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.l10n.deleteAccountFailed)));
-    }
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(ok ? l.deleteAccountScheduled : l.deleteAccountFailed),
+      ),
+    );
   }
 
   Future<void> _setAskBeforeDelete(bool ask) async {

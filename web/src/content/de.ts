@@ -63,7 +63,7 @@ const content: SiteContent = {
       { question: 'Wo bekomme ich Premium?', answer: 'In der Pora-App für Android. Auf dieser Website gilt das Abo mit demselben Konto.' },
       { question: 'Wie kündige ich das Abo?', answer: 'In Google Play unter „Zahlungen und Abos“, dann „Abos“. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv.' },
       { question: 'Der Assistent hat falsch geantwortet', answer: 'KI kann sich irren. Tippe unter der Antwort auf „Melden“, und wir sehen sie uns an.' },
-      { question: 'Wie lösche ich mein Konto?', answer: 'Öffne „Profil“ und tippe auf „Konto löschen“: Deine Daten werden sofort gelöscht. Du kannst dich nicht anmelden? Schreib uns von der E-Mail deines Kontos, und wir löschen es innerhalb von 30 Tagen.' },
+      { question: 'Wie lösche ich mein Konto?', answer: 'Öffne „Profil“ und tippe auf „Konto löschen“: Deine Daten werden nach 7 Tagen gelöscht. Melde dich vorher an, um das Löschen abzubrechen. Du kannst dich nicht anmelden? Schreib uns von der E-Mail deines Kontos, und wir löschen es innerhalb von 30 Tagen.' },
     ],
   },
   privacy: {
@@ -115,9 +115,9 @@ const content: SiteContent = {
         'Support-Nachrichten, Statistik und technische Protokolle bewahren wir bis zu 24 Monate auf, sofern das Gesetz nichts anderes verlangt.',
       ] },
       { title: 'So löschst du dein Konto', body: [
-        `Öffne „Profil“ und tippe auf „Konto löschen“. Das geschieht sofort und lässt sich nicht rückgängig machen. Du kannst auch von der E-Mail deines Kontos an ${SUPPORT_EMAIL} schreiben, dann löschen wir es innerhalb von 30 Tagen.`,
+        `Öffne „Profil“ und tippe auf „Konto löschen“. Du wirst sofort auf allen Geräten abgemeldet, und nach 7 Tagen werden deine Daten dauerhaft gelöscht. Melde dich innerhalb dieser 7 Tage an, um das Löschen abzubrechen. Du kannst auch von der E-Mail deines Kontos an ${SUPPORT_EMAIL} schreiben, dann löschen wir es innerhalb von 30 Tagen.`,
         'Gelöscht werden Profil, persönliche Listen, Gerätedaten, Anmeldeverlauf und Statistik. Produkte, die du in gemeinsame Listen eingetragen hast, bleiben dort ohne deinen Namen. Die gemeinsame Liste geht an das langjährigste Mitglied über. Gibt es keine weiteren Mitglieder, wird sie gelöscht.',
-        'Die automatische Verlängerung von Premium wird innerhalb einer Stunde abgeschaltet.',
+        'Die automatische Verlängerung von Premium wird innerhalb einer Stunde nach deiner Anfrage abgeschaltet. Sie bleibt aus, wenn du das Löschen abbrichst.',
       ] },
       { title: 'Deine Rechte', body: [
         'Du kannst Auskunft über deine Daten und eine Kopie verlangen, sie berichtigen, löschen oder ihre Verarbeitung einschränken lassen, der Verarbeitung widersprechen und deine Einwilligung widerrufen.',

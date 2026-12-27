@@ -952,7 +952,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Dein Profil, deine persönlichen Listen und Nutzungsdaten werden dauerhaft gelöscht. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Dies kann nicht rückgängig gemacht werden. Die Verlängerung des Google-Play-Abos wird deaktiviert.';
+      'Du wirst sofort auf allen Geräten abgemeldet. Nach 7 Tagen werden dein Profil, deine persönlichen Listen und Nutzungsdaten dauerhaft gelöscht. Melde dich innerhalb dieser 7 Tage an, um das Löschen abzubrechen. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Die Verlängerung des Google-Play-Abos wird deaktiviert.';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Konto wirklich löschen?';
+
+  @override
+  String get deleteAccountConfirmBody =>
+      'Nach 7 Tagen lassen sich Konto und Daten nicht wiederherstellen.';
+
+  @override
+  String get deleteAccountScheduled =>
+      'Dein Konto wird in 7 Tagen gelöscht. Melde dich wieder an, um abzubrechen';
 
   @override
   String get deleteAccountFailed =>
@@ -1670,7 +1681,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpFaqDeleteAccountA =>
-      'Öffne den Tab Profil und tippe unten auf Konto löschen.';
+      'Öffne den Tab Profil und tippe unten auf Konto löschen. Deine Daten werden nach 7 Tagen gelöscht. Melde dich vorher an, um abzubrechen.';
 
   @override
   String get authPasswordSignIn => 'Mit Login und Passwort anmelden';
@@ -1773,8 +1784,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Verknüpfe Telegram, um ein vergessenes Passwort zurückzusetzen';
 
   @override
-  String get telegramLinkedHint =>
-      'Verknüpft. Tippe, um ein anderes Konto zu verknüpfen';
+  String get telegramLinkedHint => 'Tippe, um ein anderes Konto zu verknüpfen';
+
+  @override
+  String get telegramLinkedBadge => 'Verknüpft';
 
   @override
   String get telegramLinked => 'Telegram verknüpft';
@@ -1934,7 +1947,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteAccountBodyNeutral =>
-      'Dein Profil, deine persönlichen Listen und Nutzungsdaten werden dauerhaft gelöscht. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Dies kann nicht rückgängig gemacht werden. Die Verlängerung des Abos wird deaktiviert.';
+      'Du wirst sofort auf allen Geräten abgemeldet. Nach 7 Tagen werden dein Profil, deine persönlichen Listen und Nutzungsdaten dauerhaft gelöscht. Melde dich innerhalb dieser 7 Tage an, um das Löschen abzubrechen. Gemeinsame Familienlisten bleiben bei der Familie; gehört dir eine Familie, geht sie an das am längsten dabei befindliche Mitglied über. Die Verlängerung des Abos wird deaktiviert.';
 
   @override
   String premiumPlanFamily(int count) {

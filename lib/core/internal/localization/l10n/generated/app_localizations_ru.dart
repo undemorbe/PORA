@@ -945,7 +945,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Профиль, личные списки и статистика будут удалены безвозвратно. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Действие нельзя отменить. Автопродление подписки Google Play будет отключено.';
+      'Вы сразу выйдете на всех устройствах, а через 7 дней профиль, личные списки и статистика удалятся безвозвратно. Чтобы отменить удаление, войдите в аккаунт в течение этих 7 дней. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Автопродление подписки Google Play будет отключено.';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Точно удалить аккаунт?';
+
+  @override
+  String get deleteAccountConfirmBody =>
+      'Через 7 дней вернуть аккаунт и данные будет нельзя.';
+
+  @override
+  String get deleteAccountScheduled =>
+      'Аккаунт удалится через 7 дней. Чтобы отменить, войдите снова';
 
   @override
   String get deleteAccountFailed =>
@@ -1664,7 +1675,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get helpFaqDeleteAccountA =>
-      'Откройте вкладку «Профиль» и нажмите «Удалить аккаунт» внизу.';
+      'Откройте вкладку «Профиль» и нажмите «Удалить аккаунт» внизу. Данные удалятся через 7 дней. Чтобы отменить удаление, войдите в аккаунт за это время.';
 
   @override
   String get authPasswordSignIn => 'Войти по логину и паролю';
@@ -1767,8 +1778,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Привяжите Telegram, чтобы сбросить забытый пароль';
 
   @override
-  String get telegramLinkedHint =>
-      'Привязан. Нажмите, чтобы привязать другой аккаунт';
+  String get telegramLinkedHint => 'Нажмите, чтобы привязать другой аккаунт';
+
+  @override
+  String get telegramLinkedBadge => 'Привязан';
 
   @override
   String get telegramLinked => 'Telegram привязан';
@@ -1926,7 +1939,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteAccountBodyNeutral =>
-      'Профиль, личные списки и статистика будут удалены безвозвратно. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Действие нельзя отменить. Автопродление подписки будет отключено.';
+      'Вы сразу выйдете на всех устройствах, а через 7 дней профиль, личные списки и статистика удалятся безвозвратно. Чтобы отменить удаление, войдите в аккаунт в течение этих 7 дней. Общие семейные списки останутся у семьи; если вы владелец семьи, права перейдут самому давнему участнику. Автопродление подписки будет отключено.';
 
   @override
   String premiumPlanFamily(int count) {

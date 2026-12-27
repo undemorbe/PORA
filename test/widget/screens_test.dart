@@ -195,7 +195,10 @@ void main() {
       ),
     );
     premium = FakeSubscriptionRepository()..plansResult = Right(tierDetails);
-    FakeSocialAuth(available: SocialProvider.values).register();
+    FakeSocialAuth(
+      available: SocialProvider.values,
+      linked: const [SocialProvider.telegram],
+    ).register();
     GetIt.I
       ..registerSingleton(
         SubscriptionStore(

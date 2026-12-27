@@ -895,10 +895,13 @@
     "@deleteAccountTitle": {
         "description": "deleteAccountTitle"
     },
-    "deleteAccountBody": "Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement Google Play sera désactivé.",
+    "deleteAccountBody": "Vous serez immédiatement déconnecté de tous les appareils. Après 7 jours, votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Pour annuler, connectez-vous pendant ces 7 jours. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Le renouvellement de l’abonnement Google Play sera désactivé.",
     "@deleteAccountBody": {
         "description": "deleteAccountBody"
     },
+    "deleteAccountConfirmTitle": "Vraiment supprimer le compte ?",
+    "deleteAccountConfirmBody": "Après 7 jours, le compte et ses données ne pourront plus être récupérés.",
+    "deleteAccountScheduled": "Votre compte sera supprimé dans 7 jours. Reconnectez-vous pour annuler",
     "deleteAccountFailed": "Impossible de supprimer le compte. Vérifiez votre connexion et réessayez.",
     "@deleteAccountFailed": {
         "description": "deleteAccountFailed"
@@ -1271,7 +1274,7 @@
     "helpFaqPoraQ": "Que montre l’onglet Pora ?",
     "helpFaqPoraA": "Les produits qui seront bientôt épuisés, selon la fréquence de vos achats. Ajoutez-les à une liste d’un seul geste.",
     "helpFaqDeleteAccountQ": "Comment supprimer mon compte ?",
-    "helpFaqDeleteAccountA": "Ouvrez l’onglet Profil et touchez Supprimer le compte en bas.",
+    "helpFaqDeleteAccountA": "Ouvrez l’onglet Profil et touchez Supprimer le compte en bas. Vos données sont supprimées après 7 jours. Connectez-vous avant pour annuler.",
     "authPasswordSignIn": "Se connecter avec identifiant et mot de passe",
     "passwordSignInTitle": "Identifiant et mot de passe",
     "passwordSignInSubtitle": "Saisissez votre identifiant et votre mot de passe.",
@@ -1315,7 +1318,8 @@
     "socialCancelled": "Connexion annulée",
     "telegramRecovery": "Récupération via Telegram",
     "telegramLinkHint": "Associez Telegram pour réinitialiser un mot de passe oublié",
-    "telegramLinkedHint": "Associé. Appuyez pour associer un autre compte",
+    "telegramLinkedHint": "Appuyez pour associer un autre compte",
+    "telegramLinkedBadge": "Associé",
     "telegramLinked": "Telegram associé",
     "passwordLoginLabel": "Identifiant",
     "passwordLabel": "Mot de passe",
@@ -1356,7 +1360,7 @@
     "renameList": "Renommer la liste",
     "premiumHowCancelSubNeutral": "Là où vous vous êtes abonné. Premium reste actif jusqu’à la fin de la période payée",
     "premiumPaymentProblemSubNeutral": "Mettez à jour votre moyen de paiement là où vous vous êtes abonné pour garder Premium",
-    "deleteAccountBodyNeutral": "Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement sera désactivé.",
+    "deleteAccountBodyNeutral": "Vous serez immédiatement déconnecté de tous les appareils. Après 7 jours, votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Pour annuler, connectez-vous pendant ces 7 jours. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Le renouvellement de l’abonnement sera désactivé.",
     "premiumPlanFamily": "Premium pour la famille : jusqu’à {count} personnes, quota AI commun",
     "premiumShared": "Un membre de votre famille paie cet abonnement",
     "premiumChangePlan": "Changer de forfait",
