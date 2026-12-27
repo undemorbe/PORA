@@ -13,6 +13,7 @@ import { showToast } from '../ui/feedback';
 import PasswordField from '../ui/PasswordField.vue';
 
 const CODE_LENGTH = 6;
+const BOT_CODE = /^\d{6}$/;
 const SETTINGS = '/settings/password';
 
 const session = useSession();
@@ -46,7 +47,8 @@ const action = computed(() => {
   return linking.value ? t('socialLinkButton') : t('socialContinue');
 });
 
-const hasCode = computed(() => code.value.length === CODE_LENGTH);
+/** Шесть цифр присылает только бот: Google и Apple возвращают длинный код. */
+const hasCode = computed(() => (byTelegram.value ? code.value.length === CODE_LENGTH : !!code.value));
 
 /** Входить нужно гостю, привязывать — вошедшему. */
 const outOfPlace = (): boolean => !!attempt.value && linking.value !== hasSession();
@@ -59,8 +61,13 @@ function open(hash: string): void {
   } else if (hash) {
     accept(new URLSearchParams(hash.slice(1)).get('code'));
   } else if (!attempt.value) {
-    void router.replace(hasSession() ? '/' : { name: 'AuthRoute' });
+    leave();
   }
+}
+
+/** Завершать здесь нечего. */
+function leave(): void {
+  void router.replace(hasSession() ? '/' : { name: 'AuthRoute' });
 }
 
 function accept(received: string | null): void {
@@ -70,7 +77,8 @@ function accept(received: string | null): void {
     cancelled.value = true;
     clearAttempt();
   } else if (!attempt.value) {
-    foreignCode.value = received;
+    if (BOT_CODE.test(received)) foreignCode.value = received;
+    else leave();
   } else {
     code.value = received;
     if (!recovering.value) void submit();

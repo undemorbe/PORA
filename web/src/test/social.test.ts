@@ -13,6 +13,9 @@ const started = { secret: 's', url: 'https://provider.test/start', 'expires-in':
 const refusal = (status: number, code: string) => Response.json({ code, message: code }, { status });
 const all = { 'GET /authorize/social/providers': () => ({ providers: ['apple', 'google', 'telegram', 'unknown'] }) };
 
+/** Google и Apple возвращают длинный код, а не шесть цифр, как бот. */
+const longCode = 'q7Vb-2mXw_9KcLr4TzYp0NsEuHj3GdFa6BiQo8WtRvM';
+
 const pending = (fields: Record<string, unknown> = {}) =>
   localStorage.setItem(ATTEMPT_KEY, JSON.stringify({ provider: 'telegram', purpose: 'sign-in', secret: 's', url: started.url, expiresAt: Date.now() + 60_000, next: '/', ...fields }));
 const path = () => router.currentRoute.value.path;
@@ -67,9 +70,9 @@ describe('возврат от провайдера', () => {
   it('завершает вход и убирает код из адреса', async () => {
     pending({ provider: 'google', next: '/join/abc' });
     const calls = backend({ 'POST /authorize/social/complete': () => tokens });
-    const page = await open(SocialAuthPage, '/login/return#code=123456');
+    const page = await open(SocialAuthPage, `/login/return#code=${longCode}`);
     await vi.waitFor(() => expect(path()).toBe('/join/abc'));
-    expect(calls.find((c) => c.key === 'POST /authorize/social/complete')!.body).toEqual({ secret: 's', code: '123456' });
+    expect(calls.find((c) => c.key === 'POST /authorize/social/complete')!.body).toEqual({ secret: 's', code: longCode });
     expect(router.currentRoute.value.hash).toBe('');
     expect(hasSession()).toBe(true);
     expect(localStorage.getItem(ATTEMPT_KEY)).toBeNull();
@@ -91,6 +94,15 @@ describe('возврат от провайдера', () => {
     expect(page.find('output').text()).toBe('123456');
     expect(calls).toHaveLength(0);
     expect(hasSession()).toBe(false);
+    page.unmount();
+  });
+
+  it('длинный код без начатого входа не показывает: ввести его негде', async () => {
+    const calls = backend({});
+    const page = await open(SocialAuthPage, `/login/return#code=${longCode}`);
+    await vi.waitFor(() => expect(path()).toBe('/login'));
+    expect(page.find('output').exists()).toBe(false);
+    expect(calls).toHaveLength(0);
     page.unmount();
   });
 
