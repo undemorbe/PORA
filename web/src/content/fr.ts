@@ -63,7 +63,7 @@ const content: SiteContent = {
       { question: 'Où activer Premium ?', answer: 'Dans l’application Pora pour Android. L’abonnement fonctionne ici avec le même compte.' },
       { question: 'Comment résilier l’abonnement ?', answer: 'Dans Google Play : « Paiements et abonnements », puis « Abonnements ». Premium reste actif jusqu’à la fin de la période payée.' },
       { question: 'L’assistant a mal répondu', answer: 'L’IA peut se tromper. Touchez « Signaler » sous la réponse et nous l’examinerons.' },
-      { question: 'Comment supprimer mon compte ?', answer: 'Ouvrez « Profil » et touchez « Supprimer le compte » : vos données sont effacées immédiatement. Impossible de vous connecter ? Écrivez-nous depuis l’adresse du compte et nous le supprimerons sous 30 jours.' },
+      { question: 'Comment supprimer mon compte ?', answer: 'Ouvrez « Profil » et touchez « Supprimer le compte » : vos données sont effacées après 7 jours. Connectez-vous avant pour annuler. Impossible de vous connecter ? Écrivez-nous depuis l’adresse du compte et nous le supprimerons sous 30 jours.' },
     ],
   },
   privacy: {
@@ -115,9 +115,9 @@ const content: SiteContent = {
         'Les échanges avec l’assistance, les statistiques et les journaux techniques sont conservés jusqu’à 24 mois, sauf si la loi impose une autre durée.',
       ] },
       { title: 'Comment supprimer votre compte', body: [
-        `Ouvrez « Profil » et touchez « Supprimer le compte ». C’est immédiat et irréversible. Vous pouvez aussi écrire à ${SUPPORT_EMAIL} depuis l’adresse du compte : nous le supprimerons sous 30 jours.`,
+        `Ouvrez « Profil » et touchez « Supprimer le compte ». Vous êtes immédiatement déconnecté de tous les appareils et, après 7 jours, vos données sont définitivement effacées. Pour annuler, connectez-vous pendant ces 7 jours. Vous pouvez aussi écrire à ${SUPPORT_EMAIL} depuis l’adresse du compte : nous le supprimerons sous 30 jours.`,
         'Nous effaçons le profil, les listes personnelles, les données des appareils, l’historique de connexion et les statistiques. Les produits ajoutés aux listes partagées y restent sans votre nom. La liste partagée passe au membre le plus ancien ; s’il n’y a pas d’autre membre, elle est supprimée.',
-        'Le renouvellement automatique de Premium est désactivé dans l’heure.',
+        'Le renouvellement automatique de Premium est désactivé dans l’heure qui suit votre demande. Il reste désactivé si vous annulez la suppression.',
       ] },
       { title: 'Vos droits', body: [
         'Vous pouvez demander quelles données nous détenons, en obtenir une copie, les corriger, les effacer, limiter leur traitement, vous y opposer ou retirer votre consentement.',

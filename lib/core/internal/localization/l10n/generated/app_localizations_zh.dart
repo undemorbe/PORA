@@ -896,7 +896,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      '你的个人资料、个人清单和使用数据将被永久删除。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。此操作无法撤销。Google Play 订阅的自动续订将被关闭。';
+      '你会立即在所有设备上退出登录。7 天后，你的个人资料、个人清单和使用数据将被永久删除。如需取消，请在这 7 天内重新登录。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。Google Play 订阅的自动续订将被关闭。';
+
+  @override
+  String get deleteAccountConfirmTitle => '确定要删除账户吗？';
+
+  @override
+  String get deleteAccountConfirmBody => '7 天后，账户和数据将无法恢复。';
+
+  @override
+  String get deleteAccountScheduled => '账户将在 7 天后删除。重新登录即可取消';
 
   @override
   String get deleteAccountFailed => '无法删除账户。请检查网络连接后重试。';
@@ -1569,7 +1578,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get helpFaqDeleteAccountQ => '如何删除账户？';
 
   @override
-  String get helpFaqDeleteAccountA => '打开“个人资料”标签页，点按底部的“删除账户”。';
+  String get helpFaqDeleteAccountA =>
+      '打开“个人资料”标签页，点按底部的“删除账户”。数据会在 7 天后删除，在此之前登录即可取消。';
 
   @override
   String get authPasswordSignIn => '使用用户名和密码登录';
@@ -1665,7 +1675,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get telegramLinkHint => '绑定 Telegram，以便重置忘记的密码';
 
   @override
-  String get telegramLinkedHint => '已绑定。点击可更换账号';
+  String get telegramLinkedHint => '点击可更换账号';
+
+  @override
+  String get telegramLinkedBadge => '已绑定';
 
   @override
   String get telegramLinked => 'Telegram 已绑定';
@@ -1813,7 +1826,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteAccountBodyNeutral =>
-      '你的个人资料、个人清单和使用数据将被永久删除。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。此操作无法撤销。订阅的自动续订将被关闭。';
+      '你会立即在所有设备上退出登录。7 天后，你的个人资料、个人清单和使用数据将被永久删除。如需取消，请在这 7 天内重新登录。共享的家庭清单会保留在家庭中；如果你是家庭所有者，所有权将转给加入最早的成员。订阅的自动续订将被关闭。';
 
   @override
   String premiumPlanFamily(int count) {

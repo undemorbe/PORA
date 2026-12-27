@@ -6,7 +6,7 @@ import { locale, locales, setLocale, t, type Locale } from '../i18n';
 import { useNotices } from '../stores/notices';
 import { usePrefs } from '../stores/prefs';
 import { useSession } from '../stores/session';
-import { ask, showError } from '../ui/feedback';
+import { ask, showError, showToast } from '../ui/feedback';
 import PersonAvatar from '../ui/PersonAvatar.vue';
 import SupportSheet from '../ui/SupportSheet.vue';
 
@@ -26,10 +26,12 @@ async function logout(): Promise<void> {
 }
 
 async function deleteAccount(): Promise<void> {
-  if (!(await ask({ title: t('deleteAccountTitle'), body: t('deleteAccountBody'), action: t('settingsDeleteAccount') })).ok) return;
+  if (!(await ask({ title: t('deleteAccountTitle'), body: t('deleteAccountBody'), action: t('socialContinue') })).ok) return;
+  if (!(await ask({ title: t('deleteAccountConfirmTitle'), body: t('deleteAccountConfirmBody'), action: t('settingsDeleteAccount') })).ok) return;
   deleting.value = true;
   try {
     await session.deleteAccount();
+    showToast(t('deleteAccountScheduled'));
   } catch (e) {
     showError(e, 'deleteAccountFailed');
   } finally {

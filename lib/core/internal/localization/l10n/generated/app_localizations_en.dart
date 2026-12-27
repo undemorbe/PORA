@@ -935,7 +935,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Google Play subscription renewal will be turned off.';
+      'You’ll be signed out on all devices right away, and after 7 days your profile, personal lists and usage data will be permanently deleted. To cancel, sign in within those 7 days. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. Google Play subscription renewal will be turned off.';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Really delete your account?';
+
+  @override
+  String get deleteAccountConfirmBody =>
+      'After 7 days the account and its data can’t be restored.';
+
+  @override
+  String get deleteAccountScheduled =>
+      'Your account will be deleted in 7 days. Sign in again to cancel';
 
   @override
   String get deleteAccountFailed =>
@@ -1644,7 +1655,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpFaqDeleteAccountA =>
-      'Open the Profile tab and tap Delete account at the bottom.';
+      'Open the Profile tab and tap Delete account at the bottom. Your data is deleted after 7 days. Sign in before then to cancel.';
 
   @override
   String get authPasswordSignIn => 'Sign in with login and password';
@@ -1747,7 +1758,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get telegramLinkHint => 'Link Telegram to reset a forgotten password';
 
   @override
-  String get telegramLinkedHint => 'Linked. Tap to link another account';
+  String get telegramLinkedHint => 'Tap to link another account';
+
+  @override
+  String get telegramLinkedBadge => 'Linked';
 
   @override
   String get telegramLinked => 'Telegram linked';
@@ -1904,7 +1918,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountBodyNeutral =>
-      'Your profile, personal lists and usage data will be permanently deleted. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. This cannot be undone. Subscription renewal will be turned off.';
+      'You’ll be signed out on all devices right away, and after 7 days your profile, personal lists and usage data will be permanently deleted. To cancel, sign in within those 7 days. Shared family lists stay with the family; if you own a family, it passes to its longest-standing member. Subscription renewal will be turned off.';
 
   @override
   String premiumPlanFamily(int count) {

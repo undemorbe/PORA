@@ -950,7 +950,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteAccountBody =>
-      'Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement Google Play sera désactivé.';
+      'Vous serez immédiatement déconnecté de tous les appareils. Après 7 jours, votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Pour annuler, connectez-vous pendant ces 7 jours. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Le renouvellement de l’abonnement Google Play sera désactivé.';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Vraiment supprimer le compte ?';
+
+  @override
+  String get deleteAccountConfirmBody =>
+      'Après 7 jours, le compte et ses données ne pourront plus être récupérés.';
+
+  @override
+  String get deleteAccountScheduled =>
+      'Votre compte sera supprimé dans 7 jours. Reconnectez-vous pour annuler';
 
   @override
   String get deleteAccountFailed =>
@@ -1667,7 +1678,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpFaqDeleteAccountA =>
-      'Ouvrez l’onglet Profil et touchez Supprimer le compte en bas.';
+      'Ouvrez l’onglet Profil et touchez Supprimer le compte en bas. Vos données sont supprimées après 7 jours. Connectez-vous avant pour annuler.';
 
   @override
   String get authPasswordSignIn =>
@@ -1773,8 +1784,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Associez Telegram pour réinitialiser un mot de passe oublié';
 
   @override
-  String get telegramLinkedHint =>
-      'Associé. Appuyez pour associer un autre compte';
+  String get telegramLinkedHint => 'Appuyez pour associer un autre compte';
+
+  @override
+  String get telegramLinkedBadge => 'Associé';
 
   @override
   String get telegramLinked => 'Telegram associé';
@@ -1934,7 +1947,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteAccountBodyNeutral =>
-      'Votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Cette action est irréversible. Le renouvellement de l’abonnement sera désactivé.';
+      'Vous serez immédiatement déconnecté de tous les appareils. Après 7 jours, votre profil, vos listes personnelles et vos données d’utilisation seront définitivement supprimés. Pour annuler, connectez-vous pendant ces 7 jours. Les listes familiales partagées restent à la famille ; si vous en êtes propriétaire, elle passe au membre le plus ancien. Le renouvellement de l’abonnement sera désactivé.';
 
   @override
   String premiumPlanFamily(int count) {

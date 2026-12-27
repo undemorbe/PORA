@@ -63,7 +63,7 @@ const content: SiteContent = {
       { question: 'Where do I get Premium?', answer: 'In the Pora app for Android. The subscription works on this site with the same account.' },
       { question: 'How do I cancel my subscription?', answer: 'In Google Play: “Payments & subscriptions”, then “Subscriptions”. Premium stays on until the end of the paid period.' },
       { question: 'The assistant gave a wrong answer', answer: 'AI can make mistakes. Tap “Report” under the answer and we’ll look into it.' },
-      { question: 'How do I delete my account?', answer: 'Open “Profile” and tap “Delete account”: your data is deleted right away. Can’t sign in? Write to us from your account email and we’ll delete it within 30 days.' },
+      { question: 'How do I delete my account?', answer: 'Open “Profile” and tap “Delete account”: your data is deleted after 7 days. Sign in before then to cancel. Can’t sign in? Write to us from your account email and we’ll delete it within 30 days.' },
     ],
   },
   privacy: {
@@ -115,9 +115,9 @@ const content: SiteContent = {
         'Support messages, statistics and technical logs are kept for up to 24 months unless the law requires a different period.',
       ] },
       { title: 'How to delete your account', body: [
-        `Open “Profile” and tap “Delete account”. This happens right away and can’t be undone. You can also write from your account email to ${SUPPORT_EMAIL}, and we’ll delete it within 30 days.`,
+        `Open “Profile” and tap “Delete account”. You’re signed out on all devices right away, and after 7 days your data is permanently deleted. To cancel, sign in within those 7 days. You can also write from your account email to ${SUPPORT_EMAIL}, and we’ll delete it within 30 days.`,
         'We delete your profile, personal lists, device data, sign-in history and statistics. Items you added to shared lists stay with their members without your name. Ownership of a shared list passes to its longest-standing member; if there are no other members, the list is deleted.',
-        'Premium auto-renewal is turned off within an hour.',
+        'Premium auto-renewal is turned off within an hour of your request. It stays off if you cancel the deletion.',
       ] },
       { title: 'Your rights', body: [
         'You can ask what data we hold about you, get a copy, correct it, delete it, restrict or object to its processing, or withdraw your consent.',

@@ -3,12 +3,16 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/auth_and_validation/domain/entity/social_auth.dart';
 import 'package:pora/core/features/auth_and_validation/domain/usecase/social_auth.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/password_fields.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/social_sign_in.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
+import 'package:pora/core/internal/theme/constant/additional_constants.dart';
+import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
@@ -86,18 +90,61 @@ class _TelegramLinkCardState extends State<TelegramLinkCard> {
     final linked = _linked;
     if (linked == null) return const SizedBox.shrink();
     final l = context.l10n;
+    final row = PoraSettingRow(
+      icon: socialIcon(SocialProvider.telegram),
+      label: l.telegramRecovery,
+      subtitle: linked ? l.telegramLinkedHint : l.telegramLinkHint,
+      trailing: const PoraChevron(),
+      onTap: _link,
+    );
     return PoraRowsCard(
       children: [
-        PoraSettingRow(
-          icon: socialIcon(SocialProvider.telegram),
-          label: l.telegramRecovery,
-          subtitle: linked ? l.telegramLinkedHint : l.telegramLinkHint,
-          trailing: const PoraChevron(),
-          onTap: _link,
-        ),
+        if (linked)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [row, const _LinkedBadge()],
+          )
+        else
+          row,
       ],
     );
   }
+}
+
+/// Заметная отметка: Telegram уже привязан.
+class _LinkedBadge extends StatelessWidget {
+  const _LinkedBadge();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    // Вровень с текстом строки: отступ, иконка и промежуток до подписи.
+    margin: const EdgeInsets.fromLTRB(
+      PoraSpacing.lg + 22 + 13,
+      PoraSpacing.xs,
+      PoraSpacing.lg,
+      PoraSpacing.sm,
+    ),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+    decoration: BoxDecoration(
+      color: PoraColors.success,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(
+          PhosphorIconsFill.checkCircle,
+          size: 16,
+          color: Colors.white,
+        ),
+        const SizedBox(width: PoraSpacing.xs),
+        Text(
+          context.l10n.telegramLinkedBadge,
+          style: PoraText.small.copyWith(color: Colors.white),
+        ),
+      ],
+    ),
+  );
 }
 
 /// `null` — отменено.

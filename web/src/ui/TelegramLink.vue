@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Привязка Telegram для восстановления доступа. Скрыта, если на сервере нет бота. */
-import { PhTelegramLogo } from '@phosphor-icons/vue';
+import { PhCheckCircle, PhTelegramLogo } from '@phosphor-icons/vue';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { pora } from '../api/pora';
@@ -43,12 +43,13 @@ async function link(): Promise<void> {
 </script>
 
 <template>
-  <form v-if="linked !== null" class="card stack" novalidate data-telegram @submit.prevent="link">
+  <form v-if="linked !== null" class="card stack" :class="{ linked }" novalidate data-telegram @submit.prevent="link">
     <div class="row">
       <PhTelegramLogo :size="28" weight="fill" aria-hidden="true" />
       <div class="grow">
         <h2>{{ t('telegramRecovery') }}</h2>
-        <p class="small muted">{{ t(linked ? 'telegramLinked' : 'telegramLinkHint') }}</p>
+        <p class="small muted">{{ t(linked ? 'telegramLinkedUse' : 'telegramLinkHint') }}</p>
+        <span v-if="linked" class="badge small"><PhCheckCircle :size="18" weight="fill" aria-hidden="true" />{{ t('telegramLinkedBadge') }}</span>
       </div>
     </div>
     <PasswordField v-if="hasPassword" v-model="password" :label="t('passwordCurrentLabel')" autocomplete="current-password" :error="passwordError" />
@@ -59,4 +60,6 @@ async function link(): Promise<void> {
 
 <style scoped>
 .card :deep(.field), .btn { background: var(--bg); }
+.linked { box-shadow: inset 0 0 0 2px var(--success); }
+.badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 10px; border-radius: 10px; background: var(--success); color: #fff; }
 </style>
