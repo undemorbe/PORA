@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pora/core/features/auth_and_validation/data/datasource/local/secure_tokens.dart';
@@ -57,21 +58,22 @@ class DioClient {
         dioProvider: () => DioClient.instance, // Используем настроенный Dio
       ),
 
-      // Логирование
-      TalkerDioLogger(
-        // Токены и переписку не пишем в лог: Authorization маскируется,
-        // а такие запросы не логируются вовсе
-        settings: TalkerDioLoggerSettings(
-          printRequestHeaders: true,
-          printResponseHeaders: true,
-          printResponseMessage: true,
-          hiddenHeaders: const {'Authorization'},
-          requestFilter: (options) => !_isSensitive(options),
-          responseFilter: (response) => !_isSensitive(response.requestOptions),
-          errorFilter: (error) => !_isSensitive(error.requestOptions),
+      // Логирование сетевых запросов только в debug-сборке
+      if (kDebugMode)
+        TalkerDioLogger(
+          // Токены и переписку не пишем в лог: Authorization маскируется,
+          // а такие запросы не логируются вовсе
+          settings: TalkerDioLoggerSettings(
+            printRequestHeaders: true,
+            printResponseHeaders: true,
+            printResponseMessage: true,
+            hiddenHeaders: const {'Authorization'},
+            requestFilter: (options) => !_isSensitive(options),
+            responseFilter: (response) => !_isSensitive(response.requestOptions),
+            errorFilter: (error) => !_isSensitive(error.requestOptions),
+          ),
+          talker: Logger.talker,
         ),
-        talker: Logger.talker,
-      ),
 
       // Обработка ошибок
       ErrorInterceptor(),

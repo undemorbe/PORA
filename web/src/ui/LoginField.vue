@@ -15,7 +15,7 @@ function onInput(event: Event): void {
 <template>
   <div class="label">
     <label :for="id">{{ t('passwordLoginLabel') }}</label>
-    <input :id="id" class="field" :value="value" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" :aria-invalid="!!error" :aria-describedby="`${id}-note`" @input="onInput" />
+    <input :id="id" class="field ym-hide-content" :value="value" type="text" maxlength="64" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" :aria-invalid="!!error" :aria-describedby="`${id}-note`" @input="onInput" />
     <p v-if="error" :id="`${id}-note`" class="small danger" role="alert">{{ error }}</p>
   </div>
 </template>

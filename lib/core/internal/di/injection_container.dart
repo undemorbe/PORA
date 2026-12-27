@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:pora/core/features/predictions_ai/data/datasource/pora_ai_client.dart';
 import 'package:pora/core/features/catalog/data/product_icon_service.dart';
@@ -62,14 +63,18 @@ class InjectionContainer {
 
     //! AI: через сервер Pora либо со своим ключом OpenRouter (AiConfig)
     _getIt.registerLazySingleton<AiConfigPrefs>(
-      () => AiConfigPrefs(db: _getIt<ILocalDB<dynamic>>()),
+      () => AiConfigPrefs(
+        db: _getIt<ILocalDB<dynamic>>(),
+        secureStorage: const FlutterSecureStorage(),
+      ),
     );
     _getIt.registerLazySingleton<AiConfig>(
       () => AiConfig(_getIt<AiConfigPrefs>()),
     );
     _getIt.registerLazySingleton<OpenRouterApiClient>(() {
       final config = _getIt<AiConfig>();
-      final baseUrl = dotenv.maybeGet('AI_API_URL') ?? '';
+      final envUrl = dotenv.maybeGet('AI_API_URL')?.trim() ?? '';
+      final baseUrl = envUrl.isEmpty ? 'https://openrouter.ai/api/v1' : envUrl;
       final dio = Dio(
         BaseOptions(
           baseUrl: baseUrl,
@@ -77,7 +82,7 @@ class InjectionContainer {
           receiveTimeout: const Duration(seconds: 30),
           headers: {
             'Content-Type': 'application/json',
-            'HTTP-Referer': 'https://pora.app',
+            'HTTP-Referer': 'https://pora.milo-studio.org',
             'X-Title': 'PORA',
           },
         ),
@@ -285,7 +290,10 @@ class InjectionContainer {
       () => SocialAuthService(remote: SocialAuthRemote(_getIt<ApiClient>())),
     );
     _getIt.registerLazySingleton<PendingSocialAuthRepository>(
-      () => PendingSocialAuthPrefs(_getIt<ILocalDB<dynamic>>()),
+      () => PendingSocialAuthPrefs(
+        _getIt<ILocalDB<dynamic>>(),
+        secureStorage: const FlutterSecureStorage(),
+      ),
     );
     _getIt.registerLazySingleton<SocialReturns>(SocialReturns.new);
     _getIt.registerLazySingleton<SocialBrowser>(() => const UrlSocialBrowser());

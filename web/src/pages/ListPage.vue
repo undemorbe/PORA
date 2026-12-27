@@ -70,8 +70,10 @@ async function openSearch(): Promise<void> {
   searchField.value?.focus();
 }
 
+const MAX_QUICK_ADD_ITEMS = 50;
+
 async function add(): Promise<void> {
-  const parsed = parseQuickAdd(text.value);
+  const parsed = parseQuickAdd(text.value).slice(0, MAX_QUICK_ADD_ITEMS);
   if (!parsed.length || adding.value) return;
   adding.value = true;
   text.value = '';
@@ -116,7 +118,7 @@ async function add(): Promise<void> {
       </header>
 
       <div v-if="search !== null" class="row search">
-        <input ref="searchField" v-model="search" class="field" type="search" :placeholder="t('searchHint')" :aria-label="t('search')" @keydown.esc="search = null" />
+        <input ref="searchField" v-model="search" class="field" type="search" maxlength="120" :placeholder="t('searchHint')" :aria-label="t('search')" @keydown.esc="search = null" />
         <button class="btn text" type="button" @click="search = null">{{ t('cancel') }}</button>
       </div>
 
@@ -127,7 +129,7 @@ async function add(): Promise<void> {
       </TransitionGroup>
 
       <form class="quick" data-hint="list-add" @submit.prevent="add">
-        <input v-model="text" class="field" :placeholder="t('quickAddHint')" :aria-label="t('listAdd')" autocomplete="off" enterkeyhint="done" />
+        <input v-model="text" class="field" maxlength="500" :placeholder="t('quickAddHint')" :aria-label="t('listAdd')" autocomplete="off" enterkeyhint="done" />
         <button class="btn primary" :disabled="adding || !text.trim()" :aria-label="t('listAdd')"><PhPlus :size="24" /></button>
       </form>
     </template>

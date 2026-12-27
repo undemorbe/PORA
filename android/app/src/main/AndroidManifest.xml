@@ -20,6 +20,7 @@
         android:label="Pora"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"><!-- predictive back (Android 13+) -->
         <activity
         android:name="com.yalantis.ucrop.UCropActivity"

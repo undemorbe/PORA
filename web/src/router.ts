@@ -42,10 +42,23 @@ export const router = createRouter({
   ],
 });
 
+/** Проверяет, что путь ведёт строго на страницу этого сайта (без //, \, управляющих символов). */
+export function safeInternalPath(raw: unknown): string {
+  if (typeof raw !== 'string') return '/';
+  if (/[\x00-\x1f\x7f\\]/.test(raw) || !raw.startsWith('/') || raw.startsWith('//')) return '/';
+  try {
+    const base = typeof location !== 'undefined' && location.origin && location.origin !== 'null' ? location.origin : 'https://pora.local';
+    const resolved = new URL(raw, base);
+    if (resolved.origin !== base || !resolved.pathname.startsWith('/')) return '/';
+    return `${resolved.pathname}${resolved.search}${resolved.hash}`;
+  } catch {
+    return '/';
+  }
+}
+
 /** Куда вернуться после входа: только страница этого сайта. */
 export function nextPath(route: Pick<RouteLocationNormalized, 'query'>): string {
-  const next = route.query.next;
-  return typeof next === 'string' && /^\/(?![/\\])/.test(next) ? next : '/';
+  return safeInternalPath(route.query.next);
 }
 
 router.beforeEach((to) => {

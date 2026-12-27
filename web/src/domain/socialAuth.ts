@@ -22,9 +22,20 @@ export const ATTEMPT_KEY = 'pora-social-auth';
 
 export const providerNames: Record<SocialProvider, string> = { telegram: 'Telegram', google: 'Google', apple: 'Apple' };
 
+/** Разрешаем переходить только на https-адреса провайдеров входа. */
+export function isSafeSocialUrl(raw: unknown): raw is string {
+  if (typeof raw !== 'string' || /[\x00-\x1f\x7f]/.test(raw)) return false;
+  try {
+    return new URL(raw).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export async function beginSocial(options: Pick<SocialAttempt, 'provider' | 'purpose' | 'next'> & { password?: string }): Promise<SocialAttempt> {
   const { provider, purpose, next, password } = options;
   const started = purpose === 'link' ? await pora.socialLink(provider, password) : await pora.socialStart(provider, purpose);
+  if (!isSafeSocialUrl(started.url)) throw new Error('Invalid social auth URL');
   const attempt = { provider, purpose, next, secret: started.secret, url: started.url, expiresAt: Date.now() + started['expires-in'] * 1000 };
   // Без сохранения вход не завершить, поэтому сбой хранилища здесь — ошибка.
   localStorage.setItem(ATTEMPT_KEY, JSON.stringify(attempt));
@@ -34,7 +45,7 @@ export async function beginSocial(options: Pick<SocialAttempt, 'provider' | 'pur
 /** null — вход не начинали в этом браузере или время вышло. */
 export function readAttempt(): SocialAttempt | null {
   const attempt = readJson<SocialAttempt | null>(ATTEMPT_KEY, null);
-  if (attempt && attempt.expiresAt > Date.now()) return attempt;
+  if (attempt && attempt.expiresAt > Date.now() && isSafeSocialUrl(attempt.url)) return attempt;
   clearAttempt();
   return null;
 }

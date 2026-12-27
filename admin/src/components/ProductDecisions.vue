@@ -36,8 +36,9 @@ const confirming = ref('');
 const saving = useAction();
 const resetting = useAction();
 
+const SAFE_ICON_RE = /^[a-z0-9_-]+$/i;
 const iconLabel = (icon: string) => PRODUCT_ICON_LABELS[icon] ?? icon;
-const iconUrl = (icon: string) => `${import.meta.env.BASE_URL}products/${icon}.webp`;
+const iconUrl = (icon: string) => (SAFE_ICON_RE.test(icon) ? `${import.meta.env.BASE_URL}products/${icon}.webp` : '');
 const icons = computed(() =>
   [...(query.data?.icons ?? [])].sort((a, b) => iconLabel(a).localeCompare(iconLabel(b), 'ru')),
 );

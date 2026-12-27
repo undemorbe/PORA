@@ -115,7 +115,7 @@ function onCode(event: Event): void {
     <form v-if="!destination" class="stack" novalidate @submit.prevent="send">
       <div><h1>{{ t('authTitle') }}</h1><p class="muted">{{ t('authSubtitle') }}</p></div>
       <input
-        class="field" :value="input" type="text" inputmode="email" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" v-focus
+        class="field ym-hide-content" :value="input" type="text" maxlength="254" inputmode="email" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" v-focus
         placeholder="+7 900 000-00-00" :aria-label="t('authSubtitle')" :aria-invalid="!!error" aria-describedby="login-error" @input="onInput"
       />
       <p v-if="input" class="small muted">{{ t('authPhoneSendOtp', { isPhone: String(isPhone) }) }}</p>

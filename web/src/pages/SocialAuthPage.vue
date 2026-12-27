@@ -7,6 +7,7 @@ import { pora } from '../api/pora';
 import { newPasswordError } from '../domain/signInRules';
 import { ATTEMPT_KEY, browser, clearAttempt, providerNames, readAttempt, socialError } from '../domain/socialAuth';
 import { t } from '../i18n';
+import { safeInternalPath } from '../router';
 import { useSession } from '../stores/session';
 import AuthFrame from '../ui/AuthFrame.vue';
 import { showToast } from '../ui/feedback';
@@ -89,7 +90,7 @@ function accept(received: string | null): void {
 function onStorage({ key, newValue }: StorageEvent): void {
   if (key !== ATTEMPT_KEY || newValue || busy.value || !attempt.value || !hasSession()) return;
   // Полная загрузка: эта вкладка ещё не знает о новом сеансе.
-  browser.leave(linking.value ? SETTINGS : attempt.value.next);
+  browser.leave(linking.value ? SETTINGS : safeInternalPath(attempt.value.next));
 }
 addEventListener('storage', onStorage);
 onBeforeUnmount(() => removeEventListener('storage', onStorage));

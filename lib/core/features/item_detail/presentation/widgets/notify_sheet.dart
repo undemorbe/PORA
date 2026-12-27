@@ -138,6 +138,7 @@ class _NotifySheetState extends State<_NotifySheet> {
                 controller: _messageController,
                 minLines: 2,
                 maxLines: 4,
+                maxLength: 500,
                 decoration: InputDecoration(
                   hintText: l.notifyHint(widget.itemName),
                 ),

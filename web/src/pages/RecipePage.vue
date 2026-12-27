@@ -47,6 +47,17 @@ async function parse(): Promise<void> {
   recipe.value = null;
   try {
     const link = url.value.trim();
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(link);
+    } catch {
+      error.value = t('recipeInvalidUrl');
+      return;
+    }
+    if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+      error.value = t('recipeInvalidUrl');
+      return;
+    }
     const result = await scrapeRecipe(link, locale.value);
     if (result.recipe) {
       recipe.value = result.recipe;
@@ -82,7 +93,7 @@ async function add(ingredients: Ingredient[]): Promise<void> {
     <div v-else-if="!ready" class="spinner" role="status" />
     <template v-else>
       <form class="stack" @submit.prevent="parse">
-        <input v-model="url" class="field" inputmode="url" autocomplete="off" v-focus placeholder="https://" :aria-label="t('recipeImportTitle')" />
+        <input v-model="url" class="field" inputmode="url" maxlength="2048" autocomplete="off" v-focus placeholder="https://" :aria-label="t('recipeImportTitle')" />
         <button class="btn" :class="{ primary: !recipe }" :disabled="busy || !url.trim()">{{ t('recipeParseButton') }}</button>
       </form>
       <p v-if="error" class="danger" role="alert">{{ error }}</p>

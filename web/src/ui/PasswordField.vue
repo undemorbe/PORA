@@ -13,7 +13,7 @@ const id = useId();
   <div class="label">
     <label :for="id">{{ label }}</label>
     <div class="box">
-      <input :id="id" v-model="value" class="field" :type="shown ? 'text' : 'password'" :autocomplete="autocomplete" autocapitalize="none" spellcheck="false" :aria-invalid="!!error" :aria-describedby="`${id}-note`" />
+      <input :id="id" v-model="value" class="field ym-hide-content" :type="shown ? 'text' : 'password'" maxlength="128" :autocomplete="autocomplete" autocapitalize="none" spellcheck="false" :aria-invalid="!!error" :aria-describedby="`${id}-note`" />
       <button class="icon-btn" type="button" :aria-label="t(shown ? 'passwordHide' : 'passwordShow')" @click="shown = !shown"><component :is="shown ? PhEyeSlash : PhEye" :size="24" /></button>
     </div>
     <p v-if="error || hint" :id="`${id}-note`" class="small" :class="error ? 'danger' : 'muted'" :role="error ? 'alert' : undefined">{{ error || hint }}</p>

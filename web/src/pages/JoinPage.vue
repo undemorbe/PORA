@@ -41,7 +41,7 @@ async function join(): Promise<void> {
     <PageHeader up="/" :title="t('joinListTitle')" />
     <form class="stack" @submit.prevent="join">
       <p class="muted">{{ t('joinListHint') }}</p>
-      <input v-model="text" class="field" autocomplete="off" autocapitalize="none" spellcheck="false" v-focus :aria-label="t('joinListTitle')" :aria-invalid="!!error" />
+      <input v-model="text" class="field" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" v-focus :aria-label="t('joinListTitle')" :aria-invalid="!!error" />
       <p v-if="error" class="danger" role="alert">{{ error }}</p>
       <button class="btn primary" :disabled="busy || !text.trim()">{{ t('familiesConnect') }}</button>
     </form>

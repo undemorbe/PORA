@@ -1,6 +1,10 @@
 # Шаблон образа nginx: при старте контейнера ${ADMIN_PATH} заменяется
 # случайным адресом админки из backend/.env.
 
+limit_req_zone $binary_remote_addr zone=pora_admin_auth:10m rate=6r/m;
+limit_req_zone $binary_remote_addr zone=pora_admin_api:10m rate=10r/s;
+limit_conn_zone $binary_remote_addr zone=pora_admin_conn:10m;
+
 #! Хэшированные ассеты кэшируются навсегда, страница — никогда, /api не трогаем.
 map $uri $pora_cache_control {
     ~/assets/  "public, max-age=31536000, immutable";
@@ -15,16 +19,35 @@ server {
     server_tokens off;
     absolute_redirect off;
 
+    client_max_body_size 2m;
+    client_body_timeout 15s;
+    client_header_timeout 15s;
+    send_timeout 30s;
+    keepalive_timeout 65s;
+    client_header_buffer_size 1k;
+    large_client_header_buffers 4 8k;
+
+    limit_conn pora_admin_conn 15;
+    limit_req_status 429;
+    limit_conn_status 429;
+
+    if ($request_method !~ ^(GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS)$) {
+        return 405;
+    }
+
     gzip on;
     gzip_types text/css application/javascript application/json;
     gzip_min_length 1024;
 
     #! Заголовки только на уровне server: add_header внутри location
     #! отменил бы наследование их всех.
-    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" always;
     add_header X-Frame-Options "DENY" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
     add_header X-Robots-Tag "noindex, nofollow" always;
     add_header Cache-Control $pora_cache_control;
 
@@ -34,10 +57,15 @@ server {
     set $pora_api http://app:5040;
 
     proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
     # Без этого заголовка бэкенд отвечает на /api/admin 404.
     proxy_set_header X-Admin-Path ${ADMIN_PATH};
+    proxy_hide_header X-Powered-By;
+    proxy_connect_timeout 5s;
+    proxy_send_timeout 30s;
+    proxy_read_timeout 60s;
 
     location / {
         return 404;
@@ -51,7 +79,16 @@ server {
         alias /usr/share/nginx/html/;
     }
 
+    location /${ADMIN_PATH}/api/admin/auth/ {
+        limit_req zone=pora_admin_auth burst=6 nodelay;
+        access_log off;
+        error_log /dev/stderr crit;
+        rewrite ^/[^/]+(/api/.*)$ $1 break;
+        proxy_pass $pora_api;
+    }
+
     location /${ADMIN_PATH}/api/admin/ {
+        limit_req zone=pora_admin_api burst=20 nodelay;
         rewrite ^/[^/]+(/api/.*)$ $1 break;
         proxy_pass $pora_api;
     }

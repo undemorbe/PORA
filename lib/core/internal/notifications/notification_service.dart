@@ -167,12 +167,16 @@ class NotificationService {
     // Бэкенд шлёт по FCM-токену; register() выдаёт FID — нужна правка бэкенда.
     // ignore: deprecated_member_use
     _fcmToken = await _fcm.getToken();
-    Logger.talker.info('FCM token: $_fcmToken');
+    if (kDebugMode) {
+      Logger.talker.info('FCM token acquired');
+    }
 
     // ignore: deprecated_member_use
     _fcm.onTokenRefresh.listen((token) {
       _fcmToken = token;
-      Logger.talker.info('FCM token refreshed: $token');
+      if (kDebugMode) {
+        Logger.talker.info('FCM token refreshed');
+      }
       // Отправляем на бэкенд если пользователь уже authed.
       syncDeviceToken();
     });

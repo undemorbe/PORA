@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:pora/core/features/auth_and_validation/domain/service/social_returns.dart';
+import 'package:pora/core/features/invitation/domain/invite_code.dart';
 import 'package:pora/core/internal/analytics/analytics_observer.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
@@ -71,11 +72,15 @@ class MainApp extends StatelessWidget {
             Logger.talker.debug(deepLink.path);
             if (deepLink.path.contains('/api/families/join')) {
               final segments = deepLink.uri.pathSegments;
-              final code = segments.isNotEmpty ? segments.last : '';
-              return DeepLink([
-                const MainShellRoute(),
-                InvitationConnectRoute(linkCode: code),
-              ]);
+              final rawCode = segments.isNotEmpty ? segments.last : '';
+              final code = parseInviteCode(rawCode);
+              if (code != null) {
+                return DeepLink([
+                  const MainShellRoute(),
+                  InvitationConnectRoute(linkCode: code),
+                ]);
+              }
+              return deepLink.initial ? DeepLink.defaultPath : DeepLink.none;
             } else {
               // Возврат из браузера или бота подхватит экран входа.
               injectionContainer.getIt<SocialReturns>().accept(deepLink.uri);
