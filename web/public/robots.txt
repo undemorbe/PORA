@@ -18,4 +18,15 @@ Disallow: /
 User-agent: *
 Disallow: /api/
 Disallow: /uploads/
+Disallow: /login
+Disallow: /welcome
+Disallow: /lists/
+Disallow: /join/
+Disallow: /pora
+Disallow: /insights
+Disallow: /notifications
+Disallow: /settings
+Disallow: /premium
 Allow: /
+
+Sitemap: https://pora.milo-studio.org/sitemap.xml
