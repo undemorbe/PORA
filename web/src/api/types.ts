@@ -81,6 +81,22 @@ export interface Plan {
 export type PremiumFeature = 'week-menu' | 'insights';
 
 /** Вход по логину и паролю. */
+export type SocialProvider = 'telegram' | 'google' | 'apple';
+export type SocialPurpose = 'sign-in' | 'recover' | 'link';
+
+export interface SocialStart {
+  secret: string;
+  url: string;
+  /** Секунды. */
+  'expires-in': number;
+}
+
+/** Секрет начавшего вход и код, который вернул провайдер. */
+export interface SocialProof {
+  secret: string;
+  code: string;
+}
+
 export interface PasswordLogin {
   login: string;
   password: string;

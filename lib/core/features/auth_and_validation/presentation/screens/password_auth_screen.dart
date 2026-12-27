@@ -1,13 +1,19 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pora/core/features/auth_and_validation/domain/entity/social_auth.dart';
+import 'package:pora/core/features/auth_and_validation/domain/usecase/social_auth.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/controller/password_auth_store.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/open_app.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_layout.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/password_fields.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/privacy_link.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/quick_sign_in_button.dart';
+import 'package:pora/core/features/auth_and_validation/presentation/widgets/social_sign_in.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
@@ -30,6 +36,17 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
   final _form = GlobalKey<FormState>();
   final _login = TextEditingController();
   final _password = TextEditingController();
+
+  final _social = GetIt.I<SocialAuth>();
+  List<SocialProvider> _providers = const [];
+  bool _startingSocial = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadProviders());
+    unawaited(_resumeSocial());
+  }
 
   @override
   void dispose() {
@@ -63,6 +80,37 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
     await openAppAfterSignIn(context.router, needsProfile: _store.needsProfile);
   }
 
+  Future<void> _loadProviders() async {
+    final providers = await _social.providers();
+    if (mounted) setState(() => _providers = providers);
+  }
+
+  /// Приложение выгрузили, пока пользователь подтверждал вход.
+  Future<void> _resumeSocial() async {
+    final auth = await _social.interrupted();
+    if (auth == null || !mounted) return;
+    await context.router.push(SocialAuthRoute(auth: auth));
+  }
+
+  Future<void> _startSocial(
+    SocialProvider provider, [
+    SocialPurpose purpose = SocialPurpose.signIn,
+  ]) async {
+    setState(() => _startingSocial = true);
+    final started = await _social.begin(provider: provider, purpose: purpose);
+    if (!mounted) return;
+    setState(() => _startingSocial = false);
+    if (started.isLeft) {
+      PoraSnackbar.show(
+        context,
+        message: socialFailureText(context.l10n, started.left),
+        type: PoraSnackType.failure,
+      );
+      return;
+    }
+    await context.router.push(SocialAuthRoute(auth: started.right));
+  }
+
   void _toggleMode() {
     _form.currentState!.reset();
     _store.toggleMode();
@@ -74,6 +122,8 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
     return Observer(
       builder: (_) {
         final registering = _store.isRegistering;
+        final busy = _store.isLoading || _startingSocial;
+        final hasTelegram = _providers.contains(SocialProvider.telegram);
         return AuthLayout(
           title: registering ? l.passwordRegisterTitle : l.authTitle,
           subtitle: registering
@@ -95,15 +145,29 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
           footer: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (!registering && hasTelegram)
+                TextButton(
+                  onPressed: busy
+                      ? null
+                      : () => _startSocial(
+                          SocialProvider.telegram,
+                          SocialPurpose.recover,
+                        ),
+                  child: Text(l.passwordForgot, textAlign: TextAlign.center),
+                ),
+              SocialSignInButtons(
+                providers: _providers,
+                onPressed: busy ? null : _startSocial,
+              ),
               TextButton(
-                onPressed: _store.isLoading ? null : _toggleMode,
+                onPressed: busy ? null : _toggleMode,
                 child: Text(
                   registering ? l.passwordToSignIn : l.passwordToRegister,
                   textAlign: TextAlign.center,
                 ),
               ),
               TextButton(
-                onPressed: _store.isLoading
+                onPressed: busy
                     ? null
                     : () => context.router.push(const AuthRoute()),
                 child: Text(l.authSwitchToEmail, textAlign: TextAlign.center),
@@ -139,7 +203,7 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
             if (registering) ...[
               const SizedBox(height: PoraSpacing.lg),
               Text(
-                l.passwordNoRecovery,
+                hasTelegram ? l.passwordRecoverHint : l.passwordNoRecovery,
                 style: PoraText.small.copyWith(color: context.colors.textMuted),
               ),
             ],

@@ -76,6 +76,7 @@ const content: SiteContent = {
         body: ['Nous ne collectons que ce dont Pora a besoin pour fonctionner, ainsi que des informations sur son utilisation.'],
         list: [
           'Profil : téléphone ou e-mail, et vos prénom, nom et photo si vous les ajoutez.',
+          'Connexion avec Telegram, Google ou Apple : votre identifiant dans ce service, ainsi que votre nom et votre e-mail si le service les transmet. Nous ne recevons jamais son mot de passe.',
           'Contenu : listes, produits, rappels et membres des listes partagées.',
           'Données techniques : adresse IP, heures de connexion, plateforme, version de l’application et identifiant de l’appareil pour les notifications.',
           'Statistiques : écrans ouverts, nombre de produits ajoutés et achetés.',
@@ -105,6 +106,7 @@ const content: SiteContent = {
           'Google Firebase : notifications, rapports de plantage et statistiques de l’application mobile.',
           'Google Play : paiement de l’abonnement.',
           'Services d’envoi de messages : codes de connexion et e-mails.',
+          'Telegram, Google et Apple : confirmation de la connexion, si vous choisissez ce moyen.',
           'OpenRouter et les fournisseurs de modèles : réponses de l’assistant.',
         ],
       },
@@ -121,7 +123,7 @@ const content: SiteContent = {
         'Vous pouvez demander quelles données nous détenons, en obtenir une copie, les corriger, les effacer, limiter leur traitement, vous y opposer ou retirer votre consentement.',
         `Écrivez à ${SUPPORT_EMAIL} depuis l’adresse du compte. Si notre réponse ne vous convient pas, vous pouvez saisir l’autorité de protection des données de votre pays.`,
       ] },
-      { title: 'Comment nous protégeons les données', body: ['Les connexions à Pora sont chiffrées. Vous vous connectez avec un code à usage unique et nous ne stockons aucun mot de passe. L’accès au serveur est restreint. Aucun service ne peut garantir une sécurité totale. Si une fuite touche vos données, nous vous en informerons comme la loi l’exige.'] },
+      { title: 'Comment nous protégeons les données', body: ['Les connexions à Pora sont chiffrées. Vous vous connectez avec un code à usage unique, un mot de passe ou un service de votre choix. Du mot de passe, nous ne conservons qu’une empreinte (hash). L’accès au serveur est restreint. Aucun service ne peut garantir une sécurité totale. Si une fuite touche vos données, nous vous en informerons comme la loi l’exige.'] },
       { title: 'Ce qui est stocké dans le navigateur', body: ['Le site garde votre connexion, la langue, le thème et l’historique des notifications dans le stockage local du navigateur. Avant la connexion, il retient que vous êtes déjà venu et, pendant 30 jours, le site ou le lien publicitaire d’où vous venez ; à l’inscription, cette source est enregistrée dans les statistiques du compte. Il n’utilise ni cookies publicitaires ni traceurs tiers. Les données du compte sont effacées du navigateur à la déconnexion.'] },
       { title: 'Enfants', body: ['Pora n’est pas destinée aux enfants de moins de 16 ans et nous ne collectons pas sciemment leurs données. Si un enfant a créé un compte, écrivez-nous et nous le supprimerons.'] },
       { title: 'Modifications et contact', body: [
@@ -139,7 +141,7 @@ const content: SiteContent = {
         `Le service est fourni par ${OWNER}, Kazakhstan. Contact : ${SUPPORT_EMAIL}.`,
       ] },
       { title: 'Votre compte', body: [
-        'Vous devez avoir au moins 16 ans pour utiliser Pora. La connexion demande un numéro de téléphone ou un e-mail auquel vous avez accès.',
+        'Vous devez avoir au moins 16 ans pour utiliser Pora. La connexion demande un numéro de téléphone, un e-mail, un identifiant avec mot de passe ou un compte Telegram, Google ou Apple auquel vous avez accès.',
         'Ne communiquez vos codes de connexion à personne. Si quelqu’un est entré dans votre compte sans autorisation, écrivez-nous immédiatement.',
       ] },
       { title: 'Vos listes', body: [

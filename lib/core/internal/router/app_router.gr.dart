@@ -10,11 +10,13 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:auto_route/auto_route.dart' as _i25;
-import 'package:collection/collection.dart' as _i29;
-import 'package:material_ui/material_ui.dart' as _i26;
+import 'package:auto_route/auto_route.dart' as _i26;
+import 'package:collection/collection.dart' as _i30;
+import 'package:material_ui/material_ui.dart' as _i27;
+import 'package:pora/core/features/auth_and_validation/domain/entity/social_auth.dart'
+    as _i34;
 import 'package:pora/core/features/auth_and_validation/presentation/controller/auth_store.dart'
-    as _i30;
+    as _i31;
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_otp_confirm.dart'
     as _i14;
 import 'package:pora/core/features/auth_and_validation/presentation/screens/auth_screen.dart'
@@ -23,7 +25,9 @@ import 'package:pora/core/features/auth_and_validation/presentation/screens/pass
     as _i15;
 import 'package:pora/core/features/auth_and_validation/presentation/screens/password_settings_screen.dart'
     as _i16;
-import 'package:pora/core/features/families/domain/entity/member.dart' as _i27;
+import 'package:pora/core/features/auth_and_validation/presentation/screens/social_auth_screen.dart'
+    as _i22;
+import 'package:pora/core/features/families/domain/entity/member.dart' as _i28;
 import 'package:pora/core/features/families/presentation/screen/members_screen.dart'
     as _i12;
 import 'package:pora/core/features/groups/presentation/screen/groups_screen.dart'
@@ -36,13 +40,13 @@ import 'package:pora/core/features/invitation/presentation/screen/household_scre
     as _i8;
 import 'package:pora/core/features/item_detail/presentation/screen/item_detail_screen.dart'
     as _i9;
-import 'package:pora/core/features/lists/domain/list_entry.dart' as _i28;
+import 'package:pora/core/features/lists/domain/list_entry.dart' as _i29;
 import 'package:pora/core/features/lists/presentation/screen/concrete_list_screen.dart'
     as _i10;
 import 'package:pora/core/features/lists/presentation/screen/shop_mode_screen.dart'
     as _i21;
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart'
-    as _i32;
+    as _i33;
 import 'package:pora/core/features/notifications/presentation/screen/notifications_screen.dart'
     as _i13;
 import 'package:pora/core/features/onboarding/presentation/screen/help_screen.dart'
@@ -60,25 +64,25 @@ import 'package:pora/core/features/settings/presentation/screen/settings_screen.
 import 'package:pora/core/features/shell/presentation/screen/main_shell_screen.dart'
     as _i11;
 import 'package:pora/core/features/splash/presentation/screen/splash.dart'
-    as _i22;
+    as _i23;
 import 'package:pora/core/features/subscription/domain/entity/premium_feature.dart'
-    as _i31;
+    as _i32;
 import 'package:pora/core/features/subscription/presentation/screen/premium_screen.dart'
     as _i18;
 import 'package:pora/core/features/user/presentation/screens/user_create_profile_screen.dart'
-    as _i23;
-import 'package:pora/core/features/week_menu/presentation/screen/week_menu_screen.dart'
     as _i24;
+import 'package:pora/core/features/week_menu/presentation/screen/week_menu_screen.dart'
+    as _i25;
 
 /// generated route for
 /// [_i1.AdvancedSettingsPage]
-class AdvancedSettingsRoute extends _i25.PageRouteInfo<void> {
-  const AdvancedSettingsRoute({List<_i25.PageRouteInfo>? children})
+class AdvancedSettingsRoute extends _i26.PageRouteInfo<void> {
+  const AdvancedSettingsRoute({List<_i26.PageRouteInfo>? children})
     : super(AdvancedSettingsRoute.name, initialChildren: children);
 
   static const String name = 'AdvancedSettingsRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i1.AdvancedSettingsPage();
@@ -88,13 +92,13 @@ class AdvancedSettingsRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.AiConfigPage]
-class AiConfigRoute extends _i25.PageRouteInfo<void> {
-  const AiConfigRoute({List<_i25.PageRouteInfo>? children})
+class AiConfigRoute extends _i26.PageRouteInfo<void> {
+  const AiConfigRoute({List<_i26.PageRouteInfo>? children})
     : super(AiConfigRoute.name, initialChildren: children);
 
   static const String name = 'AiConfigRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i2.AiConfigPage();
@@ -104,13 +108,13 @@ class AiConfigRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.AuthPage]
-class AuthRoute extends _i25.PageRouteInfo<void> {
-  const AuthRoute({List<_i25.PageRouteInfo>? children})
+class AuthRoute extends _i26.PageRouteInfo<void> {
+  const AuthRoute({List<_i26.PageRouteInfo>? children})
     : super(AuthRoute.name, initialChildren: children);
 
   static const String name = 'AuthRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i3.AuthPage();
@@ -120,13 +124,13 @@ class AuthRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i4.GroupsPage]
-class GroupsRoute extends _i25.PageRouteInfo<void> {
-  const GroupsRoute({List<_i25.PageRouteInfo>? children})
+class GroupsRoute extends _i26.PageRouteInfo<void> {
+  const GroupsRoute({List<_i26.PageRouteInfo>? children})
     : super(GroupsRoute.name, initialChildren: children);
 
   static const String name = 'GroupsRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i4.GroupsPage();
@@ -136,13 +140,13 @@ class GroupsRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i5.HelpPage]
-class HelpRoute extends _i25.PageRouteInfo<void> {
-  const HelpRoute({List<_i25.PageRouteInfo>? children})
+class HelpRoute extends _i26.PageRouteInfo<void> {
+  const HelpRoute({List<_i26.PageRouteInfo>? children})
     : super(HelpRoute.name, initialChildren: children);
 
   static const String name = 'HelpRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i5.HelpPage();
@@ -152,13 +156,13 @@ class HelpRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i6.InsightsPage]
-class InsightsRoute extends _i25.PageRouteInfo<void> {
-  const InsightsRoute({List<_i25.PageRouteInfo>? children})
+class InsightsRoute extends _i26.PageRouteInfo<void> {
+  const InsightsRoute({List<_i26.PageRouteInfo>? children})
     : super(InsightsRoute.name, initialChildren: children);
 
   static const String name = 'InsightsRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i6.InsightsPage();
@@ -169,11 +173,11 @@ class InsightsRoute extends _i25.PageRouteInfo<void> {
 /// generated route for
 /// [_i7.InvitationConnectPage]
 class InvitationConnectRoute
-    extends _i25.PageRouteInfo<InvitationConnectRouteArgs> {
+    extends _i26.PageRouteInfo<InvitationConnectRouteArgs> {
   InvitationConnectRoute({
-    _i26.Key? key,
+    _i27.Key? key,
     required String linkCode,
-    List<_i25.PageRouteInfo>? children,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          InvitationConnectRoute.name,
          args: InvitationConnectRouteArgs(key: key, linkCode: linkCode),
@@ -183,7 +187,7 @@ class InvitationConnectRoute
 
   static const String name = 'InvitationConnectRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -200,7 +204,7 @@ class InvitationConnectRoute
 class InvitationConnectRouteArgs {
   const InvitationConnectRouteArgs({this.key, required this.linkCode});
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
   final String linkCode;
 
@@ -222,11 +226,11 @@ class InvitationConnectRouteArgs {
 
 /// generated route for
 /// [_i8.InvitePage]
-class InviteRoute extends _i25.PageRouteInfo<InviteRouteArgs> {
+class InviteRoute extends _i26.PageRouteInfo<InviteRouteArgs> {
   InviteRoute({
-    _i26.Key? key,
+    _i27.Key? key,
     required String familyId,
-    List<_i25.PageRouteInfo>? children,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          InviteRoute.name,
          args: InviteRouteArgs(key: key, familyId: familyId),
@@ -235,7 +239,7 @@ class InviteRoute extends _i25.PageRouteInfo<InviteRouteArgs> {
 
   static const String name = 'InviteRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<InviteRouteArgs>();
@@ -247,7 +251,7 @@ class InviteRoute extends _i25.PageRouteInfo<InviteRouteArgs> {
 class InviteRouteArgs {
   const InviteRouteArgs({this.key, required this.familyId});
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
   final String familyId;
 
@@ -269,11 +273,11 @@ class InviteRouteArgs {
 
 /// generated route for
 /// [_i9.ItemDetailPage]
-class ItemDetailRoute extends _i25.PageRouteInfo<ItemDetailRouteArgs> {
+class ItemDetailRoute extends _i26.PageRouteInfo<ItemDetailRouteArgs> {
   ItemDetailRoute({
-    _i26.Key? key,
+    _i27.Key? key,
     required String itemId,
-    List<_i25.PageRouteInfo>? children,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          ItemDetailRoute.name,
          args: ItemDetailRouteArgs(key: key, itemId: itemId),
@@ -282,7 +286,7 @@ class ItemDetailRoute extends _i25.PageRouteInfo<ItemDetailRouteArgs> {
 
   static const String name = 'ItemDetailRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ItemDetailRouteArgs>();
@@ -294,7 +298,7 @@ class ItemDetailRoute extends _i25.PageRouteInfo<ItemDetailRouteArgs> {
 class ItemDetailRouteArgs {
   const ItemDetailRouteArgs({this.key, required this.itemId});
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
   final String itemId;
 
@@ -316,15 +320,15 @@ class ItemDetailRouteArgs {
 
 /// generated route for
 /// [_i10.ListPage]
-class ListRoute extends _i25.PageRouteInfo<ListRouteArgs> {
+class ListRoute extends _i26.PageRouteInfo<ListRouteArgs> {
   ListRoute({
-    _i26.Key? key,
+    _i27.Key? key,
     required String listId,
     String? listName,
-    List<_i27.MemberEntity>? members,
+    List<_i28.MemberEntity>? members,
     String? ownerId,
-    _i28.ListEntry? entry,
-    List<_i25.PageRouteInfo>? children,
+    _i29.ListEntry? entry,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          ListRoute.name,
          args: ListRouteArgs(
@@ -340,7 +344,7 @@ class ListRoute extends _i25.PageRouteInfo<ListRouteArgs> {
 
   static const String name = 'ListRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ListRouteArgs>();
@@ -366,17 +370,17 @@ class ListRouteArgs {
     this.entry,
   });
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
   final String listId;
 
   final String? listName;
 
-  final List<_i27.MemberEntity>? members;
+  final List<_i28.MemberEntity>? members;
 
   final String? ownerId;
 
-  final _i28.ListEntry? entry;
+  final _i29.ListEntry? entry;
 
   @override
   String toString() {
@@ -390,7 +394,7 @@ class ListRouteArgs {
     return key == other.key &&
         listId == other.listId &&
         listName == other.listName &&
-        const _i29.ListEquality<_i27.MemberEntity>().equals(
+        const _i30.ListEquality<_i28.MemberEntity>().equals(
           members,
           other.members,
         ) &&
@@ -403,20 +407,20 @@ class ListRouteArgs {
       key.hashCode ^
       listId.hashCode ^
       listName.hashCode ^
-      const _i29.ListEquality<_i27.MemberEntity>().hash(members) ^
+      const _i30.ListEquality<_i28.MemberEntity>().hash(members) ^
       ownerId.hashCode ^
       entry.hashCode;
 }
 
 /// generated route for
 /// [_i11.MainShellPage]
-class MainShellRoute extends _i25.PageRouteInfo<void> {
-  const MainShellRoute({List<_i25.PageRouteInfo>? children})
+class MainShellRoute extends _i26.PageRouteInfo<void> {
+  const MainShellRoute({List<_i26.PageRouteInfo>? children})
     : super(MainShellRoute.name, initialChildren: children);
 
   static const String name = 'MainShellRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i11.MainShellPage();
@@ -426,12 +430,12 @@ class MainShellRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i12.MembersPage]
-class MembersRoute extends _i25.PageRouteInfo<MembersRouteArgs> {
+class MembersRoute extends _i26.PageRouteInfo<MembersRouteArgs> {
   MembersRoute({
-    _i26.Key? key,
-    required List<_i27.MemberEntity> members,
+    _i27.Key? key,
+    required List<_i28.MemberEntity> members,
     String? ownerId,
-    List<_i25.PageRouteInfo>? children,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          MembersRoute.name,
          args: MembersRouteArgs(key: key, members: members, ownerId: ownerId),
@@ -440,7 +444,7 @@ class MembersRoute extends _i25.PageRouteInfo<MembersRouteArgs> {
 
   static const String name = 'MembersRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<MembersRouteArgs>();
@@ -456,9 +460,9 @@ class MembersRoute extends _i25.PageRouteInfo<MembersRouteArgs> {
 class MembersRouteArgs {
   const MembersRouteArgs({this.key, required this.members, this.ownerId});
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
-  final List<_i27.MemberEntity> members;
+  final List<_i28.MemberEntity> members;
 
   final String? ownerId;
 
@@ -472,7 +476,7 @@ class MembersRouteArgs {
     if (identical(this, other)) return true;
     if (other is! MembersRouteArgs) return false;
     return key == other.key &&
-        const _i29.ListEquality<_i27.MemberEntity>().equals(
+        const _i30.ListEquality<_i28.MemberEntity>().equals(
           members,
           other.members,
         ) &&
@@ -482,19 +486,19 @@ class MembersRouteArgs {
   @override
   int get hashCode =>
       key.hashCode ^
-      const _i29.ListEquality<_i27.MemberEntity>().hash(members) ^
+      const _i30.ListEquality<_i28.MemberEntity>().hash(members) ^
       ownerId.hashCode;
 }
 
 /// generated route for
 /// [_i13.NotificationsPage]
-class NotificationsRoute extends _i25.PageRouteInfo<void> {
-  const NotificationsRoute({List<_i25.PageRouteInfo>? children})
+class NotificationsRoute extends _i26.PageRouteInfo<void> {
+  const NotificationsRoute({List<_i26.PageRouteInfo>? children})
     : super(NotificationsRoute.name, initialChildren: children);
 
   static const String name = 'NotificationsRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i13.NotificationsPage();
@@ -505,12 +509,12 @@ class NotificationsRoute extends _i25.PageRouteInfo<void> {
 /// generated route for
 /// [_i14.OTPConfirmationPage]
 class OTPConfirmationRoute
-    extends _i25.PageRouteInfo<OTPConfirmationRouteArgs> {
+    extends _i26.PageRouteInfo<OTPConfirmationRouteArgs> {
   OTPConfirmationRoute({
-    _i26.Key? key,
-    required _i30.AuthStore authStore,
+    _i27.Key? key,
+    required _i31.AuthStore authStore,
     required String destination,
-    List<_i25.PageRouteInfo>? children,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          OTPConfirmationRoute.name,
          args: OTPConfirmationRouteArgs(
@@ -523,7 +527,7 @@ class OTPConfirmationRoute
 
   static const String name = 'OTPConfirmationRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OTPConfirmationRouteArgs>();
@@ -543,9 +547,9 @@ class OTPConfirmationRouteArgs {
     required this.destination,
   });
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
-  final _i30.AuthStore authStore;
+  final _i31.AuthStore authStore;
 
   final String destination;
 
@@ -569,13 +573,13 @@ class OTPConfirmationRouteArgs {
 
 /// generated route for
 /// [_i15.PasswordAuthPage]
-class PasswordAuthRoute extends _i25.PageRouteInfo<void> {
-  const PasswordAuthRoute({List<_i25.PageRouteInfo>? children})
+class PasswordAuthRoute extends _i26.PageRouteInfo<void> {
+  const PasswordAuthRoute({List<_i26.PageRouteInfo>? children})
     : super(PasswordAuthRoute.name, initialChildren: children);
 
   static const String name = 'PasswordAuthRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i15.PasswordAuthPage();
@@ -585,13 +589,13 @@ class PasswordAuthRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i16.PasswordSettingsPage]
-class PasswordSettingsRoute extends _i25.PageRouteInfo<void> {
-  const PasswordSettingsRoute({List<_i25.PageRouteInfo>? children})
+class PasswordSettingsRoute extends _i26.PageRouteInfo<void> {
+  const PasswordSettingsRoute({List<_i26.PageRouteInfo>? children})
     : super(PasswordSettingsRoute.name, initialChildren: children);
 
   static const String name = 'PasswordSettingsRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i16.PasswordSettingsPage();
@@ -601,13 +605,13 @@ class PasswordSettingsRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i17.PredictionsPage]
-class PredictionsRoute extends _i25.PageRouteInfo<void> {
-  const PredictionsRoute({List<_i25.PageRouteInfo>? children})
+class PredictionsRoute extends _i26.PageRouteInfo<void> {
+  const PredictionsRoute({List<_i26.PageRouteInfo>? children})
     : super(PredictionsRoute.name, initialChildren: children);
 
   static const String name = 'PredictionsRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i17.PredictionsPage();
@@ -617,12 +621,12 @@ class PredictionsRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i18.PremiumPage]
-class PremiumRoute extends _i25.PageRouteInfo<PremiumRouteArgs> {
+class PremiumRoute extends _i26.PageRouteInfo<PremiumRouteArgs> {
   PremiumRoute({
-    _i26.Key? key,
+    _i27.Key? key,
     String source = 'link',
-    _i31.PremiumFeature? feature,
-    List<_i25.PageRouteInfo>? children,
+    _i32.PremiumFeature? feature,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          PremiumRoute.name,
          args: PremiumRouteArgs(key: key, source: source, feature: feature),
@@ -631,7 +635,7 @@ class PremiumRoute extends _i25.PageRouteInfo<PremiumRouteArgs> {
 
   static const String name = 'PremiumRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PremiumRouteArgs>(
@@ -649,11 +653,11 @@ class PremiumRoute extends _i25.PageRouteInfo<PremiumRouteArgs> {
 class PremiumRouteArgs {
   const PremiumRouteArgs({this.key, this.source = 'link', this.feature});
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
   final String source;
 
-  final _i31.PremiumFeature? feature;
+  final _i32.PremiumFeature? feature;
 
   @override
   String toString() {
@@ -675,12 +679,12 @@ class PremiumRouteArgs {
 
 /// generated route for
 /// [_i19.RecipeImportPage]
-class RecipeImportRoute extends _i25.PageRouteInfo<RecipeImportRouteArgs> {
+class RecipeImportRoute extends _i26.PageRouteInfo<RecipeImportRouteArgs> {
   RecipeImportRoute({
-    _i26.Key? key,
+    _i27.Key? key,
     required String lid,
     String? fid,
-    List<_i25.PageRouteInfo>? children,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          RecipeImportRoute.name,
          args: RecipeImportRouteArgs(key: key, lid: lid, fid: fid),
@@ -689,7 +693,7 @@ class RecipeImportRoute extends _i25.PageRouteInfo<RecipeImportRouteArgs> {
 
   static const String name = 'RecipeImportRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<RecipeImportRouteArgs>();
@@ -701,7 +705,7 @@ class RecipeImportRoute extends _i25.PageRouteInfo<RecipeImportRouteArgs> {
 class RecipeImportRouteArgs {
   const RecipeImportRouteArgs({this.key, required this.lid, this.fid});
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
   final String lid;
 
@@ -725,13 +729,13 @@ class RecipeImportRouteArgs {
 
 /// generated route for
 /// [_i20.SettingsPage]
-class SettingsRoute extends _i25.PageRouteInfo<void> {
-  const SettingsRoute({List<_i25.PageRouteInfo>? children})
+class SettingsRoute extends _i26.PageRouteInfo<void> {
+  const SettingsRoute({List<_i26.PageRouteInfo>? children})
     : super(SettingsRoute.name, initialChildren: children);
 
   static const String name = 'SettingsRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       return const _i20.SettingsPage();
@@ -741,11 +745,11 @@ class SettingsRoute extends _i25.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i21.ShopModePage]
-class ShopModeRoute extends _i25.PageRouteInfo<ShopModeRouteArgs> {
+class ShopModeRoute extends _i26.PageRouteInfo<ShopModeRouteArgs> {
   ShopModeRoute({
-    _i26.Key? key,
-    required _i32.ListStore store,
-    List<_i25.PageRouteInfo>? children,
+    _i27.Key? key,
+    required _i33.ListStore store,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          ShopModeRoute.name,
          args: ShopModeRouteArgs(key: key, store: store),
@@ -754,7 +758,7 @@ class ShopModeRoute extends _i25.PageRouteInfo<ShopModeRouteArgs> {
 
   static const String name = 'ShopModeRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ShopModeRouteArgs>();
@@ -766,9 +770,9 @@ class ShopModeRoute extends _i25.PageRouteInfo<ShopModeRouteArgs> {
 class ShopModeRouteArgs {
   const ShopModeRouteArgs({this.key, required this.store});
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
-  final _i32.ListStore store;
+  final _i33.ListStore store;
 
   @override
   String toString() {
@@ -787,30 +791,77 @@ class ShopModeRouteArgs {
 }
 
 /// generated route for
-/// [_i22.SplashPage]
-class SplashRoute extends _i25.PageRouteInfo<void> {
-  const SplashRoute({List<_i25.PageRouteInfo>? children})
+/// [_i22.SocialAuthPage]
+class SocialAuthRoute extends _i26.PageRouteInfo<SocialAuthRouteArgs> {
+  SocialAuthRoute({
+    _i27.Key? key,
+    required _i34.PendingSocialAuth auth,
+    List<_i26.PageRouteInfo>? children,
+  }) : super(
+         SocialAuthRoute.name,
+         args: SocialAuthRouteArgs(key: key, auth: auth),
+         initialChildren: children,
+       );
+
+  static const String name = 'SocialAuthRoute';
+
+  static _i26.PageInfo page = _i26.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<SocialAuthRouteArgs>();
+      return _i22.SocialAuthPage(key: args.key, auth: args.auth);
+    },
+  );
+}
+
+class SocialAuthRouteArgs {
+  const SocialAuthRouteArgs({this.key, required this.auth});
+
+  final _i27.Key? key;
+
+  final _i34.PendingSocialAuth auth;
+
+  @override
+  String toString() {
+    return 'SocialAuthRouteArgs{key: $key, auth: $auth}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! SocialAuthRouteArgs) return false;
+    return key == other.key && auth == other.auth;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ auth.hashCode;
+}
+
+/// generated route for
+/// [_i23.SplashPage]
+class SplashRoute extends _i26.PageRouteInfo<void> {
+  const SplashRoute({List<_i26.PageRouteInfo>? children})
     : super(SplashRoute.name, initialChildren: children);
 
   static const String name = 'SplashRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
-      return const _i22.SplashPage();
+      return const _i23.SplashPage();
     },
   );
 }
 
 /// generated route for
-/// [_i23.UserCreateProfilePage]
+/// [_i24.UserCreateProfilePage]
 class UserCreateProfileRoute
-    extends _i25.PageRouteInfo<UserCreateProfileRouteArgs> {
+    extends _i26.PageRouteInfo<UserCreateProfileRouteArgs> {
   UserCreateProfileRoute({
-    _i26.Key? key,
+    _i27.Key? key,
     bool isUpdating = false,
     String initialName = '',
-    List<_i25.PageRouteInfo>? children,
+    List<_i26.PageRouteInfo>? children,
   }) : super(
          UserCreateProfileRoute.name,
          args: UserCreateProfileRouteArgs(
@@ -823,13 +874,13 @@ class UserCreateProfileRoute
 
   static const String name = 'UserCreateProfileRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<UserCreateProfileRouteArgs>(
         orElse: () => const UserCreateProfileRouteArgs(),
       );
-      return _i23.UserCreateProfilePage(
+      return _i24.UserCreateProfilePage(
         key: args.key,
         isUpdating: args.isUpdating,
         initialName: args.initialName,
@@ -845,7 +896,7 @@ class UserCreateProfileRouteArgs {
     this.initialName = '',
   });
 
-  final _i26.Key? key;
+  final _i27.Key? key;
 
   final bool isUpdating;
 
@@ -870,17 +921,17 @@ class UserCreateProfileRouteArgs {
 }
 
 /// generated route for
-/// [_i24.WeekMenuPage]
-class WeekMenuRoute extends _i25.PageRouteInfo<void> {
-  const WeekMenuRoute({List<_i25.PageRouteInfo>? children})
+/// [_i25.WeekMenuPage]
+class WeekMenuRoute extends _i26.PageRouteInfo<void> {
+  const WeekMenuRoute({List<_i26.PageRouteInfo>? children})
     : super(WeekMenuRoute.name, initialChildren: children);
 
   static const String name = 'WeekMenuRoute';
 
-  static _i25.PageInfo page = _i25.PageInfo(
+  static _i26.PageInfo page = _i26.PageInfo(
     name,
     builder: (data) {
-      return const _i24.WeekMenuPage();
+      return const _i25.WeekMenuPage();
     },
   );
 }

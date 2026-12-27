@@ -17,6 +17,7 @@ import 'package:pora/core/internal/router/guard/auth_state.dart';
 
 import '../helpers/fake_password_auth.dart';
 import '../helpers/fake_quick_sign_in.dart';
+import '../helpers/fake_social_auth.dart';
 import '../helpers/fake_tokens.dart';
 import '../helpers/pora_harness.dart';
 
@@ -35,6 +36,7 @@ void main() {
     sessions = FakeQuickSignInRepository();
     device = FakeDeviceAuth();
     tokens = FakeTokens();
+    FakeSocialAuth().register();
     GetIt.I
       ..registerSingleton<AuthState>(AuthState())
       ..registerFactory(() => SignInWithPasswordUseCase(repository: server))

@@ -1282,6 +1282,41 @@
     "passwordToRegister": "Pas de compte ? En créer un",
     "passwordToSignIn": "Déjà un compte ? Se connecter",
     "passwordNoRecovery": "Conservez votre mot de passe : sans lui, ce compte est irrécupérable.",
+    "socialDivider": "Ou continuer avec",
+    "socialSignInWith": "Se connecter avec {provider}",
+    "@socialSignInWith": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "passwordForgot": "Mot de passe oublié ?",
+    "passwordRecoverHint": "Conservez votre mot de passe. Pour pouvoir récupérer l’accès, associez ensuite Telegram : Profil, Identifiant et mot de passe.",
+    "socialTelegramSubtitle": "Appuyez sur Démarrer dans le bot Pora. Il enverra un code : revenez avec son bouton ou saisissez le code ici.",
+    "socialWaitSubtitle": "Confirmez la connexion dans le navigateur. Vous reviendrez ensuite ici.",
+    "socialOpenAgain": "Rouvrir {provider}",
+    "@socialOpenAgain": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "socialRecoverTitle": "Récupérer l’accès",
+    "socialRecoverButton": "Enregistrer et se connecter",
+    "socialLinkTitle": "Associer Telegram",
+    "socialLinkButton": "Associer",
+    "socialContinue": "Continuer",
+    "socialCodeInvalid": "Le code est incorrect ou a expiré. Vérifiez-le ou recommencez",
+    "socialTaken": "Ce compte est déjà associé à un autre utilisateur Pora",
+    "socialNotLinked": "Ce Telegram n’est associé à aucun compte Pora. Connectez-vous autrement ou créez un compte",
+    "socialUnavailable": "Ce mode de connexion est indisponible pour le moment",
+    "socialCancelled": "Connexion annulée",
+    "telegramRecovery": "Récupération via Telegram",
+    "telegramLinkHint": "Associez Telegram pour réinitialiser un mot de passe oublié",
+    "telegramLinkedHint": "Associé. Appuyez pour associer un autre compte",
+    "telegramLinked": "Telegram associé",
     "passwordLoginLabel": "Identifiant",
     "passwordLabel": "Mot de passe",
     "passwordNewLabel": "Nouveau mot de passe",

@@ -1699,6 +1699,81 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сохраните пароль: без него этот аккаунт не восстановить.';
 
   @override
+  String get socialDivider => 'Или войдите через';
+
+  @override
+  String socialSignInWith(String provider) {
+    return 'Вход через $provider';
+  }
+
+  @override
+  String get passwordForgot => 'Забыли пароль?';
+
+  @override
+  String get passwordRecoverHint =>
+      'Сохраните пароль. Чтобы можно было восстановить доступ, потом привяжите Telegram: «Профиль», «Логин и пароль».';
+
+  @override
+  String get socialTelegramSubtitle =>
+      'Нажмите «Запустить» в боте Pora. Он пришлёт код: вернитесь по кнопке из бота или введите код здесь.';
+
+  @override
+  String get socialWaitSubtitle =>
+      'Подтвердите вход в браузере. Потом вы вернётесь сюда.';
+
+  @override
+  String socialOpenAgain(String provider) {
+    return 'Открыть $provider ещё раз';
+  }
+
+  @override
+  String get socialRecoverTitle => 'Восстановление доступа';
+
+  @override
+  String get socialRecoverButton => 'Сохранить и войти';
+
+  @override
+  String get socialLinkTitle => 'Привязать Telegram';
+
+  @override
+  String get socialLinkButton => 'Привязать';
+
+  @override
+  String get socialContinue => 'Продолжить';
+
+  @override
+  String get socialCodeInvalid =>
+      'Код неверный или устарел. Проверьте его или начните заново';
+
+  @override
+  String get socialTaken =>
+      'Этот аккаунт уже привязан к другому пользователю Pora';
+
+  @override
+  String get socialNotLinked =>
+      'Этот Telegram не привязан к аккаунту Pora. Войдите другим способом или создайте аккаунт';
+
+  @override
+  String get socialUnavailable => 'Этот способ входа сейчас недоступен';
+
+  @override
+  String get socialCancelled => 'Вход отменён';
+
+  @override
+  String get telegramRecovery => 'Восстановление через Telegram';
+
+  @override
+  String get telegramLinkHint =>
+      'Привяжите Telegram, чтобы сбросить забытый пароль';
+
+  @override
+  String get telegramLinkedHint =>
+      'Привязан. Нажмите, чтобы привязать другой аккаунт';
+
+  @override
+  String get telegramLinked => 'Telegram привязан';
+
+  @override
   String get passwordLoginLabel => 'Логин';
 
   @override
