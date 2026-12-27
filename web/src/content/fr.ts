@@ -124,7 +124,7 @@ const content: SiteContent = {
         `Écrivez à ${SUPPORT_EMAIL} depuis l’adresse du compte. Si notre réponse ne vous convient pas, vous pouvez saisir l’autorité de protection des données de votre pays.`,
       ] },
       { title: 'Comment nous protégeons les données', body: ['Les connexions à Pora sont chiffrées. Vous vous connectez avec un code à usage unique, un mot de passe ou un service de votre choix. Du mot de passe, nous ne conservons qu’une empreinte (hash). L’accès au serveur est restreint. Aucun service ne peut garantir une sécurité totale. Si une fuite touche vos données, nous vous en informerons comme la loi l’exige.'] },
-      { title: 'Ce qui est stocké dans le navigateur', body: ['Le site garde votre connexion, la langue, le thème et l’historique des notifications dans le stockage local du navigateur. Avant la connexion, il retient que vous êtes déjà venu et, pendant 30 jours, le site ou le lien publicitaire d’où vous venez ; à l’inscription, cette source est enregistrée dans les statistiques du compte. Il n’utilise ni cookies publicitaires ni traceurs tiers. Les données du compte sont effacées du navigateur à la déconnexion.'] },
+      { title: 'Ce qui est stocké dans le navigateur', body: ['Le site garde votre connexion, la langue, le thème, votre choix concernant les cookies et l’historique des notifications dans le stockage local du navigateur. Avant la connexion, il retient que vous êtes déjà venu et, pendant 30 jours, le site ou le lien publicitaire d’où vous venez ; à l’inscription, cette source est enregistrée dans les statistiques du compte. Avec votre accord, le site utilise les cookies analytiques de Yandex Metrika pour mesurer l’audience et améliorer l’interface. Vous pouvez modifier votre choix à tout moment via « Cookies » en pied de page. Les données du compte sont effacées du navigateur à la déconnexion.'] },
       { title: 'Enfants', body: ['Pora n’est pas destinée aux enfants de moins de 16 ans et nous ne collectons pas sciemment leurs données. Si un enfant a créé un compte, écrivez-nous et nous le supprimerons.'] },
       { title: 'Modifications et contact', body: [
         'Si cette politique change, nous mettrons à jour la date en haut de la page. Les changements importants seront annoncés dans l’application ou par e-mail.',
@@ -221,7 +221,14 @@ const content: SiteContent = {
     ],
   },
   legal: { updated: 'Mis à jour', contents: 'Sommaire', license: 'Licence' },
-  footer: { privacy: 'Confidentialité', terms: 'Conditions', rights: 'Droits d’auteur', support: 'Assistance', reserved: 'Tous droits réservés.', madeBy: 'Réalisé par', language: 'Langue' },
+  cookies: {
+    title: 'Consentement aux cookies',
+    text: 'Nous utilisons le stockage nécessaire du navigateur pour le fonctionnement du site et les cookies Yandex Metrika pour l’analyse. Détails dans la',
+    accept: 'Accepter',
+    necessary: 'Essentiels uniquement',
+    policy: 'politique de confidentialité',
+  },
+  footer: { privacy: 'Confidentialité', terms: 'Conditions', rights: 'Droits d’auteur', cookies: 'Cookies', support: 'Assistance', reserved: 'Tous droits réservés.', madeBy: 'Réalisé par', language: 'Langue' },
 };
 
 export default content;

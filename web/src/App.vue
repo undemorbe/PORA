@@ -10,6 +10,7 @@ import { useNotices } from './stores/notices';
 import { usePrefs } from './stores/prefs';
 import { useSession } from './stores/session';
 import { useUsage } from './stores/usage';
+import CookieBanner from './ui/CookieBanner.vue';
 import FeedbackLayer from './ui/FeedbackLayer.vue';
 import { showToast } from './ui/feedback';
 
@@ -69,6 +70,7 @@ onBeforeUnmount(() => {
     </nav>
     <main><RouterView :key="route.path" /></main>
   </div>
+  <CookieBanner />
   <FeedbackLayer />
 </template>
 

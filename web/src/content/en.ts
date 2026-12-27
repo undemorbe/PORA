@@ -124,7 +124,7 @@ const content: SiteContent = {
         `Write to ${SUPPORT_EMAIL} from your account email. If you’re not happy with our reply, you can contact the data protection authority in your country.`,
       ] },
       { title: 'How we protect data', body: ['Connections to Pora are encrypted. You sign in with a one-time code, a password or a service you choose. We store only a hash of your password. Access to the server is restricted. No service can guarantee complete security. If a breach affects your data, we’ll tell you as the law requires.'] },
-      { title: 'What is stored in your browser', body: ['The site keeps your sign-in, language, theme and notification history in the browser’s local storage. Before you sign in it remembers that you have visited and, for 30 days, the site or ad link you came from; when you create an account, that source is saved in its statistics. There are no advertising cookies or third-party trackers on the site. Account data is removed from the browser when you sign out.'] },
+      { title: 'What is stored in your browser', body: ['The site keeps your sign-in, language, theme, cookie choice and notification history in the browser’s local storage. Before you sign in it remembers that you have visited and, for 30 days, the site or ad link you came from; when you create an account, that source is saved in its statistics. With your consent, the site uses Yandex Metrika analytics cookies to understand traffic and improve the experience. You can change your choice anytime via the “Cookies” link in the footer. Account data is removed from the browser when you sign out.'] },
       { title: 'Children', body: ['Pora is not intended for children under 16, and we don’t knowingly collect their data. If a child has created an account, write to us and we’ll delete it.'] },
       { title: 'Changes and contact', body: [
         'If this policy changes, we’ll update the date at the top of the page. We’ll announce important changes in the app or by email.',
@@ -221,7 +221,14 @@ const content: SiteContent = {
     ],
   },
   legal: { updated: 'Updated', contents: 'Contents', license: 'License' },
-  footer: { privacy: 'Privacy', terms: 'Terms', rights: 'Copyright', support: 'Support', reserved: 'All rights reserved.', madeBy: 'Made by', language: 'Language' },
+  cookies: {
+    title: 'Cookie consent',
+    text: 'We use necessary browser storage to run the site and Yandex Metrika cookies for analytics. Learn more in our',
+    accept: 'Accept',
+    necessary: 'Necessary only',
+    policy: 'Privacy Policy',
+  },
+  footer: { privacy: 'Privacy', terms: 'Terms', rights: 'Copyright', cookies: 'Cookies', support: 'Support', reserved: 'All rights reserved.', madeBy: 'Made by', language: 'Language' },
 };
 
 export default content;

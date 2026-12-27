@@ -124,7 +124,7 @@ const content: SiteContent = {
         `请用账户邮箱写信至 ${SUPPORT_EMAIL}。如果对答复不满意，你可以向所在国家的数据保护机构投诉。`,
       ] },
       { title: '我们如何保护数据', body: ['与 Pora 的连接经过加密。登录使用一次性验证码、密码或你选择的第三方服务。我们只保存密码的哈希值。服务器访问受到限制。没有任何服务能保证绝对安全。如果数据泄露影响到你，我们会依法通知你。'] },
-      { title: '浏览器中保存的内容', body: ['网站会在浏览器本地存储中保存登录状态、语言、主题和通知记录。登录前，网站会记住你曾经来访，并在 30 天内记住你来自哪个网站或广告链接；注册时，该来源会保存到账户的统计中。网站没有广告 Cookie，也没有第三方跟踪器。退出登录后，账户数据会从浏览器中清除。'] },
+      { title: '浏览器中保存的内容', body: ['网站会在浏览器本地存储中保存登录状态、语言、主题、Cookie 偏好和通知记录。登录前，网站会记住你曾经来访，并在 30 天内记住你来自哪个网站或广告链接；注册时，该来源会保存到账户的统计中。在获得你的同意后，网站会使用 Yandex Metrika 分析 Cookie 统计访问情况并改进体验。你可以随时通过页脚的“Cookie”链接更改选择。退出登录后，账户数据会从浏览器中清除。'] },
       { title: '儿童', body: ['Pora 不面向 16 岁以下儿童，我们也不会故意收集他们的数据。如果有儿童创建了账户，请写信给我们，我们会将其删除。'] },
       { title: '变更与联系', body: [
         '如果本政策发生变化，我们会更新页面顶部的日期。重要变更会通过应用或邮件通知。',
@@ -221,7 +221,14 @@ const content: SiteContent = {
     ],
   },
   legal: { updated: '更新日期', contents: '目录', license: '许可证' },
-  footer: { privacy: '隐私', terms: '条款', rights: '版权', support: '支持', reserved: '保留所有权利。', madeBy: '制作：', language: '语言' },
+  cookies: {
+    title: 'Cookie 同意',
+    text: '我们使用必要的浏览器存储来保证网站运行，并在你同意后使用 Yandex Metrika 分析 Cookie。详情请参阅',
+    accept: '接受',
+    necessary: '仅必要项',
+    policy: '隐私政策',
+  },
+  footer: { privacy: '隐私', terms: '条款', rights: '版权', cookies: 'Cookie', support: '支持', reserved: '保留所有权利。', madeBy: '制作：', language: '语言' },
 };
 
 export default content;

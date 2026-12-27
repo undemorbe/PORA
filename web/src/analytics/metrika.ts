@@ -7,6 +7,8 @@ export const DEFAULT_METRIKA_ID = '115977721';
 const TAG_BASE = 'https://mc.yandex.ru/metrika/tag.js';
 const CRAWLER = /bot|crawl|spider|slurp|preview|headless|lighthouse/i;
 
+import { hasAnalyticsConsent } from '../domain/consent';
+
 type YmFn = ((...args: unknown[]) => void) & { a?: unknown[][]; l?: number };
 
 declare global {
@@ -42,6 +44,7 @@ export function initMetrika(
 ): boolean {
   if (counterId !== null) return true;
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  if (!hasAnalyticsConsent()) return false;
   if (CRAWLER.test(navigator.userAgent)) return false;
 
   const id = parseCounterId(rawId);
