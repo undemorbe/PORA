@@ -27,6 +27,8 @@ import type {
   AdminUserDetail,
   AdminUsersPage,
   AiRouteRequest,
+  AudiencePreview,
+  BroadcastAudience,
   BroadcastItem,
   BroadcastRequest,
   Expense,
@@ -117,4 +119,6 @@ export const adminApi = {
       body: extra ? { title, body, ...extra } : { title, body },
     }),
   broadcasts: () => apiFetch<AdminBroadcasts>('/api/admin/broadcasts'),
+  broadcastAudience: (audience: BroadcastAudience) =>
+    apiFetch<AudiencePreview>('/api/admin/broadcasts/audience', { method: 'POST', body: audience }),
 };

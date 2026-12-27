@@ -251,6 +251,27 @@ export interface FinanceTotals {
 
 export type BroadcastChannel = 'push' | 'in_app' | 'email';
 
+export type AudienceActivity = '' | 'active' | 'inactive' | 'never_logged_in';
+export type AudienceSubscription = '' | 'premium' | 'paid' | 'free' | 'expired';
+export type AudienceLists = '' | 'has_lists' | 'no_lists';
+export type AudienceFamily = '' | 'in_family' | 'solo';
+
+export interface BroadcastAudience {
+  activity?: AudienceActivity;
+  'activity-days'?: number;
+  subscription?: AudienceSubscription;
+  lists?: AudienceLists;
+  family?: AudienceFamily;
+  'registered-days'?: number;
+  'has-email'?: boolean;
+}
+
+export interface AudiencePreview {
+  total: number;
+  'with-email': number;
+  'with-push': number;
+}
+
 export interface BroadcastRequest {
   title: string;
   body: string;
@@ -258,6 +279,7 @@ export interface BroadcastRequest {
   deeplink?: string;
   'action-label'?: string;
   'email-subject'?: string;
+  audience?: BroadcastAudience;
 }
 
 export interface BroadcastItem {
@@ -268,6 +290,7 @@ export interface BroadcastItem {
   'action-label'?: string;
   'email-subject'?: string;
   channels: BroadcastChannel[];
+  audience?: BroadcastAudience;
   'push-sent': number;
   'email-sent': number;
   'email-failed': number;

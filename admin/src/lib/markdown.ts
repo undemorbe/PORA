@@ -64,6 +64,12 @@ export function renderMarkdown(src: string): string {
       parts.push(`<h1>${formatInline(escapeHtml(line.slice(2)))}</h1>`);
       continue;
     }
+    if (line.startsWith('> ')) {
+      flushPara();
+      closeList();
+      parts.push(`<blockquote>${formatInline(escapeHtml(line.slice(2).trim()))}</blockquote>`);
+      continue;
+    }
     if (line.startsWith('- ') || line.startsWith('* ')) {
       flushPara();
       if (!inList) {
@@ -89,7 +95,7 @@ export function stripMarkdown(src: string): string {
     .map((l) =>
       l
         .trim()
-        .replace(/^(#{1,3}|[-*])\s+/, '')
+        .replace(/^(#{1,3}|[-*>])\s+/, '')
         .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1')
         .replace(/`([^`\n]+?)`/g, '$1')
         .replace(/\*\*(.+?)\*\*/g, '$1')

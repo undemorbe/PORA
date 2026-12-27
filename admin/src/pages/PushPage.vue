@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue';
 import { adminApi } from '../api/endpoints';
-import type { BroadcastChannel, BroadcastItem } from '../api/types';
+import type {
+  AudienceActivity,
+  AudienceFamily,
+  AudienceLists,
+  AudiencePreview,
+  AudienceSubscription,
+  BroadcastAudience,
+  BroadcastChannel,
+  BroadcastItem,
+} from '../api/types';
 import { renderMarkdown, stripMarkdown } from '../lib/markdown';
 import { errorText } from '../query';
 
@@ -28,6 +37,33 @@ const CHANNEL_LABELS: Record<BroadcastChannel, string> = {
   email: 'Почта (email)',
 };
 
+const ACTIVITY_OPTIONS: { value: AudienceActivity; label: string }[] = [
+  { value: '', label: 'Любая активность' },
+  { value: 'active', label: 'Входил за последние N дней' },
+  { value: 'inactive', label: 'Не входил более N дней' },
+  { value: 'never_logged_in', label: 'Ни разу не входил' },
+];
+
+const SUBSCRIPTION_OPTIONS: { value: AudienceSubscription; label: string }[] = [
+  { value: '', label: 'Любая подписка' },
+  { value: 'premium', label: 'Активный Premium' },
+  { value: 'paid', label: 'Покупал подписку' },
+  { value: 'free', label: 'Без подписки' },
+  { value: 'expired', label: 'Подписка истекла' },
+];
+
+const LISTS_OPTIONS: { value: AudienceLists; label: string }[] = [
+  { value: '', label: 'Списки: любые' },
+  { value: 'has_lists', label: 'Есть списки покупок' },
+  { value: 'no_lists', label: 'Нет списков' },
+];
+
+const FAMILY_OPTIONS: { value: AudienceFamily; label: string }[] = [
+  { value: '', label: 'Семья: любая' },
+  { value: 'in_family', label: 'В семье' },
+  { value: 'solo', label: 'Без семьи' },
+];
+
 const title = ref('');
 const body = ref('');
 const channels = ref<BroadcastChannel[]>(['push']);
@@ -36,6 +72,19 @@ const customDeeplink = ref('');
 const actionLabel = ref('');
 const emailSubject = ref('');
 const previewTab = ref<BroadcastChannel>('push');
+
+// Фильтры аудитории
+const activity = ref<AudienceActivity>('');
+const activityDays = ref(7);
+const subscription = ref<AudienceSubscription>('');
+const listsFilter = ref<AudienceLists>('');
+const familyFilter = ref<AudienceFamily>('');
+const registeredDays = ref(0);
+const onlyWithEmail = ref(false);
+
+const audiencePreview = ref<AudiencePreview | null>(null);
+const audienceLoading = ref(false);
+const audienceError = ref('');
 
 const confirming = ref(false);
 const busy = ref(false);
@@ -62,6 +111,24 @@ const resolvedDeeplink = computed(() => {
   return deeplinkPreset.value;
 });
 
+const builtAudience = computed<BroadcastAudience | null>(() => {
+  const out: BroadcastAudience = {};
+  if (activity.value) {
+    out.activity = activity.value;
+    if (activity.value === 'active' || activity.value === 'inactive') {
+      out['activity-days'] = Math.max(1, Math.min(365, Number(activityDays.value) || 7));
+    }
+  }
+  if (subscription.value) out.subscription = subscription.value;
+  if (listsFilter.value) out.lists = listsFilter.value;
+  if (familyFilter.value) out.family = familyFilter.value;
+  if (Number(registeredDays.value) > 0) {
+    out['registered-days'] = Math.max(1, Math.min(365, Number(registeredDays.value)));
+  }
+  if (onlyWithEmail.value) out['has-email'] = true;
+  return Object.keys(out).length > 0 ? out : null;
+});
+
 const ready = computed(
   () =>
     channels.value.length > 0 &&
@@ -83,6 +150,30 @@ function toggleChannel(ch: BroadcastChannel) {
   } else {
     channels.value = [...channels.value, ch];
     previewTab.value = ch;
+  }
+}
+
+function resetAudience() {
+  activity.value = '';
+  activityDays.value = 7;
+  subscription.value = '';
+  listsFilter.value = '';
+  familyFilter.value = '';
+  registeredDays.value = 0;
+  onlyWithEmail.value = false;
+  audiencePreview.value = null;
+  audienceError.value = '';
+}
+
+async function checkAudience() {
+  audienceLoading.value = true;
+  audienceError.value = '';
+  try {
+    audiencePreview.value = await adminApi.broadcastAudience(builtAudience.value ?? {});
+  } catch (e) {
+    audienceError.value = errorText(e);
+  } finally {
+    audienceLoading.value = false;
   }
 }
 
@@ -123,12 +214,14 @@ async function send() {
       deeplink?: string;
       'action-label'?: string;
       'email-subject'?: string;
+      audience?: BroadcastAudience;
     } = {};
 
     if (!isPushOnly.value) extra.channels = [...channels.value];
     if (resolvedDeeplink.value) extra.deeplink = resolvedDeeplink.value;
     if (actionLabel.value.trim()) extra['action-label'] = actionLabel.value.trim();
     if (hasEmail.value && emailSubject.value.trim()) extra['email-subject'] = emailSubject.value.trim();
+    if (builtAudience.value) extra.audience = builtAudience.value;
 
     const hasExtra = Object.keys(extra).length > 0;
     const res = await adminApi.push(cleanTitle, cleanBody, hasExtra ? extra : undefined);
@@ -166,6 +259,30 @@ async function loadHistory() {
   }
 }
 
+function formatAudience(a?: BroadcastAudience): string {
+  if (!a) return 'Все';
+  const tags: string[] = [];
+  if (a.activity === 'active') tags.push(`входил ≤${a['activity-days'] ?? 7}д`);
+  else if (a.activity === 'inactive') tags.push(`не входил >${a['activity-days'] ?? 7}д`);
+  else if (a.activity === 'never_logged_in') tags.push('не входил ни разу');
+
+  if (a.subscription === 'premium') tags.push('Premium');
+  else if (a.subscription === 'paid') tags.push('покупал');
+  else if (a.subscription === 'free') tags.push('без подписки');
+  else if (a.subscription === 'expired') tags.push('истекла подписка');
+
+  if (a.lists === 'has_lists') tags.push('есть списки');
+  else if (a.lists === 'no_lists') tags.push('нет списков');
+
+  if (a.family === 'in_family') tags.push('в семье');
+  else if (a.family === 'solo') tags.push('без семьи');
+
+  if (a['registered-days']) tags.push(`рег. ≤${a['registered-days']}д`);
+  if (a['has-email']) tags.push('с почтой');
+
+  return tags.length > 0 ? tags.join(', ') : 'Все';
+}
+
 function formatDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
@@ -194,7 +311,7 @@ function formatDate(iso: string): string {
             </button>
           </div>
           <span v-if="hasEmail" class="muted">
-            Письма получат пользователи, у которых к аккаунту привязана почта.
+            Письма получат пользователи из выбранной аудитории, у которых к аккаунту привязана почта.
           </span>
         </div>
 
@@ -209,7 +326,7 @@ function formatDate(iso: string): string {
         </label>
 
         <div class="field">
-          <span>Текст (поддерживается Markdown: **жирный**, *курсив*, списки, [ссылка](url))</span>
+          <span>Текст (поддерживается Markdown: **жирный**, *курсив*, списки, > цитата, [ссылка](url))</span>
           <div class="md-toolbar">
             <button type="button" class="chip" :disabled="confirming" @click="insertSnippet('**', '**')">
               Жирный
@@ -222,6 +339,9 @@ function formatDate(iso: string): string {
             </button>
             <button type="button" class="chip" :disabled="confirming" @click="insertSnippet('- ')">
               Список
+            </button>
+            <button type="button" class="chip" :disabled="confirming" @click="insertSnippet('> ')">
+              Цитата
             </button>
             <button
               type="button"
@@ -266,15 +386,112 @@ function formatDate(iso: string): string {
           />
         </label>
 
+        <div class="audience-box">
+          <div class="card-head" style="margin-bottom: 0">
+            <h2>Аудитория (фильтры)</h2>
+            <div class="chips">
+              <button
+                v-if="builtAudience"
+                type="button"
+                class="chip"
+                :disabled="confirming"
+                @click="resetAudience"
+              >
+                Сбросить
+              </button>
+              <button
+                type="button"
+                class="btn"
+                :disabled="audienceLoading || confirming"
+                @click="checkAudience"
+              >
+                {{ audienceLoading ? 'Считаем...' : 'Посчитать охват' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Активность</span>
+              <select v-model="activity" class="input" :disabled="confirming" aria-label="Активность">
+                <option v-for="o in ACTIVITY_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
+              </select>
+            </label>
+            <label v-if="activity === 'active' || activity === 'inactive'" class="field" style="max-width: 120px">
+              <span>Дней (N)</span>
+              <input
+                v-model.number="activityDays"
+                type="number"
+                min="1"
+                max="365"
+                class="input"
+                :disabled="confirming"
+              />
+            </label>
+            <label class="field">
+              <span>Подписка / покупки</span>
+              <select v-model="subscription" class="input" :disabled="confirming" aria-label="Подписка">
+                <option v-for="o in SUBSCRIPTION_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Списки покупок</span>
+              <select v-model="listsFilter" class="input" :disabled="confirming" aria-label="Списки покупок">
+                <option v-for="o in LISTS_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Семья</span>
+              <select v-model="familyFilter" class="input" :disabled="confirming" aria-label="Семья">
+                <option v-for="o in FAMILY_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
+              </select>
+            </label>
+            <label class="field" style="max-width: 160px">
+              <span>Регистрация за (дней, 0 = все)</span>
+              <input
+                v-model.number="registeredDays"
+                type="number"
+                min="0"
+                max="365"
+                class="input"
+                :disabled="confirming"
+              />
+            </label>
+          </div>
+
+          <div class="chips">
+            <button
+              type="button"
+              class="chip"
+              :aria-pressed="onlyWithEmail"
+              :disabled="confirming"
+              @click="onlyWithEmail = !onlyWithEmail"
+            >
+              Только с почтой
+            </button>
+          </div>
+
+          <p v-if="audiencePreview" class="muted" style="margin: 0">
+            Подходит пользователей: <strong>{{ audiencePreview.total }}</strong>
+            (с почтой: {{ audiencePreview['with-email'] }}, с push: {{ audiencePreview['with-push'] }})
+          </p>
+          <p v-if="audienceError" class="error-text">{{ audienceError }}</p>
+        </div>
+
         <div v-if="confirming" role="group" aria-label="Подтверждение" class="chips">
           <span>
-            Рассылка уйдёт в выбранные каналы ({{ channels.map((c) => CHANNEL_LABELS[c]).join(', ') }}). Отменить
-            после отправки нельзя.
+            Рассылка уйдёт в выбранные каналы ({{ channels.map((c) => CHANNEL_LABELS[c]).join(', ') }}), аудитория:
+            {{ formatAudience(builtAudience ?? undefined) }}. Отменить после отправки нельзя.
           </span>
           <button ref="cancel" type="button" class="btn" :disabled="busy" @click="confirming = false">Отмена</button>
           <button type="button" class="btn btn-danger" :disabled="busy" @click="send">Да, отправить</button>
         </div>
-        <button v-else type="submit" class="btn btn-primary" :disabled="!ready">Отправить всем</button>
+        <button v-else type="submit" class="btn btn-primary" :disabled="!ready">
+          {{ builtAudience ? 'Отправить сегменту' : 'Отправить всем' }}
+        </button>
 
         <p v-if="sent" class="success-text" role="status">
           Рассылка отправлена
@@ -290,27 +507,11 @@ function formatDate(iso: string): string {
         <header class="card-head">
           <h2>Предпросмотр</h2>
           <div class="segmented" role="group" aria-label="Формат предпросмотра">
-            <button
-              type="button"
-              :aria-pressed="previewTab === 'push'"
-              @click="previewTab = 'push'"
-            >
-              Push
-            </button>
-            <button
-              type="button"
-              :aria-pressed="previewTab === 'in_app'"
-              @click="previewTab = 'in_app'"
-            >
+            <button type="button" :aria-pressed="previewTab === 'push'" @click="previewTab = 'push'">Push</button>
+            <button type="button" :aria-pressed="previewTab === 'in_app'" @click="previewTab = 'in_app'">
               В приложении
             </button>
-            <button
-              type="button"
-              :aria-pressed="previewTab === 'email'"
-              @click="previewTab = 'email'"
-            >
-              Email
-            </button>
+            <button type="button" :aria-pressed="previewTab === 'email'" @click="previewTab = 'email'">Email</button>
           </div>
         </header>
 
@@ -329,11 +530,14 @@ function formatDate(iso: string): string {
 
         <div v-else class="email-preview">
           <div class="email-preview-head">
-            <span class="email-preview-dot" />
-            <span>Pora</span>
+            <span class="email-preview-brand">
+              <span class="email-preview-dot" />
+              <span>Pora</span>
+            </span>
+            <span class="email-preview-pill">Новости Pora</span>
           </div>
           <div class="email-preview-body">
-            <strong>{{ title.trim() || 'Заголовок' }}</strong>
+            <strong style="font-size: 18px">{{ title.trim() || 'Заголовок' }}</strong>
             <div class="md-preview" v-html="renderedMarkdown" />
             <span v-if="resolvedDeeplink" class="email-preview-cta">
               {{ actionLabel.trim() || 'Открыть в Pora' }}
@@ -363,6 +567,7 @@ function formatDate(iso: string): string {
             <tr>
               <th>Дата</th>
               <th>Заголовок</th>
+              <th>Аудитория</th>
               <th>Каналы</th>
               <th>Deeplink</th>
               <th>Push</th>
@@ -374,6 +579,7 @@ function formatDate(iso: string): string {
             <tr v-for="b in history" :key="b.id">
               <td>{{ formatDate(b['created-at']) }}</td>
               <td>{{ b.title }}</td>
+              <td>{{ formatAudience(b.audience) }}</td>
               <td>
                 <span v-for="c in b.channels" :key="c" class="badge" style="margin-right: 4px">
                   {{ CHANNEL_LABELS[c] || c }}
