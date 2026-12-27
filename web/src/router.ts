@@ -15,6 +15,8 @@ export const router = createRouter({
     { path: '/support', name: 'SupportRoute', component: () => import('./pages/SupportPage.vue'), meta: { public: true, bare: true } },
     { path: '/login', name: 'AuthRoute', component: () => import('./pages/LoginPage.vue'), meta: { public: true, bare: true } },
     { path: '/login/password', name: 'PasswordAuthRoute', component: () => import('./pages/PasswordLoginPage.vue'), meta: { public: true, bare: true } },
+    // Сюда возвращают Google, Apple и бот: код приходит в #code.
+    { path: '/login/return', name: 'SocialAuthRoute', component: () => import('./pages/SocialAuthPage.vue'), meta: { public: true, bare: true } },
     { path: '/welcome', name: 'UserCreateProfileRoute', component: () => import('./pages/ProfilePage.vue'), meta: { bare: true } },
     { path: '/', name: 'GroupsRoute', component: () => import('./pages/ListsPage.vue') },
     { path: '/lists/:id', name: 'ListRoute', component: () => import('./pages/ListPage.vue'), props: true },

@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import type { SocialProvider } from '../api/types';
 import { loginError, newPasswordError, signInError } from '../domain/signInRules';
+import { beginSocial, socialError, socialProviders } from '../domain/socialAuth';
 import { t } from '../i18n';
 import { nextPath } from '../router';
 import { useSession } from '../stores/session';
 import AuthFrame from '../ui/AuthFrame.vue';
 import LoginField from '../ui/LoginField.vue';
 import PasswordField from '../ui/PasswordField.vue';
+import SocialButtons from '../ui/SocialButtons.vue';
 
 const session = useSession();
 const route = useRoute();
@@ -17,6 +20,24 @@ const login = ref('');
 const password = ref('');
 const errors = reactive({ login: '', password: '', form: '' });
 const busy = ref(false);
+const providers = ref<SocialProvider[]>([]);
+void socialProviders().then((enabled) => (providers.value = enabled));
+/** Пароль восстанавливается только через бота. */
+const canRecover = computed(() => providers.value.includes('telegram'));
+
+async function recover(): Promise<void> {
+  if (busy.value) return;
+  busy.value = true;
+  errors.form = '';
+  try {
+    await beginSocial({ provider: 'telegram', purpose: 'recover', next: nextPath(route) });
+    await router.push({ name: 'SocialAuthRoute' });
+  } catch (e) {
+    errors.form = socialError(e);
+  } finally {
+    busy.value = false;
+  }
+}
 
 function toggle(): void {
   creating.value = !creating.value;
@@ -58,11 +79,13 @@ async function submit(): Promise<void> {
       </div>
       <LoginField v-model="login" :error="errors.login" />
       <PasswordField v-model="password" :label="t('passwordLabel')" :autocomplete="creating ? 'new-password' : 'current-password'" :error="errors.password" :hint="creating ? t('passwordTooShort') : ''" />
-      <p v-if="creating" class="small muted">{{ t('passwordNoRecovery') }}</p>
+      <p v-if="creating" class="small muted">{{ t(canRecover ? 'passwordRecoverHint' : 'passwordNoRecovery') }}</p>
       <p v-if="errors.form" class="danger" role="alert">{{ errors.form }}</p>
       <button class="btn primary" :disabled="busy">{{ t(creating ? 'passwordRegisterButton' : 'passwordSignInButton') }}</button>
+      <button v-if="canRecover && !creating" class="btn text" type="button" data-recover :disabled="busy" @click="recover">{{ t('passwordForgot') }}</button>
       <button class="btn text" type="button" :disabled="busy" @click="toggle">{{ t(creating ? 'passwordToSignIn' : 'passwordToRegister') }}</button>
       <RouterLink class="btn text" :to="{ name: 'AuthRoute', query: route.query }">{{ t('back') }}</RouterLink>
+      <SocialButtons :providers="providers" />
     </form>
   </AuthFrame>
 </template>

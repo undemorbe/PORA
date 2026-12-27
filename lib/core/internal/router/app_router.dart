@@ -23,6 +23,7 @@ class AppRouter extends RootStackRouter {
       path: "/${OTPConfirmationRoute.name}",
     ),
     AutoRoute(page: PasswordAuthRoute.page, path: "/${PasswordAuthRoute.name}"),
+    AutoRoute(page: SocialAuthRoute.page, path: "/${SocialAuthRoute.name}"),
     AutoRoute(
       page: MainShellRoute.page,
       path: "/main",

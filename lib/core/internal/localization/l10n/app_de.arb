@@ -1282,6 +1282,41 @@
     "passwordToRegister": "Kein Konto? Jetzt erstellen",
     "passwordToSignIn": "Schon ein Konto? Anmelden",
     "passwordNoRecovery": "Merk dir das Passwort: Ohne es lässt sich dieses Konto nicht wiederherstellen.",
+    "socialDivider": "Oder weiter mit",
+    "socialSignInWith": "Mit {provider} anmelden",
+    "@socialSignInWith": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "passwordForgot": "Passwort vergessen?",
+    "passwordRecoverHint": "Merk dir das Passwort. Damit du den Zugang wiederherstellen kannst, verknüpfe danach Telegram: Profil, Login und Passwort.",
+    "socialTelegramSubtitle": "Tippe im Pora-Bot auf „Starten“. Er schickt einen Code: Kehre über seine Schaltfläche zurück oder gib den Code hier ein.",
+    "socialWaitSubtitle": "Bestätige die Anmeldung im Browser. Danach kommst du hierher zurück.",
+    "socialOpenAgain": "{provider} erneut öffnen",
+    "@socialOpenAgain": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "socialRecoverTitle": "Zugang wiederherstellen",
+    "socialRecoverButton": "Speichern und anmelden",
+    "socialLinkTitle": "Telegram verknüpfen",
+    "socialLinkButton": "Verknüpfen",
+    "socialContinue": "Weiter",
+    "socialCodeInvalid": "Der Code ist falsch oder abgelaufen. Prüfe ihn oder beginne von vorn",
+    "socialTaken": "Dieses Konto ist bereits mit einem anderen Pora-Nutzer verknüpft",
+    "socialNotLinked": "Dieses Telegram ist mit keinem Pora-Konto verknüpft. Melde dich anders an oder erstelle ein Konto",
+    "socialUnavailable": "Diese Anmeldung ist gerade nicht verfügbar",
+    "socialCancelled": "Anmeldung abgebrochen",
+    "telegramRecovery": "Wiederherstellung über Telegram",
+    "telegramLinkHint": "Verknüpfe Telegram, um ein vergessenes Passwort zurückzusetzen",
+    "telegramLinkedHint": "Verknüpft. Tippe, um ein anderes Konto zu verknüpfen",
+    "telegramLinked": "Telegram verknüpft",
     "passwordLoginLabel": "Login",
     "passwordLabel": "Passwort",
     "passwordNewLabel": "Neues Passwort",

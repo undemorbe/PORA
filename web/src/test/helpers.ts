@@ -12,14 +12,16 @@ export const item = (id: string, fields: Partial<Item> = {}): Item => ({
 
 type Routes = Record<string, (body: never, url: string) => unknown>;
 
+/** Уходят фоном со страниц гостя: видны только тестам, которые их ждут. */
+const background = new Set(['POST /visits', 'GET /authorize/social/providers']);
+
 /** Бэкенд из ответов «МЕТОД /путь»; Response возвращается как есть. */
 export function backend(routes: Routes) {
   const calls: { key: string; body: unknown }[] = [];
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit = {}) => {
     const key = `${init.method ?? 'GET'} ${url.replace(/^\/api/, '')}`;
     const body = typeof init.body === 'string' ? JSON.parse(init.body) : init.body;
-    // Посещения уходят фоном при любом переходе гостя: видны тестам, которые их ждут.
-    if (key !== 'POST /visits' || routes[key]) calls.push({ key, body });
+    if (!background.has(key) || routes[key]) calls.push({ key, body });
     const result = routes[key]?.(body as never, url);
     if (result instanceof Response) return result;
     return routes[key] ? Response.json(result ?? {}) : new Response('{}', { status: 404 });

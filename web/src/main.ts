@@ -6,6 +6,7 @@ import { initLocale } from './i18n';
 import { router } from './router';
 import './styles.css';
 
-captureAttribution(location.href, document.referrer);
+// Возврат из Google, Apple или бота — не источник перехода.
+captureAttribution(location.href, location.pathname === '/login/return' ? '' : document.referrer);
 await initLocale();
 createApp(App).use(createPinia()).use(router).mount('#app');

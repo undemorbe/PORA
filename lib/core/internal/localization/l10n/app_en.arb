@@ -1678,6 +1678,41 @@
     "passwordToRegister": "No account? Create one",
     "passwordToSignIn": "Already have an account? Sign in",
     "passwordNoRecovery": "Save your password: this account can't be recovered without it.",
+    "socialDivider": "Or continue with",
+    "socialSignInWith": "Sign in with {provider}",
+    "@socialSignInWith": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "passwordForgot": "Forgot your password?",
+    "passwordRecoverHint": "Save your password. To be able to restore access, link Telegram afterwards: Profile, Login and password.",
+    "socialTelegramSubtitle": "Tap Start in the Pora bot. It will send a code: return with its button or enter the code here.",
+    "socialWaitSubtitle": "Confirm the sign-in in the browser. You'll come back here automatically.",
+    "socialOpenAgain": "Open {provider} again",
+    "@socialOpenAgain": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "socialRecoverTitle": "Restore access",
+    "socialRecoverButton": "Save and sign in",
+    "socialLinkTitle": "Link Telegram",
+    "socialLinkButton": "Link",
+    "socialContinue": "Continue",
+    "socialCodeInvalid": "The code is wrong or has expired. Check it or start again",
+    "socialTaken": "This account is already linked to another Pora user",
+    "socialNotLinked": "This Telegram isn't linked to a Pora account. Create an account or sign in another way",
+    "socialUnavailable": "This sign-in method is unavailable right now",
+    "socialCancelled": "Sign-in was cancelled",
+    "telegramRecovery": "Recovery through Telegram",
+    "telegramLinkHint": "Link Telegram to reset a forgotten password",
+    "telegramLinkedHint": "Linked. Tap to link another account",
+    "telegramLinked": "Telegram linked",
     "passwordLoginLabel": "Login",
     "passwordLabel": "Password",
     "passwordNewLabel": "New password",

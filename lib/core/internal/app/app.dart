@@ -3,6 +3,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:pora/core/features/auth_and_validation/domain/service/social_returns.dart';
 import 'package:pora/core/internal/analytics/analytics_observer.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
@@ -76,6 +77,8 @@ class MainApp extends StatelessWidget {
                 InvitationConnectRoute(linkCode: code),
               ]);
             } else {
+              // Возврат из браузера или бота подхватит экран входа.
+              injectionContainer.getIt<SocialReturns>().accept(deepLink.uri);
               // На ходу `defaultPath` заново открыл бы splash; тапы по
               // виджету разбирает HomeWidgetLinks.
               return deepLink.initial ? DeepLink.defaultPath : DeepLink.none;

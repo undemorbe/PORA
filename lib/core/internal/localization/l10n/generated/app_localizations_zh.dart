@@ -1599,6 +1599,75 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordNoRecovery => '请保存好密码：忘记密码后无法找回此账号。';
 
   @override
+  String get socialDivider => '或使用以下方式登录';
+
+  @override
+  String socialSignInWith(String provider) {
+    return '通过 $provider 登录';
+  }
+
+  @override
+  String get passwordForgot => '忘记密码？';
+
+  @override
+  String get passwordRecoverHint =>
+      '请保存好密码。为便于日后找回账号，请随后绑定 Telegram：个人资料 - 用户名和密码。';
+
+  @override
+  String get socialTelegramSubtitle =>
+      '在 Pora 机器人中点击“开始”。它会发送验证码：点击机器人中的按钮返回，或在此输入验证码。';
+
+  @override
+  String get socialWaitSubtitle => '请在浏览器中确认登录，之后会返回这里。';
+
+  @override
+  String socialOpenAgain(String provider) {
+    return '再次打开 $provider';
+  }
+
+  @override
+  String get socialRecoverTitle => '找回账号';
+
+  @override
+  String get socialRecoverButton => '保存并登录';
+
+  @override
+  String get socialLinkTitle => '绑定 Telegram';
+
+  @override
+  String get socialLinkButton => '绑定';
+
+  @override
+  String get socialContinue => '继续';
+
+  @override
+  String get socialCodeInvalid => '验证码错误或已过期。请检查或重新开始';
+
+  @override
+  String get socialTaken => '该账号已绑定其他 Pora 用户';
+
+  @override
+  String get socialNotLinked => '此 Telegram 未绑定 Pora 账号。请用其他方式登录或创建账号';
+
+  @override
+  String get socialUnavailable => '此登录方式暂不可用';
+
+  @override
+  String get socialCancelled => '登录已取消';
+
+  @override
+  String get telegramRecovery => '通过 Telegram 找回账号';
+
+  @override
+  String get telegramLinkHint => '绑定 Telegram，以便重置忘记的密码';
+
+  @override
+  String get telegramLinkedHint => '已绑定。点击可更换账号';
+
+  @override
+  String get telegramLinked => 'Telegram 已绑定';
+
+  @override
   String get passwordLoginLabel => '用户名';
 
   @override

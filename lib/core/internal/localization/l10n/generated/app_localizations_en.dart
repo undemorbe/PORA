@@ -1676,6 +1676,80 @@ class AppLocalizationsEn extends AppLocalizations {
       'Save your password: this account can\'t be recovered without it.';
 
   @override
+  String get socialDivider => 'Or continue with';
+
+  @override
+  String socialSignInWith(String provider) {
+    return 'Sign in with $provider';
+  }
+
+  @override
+  String get passwordForgot => 'Forgot your password?';
+
+  @override
+  String get passwordRecoverHint =>
+      'Save your password. To be able to restore access, link Telegram afterwards: Profile, Login and password.';
+
+  @override
+  String get socialTelegramSubtitle =>
+      'Tap Start in the Pora bot. It will send a code: return with its button or enter the code here.';
+
+  @override
+  String get socialWaitSubtitle =>
+      'Confirm the sign-in in the browser. You\'ll come back here automatically.';
+
+  @override
+  String socialOpenAgain(String provider) {
+    return 'Open $provider again';
+  }
+
+  @override
+  String get socialRecoverTitle => 'Restore access';
+
+  @override
+  String get socialRecoverButton => 'Save and sign in';
+
+  @override
+  String get socialLinkTitle => 'Link Telegram';
+
+  @override
+  String get socialLinkButton => 'Link';
+
+  @override
+  String get socialContinue => 'Continue';
+
+  @override
+  String get socialCodeInvalid =>
+      'The code is wrong or has expired. Check it or start again';
+
+  @override
+  String get socialTaken =>
+      'This account is already linked to another Pora user';
+
+  @override
+  String get socialNotLinked =>
+      'This Telegram isn\'t linked to a Pora account. Create an account or sign in another way';
+
+  @override
+  String get socialUnavailable =>
+      'This sign-in method is unavailable right now';
+
+  @override
+  String get socialCancelled => 'Sign-in was cancelled';
+
+  @override
+  String get telegramRecovery => 'Recovery through Telegram';
+
+  @override
+  String get telegramLinkHint => 'Link Telegram to reset a forgotten password';
+
+  @override
+  String get telegramLinkedHint => 'Linked. Tap to link another account';
+
+  @override
+  String get telegramLinked => 'Telegram linked';
+
+  @override
   String get passwordLoginLabel => 'Login';
 
   @override

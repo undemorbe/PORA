@@ -1,26 +1,36 @@
-Pora is a shared shopping list for couples, families and flatmates.
+You are at the checkout when someone at home remembers the sour cream. With Pora there is no need to call: they add it to the list, and it shows up on your screen.
+
+Pora is a shared shopping list for couples, families and flatmates. Instead of lines of text you get colorful product tiles, so you can see what you need at a glance.
 
 ONE LIST FOR EVERYONE
-• Create a family group and invite members with a link or QR code
-• Changes sync in real time — see who added what
-• Personal lists for things only you need
-• Sections, quantities, urgent items and swipe actions
+• Invite your family with a link or QR code
+• Changes arrive right away, and you can see who added what
+• Separate lists for the cabin, the party or the cat, shared or personal
+• Quantities, sections and an urgent mark
 
-RECIPE → LIST IN SECONDS
-• Share a recipe link from your browser or YouTube to Pora
-• Pora extracts the ingredients and adds them to the list you choose
-• Items you already have on the list are not duplicated
+SHOP MODE
+• One big item and one “Got it” button, easy to use with one hand
+• Not at that shelf yet? Leave the item for later
+• If someone adds an item at home, Pora shows it while you shop
 
-SMART REMINDERS
-• Pora learns how often you buy things and suggests what will run out soon
-• Set repeating reminders for items you buy regularly
-• Notify family members about an urgent item
+A RECIPE BECOMES A LIST
+• Share a recipe link with Pora from your browser or YouTube
+• Pora finds the ingredients and adds them to the list you choose
+• Items already on the list are not repeated
+
+KNOWS WHAT IS RUNNING OUT
+• Pora learns how often you buy milk, coffee and everything else, and tells you when it is time to get more
+• Set repeating reminders for regular purchases
+• Your family gets a notification about an urgent item
+
+ITEM SETS
+• Save the things you buy together and add them to a list all at once
 
 PORA AI ASSISTANT
-• Ask for meal ideas, shopping tips or a list for a dinner party
+• Ask what to cook for dinner or what to buy for a party
 • Turn an answer into a shopping list with one tap
-• Weekly menu: AI plans the meals and what to buy for them
-• AI answers can contain mistakes — check important information. You can report any answer right in the chat.
+• Weekly menu: AI picks the meals and lists the groceries for them
+• AI answers can contain mistakes, so check important information. You can report any answer right in the chat.
 
 PORA PREMIUM
 Shared lists, shop mode, reminders and sync are free. Premium comes in three plans:

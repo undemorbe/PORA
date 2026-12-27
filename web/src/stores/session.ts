@@ -2,10 +2,10 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { clearEvents, track } from '../api/events';
-import { clearTokens, hasSession, setSessionLostHandler, setTokens } from '../api/client';
+import { clearTokens, hasSession, setSessionLostHandler, setTokens, type Tokens } from '../api/client';
 import { pora } from '../api/pora';
 import { startSocket, stopSocket } from '../api/socket';
-import type { PasswordLogin, Person, PremiumFeature, Subscription } from '../api/types';
+import type { PasswordLogin, Person, PremiumFeature, SocialProof, Subscription } from '../api/types';
 import { resetIcons } from '../domain/productIcons';
 import { clearAccountData } from '../domain/storage';
 import { useGroups } from './groups';
@@ -43,11 +43,15 @@ export const useSession = defineStore('session', () => {
   }
 
   /** true — новый пользователь, нужно имя. */
-  async function verify(destination: string, code: string): Promise<boolean> {
-    const result = await pora.verifyOtp(destination, code);
+  function enter(result: Tokens & { status: string }): boolean {
     setTokens(result);
     return result.status.trim() === 'notRegistered';
   }
+
+  const verify = async (destination: string, code: string) => enter(await pora.verifyOtp(destination, code));
+  const signInWithSocial = async (proof: SocialProof) => enter(await pora.socialComplete(proof));
+  /** Новый пароль завершает прежние сеансы и открывает этот. */
+  const recover = async (body: SocialProof & { password: string }) => enter(await pora.socialRecover(body));
 
   const signInWithPassword = async (account: PasswordLogin) => setTokens(await pora.passwordLogin(account));
   /** После регистрации нужно имя. */
@@ -88,5 +92,5 @@ export const useSession = defineStore('session', () => {
 
   setSessionLostHandler(end);
 
-  return { signedIn, me, subscription, loadMe, loadSubscription, hasPremium, start, verify, signInWithPassword, register, setPassword, end, logout, deleteAccount };
+  return { signedIn, me, subscription, loadMe, loadSubscription, hasPremium, start, verify, signInWithSocial, recover, signInWithPassword, register, setPassword, end, logout, deleteAccount };
 });

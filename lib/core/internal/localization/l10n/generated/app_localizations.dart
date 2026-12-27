@@ -2987,6 +2987,132 @@ abstract class AppLocalizations {
   /// **'Save your password: this account can\'t be recovered without it.'**
   String get passwordNoRecovery;
 
+  /// No description provided for @socialDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get socialDivider;
+
+  /// No description provided for @socialSignInWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with {provider}'**
+  String socialSignInWith(String provider);
+
+  /// No description provided for @passwordForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get passwordForgot;
+
+  /// No description provided for @passwordRecoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your password. To be able to restore access, link Telegram afterwards: Profile, Login and password.'**
+  String get passwordRecoverHint;
+
+  /// No description provided for @socialTelegramSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Start in the Pora bot. It will send a code: return with its button or enter the code here.'**
+  String get socialTelegramSubtitle;
+
+  /// No description provided for @socialWaitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the sign-in in the browser. You\'ll come back here automatically.'**
+  String get socialWaitSubtitle;
+
+  /// No description provided for @socialOpenAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {provider} again'**
+  String socialOpenAgain(String provider);
+
+  /// No description provided for @socialRecoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore access'**
+  String get socialRecoverTitle;
+
+  /// No description provided for @socialRecoverButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and sign in'**
+  String get socialRecoverButton;
+
+  /// No description provided for @socialLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Telegram'**
+  String get socialLinkTitle;
+
+  /// No description provided for @socialLinkButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get socialLinkButton;
+
+  /// No description provided for @socialContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get socialContinue;
+
+  /// No description provided for @socialCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is wrong or has expired. Check it or start again'**
+  String get socialCodeInvalid;
+
+  /// No description provided for @socialTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is already linked to another Pora user'**
+  String get socialTaken;
+
+  /// No description provided for @socialNotLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'This Telegram isn\'t linked to a Pora account. Create an account or sign in another way'**
+  String get socialNotLinked;
+
+  /// No description provided for @socialUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This sign-in method is unavailable right now'**
+  String get socialUnavailable;
+
+  /// No description provided for @socialCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in was cancelled'**
+  String get socialCancelled;
+
+  /// No description provided for @telegramRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery through Telegram'**
+  String get telegramRecovery;
+
+  /// No description provided for @telegramLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Telegram to reset a forgotten password'**
+  String get telegramLinkHint;
+
+  /// No description provided for @telegramLinkedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked. Tap to link another account'**
+  String get telegramLinkedHint;
+
+  /// No description provided for @telegramLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram linked'**
+  String get telegramLinked;
+
   /// No description provided for @passwordLoginLabel.
   ///
   /// In en, this message translates to:

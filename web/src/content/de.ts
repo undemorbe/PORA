@@ -76,6 +76,7 @@ const content: SiteContent = {
         body: ['Wir erheben nur, was Pora zum Funktionieren braucht, und Angaben dazu, wie es genutzt wird.'],
         list: [
           'Profil: Telefonnummer oder E-Mail sowie Vorname, Nachname und Foto, wenn du sie angibst.',
+          'Anmeldung mit Telegram, Google oder Apple: deine Konto-ID bei diesem Dienst sowie Name und E-Mail, falls der Dienst sie übermittelt. Dein Passwort dafür erhalten wir nicht.',
           'Inhalte: Listen, Produkte, Erinnerungen und Mitglieder gemeinsamer Listen.',
           'Technische Daten: IP-Adresse, Anmeldezeiten, Plattform, App-Version und eine Gerätekennung für Benachrichtigungen.',
           'Statistik: welche Ansichten du geöffnet und wie viele Produkte du hinzugefügt und gekauft hast.',
@@ -105,6 +106,7 @@ const content: SiteContent = {
           'Google Firebase: Benachrichtigungen, Absturzberichte und Statistik der mobilen App.',
           'Google Play: Bezahlung des Abos.',
           'Versanddienste: Anmeldecodes und E-Mails.',
+          'Telegram, Google und Apple: Bestätigung der Anmeldung, wenn du diesen Weg wählst.',
           'OpenRouter und Modellanbieter: Antworten des Assistenten.',
         ],
       },
@@ -121,7 +123,7 @@ const content: SiteContent = {
         'Du kannst Auskunft über deine Daten und eine Kopie verlangen, sie berichtigen, löschen oder ihre Verarbeitung einschränken lassen, der Verarbeitung widersprechen und deine Einwilligung widerrufen.',
         `Schreib von der E-Mail deines Kontos an ${SUPPORT_EMAIL}. Bist du mit der Antwort nicht zufrieden, kannst du dich an die Datenschutzbehörde deines Landes wenden.`,
       ] },
-      { title: 'Wie wir Daten schützen', body: ['Verbindungen zu Pora sind verschlüsselt. Du meldest dich mit einem Einmalcode an, Passwörter speichern wir nicht. Der Zugang zum Server ist beschränkt. Vollständige Sicherheit kann kein Dienst garantieren. Betrifft ein Datenleck deine Daten, informieren wir dich, wie es das Gesetz verlangt.'] },
+      { title: 'Wie wir Daten schützen', body: ['Verbindungen zu Pora sind verschlüsselt. Du meldest dich mit einem Einmalcode, einem Passwort oder einem Dienst deiner Wahl an. Vom Passwort speichern wir nur einen Hash. Der Zugang zum Server ist beschränkt. Vollständige Sicherheit kann kein Dienst garantieren. Betrifft ein Datenleck deine Daten, informieren wir dich, wie es das Gesetz verlangt.'] },
       { title: 'Was im Browser gespeichert wird', body: ['Die Website speichert Anmeldung, Sprache, Design und Benachrichtigungsverlauf im lokalen Speicher des Browsers. Vor der Anmeldung merkt sie sich, dass du schon hier warst, und 30 Tage lang die Website oder den Werbelink, über den du gekommen bist; bei der Registrierung wird diese Quelle in der Statistik des Kontos gespeichert. Es gibt keine Werbe-Cookies und keine Tracker von Dritten. Beim Abmelden werden die Kontodaten aus dem Browser entfernt.'] },
       { title: 'Kinder', body: ['Pora ist nicht für Kinder unter 16 Jahren bestimmt, und wir erheben ihre Daten nicht wissentlich. Hat ein Kind ein Konto angelegt, schreib uns, und wir löschen es.'] },
       { title: 'Änderungen und Kontakt', body: [
@@ -139,7 +141,7 @@ const content: SiteContent = {
         `Anbieter des Dienstes ist ${OWNER}, Kasachstan. Kontakt: ${SUPPORT_EMAIL}.`,
       ] },
       { title: 'Dein Konto', body: [
-        'Du musst mindestens 16 Jahre alt sein, um Pora zu nutzen. Für die Anmeldung brauchst du eine Telefonnummer oder E-Mail, auf die du Zugriff hast.',
+        'Du musst mindestens 16 Jahre alt sein, um Pora zu nutzen. Für die Anmeldung brauchst du eine Telefonnummer, eine E-Mail, einen Benutzernamen mit Passwort oder ein Konto bei Telegram, Google oder Apple, auf das du Zugriff hast.',
         'Gib deine Anmeldecodes nicht weiter. Hat sich jemand unerlaubt in deinem Konto angemeldet, schreib uns sofort.',
       ] },
       { title: 'Deine Listen', body: [

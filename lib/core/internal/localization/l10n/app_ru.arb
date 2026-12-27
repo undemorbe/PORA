@@ -1282,6 +1282,41 @@
     "passwordToRegister": "Нет аккаунта? Создать",
     "passwordToSignIn": "Уже есть аккаунт? Войти",
     "passwordNoRecovery": "Сохраните пароль: без него этот аккаунт не восстановить.",
+    "socialDivider": "Или войдите через",
+    "socialSignInWith": "Вход через {provider}",
+    "@socialSignInWith": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "passwordForgot": "Забыли пароль?",
+    "passwordRecoverHint": "Сохраните пароль. Чтобы можно было восстановить доступ, потом привяжите Telegram: «Профиль», «Логин и пароль».",
+    "socialTelegramSubtitle": "Нажмите «Запустить» в боте Pora. Он пришлёт код: вернитесь по кнопке из бота или введите код здесь.",
+    "socialWaitSubtitle": "Подтвердите вход в браузере. Потом вы вернётесь сюда.",
+    "socialOpenAgain": "Открыть {provider} ещё раз",
+    "@socialOpenAgain": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "socialRecoverTitle": "Восстановление доступа",
+    "socialRecoverButton": "Сохранить и войти",
+    "socialLinkTitle": "Привязать Telegram",
+    "socialLinkButton": "Привязать",
+    "socialContinue": "Продолжить",
+    "socialCodeInvalid": "Код неверный или устарел. Проверьте его или начните заново",
+    "socialTaken": "Этот аккаунт уже привязан к другому пользователю Pora",
+    "socialNotLinked": "Этот Telegram не привязан к аккаунту Pora. Войдите другим способом или создайте аккаунт",
+    "socialUnavailable": "Этот способ входа сейчас недоступен",
+    "socialCancelled": "Вход отменён",
+    "telegramRecovery": "Восстановление через Telegram",
+    "telegramLinkHint": "Привяжите Telegram, чтобы сбросить забытый пароль",
+    "telegramLinkedHint": "Привязан. Нажмите, чтобы привязать другой аккаунт",
+    "telegramLinked": "Telegram привязан",
     "passwordLoginLabel": "Логин",
     "passwordLabel": "Пароль",
     "passwordNewLabel": "Новый пароль",
