@@ -1010,6 +1010,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sectionDairy => 'Молочное';
 
   @override
+  String get sectionMeat => 'Мясо и рыба';
+
+  @override
   String get sectionPantry => 'Бакалея';
 
   @override

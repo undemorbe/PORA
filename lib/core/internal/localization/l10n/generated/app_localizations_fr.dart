@@ -1016,6 +1016,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sectionDairy => 'Produits laitiers';
 
   @override
+  String get sectionMeat => 'Viande et poisson';
+
+  @override
   String get sectionPantry => 'Épicerie';
 
   @override
