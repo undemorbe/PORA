@@ -1,5 +1,5 @@
 {
- "hash": "c8c10d307ea418bdc6069442b9ba3630ebe36bf743a8ca37660d6085aaf174b0",
+ "hash": "015ddcc878076c30cd30b70fd3477498959973a849bc483de67226053f8af435",
  "files": [
   "assets/fonts/Rubik-Bold.ttf",
   "assets/fonts/Rubik-Medium.ttf",
@@ -148,7 +148,7 @@
   "lib/core/features/predictions_ai/domain/prompt/chat_guard.dart",
   "lib/core/features/predictions_ai/domain/repository/ai_repository.dart",
   "lib/core/features/predictions_ai/domain/usecase/chat_with_pora.dart",
-  "lib/core/features/predictions_ai/domain/usecase/generate_tip.dart",
+  "lib/core/features/predictions_ai/domain/usecase/generate_tips.dart",
   "lib/core/features/recipe/data/datasource/ai_recipe_parser.dart",
   "lib/core/features/recipe/data/datasource/browser_profile.dart",
   "lib/core/features/recipe/data/datasource/ingredient_line_parser.dart",

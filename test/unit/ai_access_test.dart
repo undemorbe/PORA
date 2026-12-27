@@ -15,11 +15,13 @@ import '../helpers/fake_local_db.dart';
 class _FakeDirect implements OpenRouterApiClient {
   final models = <Object?>[];
   final features = <Object?>[];
+  final cacheKeys = <Object?>[];
 
   @override
   Future<AiCompletionModel> chatCompletions(Map<String, dynamic> body) async {
     models.add(body['model']);
     features.add(body['feature']);
+    cacheKeys.add(body['cache-key']);
     return const AiCompletionModel(content: 'direct');
   }
 }
@@ -27,6 +29,7 @@ class _FakeDirect implements OpenRouterApiClient {
 class _FakeApi implements ApiClient {
   final models = <Object?>[];
   final features = <Object?>[];
+  final cacheKeys = <Object?>[];
 
   @override
   Future<AiCompletionModel> aiChat({
@@ -35,6 +38,7 @@ class _FakeApi implements ApiClient {
   }) async {
     models.add(body['model']);
     features.add(body['feature']);
+    cacheKeys.add(body['cache-key']);
     return const AiCompletionModel(content: 'server');
   }
 
@@ -92,20 +96,23 @@ void main() {
     expect(api.models, isEmpty);
   });
 
-  test('only the Pora server gets the week menu mark', () async {
+  test('only the Pora server gets the feature and the cache mark', () async {
     Future<dynamic> menu() => remote().chat(
       messages: const [],
       maxTokens: 10,
       temperature: 0,
       feature: 'week-menu',
+      cacheKey: 'ru',
     );
     await ask();
     await menu();
     expect(api.features, [null, 'week-menu']);
+    expect(api.cacheKeys, [null, 'ru']);
 
     await prefs.save(apiKey: 'K', poraModel: '', tipsModel: '');
     await config.reload();
     await menu();
     expect(direct.features, [null]);
+    expect(direct.cacheKeys, [null]);
   });
 }

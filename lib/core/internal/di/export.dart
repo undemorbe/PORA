@@ -110,10 +110,11 @@ export 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
 export 'package:pora/core/features/predictions_ai/domain/usecase/chat_with_pora.dart';
 export 'package:pora/core/features/week_menu/domain/generate_week_menu.dart';
 export 'package:pora/core/features/week_menu/presentation/store/week_menu_store.dart';
-export 'package:pora/core/features/predictions_ai/domain/usecase/generate_tip.dart';
+export 'package:pora/core/features/predictions_ai/domain/usecase/generate_tips.dart';
 export 'package:pora/core/features/predictions_ai/data/prefs/tip_topics_prefs.dart';
 export 'package:pora/core/features/predictions_ai/presentation/store/ai_chat_store.dart';
 export 'package:pora/core/features/predictions_ai/presentation/store/ai_tip_store.dart';
+export 'package:pora/core/features/predictions_ai/presentation/store/tip_queue.dart';
 export 'package:pora/core/features/predictions_ai/presentation/store/tip_topics_store.dart';
 // Statistics (insights)
 export 'package:pora/core/features/insights/data/datasource/statistics_remote.dart';

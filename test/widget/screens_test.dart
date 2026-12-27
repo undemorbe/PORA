@@ -13,8 +13,9 @@ import 'package:pora/core/features/insights/presentation/store/statistics_store.
 import 'package:pora/core/features/lists/domain/entity/products/product.dart';
 import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/features/predictions_ai/data/prefs/tip_topics_prefs.dart';
-import 'package:pora/core/features/predictions_ai/domain/usecase/generate_tip.dart';
+import 'package:pora/core/features/predictions_ai/domain/usecase/generate_tips.dart';
 import 'package:pora/core/features/predictions_ai/presentation/screen/predictions_screen.dart';
+import 'package:pora/core/features/predictions_ai/presentation/store/tip_queue.dart';
 import 'package:pora/core/features/predictions_ai/presentation/store/tip_topics_store.dart';
 import 'package:pora/core/features/lists/domain/list_entry.dart';
 import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
@@ -809,7 +810,11 @@ void main() {
           TipTopicsStore(prefs: TipTopicsPrefs(FakeLocalDB())),
         )
         ..registerSingleton(
-          GenerateTipUseCase(repository: FakeAi(['Храните зелень в воде.'])),
+          TipQueue(
+            generate: GenerateTipsUseCase(
+              repository: FakeAi(['Храните зелень в воде.']),
+            ),
+          ),
         );
       await pumpScreen(
         t,

@@ -38,6 +38,7 @@ class _FakeAi implements AiRepository {
     int maxTokens = 0,
     double temperature = 0,
     String? feature,
+    String? cacheKey,
   }) async {
     calls++;
     return Right(AiCompletionEntity(content: reply));

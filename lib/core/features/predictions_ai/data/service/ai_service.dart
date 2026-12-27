@@ -17,6 +17,7 @@ class AiService implements AiRepository {
     int maxTokens = 2048,
     double temperature = 0.6,
     String? feature,
+    String? cacheKey,
   }) async {
     final dtos = messages.map(AiMessageModel.fromEntity).toList();
     final res = await remote.chat(
@@ -24,6 +25,7 @@ class AiService implements AiRepository {
       maxTokens: maxTokens,
       temperature: temperature,
       feature: feature,
+      cacheKey: cacheKey,
     );
     if (res.isLeft) return Left(res.left);
     return Right(res.right.toEntity());

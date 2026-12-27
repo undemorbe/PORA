@@ -1,9 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:mobx/mobx.dart';
-import 'package:pora/core/features/predictions_ai/domain/usecase/generate_tip.dart';
 import 'package:pora/core/features/predictions_ai/domain/prompt/ai_context.dart';
-import 'package:pora/core/features/predictions_ai/domain/prompt/ai_prompt_kind.dart';
+import 'package:pora/core/features/predictions_ai/presentation/store/tip_queue.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 
 part 'ai_tip_store.g.dart';
@@ -11,8 +10,8 @@ part 'ai_tip_store.g.dart';
 class AiTipStore = _AiTipStoreBase with _$AiTipStore;
 
 abstract class _AiTipStoreBase with Store {
-  _AiTipStoreBase({required this.useCase});
-  final GenerateTipUseCase useCase;
+  _AiTipStoreBase({required this.queue});
+  final TipQueue queue;
 
   @observable
   String? tip;
@@ -28,32 +27,23 @@ abstract class _AiTipStoreBase with Store {
 
   @action
   Future<void> load({
-    required String topic,
+    required List<String> topics,
     required String languageCode,
     required List<String> fallbackList,
-    AiContext context = const AiContext(),
-    AiPromptKind promptKind = AiPromptKind.tip,
+    required Future<AiContext> Function() loadContext,
   }) async {
     isLoading = true;
-    final watch = Stopwatch()..start();
-    final res = await useCase(
-      topic: topic,
+    final res = await queue.next(
+      topics: topics,
       languageCode: languageCode,
-      context: context,
-      promptKind: promptKind,
+      loadContext: loadContext,
     );
-    if (res.isRight && res.right.content.trim().length >= 10) {
-      tip = res.right.content;
+    if (res.isRight) {
+      tip = res.right;
       fromFallback = false;
     } else {
       _applyFallback(fallbackList);
     }
-    AnalyticsService.instance.logAiResponse(
-      kind: 'tip',
-      success: !fromFallback,
-      latencyMs: watch.elapsedMilliseconds,
-      error: res.isLeft ? res.left.runtimeType.toString() : null,
-    );
     AnalyticsService.instance.logTipGenerated(fromFallback: fromFallback);
     isLoading = false;
   }

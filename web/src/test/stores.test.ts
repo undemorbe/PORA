@@ -87,7 +87,7 @@ describe('AI', () => {
     expect(calls).toHaveLength(1);
     premium = true;
     setActivePinia(createPinia());
-    expect(await aiConfig.complete('tips', { messages: [], feature: 'week-menu' } as object)).toBe('да');
+    expect(await aiConfig.complete('tips', { messages: [], feature: 'week-menu', 'cache-key': 'ru' } as object)).toBe('да');
     expect(calls.at(-1)).toEqual({ key: 'POST https://openrouter.ai/api/v1/chat/completions', body: { messages: [], model: 'm' } });
     const headers = vi.mocked(fetch).mock.calls.at(-1)![1]!.headers as Record<string, string>;
     expect(headers.Authorization).toBe('Bearer sk');
@@ -97,8 +97,56 @@ describe('AI', () => {
     const calls = backend({ 'POST /ai/chat/completions': () => ({ choices: [{ message: { content: 'да' } }] }) });
     await aiConfig.complete('chat', { feature: 'week-menu' });
     expect(calls[0]!.body).toEqual({ feature: 'week-menu', model: 'pora-chat' });
+    await aiConfig.complete('tips', { feature: 'tips', 'cache-key': 'ru' });
+    expect(calls[1]!.body).toEqual({ feature: 'tips', 'cache-key': 'ru', model: 'pora-tips' });
     await aiConfig.complete('chat', {});
-    expect(calls[1]!.body).toEqual({ model: 'pora-chat' });
+    expect(calls[2]!.body).toEqual({ model: 'pora-chat' });
+  });
+
+  describe('запас советов дня', () => {
+    let batches = 0;
+    const AI = 'POST /ai/chat/completions';
+    const premium = () => {
+      batches = 0;
+      const calls = backend({
+        'GET /subscription': () => ({ ...free, premium: true }),
+        [AI]: () => {
+          batches++;
+          return { choices: [{ message: { content: [1, 2, 3, 4, 5].map((n) => `Совет ${batches} номер ${n}`).join('\n') } }] };
+        },
+      });
+      return () => calls.filter((c) => c.key === AI).length;
+    };
+
+    it('один запрос даёт пять советов, на четвёртом подгружает ещё', async () => {
+      const asked = premium();
+      expect(await tipOfDay()).toBe('Совет 1 номер 1');
+      expect(await tipOfDay()).toBe('Совет 1 номер 1');
+      expect(await tipOfDay(true)).toBe('Совет 1 номер 2');
+      expect(await tipOfDay(true)).toBe('Совет 1 номер 3');
+      await flushPromises();
+      expect(asked()).toBe(1);
+      expect(await tipOfDay(true)).toBe('Совет 1 номер 4');
+      expect(await tipOfDay(true)).toBe('Совет 1 номер 5');
+      expect(await tipOfDay(true)).toBe('Совет 2 номер 1');
+      expect(asked()).toBe(2);
+    });
+
+    it('после смены тем старые советы не показывает', async () => {
+      premium();
+      await tipOfDay();
+      saveTopics({ off: [], custom: ['каши'] });
+      expect(await tipOfDay(true)).toBe('Совет 2 номер 1');
+    });
+
+    it('опоздавшие советы вышедшего пользователя не сохраняет', async () => {
+      premium();
+      const late = tipOfDay();
+      await vi.waitFor(() => expect(batches).toBe(1));
+      useSession().end();
+      await late;
+      expect(Object.keys(localStorage).filter((key) => key.includes('tip'))).toEqual([]);
+    });
   });
 
   it('без Premium совет дня готовый, AI не спрашивают', async () => {

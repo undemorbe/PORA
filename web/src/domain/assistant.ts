@@ -11,7 +11,7 @@ interface RawAssistant {
   scrapeRecipe(url: string, language: string, loadPage: Ask, ask: Ask): Promise<string>;
   extractRecipe(text: string): string;
   chat(request: string, ask: Ask): Promise<string>;
-  tip(request: string, ask: Ask): Promise<string>;
+  tips(request: string, ask: Ask): Promise<string>;
   weekMenu(request: string, ask: Ask, onProgress: (meals: string) => void): Promise<string>;
   parseMenu(request: string): string;
   menuPurchases(request: string): string;
@@ -149,20 +149,23 @@ export interface AiContext {
   brief: BriefItem[];
 }
 
-async function answer(run: (raw: RawAssistant, ask: Ask) => Promise<string>, model: 'chat' | 'tips'): Promise<string> {
+export async function askPora(request: AiContext & { history: ChatMessage[]; language: string; summary?: string }): Promise<string> {
   let error: unknown;
   const engine = await assistant();
-  const result = JSON.parse(await run(engine, asker(model, (e) => (error = e)))) as { content: string | null };
+  const result = JSON.parse(await engine.chat(JSON.stringify(request), asker('chat', (e) => (error = e)))) as { content: string | null };
   const content = result.content?.trim();
   if (!content) throw error ?? new ApiError(502, 'AI_UNAVAILABLE', 'empty');
   return content;
 }
 
-export const askPora = (request: AiContext & { history: ChatMessage[]; language: string; summary?: string }) =>
-  answer((engine, ask) => engine.chat(JSON.stringify(request), ask), 'chat');
-
-export const generateTip = (request: AiContext & { topic: string; language: string }) =>
-  answer((engine, ask) => engine.tip(JSON.stringify(request), ask), 'tips');
+/** Сразу несколько советов дня. */
+export async function generateTips(request: AiContext & { topics: string[]; language: string }): Promise<string[]> {
+  let error: unknown;
+  const engine = await assistant();
+  const { tips } = JSON.parse(await engine.tips(JSON.stringify(request), asker('tips', (e) => (error = e)))) as { tips: string[] };
+  if (!tips.length) throw error ?? new ApiError(502, 'AI_UNAVAILABLE', 'empty');
+  return tips;
+}
 
 /** Составляет меню или дополняет `meals`; готовое после каждой части — в onProgress. */
 export async function generateWeekMenu(
