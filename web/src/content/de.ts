@@ -29,7 +29,7 @@ const content: SiteContent = {
     },
     recipe: {
       title: 'Vom Rezept direkt auf die Liste',
-      text: 'Füge einen Rezeptlink ein, und Pora findet die Zutaten. Streiche nur noch, was du schon zu Hause hast.',
+      text: 'Füge einen Rezeptlink ein, und Pora findet die Zutaten. Streiche nur noch, was du schon zu Hause hast. Teil von Premium.',
       plaque: 'Caféterrasse am Abend, 1888',
       dish: 'Zwiebelsuppe',
       ingredients: ['Zwiebeln', 'Käse', 'Brot', 'Butter'],
@@ -159,7 +159,7 @@ const content: SiteContent = {
         ],
       },
       { title: 'Pora Premium', body: [
-        'Die wichtigsten Funktionen sind kostenlos. Premium bietet den KI-Assistenten, den intelligenten Rezeptimport und unbegrenzte Listen. Preis, Laufzeit und eine mögliche Testphase siehst du vor der Zahlung.',
+        'Die wichtigsten Funktionen sind kostenlos. Premium bietet den KI-Assistenten, den Rezeptimport und unbegrenzte Listen. Preis, Laufzeit und eine mögliche Testphase siehst du vor der Zahlung.',
         'Das Abo schließt du über Google Play ab. Es verlängert sich automatisch, bis du es kündigst. Kündigen kannst du in Google Play, der Zugang bleibt bis zum Ende des bezahlten Zeitraums.',
         'Für Erstattungen gelten die Regeln von Google Play und das Recht deines Landes. Unabdingbare Verbraucherrechte bleiben bestehen.',
       ] },

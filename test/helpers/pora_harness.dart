@@ -78,6 +78,11 @@ class _Router extends RootStackRouter {
       builder: (_, _) => const Scaffold(body: Text('premium-screen')),
     ),
     NamedRouteDef(
+      name: RecipeImportRoute.name,
+      path: '/recipe',
+      builder: (_, _) => const Scaffold(body: Text('recipe-screen')),
+    ),
+    NamedRouteDef(
       name: InsightsRoute.name,
       path: '/insights',
       builder: (_, _) => const Scaffold(body: Text('insights-screen')),

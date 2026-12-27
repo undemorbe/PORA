@@ -132,7 +132,7 @@ async function add(): Promise<void> {
       </form>
     </template>
   </div>
-  <HintTour v-if="loaded && !error" tour="list" />
+  <HintTour v-if="loaded && !error" :tours="['list', 'recipe']" />
   <InviteSheet v-if="inviting" :family="group!.familyId!" @close="inviting = false" />
 </template>
 

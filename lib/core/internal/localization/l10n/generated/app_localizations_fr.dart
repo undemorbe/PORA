@@ -335,7 +335,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recipeEmptyHint =>
-      'Collez l’URL d’une recette et appuyez sur « Analyser »';
+      'Collez le lien d’une recette et touchez « Analyser ». Décochez ensuite ce que vous avez déjà à la maison.';
 
   @override
   String get done => 'Terminé';
@@ -1307,11 +1307,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get premiumFeatureRecipes => 'Import intelligent de recettes';
+  String get premiumFeatureRecipes => 'Import de recettes';
 
   @override
   String get premiumFeatureRecipesSub =>
-      'L’IA nettoie et traduit les ingrédients';
+      'Les ingrédients d’un lien vont dans la liste, et l’IA les nettoie et les traduit';
 
   @override
   String get premiumSubscribe => 'S’abonner';
@@ -1618,7 +1618,56 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hintListMoreBody =>
-      'Cherchez dans la liste, ajoutez les produits d’une recette ou invitez votre famille.';
+      'Rechercher dans la liste, utiliser des ensembles de produits et inviter la famille.';
+
+  @override
+  String get hintListRecipeTitle => 'Des produits depuis une recette';
+
+  @override
+  String get hintListRecipeBody =>
+      'Collez le lien d’une recette et ses ingrédients vont dans la liste. Inclus dans Premium.';
+
+  @override
+  String get hintShopTakeTitle => 'Produit trouvé ?';
+
+  @override
+  String get hintShopTakeBody =>
+      'Touchez « C’est pris » et le suivant apparaît. En cas d’erreur, le bouton qui s’affiche au-dessus permet de le remettre. L’écran reste allumé.';
+
+  @override
+  String get hintShopLaterTitle => 'Pas encore au bon rayon ?';
+
+  @override
+  String get hintShopLaterBody =>
+      'Reportez le produit : il passe à la fin et le suivant apparaît.';
+
+  @override
+  String get hintPoraSoonTitle => 'Bientôt épuisé';
+
+  @override
+  String get hintPoraSoonBody =>
+      'Pora remarque à quelle fréquence vous achetez vos produits et vous dit quand en racheter. Les suggestions arrivent après quelques achats.';
+
+  @override
+  String get hintPoraInsightsTitle => 'Analyses';
+
+  @override
+  String get hintPoraInsightsBody =>
+      'Voyez ce que vous achetez le plus et à quelle fréquence. Non inclus dans tous les forfaits Premium.';
+
+  @override
+  String get hintPoraChatTitle => 'Assistant';
+
+  @override
+  String get hintPoraChatBody =>
+      'Il propose quoi cuisiner et ajoute les produits à une liste. Il peut se tromper : vérifiez ce qui est important. Inclus dans Premium.';
+
+  @override
+  String get hintPoraMenuTitle => 'Menu de la semaine';
+
+  @override
+  String get hintPoraMenuBody =>
+      'Pora prépare un menu pour sept jours et ajoute les produits manquants à une liste. Non inclus dans tous les forfaits Premium.';
 
   @override
   String get helpTitle => 'Aide';
@@ -1628,11 +1677,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpReplayHintsSubtitle =>
-      'Sur l’écran des listes et dans une liste';
+      'Dans les listes, le mode magasin et l’onglet Pora';
 
   @override
   String get helpReplayHintsDone =>
-      'Les astuces s’afficheront à la prochaine ouverture de vos listes';
+      'Les conseils s’afficheront à la prochaine ouverture de ces écrans';
 
   @override
   String get helpFaqTitle => 'Questions et réponses';
@@ -1672,6 +1721,42 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get helpFaqPoraA =>
       'Les produits qui seront bientôt épuisés, selon la fréquence de vos achats. Ajoutez-les à une liste d’un seul geste.';
+
+  @override
+  String get helpFaqRecipeQ => 'Comment ajouter les produits d’une recette ?';
+
+  @override
+  String get helpFaqRecipeA =>
+      'Ouvrez une liste, touchez « Ajouter depuis une recette », collez le lien et touchez « Analyser ». Décochez ce que vous avez déjà à la maison et ajoutez le reste. Sur Android, vous pouvez partager un lien avec Pora depuis le navigateur : il sera déjà rempli à l’ouverture de l’import. L’import de recettes est inclus dans Premium.';
+
+  @override
+  String get helpFaqPremiumQ =>
+      'Qu’est-ce qui est gratuit et qu’est-ce qui est dans Premium ?';
+
+  @override
+  String get helpFaqPremiumA =>
+      'Gratuit : listes familiales, rappels, mode magasin et synchronisation entre appareils. Premium : listes illimitées, import de recettes et assistant. Le menu de la semaine et les analyses ne sont pas inclus dans tous les forfaits.';
+
+  @override
+  String get helpFaqBoughtGoneQ => 'Où vont les produits achetés ?';
+
+  @override
+  String get helpFaqBoughtGoneA =>
+      'Environ un jour après l’achat, ils disparaissent tout seuls de la liste. Les produits avec un rappel répété restent et reviennent dans les achats.';
+
+  @override
+  String get helpFaqSetsQ => 'Comment rajouter vite les mêmes produits ?';
+
+  @override
+  String get helpFaqSetsA =>
+      'Enregistrez-les comme ensemble : ouvrez la liste, touchez le menu à trois points et choisissez « Enregistrer comme ensemble ». Ajoutez-les ensuite tous d’un coup avec « Ajouter un ensemble ».';
+
+  @override
+  String get helpFaqOfflineQ => 'Pora fonctionne-t-il sans Internet ?';
+
+  @override
+  String get helpFaqOfflineA =>
+      'Les listes déjà ouvertes restent visibles hors ligne. Vous pouvez cocher, modifier et supprimer des produits : les changements partent au retour de la connexion. Pour ajouter un nouveau produit, il faut une connexion.';
 
   @override
   String get helpFaqDeleteAccountQ => 'Comment supprimer mon compte ?';

@@ -15,6 +15,9 @@ import 'package:pora/core/features/lists/domain/shopping_trip.dart';
 import 'package:pora/core/features/lists/presentation/store/lists_store.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_swap.dart';
 import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart';
+import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
+import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
+import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/device/keep_screen_on.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/feedback/app_feedback.dart';
@@ -41,6 +44,8 @@ class ShopModePage extends StatefulWidget {
 
 class _ShopModePageState extends State<ShopModePage> {
   final _queue = ShopQueue();
+  final _takeKey = GlobalKey();
+  final _laterKey = GlobalKey();
 
   /// Все товары похода, включая уже взятые.
   final _tripIds = <String>{};
@@ -57,7 +62,33 @@ class _ShopModePageState extends State<ShopModePage> {
       setState(() => _added.update(items));
       _syncTrip();
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) => _syncTrip());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _syncTrip();
+      _showHints();
+    });
+  }
+
+  /// Подсказки — один раз и только когда есть что покупать.
+  void _showHints() {
+    final left = widget.store.toBuy.length;
+    if (!mounted || left == 0) return;
+    final l = context.l10n;
+    unawaited(
+      runHintTour(context, HintTour.shop, [
+        CoachMarkStep(
+          target: _takeKey,
+          title: l.hintShopTakeTitle,
+          body: l.hintShopTakeBody,
+        ),
+        // На последнем товаре кнопка «Позже» скрыта.
+        if (left > 1)
+          CoachMarkStep(
+            target: _laterKey,
+            title: l.hintShopLaterTitle,
+            body: l.hintShopLaterBody,
+          ),
+      ]),
+    );
   }
 
   /// Тот же поход — на экране блокировки (Live Activity / Live Update).
@@ -204,6 +235,7 @@ class _ShopModePageState extends State<ShopModePage> {
                         ),
                       const SizedBox(height: PoraSpacing.sm),
                       _ShopButton(
+                        key: _takeKey,
                         label: current == null ? l.shopBack : l.shopTaken,
                         onPressed: current == null
                             ? () => context.router.maybePop()
@@ -215,6 +247,7 @@ class _ShopModePageState extends State<ShopModePage> {
                       Visibility.maintain(
                         visible: next != null,
                         child: _ShopButton(
+                          key: _laterKey,
                           label: l.shopLater(next?.name ?? ''),
                           primary: false,
                           onPressed: current == null || next == null
@@ -311,6 +344,7 @@ class _Done extends StatelessWidget {
 
 class _ShopButton extends StatelessWidget {
   const _ShopButton({
+    super.key,
     required this.label,
     required this.onPressed,
     this.primary = true,

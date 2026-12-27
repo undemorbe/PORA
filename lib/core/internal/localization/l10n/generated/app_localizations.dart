@@ -656,7 +656,7 @@ abstract class AppLocalizations {
   /// recipeEmptyHint
   ///
   /// In en, this message translates to:
-  /// **'Paste a recipe URL and tap “Parse”'**
+  /// **'Paste a recipe link and tap “Parse”. Then untick what you already have at home.'**
   String get recipeEmptyHint;
 
   /// done
@@ -2372,13 +2372,13 @@ abstract class AppLocalizations {
   /// No description provided for @premiumFeatureRecipes.
   ///
   /// In en, this message translates to:
-  /// **'Smart recipe import'**
+  /// **'Recipe import'**
   String get premiumFeatureRecipes;
 
   /// No description provided for @premiumFeatureRecipesSub.
   ///
   /// In en, this message translates to:
-  /// **'AI cleans up and translates the ingredients'**
+  /// **'Ingredients from a link go on your list, and AI tidies and translates them'**
   String get premiumFeatureRecipesSub;
 
   /// No description provided for @premiumSubscribe.
@@ -2846,8 +2846,92 @@ abstract class AppLocalizations {
   /// No description provided for @hintListMoreBody.
   ///
   /// In en, this message translates to:
-  /// **'Search the list, add products from a recipe or invite your family.'**
+  /// **'Search the list, use product sets or invite your family.'**
   String get hintListMoreBody;
+
+  /// No description provided for @hintListRecipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Products from a recipe'**
+  String get hintListRecipeTitle;
+
+  /// No description provided for @hintListRecipeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a recipe link and its ingredients go on the list. Part of Premium.'**
+  String get hintListRecipeBody;
+
+  /// No description provided for @hintShopTakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Got the product?'**
+  String get hintShopTakeTitle;
+
+  /// No description provided for @hintShopTakeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “Got it” and the next one appears. If that was a mistake, bring it back with the button that appears above. The screen stays on the whole time.'**
+  String get hintShopTakeBody;
+
+  /// No description provided for @hintShopLaterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not at that shelf yet?'**
+  String get hintShopLaterTitle;
+
+  /// No description provided for @hintShopLaterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the product off: it moves to the end and the next one appears.'**
+  String get hintShopLaterBody;
+
+  /// No description provided for @hintPoraSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is running out'**
+  String get hintPoraSoonTitle;
+
+  /// No description provided for @hintPoraSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pora notices how often you buy products and tells you when it is time to buy them again. Suggestions appear after a few purchases.'**
+  String get hintPoraSoonBody;
+
+  /// No description provided for @hintPoraInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get hintPoraInsightsTitle;
+
+  /// No description provided for @hintPoraInsightsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what you buy most and how often. Not included in every Premium plan.'**
+  String get hintPoraInsightsBody;
+
+  /// No description provided for @hintPoraChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get hintPoraChatTitle;
+
+  /// No description provided for @hintPoraChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It suggests what to cook and adds the products to a list. It can be wrong, so check anything important. Part of Premium.'**
+  String get hintPoraChatBody;
+
+  /// No description provided for @hintPoraMenuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly menu'**
+  String get hintPoraMenuTitle;
+
+  /// No description provided for @hintPoraMenuBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pora plans a menu for seven days and adds the missing products to a list. Not included in every Premium plan.'**
+  String get hintPoraMenuBody;
 
   /// No description provided for @helpTitle.
   ///
@@ -2864,13 +2948,13 @@ abstract class AppLocalizations {
   /// No description provided for @helpReplayHintsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'On the lists screen and inside a list'**
+  /// **'In lists, shop mode and the Pora tab'**
   String get helpReplayHintsSubtitle;
 
   /// No description provided for @helpReplayHintsDone.
   ///
   /// In en, this message translates to:
-  /// **'Hints will show the next time you open your lists'**
+  /// **'Hints will show the next time you open these screens'**
   String get helpReplayHintsDone;
 
   /// No description provided for @helpFaqTitle.
@@ -2938,6 +3022,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Products that are running out soon, based on how often you buy them. Add any of them to a list in one tap.'**
   String get helpFaqPoraA;
+
+  /// No description provided for @helpFaqRecipeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add products from a recipe?'**
+  String get helpFaqRecipeQ;
+
+  /// No description provided for @helpFaqRecipeA.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a list, tap “Add from a recipe”, paste the link and tap “Parse”. Untick what you already have at home and add the rest. On Android you can share a link to Pora from your browser: it is filled in when you open the import. Recipe import is part of Premium.'**
+  String get helpFaqRecipeA;
+
+  /// No description provided for @helpFaqPremiumQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What is free and what is in Premium?'**
+  String get helpFaqPremiumQ;
+
+  /// No description provided for @helpFaqPremiumA.
+  ///
+  /// In en, this message translates to:
+  /// **'Free: family lists, reminders, shop mode and sync across devices. Premium: unlimited lists, recipe import and the assistant. The weekly menu and insights are not included in every plan.'**
+  String get helpFaqPremiumA;
+
+  /// No description provided for @helpFaqBoughtGoneQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do bought products go?'**
+  String get helpFaqBoughtGoneQ;
+
+  /// No description provided for @helpFaqBoughtGoneA.
+  ///
+  /// In en, this message translates to:
+  /// **'About a day after you buy them they disappear from the list on their own. Products with a repeating reminder stay and return to the shopping list.'**
+  String get helpFaqBoughtGoneA;
+
+  /// No description provided for @helpFaqSetsQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I quickly add the same products again?'**
+  String get helpFaqSetsQ;
+
+  /// No description provided for @helpFaqSetsA.
+  ///
+  /// In en, this message translates to:
+  /// **'Save them as a set: open the list, tap the three-dot menu and choose “Save as a set”. Then add them all at once with “Add a set”.'**
+  String get helpFaqSetsA;
+
+  /// No description provided for @helpFaqOfflineQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Does Pora work offline?'**
+  String get helpFaqOfflineQ;
+
+  /// No description provided for @helpFaqOfflineA.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists you have already opened stay visible without a connection. You can tick, edit and delete products: the changes are sent once you are back online. Adding a new product needs a connection.'**
+  String get helpFaqOfflineA;
 
   /// No description provided for @helpFaqDeleteAccountQ.
   ///

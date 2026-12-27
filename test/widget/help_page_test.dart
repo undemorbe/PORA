@@ -31,15 +31,33 @@ void main() {
   });
 
   testWidgets('show hints again resets every tour', (t) async {
-    await prefs.markSeen(HintTour.home);
-    await prefs.markSeen(HintTour.list);
+    for (final tour in HintTour.values) {
+      await prefs.markSeen(tour);
+    }
     await pumpScreen(t, const HelpPage());
 
     await t.tap(find.byKey(HelpPage.replayHintsKey));
     await t.pumpAndSettle();
 
-    expect(await prefs.hasSeen(HintTour.home), isFalse);
-    expect(await prefs.hasSeen(HintTour.list), isFalse);
+    for (final tour in HintTour.values) {
+      expect(await prefs.hasSeen(tour), isFalse, reason: tour.name);
+    }
+  });
+
+  testWidgets('explains recipe import, Premium and other catches', (t) async {
+    await pumpScreen(t, const HelpPage(), size: const Size(390, 1200));
+    await shot(t, 'help');
+    for (final question in [
+      'Как добавить продукты из рецепта?',
+      'Что бесплатно, а что входит в Premium?',
+      'Куда пропадают купленные товары?',
+      'Работает ли Pora без интернета?',
+    ]) {
+      expect(find.text(question), findsOneWidget, reason: question);
+    }
+    await t.tap(find.text('Как добавить продукты из рецепта?'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('входит в Premium.'), findsOneWidget);
   });
 
   testWidgets('fits a small screen with large text', (t) async {

@@ -22,6 +22,9 @@ const ru = {
   // В приложении товар меняют долгим нажатием, на сайте — кнопкой.
   hintListTileBody: 'Нажмите на товар, когда он в корзине, ещё раз — чтобы вернуть. Кнопка с тремя точками — изменить товар.',
   helpFaqBoughtA: 'Нажмите на его плитку в списке. Повторное нажатие вернёт товар. Чтобы изменить количество или другие детали, нажмите кнопку с тремя точками на плитке.',
+  hintListMoreBody: 'Поиск по списку, а в семейном — ещё участники и приглашение.',
+  hintListRecipeBody: 'В этом меню выберите «Добавить из рецепта» и вставьте ссылку: ингредиенты попадут в список. Входит в Premium.',
+  helpFaqRecipeA: 'Откройте список, нажмите кнопку с тремя точками вверху и выберите «Добавить из рецепта». Вставьте ссылку и нажмите «Разобрать», снимите отметки с того, что уже есть дома, и добавьте остальное. Импорт рецептов входит в Premium.',
 };
 
 export type ExtraKey = keyof typeof ru;
@@ -48,6 +51,9 @@ export const extra: Record<Locale, Record<ExtraKey, string>> = {
     telegramLinkedUse: 'You can reset a forgotten password through the bot',
     hintListTileBody: 'Tap a product once it is in your cart, tap again to bring it back. Use the three-dot button to edit it.',
     helpFaqBoughtA: 'Tap its tile in the list. Tap again to bring it back. To change the quantity or other details, use the three-dot button on the tile.',
+    hintListMoreBody: 'Search the list. In a family list, see its members and invite more.',
+    hintListRecipeBody: 'In this menu choose “Add from a recipe” and paste a link: the ingredients go on the list. Part of Premium.',
+    helpFaqRecipeA: 'Open a list, press the three-dot button at the top and choose “Add from a recipe”. Paste the link and press “Parse”, untick what you already have at home and add the rest. Recipe import is part of Premium.',
   },
   de: {
     back: 'Zurück',
@@ -69,6 +75,9 @@ export const extra: Record<Locale, Record<ExtraKey, string>> = {
     telegramLinkedUse: 'Ein vergessenes Passwort kannst du über den Bot zurücksetzen',
     hintListTileBody: 'Tippe auf ein Produkt, sobald es im Wagen liegt, und noch einmal, um es zurückzuholen. Zum Bearbeiten dient die Schaltfläche mit den drei Punkten.',
     helpFaqBoughtA: 'Tippe auf seine Kachel in der Liste. Ein weiteres Tippen holt es zurück. Um Menge oder andere Details zu ändern, nutze die Schaltfläche mit den drei Punkten auf der Kachel.',
+    hintListMoreBody: 'Liste durchsuchen, in Familienlisten auch Mitglieder ansehen und einladen.',
+    hintListRecipeBody: 'Wähle in diesem Menü „Aus Rezept hinzufügen“ und füge einen Link ein: Die Zutaten landen auf der Liste. Teil von Premium.',
+    helpFaqRecipeA: 'Öffne eine Liste, tippe oben auf die Schaltfläche mit den drei Punkten und wähle „Aus Rezept hinzufügen“. Füge den Link ein und tippe auf „Analysieren“. Entferne die Häkchen bei allem, was du schon zu Hause hast, und füge den Rest hinzu. Der Rezeptimport ist Teil von Premium.',
   },
   fr: {
     back: 'Retour',
@@ -90,6 +99,9 @@ export const extra: Record<Locale, Record<ExtraKey, string>> = {
     telegramLinkedUse: 'Vous pouvez réinitialiser un mot de passe oublié via le bot',
     hintListTileBody: 'Touchez un produit dès qu’il est dans le panier, touchez encore pour annuler. Le bouton à trois points permet de le modifier.',
     helpFaqBoughtA: 'Touchez sa vignette dans la liste. Touchez encore pour annuler. Pour changer la quantité ou d’autres détails, utilisez le bouton à trois points de la vignette.',
+    hintListMoreBody: 'Rechercher dans la liste ; dans une liste familiale, voir les membres et en inviter.',
+    hintListRecipeBody: 'Dans ce menu, choisissez « Ajouter depuis une recette » et collez un lien : les ingrédients vont dans la liste. Inclus dans Premium.',
+    helpFaqRecipeA: 'Ouvrez une liste, touchez le bouton à trois points en haut et choisissez « Ajouter depuis une recette ». Collez le lien et touchez « Analyser », décochez ce que vous avez déjà à la maison et ajoutez le reste. L’import de recettes est inclus dans Premium.',
   },
   zh: {
     back: '返回',
@@ -111,5 +123,8 @@ export const extra: Record<Locale, Record<ExtraKey, string>> = {
     telegramLinkedUse: '忘记密码时可通过机器人重置',
     hintListTileBody: '商品放进购物车后点按一下，再点一次可撤销。点按三点按钮可编辑商品。',
     helpFaqBoughtA: '点按清单中的商品卡片，再点一次可撤销。要修改数量或其他信息，请点按卡片上的三点按钮。',
+    hintListMoreBody: '搜索清单；在家庭清单中还可查看成员和邀请家人。',
+    hintListRecipeBody: '在此菜单中选择“从食谱添加”并粘贴链接，配料就会加入清单。属于 Premium 功能。',
+    helpFaqRecipeA: '打开清单，点按顶部的三点按钮，选择“从食谱添加”。粘贴链接并点按“解析”，取消勾选家里已有的，再添加其余的。食谱导入属于 Premium 功能。',
   },
 };

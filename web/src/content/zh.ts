@@ -29,7 +29,7 @@ const content: SiteContent = {
     },
     recipe: {
       title: '从食谱直接到清单',
-      text: '粘贴食谱链接，Pora 会找出所需食材。你只需去掉家里已有的。',
+      text: '粘贴食谱链接，Pora 会找出所需食材。你只需去掉家里已有的。属于 Premium 功能。',
       plaque: '《夜晚露天咖啡座》，1888',
       dish: '洋葱汤',
       ingredients: ['洋葱', '奶酪', '面包', '黄油'],
@@ -159,7 +159,7 @@ const content: SiteContent = {
         ],
       },
       { title: 'Pora Premium', body: [
-        '主要功能免费。Premium 提供 AI 助手、智能导入食谱和无限清单。价格、期限和试用期会在付款前显示。',
+        '主要功能免费。Premium 提供 AI 助手、食谱导入和无限清单。价格、期限和试用期会在付款前显示。',
         '订阅通过 Google Play 办理，并会自动续订，直到你取消。你可以在 Google Play 中取消，并继续使用到已付费周期结束。',
         '退款适用 Google Play 的规则和你所在国家的法律。不可通过合同放弃的消费者权利仍然有效。',
       ] },

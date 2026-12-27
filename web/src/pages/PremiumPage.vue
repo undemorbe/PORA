@@ -10,7 +10,7 @@ import { useSession } from '../stores/session';
 import ClipArt from '../ui/ClipArt.vue';
 import PageHeader from '../ui/PageHeader.vue';
 
-const SOURCES = ['settings', 'list_limit', 'ai_chat', 'ai_config', 'week_menu', 'insights'];
+const SOURCES = ['settings', 'list_limit', 'ai_chat', 'ai_config', 'week_menu', 'insights', 'recipe_import'];
 const session = useSession();
 const route = useRoute();
 const from = String(route.query.from ?? '');

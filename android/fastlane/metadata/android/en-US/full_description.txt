@@ -17,6 +17,7 @@ A RECIPE BECOMES A LIST
 • Share a recipe link with Pora from your browser or YouTube
 • Pora finds the ingredients and adds them to the list you choose
 • Items already on the list are not repeated
+• Recipe import is part of Premium
 
 KNOWS WHAT IS RUNNING OUT
 • Pora learns how often you buy milk, coffee and everything else, and tells you when it is time to get more
@@ -34,7 +35,7 @@ PORA AI ASSISTANT
 
 PORA PREMIUM
 Shared lists, shop mode, reminders and sync are free. Premium comes in three plans:
-• Solo: the Pora AI assistant, smart recipe import (AI tidies up and translates the ingredients) and unlimited lists
+• Solo: the Pora AI assistant, recipe import from a link (AI tidies up and translates the ingredients) and unlimited lists
 • Plus: everything in Solo, the weekly menu, shopping insights and more AI requests
 • Family: everything in Plus for you and your family, up to 6 people, with a shared AI allowance
 Without a subscription the number of your own lists is limited. Premium is tied to your Pora account and turns on on any device after you sign in. You subscribe through Google Play and it renews automatically; cancel anytime in Google Play and Premium stays on until the end of the paid period.

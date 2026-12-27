@@ -6,6 +6,7 @@ import { postpone, shopOrder } from '../domain/shopping';
 import { useList } from '../domain/useList';
 import { quantityText, t } from '../i18n';
 import ClipArt from '../ui/ClipArt.vue';
+import HintTour from '../ui/HintTour.vue';
 import ProductArt from '../ui/ProductArt.vue';
 
 const props = defineProps<{ id: string }>();
@@ -73,11 +74,12 @@ async function undo(): Promise<void> {
     </div>
     <footer class="stack">
       <button v-if="last" class="btn undo" type="button" @click="undo"><PhArrowCounterClockwise :size="20" /><span class="ellipsis">{{ t('shopUndo', { name: last.name }) }}</span></button>
-      <button v-if="current" class="btn take" type="button" @click="take(current)">{{ t('shopTaken') }}</button>
-      <button v-if="current && next" class="btn later" type="button" @click="putOff(current)"><span class="ellipsis">{{ t('shopLater', { name: next.name }) }}</span></button>
+      <button v-if="current" class="btn take" data-hint="shop-take" type="button" @click="take(current)">{{ t('shopTaken') }}</button>
+      <button v-if="current && next" class="btn later" data-hint="shop-later" type="button" @click="putOff(current)"><span class="ellipsis">{{ t('shopLater', { name: next.name }) }}</span></button>
       <RouterLink v-if="loaded && !current" class="btn take" :to="{ name: 'ListRoute', params: { id } }" replace>{{ t('shopBack') }}</RouterLink>
     </footer>
   </div>
+  <HintTour v-if="loaded && current" :tours="['shop']" />
 </template>
 
 <style scoped>

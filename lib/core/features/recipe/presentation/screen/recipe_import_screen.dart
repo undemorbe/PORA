@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/features/recipe/presentation/store/recipe_import_store.dart';
 import 'package:pora/core/features/recipe/presentation/widgets/ingredient_row.dart';
@@ -50,6 +51,8 @@ class _RecipeImportPageState extends State<RecipeImportPage> {
   }
 
   Future<void> _parse() async {
+    if (!await ensurePremium(context, source: 'recipe_import')) return;
+    if (!mounted) return;
     store.setUrl(urlController.text);
     final locale = Localizations.localeOf(context).languageCode;
     await store.parse(languageCode: locale);

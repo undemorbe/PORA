@@ -11,6 +11,9 @@ const questions: [MessageKey, MessageKey][] = [
   ['helpFaqShareQ', 'helpFaqShareA'],
   ['helpFaqShopModeQ', 'helpFaqShopModeA'],
   ['helpFaqPoraQ', 'helpFaqPoraA'],
+  ['helpFaqRecipeQ', 'helpFaqRecipeA'],
+  ['helpFaqBoughtGoneQ', 'helpFaqBoughtGoneA'],
+  ['helpFaqPremiumQ', 'helpFaqPremiumA'],
   ['helpFaqDeleteAccountQ', 'helpFaqDeleteAccountA'],
 ];
 

@@ -2,7 +2,7 @@
 import type { MessageKey } from '../i18n';
 import { readJson, writeJson } from './storage';
 
-export type Tour = 'home' | 'list';
+export type Tour = 'home' | 'list' | 'recipe' | 'shop' | 'pora';
 
 export interface Hint {
   /** Значение data-hint у того, что подсвечиваем. */
@@ -22,6 +22,17 @@ export const tours: Record<Tour, Hint[]> = {
     { target: 'list-tile', title: 'hintListTileTitle', body: 'hintListTileBody' },
     { target: 'list-shop', title: 'hintListShopTitle', body: 'hintListShopBody' },
     { target: 'list-more', title: 'hintListMoreTitle', body: 'hintListMoreBody' },
+  ],
+  recipe: [{ target: 'list-more', title: 'hintListRecipeTitle', body: 'hintListRecipeBody' }],
+  shop: [
+    { target: 'shop-take', title: 'hintShopTakeTitle', body: 'hintShopTakeBody' },
+    { target: 'shop-later', title: 'hintShopLaterTitle', body: 'hintShopLaterBody' },
+  ],
+  pora: [
+    { target: 'pora-soon', title: 'hintPoraSoonTitle', body: 'hintPoraSoonBody' },
+    { target: 'pora-insights', title: 'hintPoraInsightsTitle', body: 'hintPoraInsightsBody' },
+    { target: 'pora-menu', title: 'hintPoraMenuTitle', body: 'hintPoraMenuBody' },
+    { target: 'pora-chat', title: 'hintPoraChatTitle', body: 'hintPoraChatBody' },
   ],
 };
 

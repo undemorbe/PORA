@@ -29,7 +29,7 @@ const content: SiteContent = {
     },
     recipe: {
       title: 'From recipe straight to list',
-      text: 'Paste a recipe link and Pora picks out the ingredients. Just remove what you already have at home.',
+      text: 'Paste a recipe link and Pora picks out the ingredients. Just remove what you already have at home. Part of Premium.',
       plaque: 'Café Terrace at Night, 1888',
       dish: 'Onion soup',
       ingredients: ['Onions', 'Cheese', 'Bread', 'Butter'],
@@ -159,7 +159,7 @@ const content: SiteContent = {
         ],
       },
       { title: 'Pora Premium', body: [
-        'The main features are free. Premium adds the AI assistant, smart recipe import and unlimited lists. The price, term and any trial are shown before you pay.',
+        'The main features are free. Premium adds the AI assistant, recipe import and unlimited lists. The price, term and any trial are shown before you pay.',
         'You subscribe through Google Play, and the subscription renews automatically until you cancel it. You can cancel in Google Play and keep access until the end of the paid period.',
         'Refunds follow Google Play’s rules and the law of your country. Consumer rights that can’t be waived by contract still apply.',
       ] },

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
@@ -148,6 +149,8 @@ class _GroupsPageState extends State<GroupsPage> {
   }
 
   Future<void> _importRecipe(GroupEntity g) async {
+    if (!await ensurePremium(context, source: 'recipe_import')) return;
+    if (!mounted) return;
     await context.router.push(RecipeImportRoute(lid: g.list.id));
     if (mounted) unawaited(store.load());
   }

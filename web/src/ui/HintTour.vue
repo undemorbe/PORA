@@ -1,10 +1,10 @@
 <script setup lang="ts">
 /** Подсказки по очереди: затемняет экран и подсвечивает то, о чём речь. Показываются один раз. */
 import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
-import { isSeen, markSeen, tours, type Hint, type Tour } from '../domain/hints';
+import { isSeen, markSeen, tours as hints, type Hint, type Tour } from '../domain/hints';
 import { t } from '../i18n';
 
-const props = defineProps<{ tour: Tour }>();
+const props = defineProps<{ tours: Tour[] }>();
 /** Экран сначала появляется: подсвечивать движущееся рано. */
 const START_DELAY = 900;
 const PADDING = 6;
@@ -46,24 +46,29 @@ const next = () => (current.value + 1 < steps.value.length ? show(current.value 
 async function start(): Promise<void> {
   // Человек уже занят другим окном — подскажем в следующий раз.
   if (document.querySelector('dialog[open]')) return;
-  const found = tours[props.tour].filter(find);
-  if (!found.length) return;
-  steps.value = found;
-  markSeen(props.tour);
+  // Новый тур увидит и тот, кто остальные подсказки экрана уже смотрел.
+  const shown = props.tours.filter((tour) => !isSeen(tour) && hints[tour].some(find));
+  if (!shown.length) return;
+  steps.value = shown.flatMap((tour) => hints[tour].filter(find));
+  shown.forEach(markSeen);
   await nextTick();
   dialog.value?.showModal();
   await show(0);
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined;
+/** Страница под подсказкой живая: что-то догрузилось — рамка едет за целью. */
+const resized = new ResizeObserver(measure);
 onMounted(() => {
-  if (isSeen(props.tour)) return;
+  if (props.tours.every(isSeen)) return;
   timer = setTimeout(start, START_DELAY);
+  resized.observe(document.body);
   window.addEventListener('resize', measure);
   window.addEventListener('scroll', measure, { passive: true });
 });
 onBeforeUnmount(() => {
   clearTimeout(timer);
+  resized.disconnect();
   window.removeEventListener('resize', measure);
   window.removeEventListener('scroll', measure);
 });

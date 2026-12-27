@@ -7,6 +7,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:hive/hive.dart';
+import 'package:mobx/mobx.dart' show ObservableList;
+import 'package:pora/core/features/brief/domain/usecases/get_brief.dart';
+import 'package:pora/core/features/insights/presentation/store/statistics_store.dart';
+import 'package:pora/core/features/lists/domain/entity/products/product.dart';
+import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
+import 'package:pora/core/features/predictions_ai/data/prefs/tip_topics_prefs.dart';
+import 'package:pora/core/features/predictions_ai/domain/usecase/generate_tip.dart';
+import 'package:pora/core/features/predictions_ai/presentation/screen/predictions_screen.dart';
+import 'package:pora/core/features/predictions_ai/presentation/store/tip_topics_store.dart';
 import 'package:pora/core/features/lists/domain/list_entry.dart';
 import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/features/lists/data/prefs/last_list_prefs.dart';
@@ -647,6 +656,46 @@ void main() {
     expect(find.byType(PoraPrimaryButton), findsNothing);
   });
 
+  for (final active in [false, true]) {
+    Future<void> arrange() async {
+      premium.statusResult = Right(subscription(premium: active));
+      await GetIt.I<SubscriptionStore>().refresh();
+    }
+
+    void expectGate() {
+      expect(find.text('premium-screen'), active ? findsNothing : findsOne);
+      expect(find.text('recipe-screen'), active ? findsOne : findsNothing);
+    }
+
+    testWidgets('recipe import from the list: Premium $active', (t) async {
+      await arrange();
+      await loadedStore(t);
+      await pumpScreen(t, const ListPage(listId: 'l-1', listName: 'Продукты'));
+      await t.tap(find.text('Добавить из рецепта'));
+      await t.pumpAndSettle();
+      expectGate();
+    });
+
+    testWidgets('recipe import from the home menu: Premium $active', (t) async {
+      await arrange();
+      await pumpScreen(t, const GroupsPage(), size: const Size(390, 844));
+      await t.tap(find.byIcon(PhosphorIconsBold.dotsThree).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Добавить из рецепта'));
+      await t.pumpAndSettle();
+      expectGate();
+    });
+  }
+
+  testWidgets('recipe import: parsing needs Premium', (t) async {
+    await pumpScreen(t, const RecipeImportPage(lid: 'l-1'));
+    await t.enterText(find.byType(TextField), 'https://example.com/soup');
+    await t.pump();
+    await t.tap(find.text('Разобрать'));
+    await t.pumpAndSettle();
+    expect(find.text('premium-screen'), findsOne);
+  });
+
   testWidgets('home without lists offers an invite code', (t) async {
     GetIt.I<GroupsStore>().groups.clear();
     await pumpScreen(t, const GroupsPage());
@@ -686,6 +735,105 @@ void main() {
       await t.pump(const Duration(seconds: 3));
     });
   }
+
+  /// Проходит подсказки до конца и возвращает их заголовки.
+  Future<List<String>> walkHints(WidgetTester t, String name) async {
+    final titles = <String>[];
+    // Загрузка экрана и появление подсказки занимают несколько кадров.
+    for (var i = 0; i < 10; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    while (find.byKey(CoachMarks.nextKey).evaluate().isNotEmpty) {
+      final title = find
+          .descendant(of: find.byType(CoachMarks), matching: find.byType(Text))
+          .first;
+      titles.add(t.widget<Text>(title).data!);
+      await shot(t, 'hint-$name-${titles.length}');
+      expect(t.takeException(), isNull);
+      expect(find.byKey(CoachMarks.nextKey).hitTestable(), findsOne);
+      await t.tap(find.byKey(CoachMarks.nextKey));
+      await t.pump(const Duration(milliseconds: 400));
+      await t.pump(const Duration(milliseconds: 400));
+    }
+    return titles;
+  }
+
+  Future<void> freshHints([List<HintTour> seen = const []]) async {
+    await GetIt.I<HintTourPrefs>().reset();
+    for (final tour in seen) {
+      await GetIt.I<HintTourPrefs>().markSeen(tour);
+    }
+  }
+
+  for (final (mode, scale, size) in [
+    ('light', 1.0, const Size(390, 844)),
+    ('large', 1.6, const Size(320, 640)),
+  ]) {
+    testWidgets('hints: the list shows recipe import ($mode)', (t) async {
+      await freshHints();
+      await loadedStore(t);
+      await pumpScreen(
+        t,
+        const ListPage(listId: 'l-1', listName: 'Продукты'),
+        size: size,
+        textScale: scale,
+      );
+      await t.pump(const Duration(milliseconds: 500));
+      final titles = await walkHints(t, 'list-$mode');
+      expect(titles, hasLength(5));
+      expect(titles.last, 'Товары из рецепта');
+    });
+
+    testWidgets('hints: shop mode ($mode)', (t) async {
+      await freshHints();
+      final store = await loadedStore(t);
+      await pumpScreen(
+        t,
+        ShopModePage(store: store),
+        size: size,
+        textScale: scale,
+      );
+      await t.pump(const Duration(milliseconds: 500));
+      expect(await walkHints(t, 'shop-$mode'), [
+        'Взяли товар?',
+        'Ещё не дошли до полки?',
+      ]);
+    });
+
+    testWidgets('hints: the Pora tab ($mode)', (t) async {
+      await freshHints();
+      GetIt.I
+        ..registerSingleton<StatisticsStore>(_Statistics())
+        ..registerSingleton<GetBriefUseCase>(NoBrief())
+        ..registerSingleton(
+          TipTopicsStore(prefs: TipTopicsPrefs(FakeLocalDB())),
+        )
+        ..registerSingleton(
+          GenerateTipUseCase(repository: FakeAi(['Храните зелень в воде.'])),
+        );
+      await pumpScreen(
+        t,
+        const PredictionsPage(),
+        size: size,
+        textScale: scale,
+      );
+      await t.pump(const Duration(milliseconds: 500));
+      expect(await walkHints(t, 'pora-$mode'), [
+        'Что скоро закончится',
+        'Инсайты',
+        'Помощник',
+        'Меню на неделю',
+      ]);
+    });
+  }
+
+  testWidgets('hints: who knows the list sees only recipe import', (t) async {
+    await freshHints([HintTour.list]);
+    await loadedStore(t);
+    await pumpScreen(t, const ListPage(listId: 'l-1', listName: 'Продукты'));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(await walkHints(t, 'recipe-only'), ['Товары из рецепта']);
+  });
 
   testWidgets('list opened to add an item shows the keyboard', (t) async {
     await loadedStore(t);
@@ -855,6 +1003,33 @@ void main() {
     expect(find.textContaining('Добавили'), findsNothing);
     await t.pump(const Duration(seconds: 3));
   });
+}
+
+class _Statistics implements StatisticsStore {
+  @override
+  List<PopularProductEntity> get dueSoon => const [
+    PopularProductEntity(
+      name: 'Кофе',
+      quantity: 4,
+      howOftenEnds: 7,
+      currentDay: 0.9,
+    ),
+  ];
+
+  @override
+  bool get isPopularLoading => false;
+
+  @override
+  String? get popularError => null;
+
+  @override
+  ObservableList<ProductEntity> get allProducts => ObservableList();
+
+  @override
+  Future<void> loadAll({bool force = false}) async {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// Подсказки уже просмотрены: снимки экранов без затемнения.

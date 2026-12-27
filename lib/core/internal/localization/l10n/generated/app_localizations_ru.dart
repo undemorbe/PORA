@@ -338,7 +338,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recipeEmptyHint =>
-      'Вставьте ссылку на рецепт и нажмите «Разобрать»';
+      'Вставьте ссылку на рецепт и нажмите «Разобрать». Потом снимите отметки с того, что уже есть дома.';
 
   @override
   String get done => 'Готово';
@@ -1302,11 +1302,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get premiumFeatureRecipes => 'Умный импорт рецептов';
+  String get premiumFeatureRecipes => 'Импорт рецептов';
 
   @override
   String get premiumFeatureRecipesSub =>
-      'AI приводит в порядок и переводит ингредиенты';
+      'Ингредиенты по ссылке попадают в список, а AI приводит их в порядок и переводит';
 
   @override
   String get premiumSubscribe => 'Оформить подписку';
@@ -1620,7 +1620,56 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hintListMoreBody =>
-      'Поиск по списку, товары из рецепта и приглашение семьи.';
+      'Поиск по списку, наборы товаров и приглашение семьи.';
+
+  @override
+  String get hintListRecipeTitle => 'Товары из рецепта';
+
+  @override
+  String get hintListRecipeBody =>
+      'Вставьте ссылку на рецепт, и ингредиенты попадут в список. Входит в Premium.';
+
+  @override
+  String get hintShopTakeTitle => 'Взяли товар?';
+
+  @override
+  String get hintShopTakeBody =>
+      'Нажмите «Взято», и появится следующий. Если ошиблись, товар можно вернуть кнопкой, которая появится выше. Экран в это время не гаснет.';
+
+  @override
+  String get hintShopLaterTitle => 'Ещё не дошли до полки?';
+
+  @override
+  String get hintShopLaterBody =>
+      'Отложите товар: он уйдёт в конец, а на экране появится следующий.';
+
+  @override
+  String get hintPoraSoonTitle => 'Что скоро закончится';
+
+  @override
+  String get hintPoraSoonBody =>
+      'Pora замечает, как часто вы покупаете продукты, и подсказывает, что пора купить. Подсказки появятся после нескольких покупок.';
+
+  @override
+  String get hintPoraInsightsTitle => 'Инсайты';
+
+  @override
+  String get hintPoraInsightsBody =>
+      'Здесь видно, что вы покупаете чаще всего и как часто. Входят не во все тарифы Premium.';
+
+  @override
+  String get hintPoraChatTitle => 'Помощник';
+
+  @override
+  String get hintPoraChatBody =>
+      'Подскажет, что приготовить, и добавит продукты в список. Он может ошибаться, поэтому важное проверяйте. Входит в Premium.';
+
+  @override
+  String get hintPoraMenuTitle => 'Меню на неделю';
+
+  @override
+  String get hintPoraMenuBody =>
+      'Pora составит меню на семь дней, а недостающие продукты добавит в список. Входит не во все тарифы Premium.';
 
   @override
   String get helpTitle => 'Помощь';
@@ -1629,11 +1678,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get helpReplayHints => 'Показать подсказки снова';
 
   @override
-  String get helpReplayHintsSubtitle => 'На экране списков и внутри списка';
+  String get helpReplayHintsSubtitle =>
+      'В списках, в режиме «В магазине» и на вкладке Pora';
 
   @override
   String get helpReplayHintsDone =>
-      'Подсказки появятся, когда вы снова откроете списки';
+      'Подсказки появятся, когда вы снова откроете эти экраны';
 
   @override
   String get helpFaqTitle => 'Вопросы и ответы';
@@ -1672,6 +1722,41 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get helpFaqPoraA =>
       'Товары, которые скоро закончатся, — по тому, как часто вы их покупаете. Любой можно добавить в список одним нажатием.';
+
+  @override
+  String get helpFaqRecipeQ => 'Как добавить продукты из рецепта?';
+
+  @override
+  String get helpFaqRecipeA =>
+      'Откройте список, нажмите «Добавить из рецепта», вставьте ссылку и нажмите «Разобрать». Снимите отметки с того, что уже есть дома, и добавьте остальное. На Android ссылкой можно поделиться с Pora из браузера: она подставится, когда вы откроете импорт. Импорт рецептов входит в Premium.';
+
+  @override
+  String get helpFaqPremiumQ => 'Что бесплатно, а что входит в Premium?';
+
+  @override
+  String get helpFaqPremiumA =>
+      'Бесплатно: семейные списки, напоминания, режим «В магазине» и синхронизация между устройствами. В Premium: списки без ограничений, импорт рецептов и помощник. Меню на неделю и инсайты входят не во все тарифы.';
+
+  @override
+  String get helpFaqBoughtGoneQ => 'Куда пропадают купленные товары?';
+
+  @override
+  String get helpFaqBoughtGoneA =>
+      'Примерно через сутки после покупки они сами исчезают из списка. Товары с повторяющимся напоминанием остаются и снова попадают в покупки.';
+
+  @override
+  String get helpFaqSetsQ => 'Как быстро добавить одни и те же товары?';
+
+  @override
+  String get helpFaqSetsA =>
+      'Сохраните их как набор: откройте список, нажмите меню с тремя точками и выберите «Сохранить как набор». Потом добавляйте их все сразу через «Добавить набор».';
+
+  @override
+  String get helpFaqOfflineQ => 'Работает ли Pora без интернета?';
+
+  @override
+  String get helpFaqOfflineA =>
+      'Списки, которые вы уже открывали, видны и без сети. Товары можно отмечать, менять и удалять: изменения отправятся, когда появится интернет. Чтобы добавить новый товар, нужна сеть.';
 
   @override
   String get helpFaqDeleteAccountQ => 'Как удалить аккаунт?';

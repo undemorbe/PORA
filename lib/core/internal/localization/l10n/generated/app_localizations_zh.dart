@@ -325,7 +325,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notFound => '未找到';
 
   @override
-  String get recipeEmptyHint => '粘贴食谱链接并点击“解析”';
+  String get recipeEmptyHint => '粘贴食谱链接并点按“解析”，然后取消勾选家里已有的。';
 
   @override
   String get done => '完成';
@@ -1236,10 +1236,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get premiumFeatureRecipes => '智能导入食谱';
+  String get premiumFeatureRecipes => '食谱导入';
 
   @override
-  String get premiumFeatureRecipesSub => 'AI 整理并翻译配料';
+  String get premiumFeatureRecipesSub => '链接中的配料会加入清单，并由 AI 整理和翻译';
 
   @override
   String get premiumSubscribe => '订阅';
@@ -1525,7 +1525,51 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hintListMoreTitle => '更多操作';
 
   @override
-  String get hintListMoreBody => '搜索清单、从食谱添加商品或邀请家人。';
+  String get hintListMoreBody => '搜索清单、使用商品组合、邀请家人。';
+
+  @override
+  String get hintListRecipeTitle => '从食谱添加商品';
+
+  @override
+  String get hintListRecipeBody => '粘贴食谱链接，配料就会加入清单。属于 Premium 功能。';
+
+  @override
+  String get hintShopTakeTitle => '拿到商品了？';
+
+  @override
+  String get hintShopTakeBody => '点按“拿到了”，就会显示下一件。如果点错了，可用上方出现的按钮撤回。屏幕会一直保持常亮。';
+
+  @override
+  String get hintShopLaterTitle => '还没走到货架？';
+
+  @override
+  String get hintShopLaterBody => '先推迟这件商品：它会排到最后，屏幕显示下一件。';
+
+  @override
+  String get hintPoraSoonTitle => '快用完的商品';
+
+  @override
+  String get hintPoraSoonBody => 'Pora 会留意您购买商品的频率，并提醒该买什么。购买几次之后就会出现建议。';
+
+  @override
+  String get hintPoraInsightsTitle => '洞察';
+
+  @override
+  String get hintPoraInsightsBody => '查看您最常买什么、多久买一次。并非所有 Premium 套餐都包含。';
+
+  @override
+  String get hintPoraChatTitle => '助手';
+
+  @override
+  String get hintPoraChatBody =>
+      '建议做什么菜，并把商品加入清单。它可能出错，重要内容请自行核对。属于 Premium 功能。';
+
+  @override
+  String get hintPoraMenuTitle => '一周菜单';
+
+  @override
+  String get hintPoraMenuBody =>
+      'Pora 会安排七天的菜单，并把缺少的商品加入清单。并非所有 Premium 套餐都包含。';
 
   @override
   String get helpTitle => '帮助';
@@ -1534,10 +1578,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get helpReplayHints => '重新显示提示';
 
   @override
-  String get helpReplayHintsSubtitle => '在清单页面和清单内显示';
+  String get helpReplayHintsSubtitle => '在清单、购物模式和 Pora 标签页中';
 
   @override
-  String get helpReplayHintsDone => '下次打开清单时会显示提示';
+  String get helpReplayHintsDone => '再次打开这些页面时会显示提示';
 
   @override
   String get helpFaqTitle => '常见问题';
@@ -1573,6 +1617,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpFaqPoraA => '根据你的购买频率，显示快要用完的商品。点一下就能把它们加入清单。';
+
+  @override
+  String get helpFaqRecipeQ => '如何从食谱添加商品？';
+
+  @override
+  String get helpFaqRecipeA =>
+      '打开清单，点按“从食谱添加”，粘贴链接并点按“解析”。取消勾选家里已有的，再添加其余的。在 Android 上，可以从浏览器把链接分享给 Pora：打开导入时会自动填入。食谱导入属于 Premium 功能。';
+
+  @override
+  String get helpFaqPremiumQ => '哪些免费，哪些属于 Premium？';
+
+  @override
+  String get helpFaqPremiumA =>
+      '免费：家庭清单、提醒、购物模式和多设备同步。Premium：无限清单、食谱导入和助手。一周菜单和洞察并非所有套餐都包含。';
+
+  @override
+  String get helpFaqBoughtGoneQ => '已购买的商品去哪了？';
+
+  @override
+  String get helpFaqBoughtGoneA =>
+      '购买约一天后，它们会自动从清单中消失。设有重复提醒的商品会保留，并重新回到待买商品中。';
+
+  @override
+  String get helpFaqSetsQ => '如何快速添加相同的商品？';
+
+  @override
+  String get helpFaqSetsA => '把它们保存为组合：打开清单，点按三点菜单，选择“保存为组合”。之后用“添加组合”一次全部添加。';
+
+  @override
+  String get helpFaqOfflineQ => '没有网络能用 Pora 吗？';
+
+  @override
+  String get helpFaqOfflineA =>
+      '打开过的清单在离线时仍可查看。您可以勾选、修改和删除商品：恢复联网后会自动发送更改。添加新商品需要联网。';
 
   @override
   String get helpFaqDeleteAccountQ => '如何删除账户？';

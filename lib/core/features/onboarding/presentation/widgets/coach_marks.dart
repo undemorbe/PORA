@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
@@ -15,6 +17,9 @@ class CoachMarkStep {
   final GlobalKey target;
   final String title;
   final String body;
+
+  /// Цель построена и есть что подсветить.
+  bool get hasTarget => _boxOf(target) != null;
 }
 
 /// Показывает подсказки поверх экрана по очереди. Шаги, чьей цели нет
@@ -23,7 +28,7 @@ Future<bool> showCoachMarks(
   BuildContext context,
   List<CoachMarkStep> steps,
 ) async {
-  final visible = steps.where((s) => _boxOf(s.target) != null).toList();
+  final visible = steps.where((s) => s.hasTarget).toList();
   if (visible.isEmpty) return false;
   await Navigator.of(context, rootNavigator: true).push(
     PageRouteBuilder<void>(
@@ -58,6 +63,7 @@ class CoachMarks extends StatefulWidget {
 
 class _CoachMarksState extends State<CoachMarks> {
   static const _holePadding = 6.0;
+  static const _minCardHeight = 300.0;
   static const _gap = PoraSpacing.md;
 
   int _index = 0;
@@ -69,6 +75,24 @@ class _CoachMarksState extends State<CoachMarks> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _focus(0));
+    _follow();
+  }
+
+  /// Экран под подсказкой живой (догрузился совет, пришёл товар):
+  /// рамка едет за целью. Сам кадров не запрашивает.
+  void _follow() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    if (_hole != null) {
+      final hole = _holeOf(widget.steps[_index].target);
+      if (hole != null && hole != _hole) setState(() => _hole = hole);
+    }
+    _follow();
+  });
+
+  Rect? _holeOf(GlobalKey target) {
+    final box = _boxOf(target);
+    if (box == null) return null;
+    return (box.localToGlobal(Offset.zero) & box.size).inflate(_holePadding);
   }
 
   /// Прокручивает цель в видимую зону и запоминает её прямоугольник.
@@ -84,12 +108,11 @@ class _CoachMarksState extends State<CoachMarks> {
       duration: const Duration(milliseconds: 250),
     );
     if (!mounted) return;
-    final box = _boxOf(target);
-    if (box == null) return _focus(index + 1);
-    final origin = box.localToGlobal(Offset.zero);
+    final hole = _holeOf(target);
+    if (hole == null) return _focus(index + 1);
     setState(() {
       _index = index;
-      _hole = (origin & box.size).inflate(_holePadding);
+      _hole = hole;
     });
   }
 
@@ -134,17 +157,29 @@ class _CoachMarksState extends State<CoachMarks> {
     final space = below
         ? height - hole.bottom - _gap - media.padding.bottom - PoraSpacing.lg
         : hole.top - _gap - media.padding.top - PoraSpacing.lg;
+    // Рядом с крупной целью тесно: карточка встаёт у края экрана и может
+    // прикрыть цель, зато текст и кнопки остаются видны.
+    final roomy = min(_minCardHeight, height / 2);
+    final tight = space < roomy;
     return Positioned(
       left: PoraSpacing.lg,
       right: PoraSpacing.lg,
-      top: below ? hole.bottom + _gap : null,
-      bottom: below ? null : height - hole.top + _gap,
+      top: switch ((below, tight)) {
+        (true, false) => hole.bottom + _gap,
+        (false, true) => media.padding.top + PoraSpacing.lg,
+        _ => null,
+      },
+      bottom: switch ((below, tight)) {
+        (false, false) => height - hole.top + _gap,
+        (true, true) => media.padding.bottom + PoraSpacing.lg,
+        _ => null,
+      },
       child: Align(
         alignment: below ? Alignment.topCenter : Alignment.bottomCenter,
         child: ConstrainedBox(
           constraints: BoxConstraints(
             maxWidth: 400,
-            maxHeight: space.clamp(120, height),
+            maxHeight: max(space, roomy),
           ),
           child: _CoachCard(
             key: ValueKey(_index),
@@ -190,15 +225,25 @@ class _CoachCard extends StatelessWidget {
           color: c.surface,
           borderRadius: PoraRadii.card,
         ),
-        child: SingleChildScrollView(
+        child: Padding(
           padding: const EdgeInsets.all(PoraSpacing.lg),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(step.title, style: PoraText.heading),
-              const SizedBox(height: PoraSpacing.xs),
-              Text(step.body, style: PoraText.subtitle),
+              // Прокручивается только текст: кнопки видны всегда.
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(step.title, style: PoraText.heading),
+                      const SizedBox(height: PoraSpacing.xs),
+                      Text(step.body, style: PoraText.subtitle),
+                    ],
+                  ),
+                ),
+              ),
               const SizedBox(height: PoraSpacing.md),
               Wrap(
                 alignment: WrapAlignment.spaceBetween,

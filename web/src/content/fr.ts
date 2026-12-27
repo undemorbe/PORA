@@ -29,7 +29,7 @@ const content: SiteContent = {
     },
     recipe: {
       title: 'De la recette à la liste',
-      text: 'Collez le lien d’une recette et Pora en extrait les ingrédients. Il ne reste qu’à retirer ce que vous avez déjà.',
+      text: 'Collez le lien d’une recette et Pora en extrait les ingrédients. Il ne reste qu’à retirer ce que vous avez déjà. Inclus dans Premium.',
       plaque: 'Terrasse du café le soir, 1888',
       dish: 'Soupe à l’oignon',
       ingredients: ['Oignons', 'Fromage', 'Pain', 'Beurre'],
@@ -159,7 +159,7 @@ const content: SiteContent = {
         ],
       },
       { title: 'Pora Premium', body: [
-        'Les fonctions principales sont gratuites. Premium ajoute l’assistant IA, l’import intelligent de recettes et des listes illimitées. Le prix, la durée et l’essai éventuel sont affichés avant le paiement.',
+        'Les fonctions principales sont gratuites. Premium ajoute l’assistant IA, l’import de recettes et des listes illimitées. Le prix, la durée et l’essai éventuel sont affichés avant le paiement.',
         'L’abonnement se prend dans Google Play et se renouvelle automatiquement jusqu’à sa résiliation. Vous pouvez le résilier dans Google Play et garder l’accès jusqu’à la fin de la période payée.',
         'Les remboursements suivent les règles de Google Play et la loi de votre pays. Les droits des consommateurs auxquels on ne peut renoncer restent applicables.',
       ] },

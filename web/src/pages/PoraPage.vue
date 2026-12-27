@@ -10,6 +10,7 @@ import { t } from '../i18n';
 import { daysSinceBought, useStatistics } from '../stores/statistics';
 import { showError, showToast } from '../ui/feedback';
 import ClipArt from '../ui/ClipArt.vue';
+import HintTour from '../ui/HintTour.vue';
 import ListPickerSheet from '../ui/ListPickerSheet.vue';
 import MarkdownText from '../ui/MarkdownText.vue';
 import ProductArt from '../ui/ProductArt.vue';
@@ -50,8 +51,8 @@ async function add(list: string): Promise<void> {
 <template>
   <div class="page narrow stack">
     <header class="row">
-      <h1 class="grow">{{ t('predictionsSectionSoon') }}</h1>
-      <RouterLink class="icon-btn" to="/insights" :aria-label="t('insightsTitle')"><PhChartBar :size="26" /></RouterLink>
+      <h1 class="grow" data-hint="pora-soon">{{ t('predictionsSectionSoon') }}</h1>
+      <RouterLink class="icon-btn" data-hint="pora-insights" to="/insights" :aria-label="t('insightsTitle')"><PhChartBar :size="26" /></RouterLink>
     </header>
     <div v-if="statistics.loading && !statistics.popular.length" class="spinner" role="status" />
     <div v-else-if="statistics.failed" class="stack center">
@@ -79,11 +80,12 @@ async function add(list: string): Promise<void> {
       <MarkdownText v-if="tip" :text="tip" aria-live="polite" />
       <div v-else class="spinner" role="status" />
     </section>
-    <RouterLink class="rows" to="/pora/menu">
+    <RouterLink class="rows" data-hint="pora-menu" to="/pora/menu">
       <span class="line"><PhCalendarDots :size="26" /><span class="grow">{{ t('weekMenuTitle') }}<br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}</span></span><PhCaretRight :size="18" /></span>
     </RouterLink>
-    <RouterLink class="btn primary" to="/pora/chat">{{ t('aiCtaTitle') }}</RouterLink>
+    <RouterLink class="btn primary" data-hint="pora-chat" to="/pora/chat">{{ t('aiCtaTitle') }}</RouterLink>
   </div>
+  <HintTour v-if="!statistics.loading && !statistics.failed" :tours="['pora']" />
   <ListPickerSheet v-if="adding" @close="adding = null" @pick="add" />
 </template>
 
