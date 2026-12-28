@@ -10,6 +10,8 @@ import { t } from '../i18n';
 import { daysSinceBought, useStatistics } from '../stores/statistics';
 import { showError, showToast } from '../ui/feedback';
 import ClipArt from '../ui/ClipArt.vue';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { loadFailure } from '../ui/failure';
 import HintTour from '../ui/HintTour.vue';
 import ListPickerSheet from '../ui/ListPickerSheet.vue';
 import MarkdownText from '../ui/MarkdownText.vue';
@@ -20,6 +22,7 @@ const statistics = useStatistics();
 const dismissed = ref<string[]>([]);
 const adding = ref<PopularProduct | null>(null);
 const tip = ref('');
+const error = computed(() => (statistics.failed ? loadFailure(statistics.problem) : null));
 const soon = computed(() => statistics.due.filter((p) => !dismissed.value.includes(p.name)).slice(0, SHOWN));
 
 async function loadTip(fresh = false): Promise<void> {
@@ -35,15 +38,19 @@ function detail(product: PopularProduct): string {
   return days === 1 ? t('predictionBoughtYesterday') : t('predictionBoughtDaysAgo', { days });
 }
 
-async function add(list: string): Promise<void> {
+function pick(list: string): void {
   const { name } = adding.value!;
   adding.value = null;
+  void add(list, name);
+}
+
+async function add(list: string, name: string): Promise<void> {
   try {
     await addItem(list, newItem({ name, quantity: 1, unit: defaults.units[0]!, section: matchProduct(name).section || defaults.section }));
     dismissed.value.push(name);
-    showToast(t('predictionsAdded'));
+    showToast(t('predictionsAdded'), 'success');
   } catch (e) {
-    showError(e, 'quickAddFailed');
+    showError(e, 'quickAddFailed', () => add(list, name));
   }
 }
 </script>
@@ -55,11 +62,7 @@ async function add(list: string): Promise<void> {
       <RouterLink class="icon-btn" data-hint="pora-insights" to="/insights" :aria-label="t('insightsTitle')"><PhChartBar :size="26" /></RouterLink>
     </header>
     <div v-if="statistics.loading && !statistics.popular.length" class="soon"><div class="spinner" role="status" /></div>
-    <div v-else-if="statistics.failed" class="stack center">
-      <ClipArt clip="offline" />
-      <p class="muted">{{ t('errorDuringLoading') }}</p>
-      <button class="btn" type="button" @click="statistics.load()">{{ t('retry') }}</button>
-    </div>
+    <ErrorBlock v-else-if="error" page :failure="error" :retry="statistics.load" />
     <p v-else-if="!soon.length" class="soon muted">{{ t('predictionsNothingSoon') }}</p>
     <ul v-else class="stack">
       <li v-for="product in soon" :key="product.name" class="card product">
@@ -85,7 +88,7 @@ async function add(list: string): Promise<void> {
     <RouterLink class="btn primary" data-hint="pora-chat" to="/pora/chat">{{ t('aiCtaTitle') }}</RouterLink>
   </div>
   <HintTour v-if="!statistics.loading && !statistics.failed" :tours="['pora']" />
-  <ListPickerSheet v-if="adding" @close="adding = null" @pick="add" />
+  <ListPickerSheet v-if="adding" @close="adding = null" @pick="pick" />
 </template>
 
 <style scoped>

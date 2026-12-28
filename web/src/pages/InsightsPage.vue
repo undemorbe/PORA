@@ -10,7 +10,8 @@ import ActivityChart from '../ui/ActivityChart.vue';
 import PageHeader from '../ui/PageHeader.vue';
 import ProductArt from '../ui/ProductArt.vue';
 import ShareBars from '../ui/ShareBars.vue';
-import { errorText } from '../ui/feedback';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { failureText, loadFailure, type Failure } from '../ui/failure';
 
 const PERIODS = [7, 30, 90];
 const WEEKS = 4;
@@ -20,13 +21,13 @@ const statistics = useStatistics();
 const usage = useUsage();
 const period = ref(7);
 const summary = ref<UsageSummary | null>(null);
-const error = ref('');
+const error = ref<Failure | null>(null);
 const ready = ref(false);
-const blocked = ref('');
+const blocked = ref<Failure | null>(null);
 
 /** Инсайты открываются только с Premium, где они есть. */
 async function open(): Promise<void> {
-  blocked.value = '';
+  blocked.value = null;
   try {
     if (!(await session.hasPremium('insights'))) {
       await router.replace({ name: 'PremiumRoute', query: { from: 'insights' } });
@@ -35,17 +36,20 @@ async function open(): Promise<void> {
     ready.value = true;
     void statistics.load();
   } catch (e) {
-    blocked.value = errorText(e);
+    blocked.value = loadFailure(e);
   }
 }
 void open();
 
+/** Счётчики на экране свои, а частые покупки приходят с сервера. */
+const missed = computed(() => (statistics.failed ? loadFailure(statistics.problem) : null));
+
 async function calculate(): Promise<void> {
-  error.value = '';
+  error.value = null;
   try {
     summary.value = await usageSummary({ days: usage.days, period: period.value, now: new Date().toISOString(), logins: statistics.logins });
   } catch (e) {
-    error.value = errorText(e, 'errorDuringLoading');
+    error.value = failureText(e, 'errorDuringLoading');
   }
 }
 watch([period, () => usage.days, () => statistics.logins], calculate, { immediate: true });
@@ -121,8 +125,8 @@ const popular = computed(() => statistics.popular.slice(0, 6).map((p) => ({ name
     <div v-if="ready" class="wrap">
       <button v-for="days in PERIODS" :key="days" class="chip" type="button" :aria-pressed="days === period" @click="period = days">{{ t('insightsPeriodDays', { days }) }}</button>
     </div>
-    <div v-if="blocked" class="stack center" role="alert"><p class="danger">{{ blocked }}</p><button class="btn" type="button" @click="open">{{ t('retry') }}</button></div>
-    <div v-else-if="error" class="stack center"><p class="danger">{{ error }}</p><button class="btn" type="button" @click="calculate">{{ t('retry') }}</button></div>
+    <ErrorBlock v-if="blocked" page :failure="blocked" :retry="open" />
+    <ErrorBlock v-else-if="error" page :failure="error" :retry="calculate" />
     <div v-else-if="!ready || !summary" class="spinner" role="status" />
     <template v-else>
       <section class="card">
@@ -169,7 +173,8 @@ const popular = computed(() => statistics.popular.slice(0, 6).map((p) => ({ name
       <section class="card stack">
         <h2>{{ t('insightsPopular') }}</h2>
         <ShareBars v-if="popular.length" :items="popular" />
-        <p v-else class="muted">{{ t(statistics.failed ? 'errorDuringLoading' : 'insightsEmpty') }}</p>
+        <ErrorBlock v-else-if="missed" :failure="missed" :retry="statistics.load" />
+        <p v-else class="muted">{{ t('insightsEmpty') }}</p>
       </section>
       <p class="small muted center">{{ t('insightsLocalNote') }}</p>
     </template>

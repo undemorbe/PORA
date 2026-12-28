@@ -19,7 +19,7 @@ const questions: [MessageKey, MessageKey][] = [
 
 function replay(): void {
   replayTours();
-  showToast(t('helpReplayHintsDone'));
+  showToast(t('helpReplayHintsDone'), 'success');
 }
 </script>
 

@@ -11,7 +11,9 @@ import { formatDate, locale, quantityText, t, type MessageKey } from '../i18n';
 import { useGroups } from '../stores/groups';
 import { useSession } from '../stores/session';
 import { useStatistics } from '../stores/statistics';
-import { errorText, showError, showToast } from '../ui/feedback';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { aiFailure, loadFailure, type Failure } from '../ui/failure';
+import { showError, showFailure, showToast } from '../ui/feedback';
 import ListPickerSheet from '../ui/ListPickerSheet.vue';
 import PageHeader from '../ui/PageHeader.vue';
 
@@ -25,7 +27,7 @@ const session = useSession();
 const statistics = useStatistics();
 const groups = useGroups();
 const ready = ref(false);
-const blocked = ref('');
+const blocked = ref<Failure | null>(null);
 const cuisine = ref('');
 const wishes = ref('');
 const servings = ref(2);
@@ -34,7 +36,7 @@ const purchases = shallowRef<MenuPurchase[]>([]);
 /** Строки покупок, которые человек отметил или снял сам. */
 const toggled = ref<string[]>([]);
 const busy = ref(false);
-const error = ref('');
+const error = ref<Failure | null>(null);
 const picking = ref(false);
 const reported = ref(false);
 
@@ -51,7 +53,7 @@ const sections = computed(() =>
 );
 
 async function open(): Promise<void> {
-  blocked.value = '';
+  blocked.value = null;
   try {
     if (!(await session.hasPremium('week-menu'))) {
       await router.replace({ name: 'PremiumRoute', query: { from: 'week_menu' } });
@@ -63,7 +65,7 @@ async function open(): Promise<void> {
     ready.value = true;
     void refreshProducts();
   } catch (e) {
-    blocked.value = errorText(e);
+    blocked.value = loadFailure(e);
   }
 }
 void open();
@@ -85,7 +87,7 @@ async function generate(): Promise<void> {
   if (busy.value) return;
   const kept = unfinished.value ? lines.value : [];
   busy.value = true;
-  error.value = '';
+  error.value = null;
   try {
     await refreshProducts();
     await generateWeekMenu(
@@ -97,7 +99,7 @@ async function generate(): Promise<void> {
       },
     );
   } catch (e) {
-    error.value = errorText(e, 'weekMenuFailed');
+    error.value = aiFailure(e);
   } finally {
     busy.value = false;
   }
@@ -126,20 +128,21 @@ async function report(): Promise<void> {
   reported.value = true;
   try {
     await pora.support('AI content report', `Question:\nWeek menu. ${cuisine.value.trim()}. ${wishes.value.trim()}\n\nAnswer:\n${lines.value.join('\n')}`);
-    showToast(t('chatReportSent'));
-  } catch {
+    showToast(t('chatReportSent'), 'success');
+  } catch (e) {
     reported.value = false;
-    showToast(t('chatReportFailed'));
+    showError(e, 'chatReportFailed', report);
   }
 }
 
 async function add(list: string): Promise<void> {
   picking.value = false;
-  const failed = await addIngredients(
+  const { failure } = await addIngredients(
     list,
     selected.value.map(({ name, quantity, unit }) => ({ name, quantity: String(quantity), unit, note: '', shopping: { quantity, unit } })),
   );
-  showToast(t(failed ? 'quickAddFailed' : 'predictionsAdded'));
+  if (failure) showFailure(failure);
+  else showToast(t('predictionsAdded'), 'success');
   await refreshProducts();
 }
 
@@ -157,13 +160,10 @@ async function createFor(shared: boolean): Promise<void> {
 <template>
   <div class="page narrow stack">
     <PageHeader up="/pora" :title="t('weekMenuTitle')" />
-    <div v-if="blocked" class="stack center" role="alert">
-      <p class="danger">{{ blocked }}</p>
-      <button class="btn" type="button" @click="open">{{ t('retry') }}</button>
-    </div>
+    <ErrorBlock v-if="blocked" page :failure="blocked" :retry="open" />
     <div v-else-if="!ready" class="spinner" role="status" />
     <template v-else>
-      <form class="stack" @submit.prevent="generate">
+      <form class="stack folds" @submit.prevent="generate">
         <label class="label">{{ t('weekMenuCuisine') }}<input v-model="cuisine" class="field" maxlength="60" :placeholder="t('weekMenuCuisineHint')" /></label>
         <label class="label">{{ t('weekMenuWishes') }}<textarea v-model="wishes" class="field" rows="2" maxlength="300" :placeholder="t('weekMenuWishesHint')" /></label>
         <div class="row" role="group" aria-labelledby="servings">
@@ -172,7 +172,7 @@ async function createFor(shared: boolean): Promise<void> {
           <output aria-live="polite">{{ servings }}</output>
           <button class="icon-btn soft" type="button" :disabled="servings >= MAX_SERVINGS" :aria-label="t('increase')" @click="servings++"><PhPlus :size="20" /></button>
         </div>
-        <p v-if="error" class="danger" role="alert">{{ error }}</p>
+        <ErrorBlock :failure="error" />
         <button class="btn" :class="{ primary: !meals.length || unfinished }" :disabled="busy">{{ t(unfinished ? 'weekMenuContinue' : 'weekMenuGenerate') }}</button>
       </form>
       <div v-if="busy" class="spinner" role="status" />

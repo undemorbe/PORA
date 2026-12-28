@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { PhBell, PhPlus, PhUser } from '@phosphor-icons/vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { ItemPreview } from '../api/types';
 import party from '../assets/art/party.webp';
 import { matchProduct } from '../domain/core';
 import { isWinter } from '../domain/season';
-import { t } from '../i18n';
+import { t, type MessageKey } from '../i18n';
 import { canDelete, canLeave, useGroups, type Group } from '../stores/groups';
 import { useNotices } from '../stores/notices';
 import { useSession } from '../stores/session';
 import { ask, showError } from '../ui/feedback';
-import ClipArt from '../ui/ClipArt.vue';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { loadFailure } from '../ui/failure';
 import HintTour from '../ui/HintTour.vue';
 import InviteSheet from '../ui/InviteSheet.vue';
 import MenuButton from '../ui/MenuButton.vue';
@@ -25,6 +26,7 @@ const notices = useNotices();
 const router = useRouter();
 const creating = ref(false);
 const inviting = ref<Group | null>(null);
+const error = computed(() => (store.failed && !store.loaded ? loadFailure(store.problem, 'loadFailed') : null));
 void store.load();
 
 const left = (group: Group): ItemPreview[] => group.items.filter((i) => !i.checked);
@@ -44,14 +46,18 @@ function menu(group: Group) {
   ];
 }
 
+/** Повтор не переспрашивает: человек уже подтвердил. */
+const attempt = (action: () => Promise<unknown>, title: MessageKey): Promise<unknown> =>
+  action().catch((e) => showError(e, title, () => attempt(action, title)));
+
 async function remove(group: Group): Promise<void> {
   if (!(await ask({ title: group.familyId ? t('groupDeletionTitle') : `${t('deleteList')}?`, body: group.name, action: t('delete') })).ok) return;
-  await store.remove(group).catch((e) => showError(e, 'groupDeleteFailed'));
+  await attempt(() => store.remove(group), 'groupDeleteFailed');
 }
 
 async function leave(group: Group): Promise<void> {
   if (!(await ask({ title: t('groupLeaveTitle'), body: group.name, action: t('leaveList') })).ok) return;
-  await store.leave(group).catch((e) => showError(e, 'groupLeaveFailed'));
+  await attempt(() => store.leave(group), 'groupLeaveFailed');
 }
 </script>
 
@@ -64,11 +70,7 @@ async function leave(group: Group): Promise<void> {
       </RouterLink>
     </header>
 
-    <div v-if="store.failed && !store.loaded" class="stack center">
-      <ClipArt clip="offline" />
-      <p class="muted">{{ t('loadFailed') }}</p>
-      <button class="btn" type="button" @click="store.load()">{{ t('retry') }}</button>
-    </div>
+    <ErrorBlock v-if="error" page :failure="error" :retry="store.load" />
     <div v-else-if="!store.loaded" class="spinner" role="status" :aria-label="t('splashLoadingSlow')" />
     <ul v-else class="grid">
       <li v-for="(group, i) in store.groups" :key="group.id" :data-hint="i ? undefined : 'home-list'" :style="{ '--i': Math.min(i, 12) }">

@@ -8,6 +8,8 @@ import { t } from '../i18n';
 import { nextPath } from '../router';
 import { useSession } from '../stores/session';
 import AuthFrame from '../ui/AuthFrame.vue';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import type { Failure } from '../ui/failure';
 import LoginField from '../ui/LoginField.vue';
 import PasswordField from '../ui/PasswordField.vue';
 import SocialButtons from '../ui/SocialButtons.vue';
@@ -19,7 +21,8 @@ const router = useRouter();
 const creating = ref(false);
 const login = ref('');
 const password = ref('');
-const errors = reactive({ login: '', password: '', form: '' });
+const errors = reactive({ login: '', password: '' });
+const failure = ref<Failure | null>(null);
 const busy = ref(false);
 const providers = ref<SocialProvider[] | null>(null);
 void socialProviders().then((enabled) => (providers.value = enabled));
@@ -29,12 +32,12 @@ const canRecover = computed(() => !!providers.value?.includes('telegram'));
 async function recover(): Promise<void> {
   if (busy.value) return;
   busy.value = true;
-  errors.form = '';
+  failure.value = null;
   try {
     await beginSocial({ provider: 'telegram', purpose: 'recover', next: nextPath(route) });
     await router.push({ name: 'SocialAuthRoute' });
   } catch (e) {
-    errors.form = socialError(e);
+    failure.value = socialError(e);
   } finally {
     busy.value = false;
   }
@@ -42,13 +45,14 @@ async function recover(): Promise<void> {
 
 function toggle(): void {
   creating.value = !creating.value;
-  Object.assign(errors, { login: '', password: '', form: '' });
+  Object.assign(errors, { login: '', password: '' });
+  failure.value = null;
 }
 
 async function submit(): Promise<void> {
   if (busy.value) return;
   const account = { login: login.value, password: password.value };
-  errors.form = '';
+  failure.value = null;
   errors.login = loginError(account.login);
   if (creating.value) errors.password = newPasswordError(account.password, account.login);
   else errors.password = account.password ? '' : t('passwordRequired');
@@ -64,7 +68,7 @@ async function submit(): Promise<void> {
       await router.replace(nextPath(route));
     }
   } catch (e) {
-    errors.form = signInError(e, 'passwordWrong', 'signInFailed');
+    failure.value = signInError(e, 'passwordWrong', 'signInFailed');
   } finally {
     busy.value = false;
   }
@@ -81,7 +85,7 @@ async function submit(): Promise<void> {
       <LoginField v-model="login" :error="errors.login" />
       <PasswordField v-model="password" :label="t('passwordLabel')" :autocomplete="creating ? 'new-password' : 'current-password'" :error="errors.password" :hint="creating ? t('passwordTooShort') : ''" />
       <SoftFold :open="creating"><p class="small muted">{{ t(canRecover ? 'passwordRecoverHint' : 'passwordNoRecovery') }}</p></SoftFold>
-      <SoftFold :open="!!errors.form"><p class="danger" role="alert">{{ errors.form }}</p></SoftFold>
+      <ErrorBlock :failure="failure" />
       <button class="btn primary" :disabled="busy">{{ t(creating ? 'passwordRegisterButton' : 'passwordSignInButton') }}</button>
       <SoftFold :open="!creating && (!providers || canRecover)">
         <button v-if="canRecover" class="btn text block recover" type="button" data-recover :disabled="busy" @click="recover">{{ t('passwordForgot') }}</button>

@@ -4,6 +4,8 @@ import { track } from '../api/events';
 import { pora } from '../api/pora';
 import { t, type MessageKey } from '../i18n';
 import AppSheet from './AppSheet.vue';
+import ErrorBlock from './ErrorBlock.vue';
+import { failureText, note, type Failure } from './failure';
 import { showToast } from './feedback';
 
 const emit = defineEmits<{ close: [] }>();
@@ -15,23 +17,23 @@ const kinds: { title: string; label: MessageKey; hint: MessageKey }[] = [
 ];
 const kind = ref(kinds[0]!);
 const text = ref('');
-const error = ref('');
+const error = ref<Failure | null>(null);
 const busy = ref(false);
 
 async function send(): Promise<void> {
   if (!text.value.trim()) {
-    error.value = t('supportEmptyError');
+    error.value = note('supportEmptyError');
     return;
   }
   busy.value = true;
-  error.value = '';
+  error.value = null;
   try {
     await pora.support(kind.value.title, text.value.trim());
     track('support_message_sent');
-    showToast(t('supportSent'));
+    showToast(t('supportSent'), 'success');
     emit('close');
-  } catch {
-    error.value = t('supportFailed');
+  } catch (e) {
+    error.value = failureText(e, 'supportFailed');
   } finally {
     busy.value = false;
   }
@@ -40,13 +42,13 @@ async function send(): Promise<void> {
 
 <template>
   <AppSheet :title="t('supportMessage')" @close="$emit('close')">
-    <form class="stack" @submit.prevent="send">
+    <form class="stack folds" @submit.prevent="send">
       <p class="muted">{{ t('supportMessageBottomSheetTopDescription') }}</p>
       <div class="wrap" role="group" :aria-label="t('supportMessage')">
         <button v-for="option in kinds" :key="option.title" class="chip" type="button" :aria-pressed="option.title === kind.title" @click="kind = option">{{ t(option.label) }}</button>
       </div>
       <textarea v-model="text" class="field" rows="6" maxlength="1000" autofocus :placeholder="t(kind.hint)" :aria-label="t(kind.hint)" />
-      <p v-if="error" class="danger" role="alert">{{ error }}</p>
+      <ErrorBlock :failure="error" />
       <button class="btn primary" :disabled="busy">{{ t('supportMessageBottomSheetSendButton') }}</button>
     </form>
   </AppSheet>

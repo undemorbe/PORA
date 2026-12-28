@@ -7,6 +7,8 @@ import type { SocialProvider } from '../api/types';
 import { beginSocial, browser, providerNames, socialError } from '../domain/socialAuth';
 import { t } from '../i18n';
 import { nextPath } from '../router';
+import ErrorBlock from './ErrorBlock.vue';
+import type { Failure } from './failure';
 import SoftFold from './SoftFold.vue';
 
 defineProps<{ providers: SocialProvider[] | null }>();
@@ -15,14 +17,14 @@ const icons: Record<SocialProvider, Component> = { telegram: PhTelegramLogo, goo
 const route = useRoute();
 const router = useRouter();
 const busy = ref(false);
-const error = ref('');
+const error = ref<Failure | null>(null);
 
 const label = (provider: SocialProvider): string => t('socialSignInWith', { provider: providerNames[provider] });
 
 async function signIn(provider: SocialProvider): Promise<void> {
   if (busy.value) return;
   busy.value = true;
-  error.value = '';
+  error.value = null;
   try {
     const attempt = await beginSocial({ provider, purpose: 'sign-in', next: nextPath(route) });
     // Telegram открывается отдельно, а здесь остаётся поле для кода.
@@ -50,7 +52,7 @@ async function signIn(provider: SocialProvider): Promise<void> {
           :aria-label="label(provider)" :title="label(provider)" @click="signIn(provider)"
         ><component :is="icons[provider]" :size="28" weight="fill" /></button>
       </div>
-      <SoftFold :open="!!error"><p class="danger center" role="alert">{{ error }}</p></SoftFold>
+      <ErrorBlock :failure="error" />
     </div>
   </SoftFold>
 </template>

@@ -6,11 +6,14 @@ import { postpone, shopOrder } from '../domain/shopping';
 import { useList } from '../domain/useList';
 import { quantityText, t } from '../i18n';
 import ClipArt from '../ui/ClipArt.vue';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { loadFailure } from '../ui/failure';
 import HintTour from '../ui/HintTour.vue';
 import ProductArt from '../ui/ProductArt.vue';
 
 const props = defineProps<{ id: string }>();
 const { items, toBuy, loaded, error, load, setBought } = useList(props.id);
+const failure = computed(() => (error.value && !loaded.value ? loadFailure(error.value) : null));
 const later = ref<string[]>([]);
 const last = ref<Item | null>(null);
 const queue = computed(() => shopOrder(toBuy.value, later.value));
@@ -59,7 +62,7 @@ async function undo(): Promise<void> {
     </header>
     <p class="added" role="status">{{ addedNames && t('shopAdded', { names: addedNames }) }}</p>
     <div v-if="!loaded" class="body">
-      <button v-if="error" class="btn" type="button" @click="load">{{ t('retry') }}</button>
+      <ErrorBlock v-if="failure" page class="failure" :failure="failure" :retry="load" />
       <div v-else class="spinner" role="status" />
     </div>
     <div v-else class="body" aria-live="polite">
@@ -97,6 +100,8 @@ header { font-size: 1.125rem; }
 h1 { font-size: 2.5rem; }
 .amount { font-size: 1.75rem; font-weight: 500; }
 footer { width: min(100%, 560px); margin: 0 auto; gap: 10px; }
+/* Режим всегда тёмный, при любой теме сайта. */
+:deep(.failure) { --muted: rgb(255 255 255 / 0.8); --surface: var(--shop-dark); }
 .btn { border-radius: 40px; color: #fff; background: var(--shop-dark); }
 .btn.take { min-height: 80px; font-size: 1.75rem; font-weight: 700; background: var(--shop-action); color: #111; }
 .btn.undo { background: none; }

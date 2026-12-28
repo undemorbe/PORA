@@ -3,6 +3,8 @@ import { computed, ref } from 'vue';
 import { personName } from '../domain/shopping';
 import { t } from '../i18n';
 import { useGroups } from '../stores/groups';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { loadFailure, missing } from '../ui/failure';
 import InviteSheet from '../ui/InviteSheet.vue';
 import PageHeader from '../ui/PageHeader.vue';
 import PersonAvatar from '../ui/PersonAvatar.vue';
@@ -10,6 +12,7 @@ import PersonAvatar from '../ui/PersonAvatar.vue';
 const props = defineProps<{ id: string }>();
 const groups = useGroups();
 const group = computed(() => groups.find(props.id));
+const error = computed(() => (groups.failed ? loadFailure(groups.problem) : groups.loaded ? missing() : null));
 const inviting = ref(false);
 void groups.load();
 </script>
@@ -26,11 +29,7 @@ void groups.load();
       </ul>
       <button v-if="group.familyId" class="btn primary" type="button" @click="inviting = true">{{ t('settingsInvitePill') }}</button>
     </template>
-    <div v-else-if="groups.failed" class="stack center">
-      <p class="muted">{{ t('errorDuringLoading') }}</p>
-      <button class="btn" type="button" @click="groups.load()">{{ t('retry') }}</button>
-    </div>
-    <p v-else-if="groups.loaded" class="muted center">{{ t('notFound') }}</p>
+    <ErrorBlock v-else-if="error" page :failure="error" :retry="groups.load" />
     <div v-else class="spinner" role="status" />
   </div>
   <InviteSheet v-if="inviting" :family="group!.familyId!" @close="inviting = false" />

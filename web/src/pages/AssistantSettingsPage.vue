@@ -36,18 +36,18 @@ async function openConfig(): Promise<void> {
     if (await session.hasPremium()) open.value = !open.value;
     else await router.push({ name: 'PremiumRoute', query: { from: 'ai_config' } });
   } catch (e) {
-    showError(e);
+    showError(e, undefined, openConfig);
   }
 }
 function save(): void {
   if (!config.key.trim()) config.chat = config.tips = '';
   aiConfig.save(config);
-  showToast(t('aiConfigSaved'));
+  showToast(t('aiConfigSaved'), 'success');
 }
 function reset(): void {
   aiConfig.reset();
   Object.assign(config, aiConfig.read());
-  showToast(t('aiConfigResetDone'));
+  showToast(t('aiConfigResetDone'), 'success');
 }
 </script>
 

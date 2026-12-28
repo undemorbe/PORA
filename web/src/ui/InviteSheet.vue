@@ -5,12 +5,14 @@ import { pora } from '../api/pora';
 import { t } from '../i18n';
 import AppSheet from './AppSheet.vue';
 import ProductArt from './ProductArt.vue';
-import { errorText, showToast } from './feedback';
+import ErrorBlock from './ErrorBlock.vue';
+import { failureText, type Failure } from './failure';
+import { showToast } from './feedback';
 
 const props = defineProps<{ family: string }>();
 defineEmits<{ close: [] }>();
 const link = ref<{ 'link-code': string; 'link-url': string } | null>(null);
-const error = ref('');
+const error = ref<Failure | null>(null);
 
 /** Продукты по углам: заходят только на пустое поле вокруг кода. */
 const CORNERS = ['banana', 'milk', 'bread', 'tomato'];
@@ -41,18 +43,18 @@ const qr = computed(() => {
 });
 
 async function load(): Promise<void> {
-  error.value = '';
+  error.value = null;
   try {
     link.value = await pora.inviteLink(props.family);
   } catch (e) {
-    error.value = errorText(e);
+    error.value = failureText(e, 'errorInviteCode');
   }
 }
 
 async function copy(text: string): Promise<void> {
   try {
     await navigator.clipboard.writeText(text);
-    showToast(t('householdCopyCode'));
+    showToast(t('householdCopyCode'), 'success');
   } catch {
     showToast(text);
   }
@@ -69,10 +71,7 @@ void load();
 <template>
   <AppSheet :title="t('householdInviteTitle')" @close="$emit('close')">
     <p class="muted">{{ t('householdInviteDescription') }}</p>
-    <div v-if="error" class="stack">
-      <p class="danger" role="alert">{{ error }}</p>
-      <button class="btn" type="button" @click="load">{{ t('retry') }}</button>
-    </div>
+    <ErrorBlock v-if="error" :failure="error" :retry="load" />
     <div v-else-if="!link || !qr" class="spinner" role="status" />
     <template v-else>
       <div class="frame">

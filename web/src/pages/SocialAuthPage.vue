@@ -10,6 +10,8 @@ import { t } from '../i18n';
 import { safeInternalPath } from '../router';
 import { useSession } from '../stores/session';
 import AuthFrame from '../ui/AuthFrame.vue';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { note, type Failure } from '../ui/failure';
 import { showToast } from '../ui/feedback';
 import PasswordField from '../ui/PasswordField.vue';
 
@@ -27,7 +29,7 @@ const foreignCode = ref('');
 const cancelled = ref(false);
 const password = ref('');
 const passwordError = ref('');
-const error = ref('');
+const error = ref<Failure | null>(null);
 const busy = ref(false);
 
 const linking = computed(() => attempt.value?.purpose === 'link');
@@ -99,14 +101,14 @@ function onCode(event: Event): void {
   const field = event.target as HTMLInputElement;
   code.value = field.value.replace(/\D/g, '').slice(0, CODE_LENGTH);
   field.value = code.value;
-  error.value = '';
+  error.value = null;
   if (hasCode.value && !recovering.value) void submit();
 }
 
 async function submit(): Promise<void> {
   const current = attempt.value;
   if (busy.value || !current) return;
-  error.value = hasCode.value ? '' : t('otpValidationLength');
+  error.value = hasCode.value ? null : note('otpValidationLength');
   passwordError.value = recovering.value ? newPasswordError(password.value, '') : '';
   if (error.value || passwordError.value) return;
   busy.value = true;
@@ -115,7 +117,7 @@ async function submit(): Promise<void> {
     if (current.purpose === 'link') {
       await pora.socialLinkComplete(proof);
       clearAttempt();
-      showToast(t('telegramLinked'));
+      showToast(t('telegramLinked'), 'success');
       await router.replace(SETTINGS);
       return;
     }
@@ -149,7 +151,7 @@ watch(() => route.hash, (hash) => { if (hash) open(hash); });
       <div><h1>{{ t('socialCodeTitle') }}</h1><p class="muted">{{ t('socialCodeElsewhere') }}</p></div>
       <output class="code center">{{ foreignCode }}</output>
     </div>
-    <form v-else-if="attempt" class="stack" novalidate @submit.prevent="submit">
+    <form v-else-if="attempt" class="stack folds" novalidate @submit.prevent="submit">
       <div><h1>{{ title }}</h1><p class="muted">{{ t(byTelegram ? 'socialTelegramSubtitle' : 'socialWaitSubtitle') }}</p></div>
       <template v-if="byTelegram">
         <a v-if="!hasCode" class="btn primary" :href="attempt.url" target="_blank" rel="noopener noreferrer">{{ t('socialOpen', { provider }) }}</a>
@@ -162,7 +164,7 @@ watch(() => route.hash, (hash) => { if (hash) open(hash); });
         </label>
       </template>
       <PasswordField v-if="recovering && hasCode" v-model="password" :label="t('passwordNewLabel')" autocomplete="new-password" :error="passwordError" :hint="t('passwordTooShort')" />
-      <p v-if="error" id="social-error" class="danger" role="alert">{{ error }}</p>
+      <ErrorBlock id="social-error" :failure="error" />
       <button v-if="hasCode" class="btn primary" :disabled="busy">{{ action }}</button>
       <a v-else-if="!byTelegram && !error" class="btn primary" :href="attempt.url">{{ t('socialOpen', { provider }) }}</a>
       <RouterLink class="btn text" :to="back" @click="clearAttempt">{{ t('back') }}</RouterLink>

@@ -1,9 +1,8 @@
 /** Вход через Telegram, Google и Apple: начатая попытка и понятные ошибки. */
-import { ApiError } from '../api/client';
 import { pora } from '../api/pora';
 import type { SocialProvider, SocialPurpose } from '../api/types';
-import { t, type MessageKey } from '../i18n';
-import { errorText } from '../ui/feedback';
+import type { Failure } from '../ui/failure';
+import { signInError } from './signInRules';
 import { readJson } from './storage';
 
 export interface SocialAttempt {
@@ -63,20 +62,8 @@ export async function socialProviders(): Promise<SocialProvider[]> {
   }
 }
 
-const messages: Record<string, MessageKey> = {
-  SOCIAL_CODE_INVALID: 'socialCodeInvalid',
-  SOCIAL_TAKEN: 'socialTaken',
-  SOCIAL_NOT_LINKED: 'socialNotLinked',
-  SOCIAL_UNAVAILABLE: 'socialUnavailable',
-  INVALID_CREDENTIALS: 'passwordCurrentWrong',
-};
-
-export function socialError(error: unknown): string {
-  if (!(error instanceof ApiError)) return errorText(error);
-  if (error.status === 429) return t('tooManyAttempts');
-  const message = messages[error.code];
-  return message ? t(message) : errorText(error);
-}
+/** Пароль здесь спрашивают только при привязке, и он уже задан. */
+export const socialError = (error: unknown): Failure => signInError(error, 'passwordCurrentWrong', 'signInFailed');
 
 /** Уход на страницу Google или Apple; объектом — чтобы подменять в тестах. */
 export const browser = { leave: (url: string): void => location.assign(url) };

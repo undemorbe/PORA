@@ -13,6 +13,8 @@ import { useGroups } from '../stores/groups';
 import { useUsage } from '../stores/usage';
 import { showError, showToast } from '../ui/feedback';
 import ClipArt from '../ui/ClipArt.vue';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { loadFailure } from '../ui/failure';
 import HintTour from '../ui/HintTour.vue';
 import InviteSheet from '../ui/InviteSheet.vue';
 import MenuButton from '../ui/MenuButton.vue';
@@ -27,7 +29,7 @@ if (!groups.loaded) void groups.load();
 useUsage().record('lists-opened');
 
 const group = computed(() => groups.find(props.id));
-const missing = computed(() => error.value instanceof ApiError && [400, 403, 404].includes(error.value.status));
+const blocked = computed(() => (error.value && !loaded.value ? loadFailure(error.value) : null));
 const inviting = ref(false);
 const search = ref<string | null>(null);
 const searchField = ref<HTMLInputElement>();
@@ -55,10 +57,11 @@ async function callFamily(): Promise<void> {
   calling.value = true;
   try {
     const { notified } = await pora.callFamily(props.id);
-    showToast(t(notified ? 'callFamilySent' : 'callFamilyNobody'));
+    if (notified) showToast(t('callFamilySent'), 'success');
+    else showToast(t('callFamilyNobody'));
   } catch (e) {
     if (e instanceof ApiError && e.status === 429) showToast(t('callFamilyRecent'));
-    else showError(e, 'callFamilyFailed');
+    else showError(e, 'callFamilyFailed', callFamily);
   } finally {
     calling.value = false;
   }
@@ -101,11 +104,7 @@ async function add(): Promise<void> {
   <div class="page list">
     <PageHeader up="/"><MenuButton v-if="loaded" data-hint="list-more" :label="t('more')" :items="menu" /></PageHeader>
 
-    <div v-if="!loaded && error" class="stack center">
-      <ClipArt :clip="missing ? 'search' : 'offline'" />
-      <p class="muted">{{ missing ? t('notFound') : t('errorDuringLoading') }}</p>
-      <button v-if="!missing" class="btn" type="button" @click="load">{{ t('retry') }}</button>
-    </div>
+    <ErrorBlock v-if="blocked" page :failure="blocked" :retry="load" />
     <div v-else-if="!loaded" class="spinner" role="status" />
     <template v-else>
       <header class="row title">

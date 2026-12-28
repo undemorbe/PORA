@@ -1,29 +1,35 @@
-/** Короткие сообщения внизу экрана и вопросы «точно?». */
+/** Короткие сообщения вверху экрана и вопросы «точно?». */
 import { ref } from 'vue';
-import { ApiError } from '../api/client';
 import { t, type MessageKey } from '../i18n';
+import { failureLine, failureText, type Failure } from './failure';
 
-export const toast = ref<{ text: string; id: number } | null>(null);
+export type ToastType = 'info' | 'success' | 'error';
+/** Кнопка сообщения: действие или страница. */
+export type ToastAction = { label: string } & ({ run: () => unknown } | { to: string });
+
+export const toast = ref<{ text: string; type: ToastType; action?: ToastAction; id: number } | null>(null);
+/** Ошибку и кнопку нужно успеть прочитать. */
+const SHORT = 4000;
+const LONG = 7000;
 let timer: ReturnType<typeof setTimeout> | undefined;
+let count = 0;
 
-export function showToast(text: string): void {
-  toast.value = { text, id: Date.now() };
+export function showToast(text: string, type: ToastType = 'info', action?: ToastAction): void {
+  toast.value = { text, type, action, id: ++count };
   clearTimeout(timer);
-  timer = setTimeout(() => (toast.value = null), 4000);
+  timer = setTimeout(() => (toast.value = null), action || type === 'error' ? LONG : SHORT);
 }
 
-/** Понятный текст ошибки: сбой связи, известный код или то, что не вышло. */
-export function errorText(error: unknown, fallback: MessageKey = 'commonError'): string {
-  if (!(error instanceof ApiError)) return t(fallback);
-  if (error.status === 0) return t('noInternet');
-  if (error.code === 'AI_LIMIT_REACHED') return t('aiLimitReached');
-  if (error.code === 'PREMIUM_REQUIRED') return t('aiPremiumRequired');
-  // Сервер отказывает так только меню на неделю.
-  if (error.code === 'PLAN_UPGRADE_REQUIRED') return t('premiumNotInPlan', { feature: t('premiumFeatureWeekMenu') });
-  return t(fallback);
+/** `retry` повторяет то же действие; кнопка появится, только если повтор может помочь. */
+export function showFailure(failure: Failure, retry?: () => unknown): void {
+  const action: ToastAction | undefined =
+    failure.remedy === 'plans' ? { label: t('errorSeePlans'), to: '/premium' }
+    : failure.remedy === 'retry' && retry ? { label: t('retry'), run: retry }
+    : undefined;
+  showToast(failureLine(failure), 'error', action);
 }
 
-export const showError = (error: unknown, fallback?: MessageKey) => showToast(errorText(error, fallback));
+export const showError = (error: unknown, title?: MessageKey, retry?: () => unknown): void => showFailure(failureText(error, title), retry);
 
 export interface Question {
   title: string;

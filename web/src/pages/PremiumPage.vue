@@ -8,6 +8,8 @@ import type { Plan, PremiumFeature } from '../api/types';
 import { formatDate, t } from '../i18n';
 import { useSession } from '../stores/session';
 import ClipArt from '../ui/ClipArt.vue';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { loadFailure, type Failure } from '../ui/failure';
 import PageHeader from '../ui/PageHeader.vue';
 
 const SOURCES = ['settings', 'list_limit', 'ai_chat', 'ai_config', 'week_menu', 'insights', 'recipe_import'];
@@ -15,11 +17,18 @@ const session = useSession();
 const route = useRoute();
 const from = String(route.query.from ?? '');
 track('paywall_viewed', { source: SOURCES.includes(from) ? from : 'settings' });
-void session.loadSubscription().catch(() => undefined);
 
 const plans = ref<Plan[]>([]);
-// Без тарифов страница остаётся полезной.
-void pora.plans().then((r) => (plans.value = r.plans ?? [])).catch(() => undefined);
+const failure = ref<Failure | null>(null);
+/** Без ответа страница остаётся полезной, но человек должен знать, что показано не всё. */
+async function load(): Promise<void> {
+  failure.value = null;
+  const [subscription, offers] = await Promise.allSettled([session.loadSubscription(), pora.plans()]);
+  if (offers.status === 'fulfilled') plans.value = offers.value.plans ?? [];
+  const failed = [subscription, offers].find((r) => r.status === 'rejected');
+  if (failed) failure.value = loadFailure(failed.reason);
+}
+void load();
 
 const status = computed(() => session.subscription);
 /** Возможность, за которой пришли, если тариф её не включает. */
@@ -49,7 +58,7 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
 </script>
 
 <template>
-  <div class="page narrow stack">
+  <div class="page narrow stack folds">
     <PageHeader up="/settings" :title="t('premiumTitle')" />
     <ClipArt clip="premium" :size="184" />
     <h2>{{ t('premiumHeadline') }}</h2>
@@ -60,6 +69,7 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
       <li class="line"><PhCalendarDots :size="26" /><span>{{ t('premiumFeatureWeekMenu') }}<br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}<template v-if="onlyIn('week-menu')"><br />{{ onlyIn('week-menu') }}</template></span></span></li>
       <li class="line"><PhChartBar :size="26" /><span>{{ t('insightsTitle') }}<br /><span class="small muted">{{ t('insightsEntrySubtitle') }}<template v-if="onlyIn('insights')"><br />{{ onlyIn('insights') }}</template></span></span></li>
     </ul>
+    <ErrorBlock :failure="failure" :retry="load" />
     <section v-if="status && (status.premium || problem)" class="card stack">
       <div>
         <h3>{{ problem ? t('premiumPaymentProblem') : status['plan-name'] ? t('premiumActivePlan', { plan: status['plan-name'] }) : t('premiumActive') }}</h3>

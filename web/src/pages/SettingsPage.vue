@@ -19,7 +19,8 @@ const version = __APP_VERSION__;
 void session.loadMe().catch(() => undefined);
 void session.loadSubscription().catch(() => undefined);
 
-const changeLocale = (event: Event) => setLocale((event.target as HTMLSelectElement).value as Locale).catch((e) => showError(e));
+const applyLocale = (code: Locale): Promise<void> => setLocale(code).catch((e) => showError(e, undefined, () => applyLocale(code)));
+const changeLocale = (event: Event) => applyLocale((event.target as HTMLSelectElement).value as Locale);
 
 async function logout(): Promise<void> {
   if ((await ask({ title: `${t('settingsLogout')}?`, action: t('settingsLogout') })).ok) await session.logout();
@@ -31,7 +32,7 @@ async function deleteAccount(): Promise<void> {
   deleting.value = true;
   try {
     await session.deleteAccount();
-    showToast(t('deleteAccountScheduled'));
+    showToast(t('deleteAccountScheduled'), 'success');
   } catch (e) {
     showError(e, 'deleteAccountFailed');
   } finally {
