@@ -28,6 +28,11 @@ import flutter_local_notifications
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PoraScreen") {
       registerKeepScreenOn(with: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PoraGlassTabBar") {
+      registrar.register(
+        GlassTabBarFactory(messenger: registrar.messenger()),
+        withId: GlassTabBarFactory.viewType)
+    }
   }
 
   /// `KeepScreenOn` в Dart.

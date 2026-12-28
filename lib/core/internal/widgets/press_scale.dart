@@ -1,7 +1,8 @@
 import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:material_ui/material_ui.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 
-/// Мягко сжимает [child], пока на нём палец. В жестах не участвует, поэтому
+/// Мягко сжимает [child], пока на нём палец, и пружинит обратно. В жестах не участвует, поэтому
 /// оборачивает готовые кнопки; начало прокрутки отпускает.
 class PressBounce extends StatefulWidget {
   const PressBounce({
@@ -30,6 +31,7 @@ class _PressBounceState extends State<PressBounce> {
 
   @override
   Widget build(BuildContext context) {
+    final pressed = _origin != null;
     final active = widget.enabled && !MediaQuery.disableAnimationsOf(context);
     return Listener(
       onPointerDown: (e) => setState(() => _origin = e.position),
@@ -42,9 +44,9 @@ class _PressBounceState extends State<PressBounce> {
       onPointerUp: (_) => _release(),
       onPointerCancel: (_) => _release(),
       child: AnimatedScale(
-        scale: active && _origin != null ? widget.scale : 1.0,
-        duration: widget.duration,
-        curve: Curves.easeOut,
+        scale: active && pressed ? widget.scale : 1.0,
+        duration: pressed ? widget.duration : PoraMotionSpec.springDuration,
+        curve: pressed ? Curves.easeOut : PoraMotionSpec.spring,
         child: widget.child,
       ),
     );

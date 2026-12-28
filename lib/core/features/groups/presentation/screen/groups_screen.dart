@@ -28,6 +28,7 @@ import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/under_bar_inset.dart';
 import 'package:pora/core/internal/widgets/deletion_dialogue.dart';
 import 'package:pora/core/internal/widgets/offline_note.dart';
 import 'package:pora/core/internal/widgets/pora_menu.dart';
@@ -35,6 +36,7 @@ import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 import 'package:pora/core/internal/widgets/winter/winter_season.dart';
 import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
@@ -246,6 +248,9 @@ class _GroupsPageState extends State<GroupsPage> {
                   ),
                   if (WinterSeason.isNow)
                     const SliverToBoxAdapter(child: _Party()),
+                  SliverToBoxAdapter(
+                    child: SizedBox(height: underBarInset(context)),
+                  ),
                 ],
               ),
             ),
@@ -285,34 +290,37 @@ class _GroupsPageState extends State<GroupsPage> {
 
     final me = store.currentUserId;
     final groups = store.groups.toList();
-    return SliverLayoutBuilder(
-      builder: (context, box) {
-        final columns = gridColumnsFor(box.crossAxisExtent).clamp(2, 4);
-        const gap = PoraSpacing.md;
-        final side = (box.crossAxisExtent - gap * (columns - 1)) / columns;
-        // Под квадратом — две строки подписи, растут с системным шрифтом.
-        final caption = MediaQuery.textScalerOf(context).scale(42) + 14;
-        return SliverGrid.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: columns,
-            mainAxisExtent: side + caption,
-            mainAxisSpacing: PoraSpacing.lg,
-            crossAxisSpacing: gap,
-          ),
-          itemCount: groups.length + 1,
-          itemBuilder: (context, i) => switch (i) {
-            _ when i == groups.length => NewListTile(
-              key: _newListKey,
-              onTap: _create,
+    return SoftSliver(
+      key: const ValueKey('lists'),
+      sliver: SliverLayoutBuilder(
+        builder: (context, box) {
+          final columns = gridColumnsFor(box.crossAxisExtent).clamp(2, 4);
+          const gap = PoraSpacing.md;
+          final side = (box.crossAxisExtent - gap * (columns - 1)) / columns;
+          // Под квадратом — две строки подписи, растут с системным шрифтом.
+          final caption = MediaQuery.textScalerOf(context).scale(42) + 14;
+          return SliverGrid.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              mainAxisExtent: side + caption,
+              mainAxisSpacing: PoraSpacing.lg,
+              crossAxisSpacing: gap,
             ),
-            0 => KeyedSubtree(
-              key: _firstListKey,
-              child: _tile(context, groups[i], me),
-            ),
-            _ => _tile(context, groups[i], me),
-          },
-        );
-      },
+            itemCount: groups.length + 1,
+            itemBuilder: (context, i) => switch (i) {
+              _ when i == groups.length => NewListTile(
+                key: _newListKey,
+                onTap: _create,
+              ),
+              0 => KeyedSubtree(
+                key: _firstListKey,
+                child: _tile(context, groups[i], me),
+              ),
+              _ => _tile(context, groups[i], me),
+            },
+          );
+        },
+      ),
     );
   }
 

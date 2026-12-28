@@ -44,6 +44,7 @@ import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
 /// Экран списка: плитки товаров, строка добавления, кнопка «В магазин».
@@ -582,24 +583,27 @@ class _ListPageState extends State<ListPage> {
     }
     // Крупный системный шрифт — плитка растёт вместе с подписью.
     final scale = MediaQuery.textScalerOf(context).scale(15) / 15;
-    return SliverGrid.builder(
-      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 150,
-        mainAxisExtent: 100 + 60 * scale,
-        mainAxisSpacing: PoraSpacing.sm,
-        crossAxisSpacing: PoraSpacing.sm,
+    return SoftSliver(
+      key: const ValueKey('tiles'),
+      sliver: SliverGrid.builder(
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 150,
+          mainAxisExtent: 100 + 60 * scale,
+          mainAxisSpacing: PoraSpacing.sm,
+          crossAxisSpacing: PoraSpacing.sm,
+        ),
+        itemCount: tiles.length,
+        itemBuilder: (_, i) {
+          final p = tiles[i];
+          final tile = ProductTile(
+            key: ValueKey(p.id),
+            product: p,
+            onToggle: () => _toggle(p),
+            onEdit: () => _edit(p),
+          );
+          return i == 0 ? KeyedSubtree(key: _firstTileKey, child: tile) : tile;
+        },
       ),
-      itemCount: tiles.length,
-      itemBuilder: (_, i) {
-        final p = tiles[i];
-        final tile = ProductTile(
-          key: ValueKey(p.id),
-          product: p,
-          onToggle: () => _toggle(p),
-          onEdit: () => _edit(p),
-        );
-        return i == 0 ? KeyedSubtree(key: _firstTileKey, child: tile) : tile;
-      },
     );
   }
 }

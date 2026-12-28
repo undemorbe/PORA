@@ -21,6 +21,7 @@ import 'package:pora/core/internal/router/guard/auth_state.dart';
 import 'package:pora/core/internal/theme/themes_colors/app_themes.dart';
 import 'package:pora/core/internal/theme/store/theme_store.dart';
 import 'package:pora/core/internal/widgets/app_messenger.dart';
+import 'package:pora/core/internal/widgets/soft_scroll.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 /// Иконки системных панелей, видимые на фоне темы.
@@ -62,6 +63,7 @@ class MainApp extends StatelessWidget {
               ),
             ),
         scaffoldMessengerKey: appMessengerKey,
+        scrollBehavior: const SoftScrollBehavior(),
         //!Routing
         routerConfig: router.config(
           navigatorObservers: () => [

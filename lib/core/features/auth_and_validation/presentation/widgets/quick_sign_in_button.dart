@@ -10,6 +10,7 @@ import 'package:pora/core/features/auth_and_validation/presentation/open_app.dar
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 
 IconData deviceAuthIcon(DeviceAuthMethod method) => switch (method) {
   DeviceAuthMethod.faceId => PhosphorIconsRegular.scanSmiley,
@@ -21,7 +22,13 @@ IconData deviceAuthIcon(DeviceAuthMethod method) => switch (method) {
 /// Возвращает в аккаунт, из которого вышли. Без сохранённого входа места
 /// не занимает.
 class QuickSignInButton extends StatefulWidget {
-  const QuickSignInButton({super.key});
+  const QuickSignInButton({super.key, this.onReady, this.hidden = false});
+
+  /// Известно, будет ли кнопка, или ждать ответа дольше не стоит.
+  final VoidCallback? onReady;
+
+  /// Прячет кнопку, не теряя ответа: форма переключена на регистрацию.
+  final bool hidden;
 
   @override
   State<QuickSignInButton> createState() => _QuickSignInButtonState();
@@ -30,16 +37,39 @@ class QuickSignInButton extends StatefulWidget {
 class _QuickSignInButtonState extends State<QuickSignInButton> {
   DeviceAuthMethod? _method;
   bool _busy = false;
+  Timer? _patience;
+
+  /// Экран уже показали без ответа: кнопка раздвинет форму плавно.
+  bool _late = false;
+  bool _settled = false;
+
+  static const _maxWait = Duration(milliseconds: 400);
 
   @override
   void initState() {
     super.initState();
+    _patience = Timer(_maxWait, () {
+      _late = true;
+      widget.onReady?.call();
+    });
     unawaited(_load());
+  }
+
+  @override
+  void dispose() {
+    _patience?.cancel();
+    super.dispose();
   }
 
   Future<void> _load() async {
     final method = await GetIt.I<QuickSignIn>().offer();
-    if (mounted) setState(() => _method = method);
+    if (!mounted) return;
+    setState(() {
+      _method = method;
+      _settled = true;
+    });
+    _patience?.cancel();
+    widget.onReady?.call();
   }
 
   Future<void> _signIn() async {
@@ -74,7 +104,16 @@ class _QuickSignInButtonState extends State<QuickSignInButton> {
   @override
   Widget build(BuildContext context) {
     final method = _method;
-    if (method == null) return const SizedBox.shrink();
+    return SoftSize(
+      // До показа экрана место занимаем сразу, без анимации.
+      key: ValueKey(_settled && !_late),
+      child: method == null || widget.hidden
+          ? const SizedBox(width: double.infinity)
+          : _button(context, method),
+    );
+  }
+
+  Widget _button(BuildContext context, DeviceAuthMethod method) {
     return Padding(
       padding: const EdgeInsets.only(bottom: PoraSpacing.xl),
       child: OutlinedButton.icon(

@@ -14,6 +14,7 @@ import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
 import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
 import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
+import 'package:pora/core/internal/widgets/under_bar_inset.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/ai_tip_of_day_card.dart';
@@ -126,11 +127,11 @@ class _PredictionsPageState extends State<PredictionsPage> {
             onRefresh: () => _store.loadAll(force: true),
             child: Observer(
               builder: (_) => ListView(
-                padding: const EdgeInsets.fromLTRB(
+                padding: EdgeInsets.fromLTRB(
                   PoraSpacing.lg,
                   PoraSpacing.sm,
                   PoraSpacing.lg,
-                  PoraSpacing.xxl,
+                  PoraSpacing.xxl + underBarInset(context),
                 ),
                 children: [
                   Text(

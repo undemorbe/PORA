@@ -21,6 +21,7 @@ import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 
 /// Первый экран без сессии: вход и регистрация по логину и паролю.
 @RoutePage()
@@ -38,7 +39,10 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
   final _password = TextEditingController();
 
   final _social = GetIt.I<SocialAuth>();
-  List<SocialProvider> _providers = const [];
+
+  /// `null` — сервер ещё не ответил: место под кнопки занято заранее.
+  List<SocialProvider>? _providers;
+  bool _quickSignInReady = false;
   bool _startingSocial = false;
 
   @override
@@ -85,6 +89,10 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
     if (mounted) setState(() => _providers = providers);
   }
 
+  void _showForm() {
+    if (mounted && !_quickSignInReady) setState(() => _quickSignInReady = true);
+  }
+
   /// Приложение выгрузили, пока пользователь подтверждал вход.
   Future<void> _resumeSocial() async {
     final auth = await _social.interrupted();
@@ -123,8 +131,10 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
       builder: (_) {
         final registering = _store.isRegistering;
         final busy = _store.isLoading || _startingSocial;
-        final hasTelegram = _providers.contains(SocialProvider.telegram);
+        final hasTelegram =
+            _providers?.contains(SocialProvider.telegram) ?? false;
         return AuthLayout(
+          visible: _quickSignInReady,
           title: registering ? l.passwordRegisterTitle : l.authTitle,
           subtitle: registering
               ? l.passwordRegisterSubtitle
@@ -145,19 +155,35 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
           footer: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (!registering && hasTelegram)
-                TextButton(
-                  onPressed: busy
-                      ? null
-                      : () => _startSocial(
-                          SocialProvider.telegram,
-                          SocialPurpose.recover,
+              SoftSize(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (!registering && (hasTelegram || _providers == null))
+                      _LateContent(
+                        ready: hasTelegram,
+                        child: TextButton(
+                          onPressed: busy
+                              ? null
+                              : () => _startSocial(
+                                  SocialProvider.telegram,
+                                  SocialPurpose.recover,
+                                ),
+                          child: Text(
+                            l.passwordForgot,
+                            textAlign: TextAlign.center,
+                          ),
                         ),
-                  child: Text(l.passwordForgot, textAlign: TextAlign.center),
+                      ),
+                    _LateContent(
+                      ready: _providers != null,
+                      child: SocialSignInButtons(
+                        providers: _providers ?? SocialProvider.values,
+                        onPressed: busy ? null : _startSocial,
+                      ),
+                    ),
+                  ],
                 ),
-              SocialSignInButtons(
-                providers: _providers,
-                onPressed: busy ? null : _startSocial,
               ),
               TextButton(
                 onPressed: busy ? null : _toggleMode,
@@ -176,7 +202,7 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
             ],
           ),
           children: [
-            if (!registering) const QuickSignInButton(),
+            QuickSignInButton(hidden: registering, onReady: _showForm),
             Form(
               key: _form,
               child: AutofillGroup(
@@ -200,16 +226,45 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
                 ),
               ),
             ),
-            if (registering) ...[
-              const SizedBox(height: PoraSpacing.lg),
-              Text(
-                hasTelegram ? l.passwordRecoverHint : l.passwordNoRecovery,
-                style: PoraText.small.copyWith(color: context.colors.textMuted),
-              ),
-            ],
+            SoftSize(
+              child: registering
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: PoraSpacing.lg),
+                      child: Text(
+                        hasTelegram
+                            ? l.passwordRecoverHint
+                            : l.passwordNoRecovery,
+                        style: PoraText.small.copyWith(
+                          color: context.colors.textMuted,
+                        ),
+                      ),
+                    )
+                  : const SizedBox(width: double.infinity),
+            ),
           ],
         );
       },
     );
   }
+}
+
+/// Держит место под [child], пока сервер не ответил, затем проявляет его.
+class _LateContent extends StatelessWidget {
+  const _LateContent({required this.ready, required this.child});
+
+  final bool ready;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ExcludeFocus(
+    excluding: !ready,
+    child: IgnorePointer(
+      ignoring: !ready,
+      child: AnimatedOpacity(
+        opacity: ready ? 1 : 0,
+        duration: PoraMotionSpec.fadeDuration,
+        child: child,
+      ),
+    ),
+  );
 }

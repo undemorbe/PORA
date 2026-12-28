@@ -16,6 +16,7 @@ import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_card.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 
 class AiTipOfDayCard extends StatefulWidget {
   const AiTipOfDayCard({super.key, this.topicKey});
@@ -103,12 +104,14 @@ class _AiTipOfDayCardState extends State<AiTipOfDayCard> {
             ),
             Padding(
               padding: const EdgeInsets.only(right: PoraSpacing.md),
-              child: _store.isLoading
-                  ? const LinearProgressIndicator()
-                  : Text(
-                      _store.tip ?? '',
-                      style: PoraText.body.copyWith(color: c.textMuted),
-                    ),
+              child: SoftSize(
+                child: _store.isLoading
+                    ? const LinearProgressIndicator()
+                    : Text(
+                        _store.tip ?? '',
+                        style: PoraText.body.copyWith(color: c.textMuted),
+                      ),
+              ),
             ),
           ],
         ),

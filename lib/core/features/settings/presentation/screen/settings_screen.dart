@@ -20,9 +20,11 @@ import 'package:pora/core/internal/feedback/app_feedback.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/under_bar_inset.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 import 'package:talker_flutter/talker_flutter.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
 /// Профиль и все настройки на одном экране.
@@ -126,11 +128,11 @@ class _SettingsPageState extends State<SettingsPage> {
           child: RefreshIndicator.adaptive(
             onRefresh: settingsStore.getUserMe,
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 PoraSpacing.lg,
                 PoraSpacing.sm,
                 PoraSpacing.lg,
-                PoraSpacing.xxl,
+                PoraSpacing.xxl + underBarInset(context),
               ),
               children: [
                 Text(l.navProfile, style: PoraText.display),
@@ -162,17 +164,19 @@ class _SettingsPageState extends State<SettingsPage> {
                     Observer(
                       builder: (_) {
                         final status = GetIt.I<SubscriptionStore>().status;
-                        return PoraSettingRow(
-                          icon: PhosphorIconsRegular.crown,
-                          label: l.premiumTitle,
-                          subtitle: status == null
-                              ? null
-                              : status.premium
-                              ? l.premiumActive
-                              : l.premiumSettingsSubtitle,
-                          trailing: const PoraChevron(),
-                          onTap: () => context.router.push(
-                            PremiumRoute(source: 'settings'),
+                        return SoftSize(
+                          child: PoraSettingRow(
+                            icon: PhosphorIconsRegular.crown,
+                            label: l.premiumTitle,
+                            subtitle: status == null
+                                ? null
+                                : status.premium
+                                ? l.premiumActive
+                                : l.premiumSettingsSubtitle,
+                            trailing: const PoraChevron(),
+                            onTap: () => context.router.push(
+                              PremiumRoute(source: 'settings'),
+                            ),
                           ),
                         );
                       },

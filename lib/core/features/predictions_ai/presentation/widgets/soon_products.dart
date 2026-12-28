@@ -8,6 +8,7 @@ import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 
 /// «Скоро закончится»: картинка, когда брали, кнопка «В список».
 class SoonProducts extends StatelessWidget {
@@ -27,7 +28,11 @@ class SoonProducts extends StatelessWidget {
   final ValueChanged<PopularProductEntity> onAdd;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => SoftSize(
+    child: SizedBox(width: double.infinity, child: _content(context)),
+  );
+
+  Widget _content(BuildContext context) {
     if (isLoading && products.isEmpty) {
       return const PoraLoader(size: 88);
     }
