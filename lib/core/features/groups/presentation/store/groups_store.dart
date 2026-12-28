@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:pora/core/internal/extensions/either.dart';
+import 'package:pora/core/internal/errors/failure_mapper.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/internal/platform/home_widget_service.dart';
@@ -38,7 +40,7 @@ abstract class _GroupsStoreBase with Store {
   bool isLoading = false;
 
   @observable
-  String? errorMessage;
+  Failure? failure;
 
   /// True — данные пришли из кэша (сеть не отвечает). UI показывает баннер.
   @observable
@@ -57,7 +59,7 @@ abstract class _GroupsStoreBase with Store {
   @action
   Future<void> _load() async {
     isLoading = true;
-    errorMessage = null;
+    failure = null;
 
     // Render the last known state immediately, then refresh it from network.
     final cachedAtStart = await _readSnapshot();
@@ -71,33 +73,32 @@ abstract class _GroupsStoreBase with Store {
     final fresh = await _fetchGroups();
     currentUserId = await userIdFuture ?? currentUserId;
 
-    if (fresh != null) {
+    if (fresh.isRight) {
+      final loaded = fresh.right;
       // Свежие данные — сохраняем snapshot, снимаем cache-флаг.
-      groups = ObservableList<GroupEntity>.of(fresh);
+      groups = ObservableList<GroupEntity>.of(loaded);
       usingCache = false;
-      await _writeSnapshot(fresh);
-      _updateHomeWidget(fresh);
+      await _writeSnapshot(loaded);
+      _updateHomeWidget(loaded);
     } else if (cachedAtStart.isNotEmpty) {
       // Сеть не ответила — остаёмся на snapshot'е, уже показанном выше.
       usingCache = true;
     } else {
       groups = ObservableList<GroupEntity>();
-      errorMessage = 'No internet & no cached data';
+      failure = fresh.left;
     }
     isLoading = false;
   }
 
-  /// Все группы пользователя. `null` — `/user/groups` не ответил.
-  Future<List<GroupEntity>?> _fetchGroups() async {
+  /// Все группы пользователя.
+  Future<Either<Failure, List<GroupEntity>>> _fetchGroups() async {
     try {
       final res = await GetIt.I<GetUserGroupsUseCase>().call();
-      return res.fold<List<GroupEntity>?>((failure) {
-        Logger.talker.warning('groups: fetch failed: ${failure.message}');
-        return null;
-      }, (data) => data.groups);
+      if (res.isRight) return Right(res.right.groups);
+      Logger.talker.warning('groups: fetch failed: ${res.left.message}');
+      return Left(res.left);
     } catch (e, s) {
-      Logger.talker.error('groups: fetch failed', e, s);
-      return null;
+      return Left(FailureMapper.map(e, s));
     }
   }
 
@@ -240,7 +241,7 @@ abstract class _GroupsStoreBase with Store {
           : await GetIt.I<CreateListUseCase>().call(name: name);
       if (res.isLeft) {
         isLoading = false;
-        errorMessage = res.left.message;
+        failure = res.left;
         return null;
       }
       await load();
@@ -248,7 +249,7 @@ abstract class _GroupsStoreBase with Store {
     } catch (e, s) {
       Logger.talker.error('createGroup failed', e, s);
       isLoading = false;
-      errorMessage = e.toString();
+      failure = FailureMapper.map(e, s);
       return null;
     }
   }

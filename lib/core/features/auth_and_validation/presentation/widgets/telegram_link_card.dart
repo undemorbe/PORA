@@ -66,11 +66,7 @@ class _TelegramLinkCardState extends State<TelegramLinkCard> {
     setState(() => _busy = false);
     final l = context.l10n;
     if (started.isLeft) {
-      PoraSnackbar.show(
-        context,
-        message: socialFailureText(l, started.left),
-        type: PoraSnackType.failure,
-      );
+      PoraSnackbar.failureText(context, socialFailureText(l, started.left));
       return;
     }
     final linked = await context.router.push<bool>(

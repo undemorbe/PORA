@@ -36,9 +36,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie wäre es, wenn du uns deinen Namen verrätst?';
 
   @override
-  String get commonError => 'Fehler';
-
-  @override
   String get authEmailSubtitle =>
       'Gib deine E-Mail ein, wir senden dir einen Code.';
 
@@ -234,7 +231,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get familiesNoUrgent => 'Nichts Dringendes';
 
   @override
-  String get errorDuringLoading => 'Fehler beim Laden';
+  String get errorDuringLoading => 'Daten konnten nicht geladen werden';
 
   @override
   String get familiesCreate => 'Erstellen';
@@ -332,7 +329,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get nooneToNotify => 'Niemand zu benachrichtigen';
 
   @override
-  String get notFound => 'nicht found';
+  String get notFound => 'Nicht gefunden';
 
   @override
   String get recipeEmptyHint =>
@@ -396,9 +393,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get splashLoadingSlow => 'Fast geschafft …';
-
-  @override
-  String get noInternet => 'Keine Internetverbindung';
 
   @override
   String get groupDeletionTitle => 'Liste löschen? Sie verschwindet für alle.';
@@ -738,8 +732,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supportSent => 'Nachricht gesendet — wir melden uns bald';
 
   @override
-  String get supportFailed =>
-      'Senden fehlgeschlagen. Verbindung prüfen und erneut versuchen';
+  String get supportFailed => 'Nachricht konnte nicht gesendet werden';
 
   @override
   String get feedbackKindProblem => 'Problem';
@@ -966,8 +959,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dein Konto wird in 7 Tagen gelöscht. Melde dich wieder an, um abzubrechen';
 
   @override
-  String get deleteAccountFailed =>
-      'Konto konnte nicht gelöscht werden. Prüfe deine Verbindung und versuche es erneut.';
+  String get deleteAccountFailed => 'Konto konnte nicht gelöscht werden';
 
   @override
   String get chatReportAi => 'Melden';
@@ -976,8 +968,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chatReportSent => 'Danke – wir prüfen diese Antwort.';
 
   @override
-  String get chatReportFailed =>
-      'Meldung konnte nicht gesendet werden. Versuche es später erneut.';
+  String get chatReportFailed => 'Meldung konnte nicht gesendet werden';
 
   @override
   String get aiDisclaimer =>
@@ -990,12 +981,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get groupDeleteOwnerOnly => 'Nur der Besitzer kann die Liste löschen';
 
   @override
-  String get groupDeleteFailed =>
-      'Liste konnte nicht gelöscht werden. Versuche es noch einmal.';
+  String get groupDeleteFailed => 'Liste konnte nicht gelöscht werden';
 
   @override
-  String get groupLeaveFailed =>
-      'Liste konnte nicht verlassen werden. Versuche es noch einmal.';
+  String get groupLeaveFailed => 'Liste konnte nicht verlassen werden';
 
   @override
   String get listNoProductsTitle => 'Noch keine Produkte';
@@ -1092,12 +1081,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickAddHint => 'Milch 2 l, Brot';
 
   @override
-  String get quickAddFailed =>
-      'Hinzufügen fehlgeschlagen. Versuche es noch einmal';
+  String get quickAddFailed => 'Hinzufügen fehlgeschlagen';
 
   @override
-  String get changeFailed =>
-      'Speichern fehlgeschlagen. Versuche es noch einmal';
+  String get changeFailed => 'Speichern fehlgeschlagen';
 
   @override
   String get more => 'Mehr';
@@ -1265,15 +1252,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die einladende Person findet ihn im Listenmenü unter „Einladen“.';
 
   @override
-  String get joinListFailed =>
-      'Der Code passt nicht. Prüfe ihn und versuche es noch einmal.';
+  String get joinListFailed => 'Der Einladungscode stimmt nicht';
 
   @override
   String get loadFailed => 'Listen konnten nicht geladen werden';
-
-  @override
-  String get otpInvalid =>
-      'Der Code stimmt nicht. Prüfe ihn und versuche es noch einmal';
 
   @override
   String get itemRemind => 'Erinnern';
@@ -1427,13 +1409,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Familientarif gilt auch für die Mitglieder deiner Familie. Gemeinsame Listen bleiben mit jedem Tarif kostenlos';
 
   @override
-  String get aiLimitReached =>
-      'Das heutige Limit für AI Pora ist erreicht. Komm morgen wieder';
-
-  @override
-  String get aiPremiumRequired => 'AI Pora ist mit Premium verfügbar';
-
-  @override
   String periodDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1491,8 +1466,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get weekMenuContinue => 'Fortsetzen';
 
   @override
-  String get weekMenuFailed =>
-      'Das Menü ist nicht vollständig. Versuchen Sie fortzufahren.';
+  String get weekMenuFailed => 'Das Menü ist nicht vollständig';
 
   @override
   String weekMenuPortion(String size) {
@@ -1925,12 +1899,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get passwordLoginTaken => 'Dieses Login ist bereits vergeben';
 
   @override
-  String get tooManyAttempts =>
-      'Zu viele Versuche. Bitte später erneut versuchen';
-
-  @override
-  String get signInFailed =>
-      'Anmeldung fehlgeschlagen. Prüfe die Verbindung und versuche es erneut';
+  String get signInFailed => 'Anmeldung fehlgeschlagen';
 
   @override
   String get passwordSettingsSubtitle => 'Für die Anmeldung ohne Code';
@@ -2011,10 +1980,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get aiBudgetExceeded =>
-      'Das AI-Pora-Kontingent für diesen Monat ist aufgebraucht. Es wird am Ersten des nächsten Monats erneuert';
-
-  @override
   String get insightsEntrySubtitle => 'Was du am meisten kaufst und wie oft';
 
   @override
@@ -2074,4 +2039,223 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get legalRights => 'Urheberrecht';
+
+  @override
+  String errorLine(String title, String hint) {
+    return '$title. $hint';
+  }
+
+  @override
+  String get errorNetwork => 'Keine Internetverbindung';
+
+  @override
+  String get errorNetworkHint => 'Verbindung prüfen und erneut versuchen';
+
+  @override
+  String get errorTimeout => 'Der Server antwortet zu langsam';
+
+  @override
+  String get errorTimeoutHint => 'In einer Minute erneut versuchen';
+
+  @override
+  String get errorServer => 'Pora ist vorübergehend nicht erreichbar';
+
+  @override
+  String get errorServerHint => 'In ein paar Minuten erneut versuchen';
+
+  @override
+  String get errorUnknown => 'Etwas ist schiefgelaufen';
+
+  @override
+  String get errorUnknownHint =>
+      'Erneut versuchen. Falls das nicht hilft, bitte an den Support schreiben';
+
+  @override
+  String get errorSession => 'Erneute Anmeldung nötig';
+
+  @override
+  String get errorSessionHint => 'Bitte abmelden und wieder anmelden';
+
+  @override
+  String get errorForbidden => 'Kein Zugriff';
+
+  @override
+  String get errorForbiddenHint => 'Den Besitzer der Liste um Zugriff bitten';
+
+  @override
+  String get errorNotFound => 'Das gibt es nicht mehr';
+
+  @override
+  String get errorNotFoundHint => 'Vielleicht hat es jemand gelöscht';
+
+  @override
+  String get errorConflict => 'Die Daten haben sich geändert';
+
+  @override
+  String get errorConflictHint => 'Ansicht aktualisieren und erneut versuchen';
+
+  @override
+  String get errorInvalid => 'Eine Angabe stimmt nicht';
+
+  @override
+  String get errorInvalidHint => 'Angaben prüfen und erneut versuchen';
+
+  @override
+  String get errorFile => 'Die Datei ist zu groß';
+
+  @override
+  String get errorFileHint => 'Eine kleinere Datei wählen';
+
+  @override
+  String get errorRate => 'Zu viele Versuche';
+
+  @override
+  String get errorRateHint => 'Kurz warten und erneut versuchen';
+
+  @override
+  String get errorStorage => 'Speichern auf dem Gerät nicht möglich';
+
+  @override
+  String get errorStorageHint =>
+      'Freien Speicher prüfen und die App neu starten';
+
+  @override
+  String get errorNotSaved => 'Diese Daten sind noch nicht geladen';
+
+  @override
+  String get errorNotSavedHint => 'Zum Anzeigen mit dem Internet verbinden';
+
+  @override
+  String get errorListLimit => 'Mehr Listen sind nicht möglich';
+
+  @override
+  String get errorListLimitHint =>
+      'Eine Liste löschen oder einen Premium-Tarif wählen';
+
+  @override
+  String get errorAiLimit => 'Das heutige AI-Pora-Limit ist erreicht';
+
+  @override
+  String get errorAiLimitHint => 'Morgen geht es weiter';
+
+  @override
+  String get errorAiBudget => 'Das AI-Pora-Limit für diesen Monat ist erreicht';
+
+  @override
+  String get errorAiBudgetHint => 'Es erneuert sich am Monatsersten';
+
+  @override
+  String get errorAiDown => 'AI Pora antwortet gerade nicht';
+
+  @override
+  String get errorAiKey => 'Der AI-Dienst hat den Schlüssel abgelehnt';
+
+  @override
+  String get errorAiKeyHint =>
+      'Schlüssel und Guthaben in den AI-Einstellungen prüfen';
+
+  @override
+  String get errorPremium => 'Das gibt es mit Premium';
+
+  @override
+  String get errorPremiumHint => 'Zum Fortfahren einen Tarif wählen';
+
+  @override
+  String get errorPlan => 'Das ist im aktuellen Tarif nicht enthalten';
+
+  @override
+  String get errorPlanHint => 'Zum Fortfahren den Tarif wechseln';
+
+  @override
+  String get errorSeePlans => 'Tarife';
+
+  @override
+  String get errorPurchase => 'Google Play hat den Kauf nicht bestätigt';
+
+  @override
+  String get errorPurchaseHint => 'Kurz warten und Käufe wiederherstellen';
+
+  @override
+  String get errorPurchaseTaken => 'Das Abo gehört zu einem anderen Pora-Konto';
+
+  @override
+  String get errorPurchaseTakenHint =>
+      'Mit dem Konto anmelden, mit dem es gekauft wurde';
+
+  @override
+  String get errorBilling => 'Zahlungen sind vorübergehend nicht möglich';
+
+  @override
+  String get errorRecipeLink => 'Das sieht nicht nach einem Link aus';
+
+  @override
+  String get errorRecipeLinkHint =>
+      'Die vollständige Adresse der Rezeptseite kopieren';
+
+  @override
+  String get errorRecipePage => 'Die Rezeptseite ließ sich nicht öffnen';
+
+  @override
+  String get errorRecipePageHint => 'Link prüfen oder einen anderen einfügen';
+
+  @override
+  String get errorRecipeEmpty => 'Auf der Seite wurden keine Zutaten gefunden';
+
+  @override
+  String get errorRecipeEmptyHint =>
+      'Einen Link zu einer Seite mit dem ganzen Rezept einfügen';
+
+  @override
+  String get errorRecipeVideo => 'Das Rezept im Video war nicht lesbar';
+
+  @override
+  String get errorRecipeVideoHint =>
+      'Ein Video mit Zutaten in der Beschreibung wählen';
+
+  @override
+  String get errorCodeWrong => 'Der Code stimmt nicht';
+
+  @override
+  String get errorCodeWrongHint => 'Code prüfen oder einen neuen anfordern';
+
+  @override
+  String get errorCodeExpired => 'Der Code ist abgelaufen';
+
+  @override
+  String get errorCodeExpiredHint => 'Einen neuen Code anfordern';
+
+  @override
+  String get errorPhone => 'Die Telefonnummer stimmt nicht';
+
+  @override
+  String get errorRecipePartly => 'Einige Produkte wurden nicht hinzugefügt';
+
+  @override
+  String get errorRecipePartlyHint => 'Liste prüfen und fehlende ergänzen';
+
+  @override
+  String get chatApplyRetryHint =>
+      'Zum Abschließen erneut auf die Schaltfläche tippen';
+
+  @override
+  String get errorChatApply => 'Nicht alle Änderungen wurden übernommen';
+
+  @override
+  String get errorNotify => 'Benachrichtigung konnte nicht gesendet werden';
+
+  @override
+  String get errorNotifications =>
+      'Benachrichtigungen konnten nicht geladen werden';
+
+  @override
+  String get errorInviteCode => 'Einladung konnte nicht erstellt werden';
+
+  @override
+  String get errorInviteCodeHint => 'Prüfe den Code oder bitte um einen neuen';
+
+  @override
+  String get errorCodeSend => 'Code konnte nicht gesendet werden';
+
+  @override
+  String get errorCodeSent => 'Code erneut gesendet';
 }

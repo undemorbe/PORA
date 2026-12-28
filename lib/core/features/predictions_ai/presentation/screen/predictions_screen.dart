@@ -143,7 +143,8 @@ class _PredictionsPageState extends State<PredictionsPage> {
                   SoonProducts(
                     products: _soonProducts,
                     isLoading: _store.isPopularLoading,
-                    errorMessage: _store.popularError,
+                    failure: _store.popularError,
+                    onRetry: _store.loadPopularProducts,
                     onDismiss: _dismiss,
                     onAdd: _addToList,
                   ),
@@ -199,9 +200,21 @@ class _PredictionsPageState extends State<PredictionsPage> {
       remindEveryDays: null,
     );
     if (!mounted) return;
-    res.fold((f) => PoraSnackbar.show(context, message: f.message), (_) {
-      PoraSnackbar.show(context, message: context.l10n.predictionsAdded);
-      _dismiss(product.name);
-    });
+    res.fold(
+      (f) => PoraSnackbar.failure(
+        context,
+        f,
+        title: context.l10n.quickAddFailed,
+        onRetry: () => _addToList(product),
+      ),
+      (_) {
+        PoraSnackbar.show(
+          context,
+          message: context.l10n.predictionsAdded,
+          type: PoraSnackType.success,
+        );
+        _dismiss(product.name);
+      },
+    );
   }
 }

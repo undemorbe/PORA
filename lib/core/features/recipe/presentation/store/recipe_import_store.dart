@@ -1,7 +1,5 @@
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
-import 'package:pora/core/features/lists/domain/create_shared_list.dart';
-import 'package:pora/core/features/lists/domain/usecase/create_list.dart';
 import 'package:pora/core/features/recipe/domain/entity/recipe.dart';
 import 'package:pora/core/features/recipe/domain/recipe_creator.dart';
 import 'package:pora/core/features/recipe/domain/entity/recipe_ingredient.dart';
@@ -36,7 +34,7 @@ abstract class _RecipeImportStoreBase with Store {
   bool isLoading = false;
 
   @observable
-  String? errorMessage;
+  Failure? failure;
 
   @observable
   ObservableList<RecipeRow> rows = ObservableList<RecipeRow>();
@@ -61,9 +59,8 @@ abstract class _RecipeImportStoreBase with Store {
 
   @action
   Future<void> parse({String languageCode = 'ru'}) async {
-    if (url.trim().isEmpty) return;
     isLoading = true;
-    errorMessage = null;
+    failure = null;
     final watch = Stopwatch()..start();
     final result = await GetIt.I<ParseRecipeFromUrlUseCase>().call(
       url: url,
@@ -75,7 +72,7 @@ abstract class _RecipeImportStoreBase with Store {
       recipe = null;
       rows = ObservableList<RecipeRow>();
       selected = ObservableSet<int>();
-      errorMessage = result.left.message;
+      failure = result.left;
       AnalyticsService.instance.logRecipeImportFailed(
         reason: _failureReason(result.left),
         host: host,
@@ -100,9 +97,8 @@ abstract class _RecipeImportStoreBase with Store {
     selected = ObservableSet<int>.of(List<int>.generate(rows.length, (i) => i));
   }
 
-  /// Возвращает список ошибок (может быть пустым).
   @action
-  Future<List<String>> addSelected() async {
+  Future<RecipeAddResult> addSelected() async {
     final picked = [
       for (var i = 0; i < rows.length; i++)
         if (selected.contains(i)) rows[i].ingredient,
@@ -121,74 +117,7 @@ abstract class _RecipeImportStoreBase with Store {
     recipe = null;
     rows = ObservableList<RecipeRow>();
     selected = ObservableSet<int>();
-    errorMessage = null;
+    failure = null;
     url = '';
-  }
-
-  /// Заливает все ингредиенты рецепта в готовый список [targetLid].
-  /// Используется когда пользователь выбрал существующий список (не создаёт новый).
-  /// Возвращает список ошибок (пустой = OK).
-  @action
-  Future<List<String>> addRecipeToExistingList(String targetLid) async {
-    final r = recipe;
-    if (r == null || r.ingredients.isEmpty) return const [];
-    isLoading = true;
-    final errs = await RecipeCreator.addIngredients(r.ingredients, targetLid);
-    isLoading = false;
-    return errs;
-  }
-
-  /// Создаёт общую группу (family+list) с именем рецепта и заливает
-  /// в лист все ингредиенты. Возвращает `lid` или `null`.
-  @action
-  Future<String?> createSharedGroupFromRecipe() async {
-    final r = recipe;
-    if (r == null || r.ingredients.isEmpty) return null;
-    isLoading = true;
-    errorMessage = null;
-
-    final listRes = await createSharedList(r.title);
-    if (listRes.isLeft) {
-      isLoading = false;
-      errorMessage = listRes.left.message;
-      return null;
-    }
-
-    // create-list сразу отдаёт id; GroupsStore обновится по WS-событию.
-    final newLid = listRes.right;
-
-    // Добавляем ингредиенты.
-    final errs = await addRecipeToExistingList(newLid);
-    if (errs.isNotEmpty) {
-      errorMessage = errs.first;
-    }
-    isLoading = false;
-    return newLid;
-  }
-
-  /// Создаёт новый персональный список с именем рецепта и заливает в него
-  /// все ингредиенты (без dedup — новый пустой лист).
-  /// Возвращает `lid` нового списка или `null` если что-то пошло не так.
-  @action
-  Future<String?> createListFromRecipe() async {
-    final r = recipe;
-    if (r == null || r.ingredients.isEmpty) return null;
-    isLoading = true;
-    errorMessage = null;
-
-    final createRes = await GetIt.I<CreateListUseCase>().call(name: r.title);
-    if (createRes.isLeft) {
-      isLoading = false;
-      errorMessage = createRes.left.message;
-      return null;
-    }
-
-    final newLid = createRes.right;
-
-    // Добавляем все ингредиенты.
-    await RecipeCreator.addIngredients(r.ingredients, newLid);
-
-    isLoading = false;
-    return newLid;
   }
 }

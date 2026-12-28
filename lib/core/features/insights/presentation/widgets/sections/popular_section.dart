@@ -1,3 +1,6 @@
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
 import 'package:pora/core/features/insights/presentation/widgets/frequency_row.dart';
@@ -14,12 +17,14 @@ class PopularSection extends StatelessWidget {
     super.key,
     required this.products,
     required this.isLoading,
-    required this.errorMessage,
+    required this.failure,
+    this.onRetry,
   });
 
   final List<PopularProductEntity> products;
   final bool isLoading;
-  final String? errorMessage;
+  final Failure? failure;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +34,22 @@ class PopularSection extends StatelessWidget {
         child: PoraLoader(size: 88),
       );
     }
+    final failure = this.failure;
+    if (products.isEmpty && failure != null) {
+      return PoraErrorCard(
+        FailureText.of(
+          context.l10n,
+          failure,
+          title: context.l10n.errorDuringLoading,
+        ),
+        onRetry: onRetry,
+      );
+    }
     if (products.isEmpty) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: PoraSpacing.md),
         child: Text(
-          errorMessage ?? context.l10n.insightsEmpty,
+          context.l10n.insightsEmpty,
           style: PoraText.small.copyWith(color: context.colors.textSubtle),
           textAlign: TextAlign.center,
         ),

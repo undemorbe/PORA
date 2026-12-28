@@ -40,8 +40,8 @@ class TokensService extends TokensRepository {
           refreshToken: tokens.refreshToken,
         ),
       );
-    } catch (e) {
-      return Left(UnexpectedFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 
@@ -56,8 +56,8 @@ class TokensService extends TokensRepository {
           refreshToken: refreshToken ?? '',
         ),
       );
-    } catch (e) {
-      return Left(UnexpectedFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 }

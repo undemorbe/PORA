@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:pora/core/internal/errors/api_error_code.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get_it/get_it.dart';
@@ -30,7 +33,7 @@ class _InvitationConnectPageState extends State<InvitationConnectPage> {
   final _store = InvitationsStore();
   late final _code = TextEditingController(text: widget.linkCode);
   bool _busy = false;
-  bool _failed = false;
+  FailureText? _error;
 
   @override
   void dispose() {
@@ -38,23 +41,38 @@ class _InvitationConnectPageState extends State<InvitationConnectPage> {
     super.dispose();
   }
 
+  FailureText get _wrongCode => FailureText(
+    context.l10n.joinListFailed,
+    context.l10n.errorInviteCodeHint,
+  );
+
+  /// Для кода приглашения «не найдено» и «неверные данные» — одно и то же.
+  FailureText _explain(Failure? failure) => switch (failure) {
+    ApiFailure(code: ApiErrorCode.notFound || ApiErrorCode.invalidInput) ||
+    ValidationFailure() => _wrongCode,
+    _ => FailureText.of(
+      context.l10n,
+      failure ?? const UnexpectedFailure('not joined'),
+    ),
+  };
+
   Future<void> _join() async {
     if (_busy || _code.text.trim().isEmpty) return;
     final code = parseInviteCode(_code.text);
     if (code == null) {
-      setState(() => _failed = true);
+      setState(() => _error = _wrongCode);
       return;
     }
     setState(() {
       _busy = true;
-      _failed = false;
+      _error = null;
     });
     await _store.connectToFamily(code: code);
     if (!mounted) return;
     if (_store.isSuccess != true) {
       setState(() {
         _busy = false;
-        _failed = true;
+        _error = _explain(_store.failure);
       });
       return;
     }
@@ -90,8 +108,8 @@ class _InvitationConnectPageState extends State<InvitationConnectPage> {
           decoration: InputDecoration(
             hintText: l.householdInviteCodeLabel,
             counterText: '',
-            errorText: _failed ? l.joinListFailed : null,
-            errorMaxLines: 3,
+            errorText: _error?.line(l),
+            errorMaxLines: 4,
           ),
         ),
       ],

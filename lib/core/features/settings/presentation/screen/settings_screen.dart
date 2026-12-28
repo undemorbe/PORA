@@ -1,3 +1,6 @@
+import 'package:pora/core/internal/widgets/pora_snackbar.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kReleaseMode;
@@ -79,10 +82,17 @@ class _SettingsPageState extends State<SettingsPage> {
     final messenger = ScaffoldMessenger.of(context);
     final l = context.l10n;
     final ok = await settingsStore.deleteAccount();
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(ok ? l.deleteAccountScheduled : l.deleteAccountFailed),
-      ),
+    PoraSnackbar.showOn(
+      messenger,
+      message: ok
+          ? l.deleteAccountScheduled
+          : FailureText.of(
+              l,
+              settingsStore.failure ??
+                  const UnexpectedFailure('account is not deleted'),
+              title: l.deleteAccountFailed,
+            ).line(l),
+      type: ok ? PoraSnackType.success : PoraSnackType.failure,
     );
   }
 
@@ -248,8 +258,15 @@ class _SettingsPageState extends State<SettingsPage> {
                       label: l.supportMessage,
                       onTap: () => showSupportMessageSheet(
                         context,
-                        onSend: (kind, text) => settingsStore
-                            .sendSupportMessage(text: text, kind: kind),
+                        onSend: (kind, text) async {
+                          final sent = await settingsStore.sendSupportMessage(
+                            text: text,
+                            kind: kind,
+                          );
+                          if (sent) return null;
+                          return settingsStore.failure ??
+                              const UnexpectedFailure('message is not sent');
+                        },
                       ),
                     ),
                     PoraSettingRow(

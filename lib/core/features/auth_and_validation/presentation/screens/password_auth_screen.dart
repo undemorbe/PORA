@@ -68,15 +68,14 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
     if (!mounted) return;
     if (failure != null) {
       final l = context.l10n;
-      PoraSnackbar.show(
+      PoraSnackbar.failureText(
         context,
-        message: passwordFailureText(
+        passwordFailureText(
           l,
           failure,
           rejected: l.passwordWrong,
           fallback: l.signInFailed,
         ),
-        type: PoraSnackType.failure,
       );
       return;
     }
@@ -109,10 +108,9 @@ class _PasswordAuthPageState extends State<PasswordAuthPage> {
     if (!mounted) return;
     setState(() => _startingSocial = false);
     if (started.isLeft) {
-      PoraSnackbar.show(
+      PoraSnackbar.failureText(
         context,
-        message: socialFailureText(context.l10n, started.left),
-        type: PoraSnackType.failure,
+        socialFailureText(context.l10n, started.left),
       );
       return;
     }

@@ -1,3 +1,6 @@
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
@@ -16,14 +19,16 @@ class SoonProducts extends StatelessWidget {
     super.key,
     required this.products,
     required this.isLoading,
-    required this.errorMessage,
+    required this.failure,
+    this.onRetry,
     required this.onDismiss,
     required this.onAdd,
   });
 
   final List<PopularProductEntity> products;
   final bool isLoading;
-  final String? errorMessage;
+  final Failure? failure;
+  final VoidCallback? onRetry;
   final ValueChanged<String> onDismiss;
   final ValueChanged<PopularProductEntity> onAdd;
 
@@ -36,9 +41,20 @@ class SoonProducts extends StatelessWidget {
     if (isLoading && products.isEmpty) {
       return const PoraLoader(size: 88);
     }
+    final failure = this.failure;
+    if (products.isEmpty && failure != null) {
+      return PoraErrorCard(
+        FailureText.of(
+          context.l10n,
+          failure,
+          title: context.l10n.errorDuringLoading,
+        ),
+        onRetry: onRetry,
+      );
+    }
     if (products.isEmpty) {
       return Text(
-        errorMessage ?? context.l10n.predictionsNothingSoon,
+        context.l10n.predictionsNothingSoon,
         style: PoraText.body.copyWith(color: context.colors.textMuted),
       );
     }

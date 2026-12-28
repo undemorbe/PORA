@@ -69,8 +69,8 @@ class ListsRemoteImpl implements ListsRemote {
     try {
       await apiClient.deleteList(listId: lid);
       return Right(const ServerSuccess());
-    } on Exception catch (e) {
-      return Left(NetworkFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 
@@ -83,8 +83,8 @@ class ListsRemoteImpl implements ListsRemote {
         familyId: fid,
       );
       return Right(response);
-    } on Exception catch (e) {
-      return Left(NetworkFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 
@@ -93,8 +93,8 @@ class ListsRemoteImpl implements ListsRemote {
     try {
       final response = await apiClient.getList(listId: lid);
       return Right(response);
-    } on Exception catch (e) {
-      return Left(NetworkFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 

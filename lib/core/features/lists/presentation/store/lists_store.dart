@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
@@ -34,7 +35,7 @@ abstract class _ListStoreBase with Store {
   bool? isSuccess;
 
   @observable
-  String? errorMessage;
+  Failure? failure;
 
   @observable
   bool? isSelfUpdated;
@@ -117,7 +118,7 @@ abstract class _ListStoreBase with Store {
   @action
   Future<void> getConcreteList({required String lid}) async {
     isSuccess = null;
-    errorMessage = null;
+    failure = null;
     isLoading = true;
 
     final response = await getIt<GetConcreteListUseCase>().call(lid: lid);
@@ -149,7 +150,7 @@ abstract class _ListStoreBase with Store {
         }
       }
       isSuccess = false;
-      errorMessage = response.left.message;
+      failure = response.left;
     }
   }
 
@@ -197,7 +198,7 @@ abstract class _ListStoreBase with Store {
       return true;
     }
     _patchItem(itemId, checked: !target);
-    errorMessage = res.left.message;
+    failure = res.left;
     return false;
   }
 
@@ -222,6 +223,7 @@ abstract class _ListStoreBase with Store {
     required String input,
   }) async {
     final failed = <QuickAddItem>[];
+    Failure? refused;
     for (final item in QuickAdd.parse(input)) {
       final res = await getIt<AddItemUseCase>().call(
         listId: lid,
@@ -233,9 +235,13 @@ abstract class _ListStoreBase with Store {
         urgent: false,
         remindEveryDays: null,
       );
-      if (res.isLeft) failed.add(item);
+      if (res.isLeft) {
+        refused = res.left;
+        failed.add(item);
+      }
     }
     await getConcreteList(lid: lid);
+    if (refused != null) failure = refused;
     return failed;
   }
 }

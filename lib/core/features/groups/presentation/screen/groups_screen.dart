@@ -34,6 +34,7 @@ import 'package:pora/core/internal/widgets/offline_note.dart';
 import 'package:pora/core/internal/widgets/pora_menu.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
 import 'package:pora/core/internal/widgets/soft_motion.dart';
@@ -84,7 +85,7 @@ class _GroupsPageState extends State<GroupsPage> {
 
   /// Подсказки — один раз, когда списки уже на экране.
   void _showHints() {
-    if (!mounted || store.errorMessage != null) return;
+    if (!mounted || store.failure != null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !context.routeData.isActive) return;
       final l = context.l10n;
@@ -186,13 +187,15 @@ class _GroupsPageState extends State<GroupsPage> {
           if (failure == null) AppFeedback.instance.play(FeedbackCue.remove);
           if (failure == null || !mounted) return;
           final forbidden = failure is ApiFailure && failure.statusCode == 403;
-          PoraSnackbar.show(
-            this.context,
-            message: forbidden
-                ? forbiddenMessage ?? failedMessage
-                : failedMessage,
-            type: PoraSnackType.failure,
-          );
+          if (forbidden && forbiddenMessage != null) {
+            PoraSnackbar.show(
+              this.context,
+              message: forbiddenMessage,
+              type: PoraSnackType.failure,
+            );
+          } else {
+            PoraSnackbar.failure(this.context, failure, title: failedMessage);
+          }
         },
       ),
     );
@@ -266,12 +269,11 @@ class _GroupsPageState extends State<GroupsPage> {
       final Widget child;
       if (store.isLoading) {
         child = const Padding(padding: EdgeInsets.all(56), child: PoraLoader());
-      } else if (store.errorMessage != null) {
-        child = PoraMessage(
-          clip: PoraClip.failure(online: ConnectivityGuard.isOnline()),
+      } else if (store.failure case final failure?) {
+        child = PoraFailureMessage(
+          failure,
           title: l.loadFailed,
-          actionLabel: l.retry,
-          onAction: store.load,
+          onRetry: store.load,
         );
       } else {
         child = PoraMessage(

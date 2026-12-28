@@ -10,6 +10,7 @@ import 'package:pora/core/features/recipe/data/datasource/ai_recipe_parser.dart'
 import 'package:pora/core/features/recipe/data/datasource/browser_profile.dart';
 import 'package:pora/core/features/recipe/data/datasource/recipe_scraper.dart';
 import 'package:pora/core/features/recipe/data/datasource/recipe_stripper_client.dart';
+import 'package:pora/core/features/recipe/data/service/recipe_service.dart';
 import 'package:pora/core/features/recipe/domain/recipe_import_failure.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/extensions/either.dart';
@@ -28,8 +29,9 @@ http.Response _html(String body, {int status = 200}) => http.Response.bytes(
 );
 
 class _FakeAi implements AiRepository {
-  _FakeAi(this.reply);
+  _FakeAi(this.reply, {this.failure});
   final String reply;
+  final Failure? failure;
   int calls = 0;
 
   @override
@@ -41,6 +43,8 @@ class _FakeAi implements AiRepository {
     String? cacheKey,
   }) async {
     calls++;
+    final failure = this.failure;
+    if (failure != null) return Left(failure);
     return Right(AiCompletionEntity(content: reply));
   }
 }
@@ -289,6 +293,37 @@ void main() {
         aiParser: AiRecipeParser(ai: ai),
       ).scrape('https://example.ru/borsch');
       expect(ai.calls, 0);
+    });
+  });
+
+  group('отказ AI', () {
+    const refusal = NetworkFailure('ai is unreachable');
+    RecipeService service(String page) => RecipeService(
+      scraper: HttpRecipeScraper(
+        client: MockClient((_) async => _html(page)),
+        profile: _iphone,
+        aiParser: AiRecipeParser(ai: _FakeAi('', failure: refusal)),
+      ),
+    );
+
+    test('виден как причина, если без AI рецепт не разобрать', () async {
+      final text = List.filled(
+        80,
+        'Нарежьте свёклу и варите её час.',
+      ).join(' ');
+      final res = await service(
+        '<html><body><article><p>$text</p></article></body></html>',
+      ).parseFromUrl('https://example.ru/borsch', languageCode: 'ru');
+      final failure = res.left as RecipeImportFailure;
+      expect(failure.kind, RecipeScrapeErrorKind.ai);
+      expect(failure.cause, refusal);
+    });
+
+    test('не мешает рецепту, который разобран и без AI', () async {
+      final res = await service(_jsonLdPage)
+          .parseFromUrl('https://example.ru/borsch', languageCode: 'en');
+      expect(res.isRight, isTrue);
+      expect(res.right.ingredients, hasLength(4));
     });
   });
 

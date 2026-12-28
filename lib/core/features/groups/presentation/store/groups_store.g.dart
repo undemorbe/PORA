@@ -45,21 +45,21 @@ mixin _$GroupsStore on _GroupsStoreBase, Store {
     });
   }
 
-  late final _$errorMessageAtom = Atom(
-    name: '_GroupsStoreBase.errorMessage',
+  late final _$failureAtom = Atom(
+    name: '_GroupsStoreBase.failure',
     context: context,
   );
 
   @override
-  String? get errorMessage {
-    _$errorMessageAtom.reportRead();
-    return super.errorMessage;
+  Failure? get failure {
+    _$failureAtom.reportRead();
+    return super.failure;
   }
 
   @override
-  set errorMessage(String? value) {
-    _$errorMessageAtom.reportWrite(value, super.errorMessage, () {
-      super.errorMessage = value;
+  set failure(Failure? value) {
+    _$failureAtom.reportWrite(value, super.failure, () {
+      super.failure = value;
     });
   }
 
@@ -166,7 +166,7 @@ mixin _$GroupsStore on _GroupsStoreBase, Store {
     return '''
 groups: ${groups},
 isLoading: ${isLoading},
-errorMessage: ${errorMessage},
+failure: ${failure},
 usingCache: ${usingCache},
 currentUserId: ${currentUserId}
     ''';

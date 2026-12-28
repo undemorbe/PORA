@@ -42,6 +42,8 @@ import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.d
 import 'package:pora/core/internal/widgets/pora_menu.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
 import 'package:pora/core/internal/widgets/soft_motion.dart';
@@ -215,10 +217,10 @@ class _ListPageState extends State<ListPage> {
     );
     final ok = await listStore.toggleItemBought(itemId: p.id);
     if (!ok && mounted) {
-      PoraSnackbar.show(
+      PoraSnackbar.failure(
         context,
-        message: context.l10n.changeFailed,
-        type: PoraSnackType.failure,
+        listStore.failure ?? const UnexpectedFailure('list change failed'),
+        title: context.l10n.changeFailed,
       );
     }
   }
@@ -236,10 +238,10 @@ class _ListPageState extends State<ListPage> {
     if (failed.isEmpty) {
       AppFeedback.instance.play(FeedbackCue.add);
     } else if (mounted) {
-      PoraSnackbar.show(
+      PoraSnackbar.failure(
         context,
-        message: context.l10n.quickAddFailed,
-        type: PoraSnackType.failure,
+        listStore.failure ?? const UnexpectedFailure('list change failed'),
+        title: context.l10n.quickAddFailed,
       );
     }
     return failed.map((i) => i.source).join(', ');
@@ -559,11 +561,10 @@ class _ListPageState extends State<ListPage> {
       if (listStore.isLoading && listStore.list == null) {
         child = const Padding(padding: EdgeInsets.all(56), child: PoraLoader());
       } else if (listStore.list == null) {
-        child = PoraMessage(
-          clip: PoraClip.failure(online: ConnectivityGuard.isOnline()),
+        child = PoraFailureMessage(
+          listStore.failure ?? const UnexpectedFailure('list is missing'),
           title: l.errorDuringLoading,
-          actionLabel: l.retry,
-          onAction: _refresh,
+          onRetry: _refresh,
         );
       } else if (listStore.query.trim().isNotEmpty) {
         child = PoraMessage(

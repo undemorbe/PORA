@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
@@ -145,7 +146,12 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
     final ok = await _store.applyProposal(index);
     unawaited(GetIt.I<GroupsStore>().load());
     if (mounted && !ok) {
-      PoraSnackbar.show(context, message: context.l10n.commonError);
+      final l = context.l10n;
+      PoraSnackbar.show(
+        context,
+        message: l.errorLine(l.errorChatApply, l.chatApplyRetryHint),
+        type: PoraSnackType.failure,
+      );
     }
   }
 
@@ -248,33 +254,19 @@ class _PoraChatSheetState extends State<PoraChatSheet> {
                     : const SizedBox.shrink(),
               ),
               Observer(
-                builder: (_) => _store.errorMessage != null
-                    ? Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: PoraSpacing.screen,
-                          vertical: 4,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              aiErrorText(context, _store.errorCode) ??
-                                  _store.errorMessage!,
-                              style: PoraText.small.copyWith(
-                                color: context.colors.danger,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            if (_store.canRetry)
-                              TextButton.icon(
-                                onPressed: _retry,
-                                icon: const Icon(Icons.refresh, size: 18),
-                                label: Text(context.l10n.retry),
-                              ),
-                          ],
-                        ),
-                      )
-                    : const SizedBox.shrink(),
+                builder: (_) => PoraErrorSlot(
+                  switch (_store.failure) {
+                    final failure? => aiFailureText(context.l10n, failure),
+                    null => null,
+                  },
+                  onRetry: _store.canRetry ? _retry : null,
+                  padding: const EdgeInsets.fromLTRB(
+                    PoraSpacing.screen,
+                    PoraSpacing.xs,
+                    PoraSpacing.screen,
+                    PoraSpacing.sm,
+                  ),
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(

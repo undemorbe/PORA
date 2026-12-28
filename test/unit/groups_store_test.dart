@@ -247,7 +247,7 @@ void main() {
     await offline.load();
 
     expect(offline.usingCache, isTrue);
-    expect(offline.errorMessage, isNull);
+    expect(offline.failure, isNull);
     expect(offline.groups.map((g) => g.list.id), ['l-1', 'l-2', 'l-3']);
     final cached = offline.groups.first;
     expect(cached.familyId, 'fam-1');

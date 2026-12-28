@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:material_ui/material_ui.dart';
@@ -79,9 +80,7 @@ void main() {
 
   testWidgets('popular section: loading, error, list', (tester) async {
     await tester.pumpWidget(
-      _wrap(
-        const PopularSection(products: [], isLoading: true, errorMessage: null),
-      ),
+      _wrap(const PopularSection(products: [], isLoading: true, failure: null)),
     );
     expect(find.byType(PoraLoader), findsOneWidget);
 
@@ -90,18 +89,18 @@ void main() {
         const PopularSection(
           products: [],
           isLoading: false,
-          errorMessage: 'Нет сети',
+          failure: NetworkFailure(),
         ),
       ),
     );
-    expect(find.text('Нет сети'), findsOneWidget);
+    expect(find.text('Нет интернета'), findsOneWidget);
 
     await tester.pumpWidget(
       _wrap(
         PopularSection(
           products: [_popular('Молоко', 5)],
           isLoading: false,
-          errorMessage: null,
+          failure: null,
         ),
       ),
     );

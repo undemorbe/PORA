@@ -1,9 +1,12 @@
+import 'package:pora/core/internal/extensions/either.dart';
+import 'package:pora/core/internal/errors/failure_mapper.dart';
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:dio/dio.dart';
 import 'package:pora/core/features/notifications/domain/entity/notification_entity.dart';
 import 'package:pora/core/internal/logging/logger.dart';
 
 abstract class INotificationsRemote {
-  Future<List<NotificationEntity>> fetch();
+  Future<Either<Failure, List<NotificationEntity>>> fetch();
   Future<void> markRead(String id);
   Future<void> markAllRead();
   Future<void> delete(String id);
@@ -16,20 +19,20 @@ class NotificationsRemote implements INotificationsRemote {
   final Dio _dio;
 
   @override
-  Future<List<NotificationEntity>> fetch() async {
+  Future<Either<Failure, List<NotificationEntity>>> fetch() async {
     try {
       final res = await _dio.get<Map<String, dynamic>>('/notifications');
       final raw = res.data?['notifications'];
-      if (raw is! List) return const [];
-      return raw
+      if (raw is! List) return Right(const []);
+      final items = raw
           .whereType<Map>()
           .map(
             (e) => NotificationEntity.fromServerJson(e.cast<String, dynamic>()),
           )
           .toList();
+      return Right(items);
     } catch (e, s) {
-      Logger.talker.warning('Failed to fetch server notifications', e, s);
-      return const [];
+      return Left(FailureMapper.map(e, s));
     }
   }
 

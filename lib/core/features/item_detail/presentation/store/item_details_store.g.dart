@@ -45,21 +45,21 @@ mixin _$ItemDetailsStore on _ItemDetailsStoreBase, Store {
     });
   }
 
-  late final _$errorMessageAtom = Atom(
-    name: '_ItemDetailsStoreBase.errorMessage',
+  late final _$failureAtom = Atom(
+    name: '_ItemDetailsStoreBase.failure',
     context: context,
   );
 
   @override
-  String? get errorMessage {
-    _$errorMessageAtom.reportRead();
-    return super.errorMessage;
+  Failure? get failure {
+    _$failureAtom.reportRead();
+    return super.failure;
   }
 
   @override
-  set errorMessage(String? value) {
-    _$errorMessageAtom.reportWrite(value, super.errorMessage, () {
-      super.errorMessage = value;
+  set failure(Failure? value) {
+    _$failureAtom.reportWrite(value, super.failure, () {
+      super.failure = value;
     });
   }
 
@@ -96,24 +96,6 @@ mixin _$ItemDetailsStore on _ItemDetailsStoreBase, Store {
   set lastWriteQueued(bool value) {
     _$lastWriteQueuedAtom.reportWrite(value, super.lastWriteQueued, () {
       super.lastWriteQueued = value;
-    });
-  }
-
-  late final _$loadFailedOfflineAtom = Atom(
-    name: '_ItemDetailsStoreBase.loadFailedOffline',
-    context: context,
-  );
-
-  @override
-  bool get loadFailedOffline {
-    _$loadFailedOfflineAtom.reportRead();
-    return super.loadFailedOffline;
-  }
-
-  @override
-  set loadFailedOffline(bool value) {
-    _$loadFailedOfflineAtom.reportWrite(value, super.loadFailedOffline, () {
-      super.loadFailedOffline = value;
     });
   }
 
@@ -182,10 +164,9 @@ mixin _$ItemDetailsStore on _ItemDetailsStoreBase, Store {
     return '''
 item: ${item},
 isLoading: ${isLoading},
-errorMessage: ${errorMessage},
+failure: ${failure},
 isDeleted: ${isDeleted},
-lastWriteQueued: ${lastWriteQueued},
-loadFailedOffline: ${loadFailedOffline}
+lastWriteQueued: ${lastWriteQueued}
     ''';
   }
 }

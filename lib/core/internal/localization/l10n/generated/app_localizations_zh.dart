@@ -33,9 +33,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get userCreateProfileNameRequired => '能告诉我们你的名字吗？';
 
   @override
-  String get commonError => '错误';
-
-  @override
   String get authEmailSubtitle => '输入邮箱，我们会发送验证码。';
 
   @override
@@ -224,7 +221,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get familiesNoUrgent => '暂无紧急事项';
 
   @override
-  String get errorDuringLoading => '加载时出错';
+  String get errorDuringLoading => '无法加载数据';
 
   @override
   String get familiesCreate => '创建';
@@ -385,9 +382,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get splashLoadingSlow => '快完成了…';
-
-  @override
-  String get noInternet => '无网络连接';
 
   @override
   String get groupDeletionTitle => '删除清单？所有成员都将看不到它。';
@@ -689,7 +683,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportSent => '消息已发送——我们会尽快回复';
 
   @override
-  String get supportFailed => '发送失败。请检查网络后重试';
+  String get supportFailed => '无法发送消息';
 
   @override
   String get feedbackKindProblem => '问题';
@@ -908,7 +902,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteAccountScheduled => '账户将在 7 天后删除。重新登录即可取消';
 
   @override
-  String get deleteAccountFailed => '无法删除账户。请检查网络连接后重试。';
+  String get deleteAccountFailed => '无法删除账号';
 
   @override
   String get chatReportAi => '举报';
@@ -917,7 +911,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatReportSent => '谢谢，我们会审核这条回答。';
 
   @override
-  String get chatReportFailed => '举报发送失败，请稍后重试。';
+  String get chatReportFailed => '无法发送举报';
 
   @override
   String get aiDisclaimer => 'Pora AI 可能会出错，请核实重要信息。';
@@ -929,10 +923,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get groupDeleteOwnerOnly => '只有所有者可以删除此清单';
 
   @override
-  String get groupDeleteFailed => '无法删除清单，请重试。';
+  String get groupDeleteFailed => '无法删除清单';
 
   @override
-  String get groupLeaveFailed => '无法退出清单，请重试。';
+  String get groupLeaveFailed => '无法退出清单';
 
   @override
   String get listNoProductsTitle => '还没有商品';
@@ -1028,10 +1022,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickAddHint => '牛奶 2 升，面包';
 
   @override
-  String get quickAddFailed => '添加失败，请重试';
+  String get quickAddFailed => '无法添加';
 
   @override
-  String get changeFailed => '保存失败，请重试';
+  String get changeFailed => '无法保存';
 
   @override
   String get more => '更多';
@@ -1192,13 +1186,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get joinListHint => '邀请你的人可在清单菜单的“邀请”中找到。';
 
   @override
-  String get joinListFailed => '邀请码无效，请检查后重试。';
+  String get joinListFailed => '邀请码无效';
 
   @override
   String get loadFailed => '无法加载清单';
-
-  @override
-  String get otpInvalid => '验证码错误，请检查后重试';
 
   @override
   String get itemRemind => '提醒我';
@@ -1339,12 +1330,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumHowPersonalSub => '家庭套餐也适用于你的家庭成员。无论哪种套餐，共享清单始终免费';
 
   @override
-  String get aiLimitReached => '今日 AI Pora 使用次数已达上限，请明天再来';
-
-  @override
-  String get aiPremiumRequired => 'AI Pora 需要 Premium 订阅';
-
-  @override
   String periodDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1401,7 +1386,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weekMenuContinue => '继续';
 
   @override
-  String get weekMenuFailed => '菜单未能全部生成，请尝试继续。';
+  String get weekMenuFailed => '菜单尚未完成';
 
   @override
   String weekMenuPortion(String size) {
@@ -1804,10 +1789,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordLoginTaken => '该用户名已被占用';
 
   @override
-  String get tooManyAttempts => '尝试次数过多，请稍后再试';
-
-  @override
-  String get signInFailed => '登录失败，请检查网络后重试';
+  String get signInFailed => '无法登录';
 
   @override
   String get passwordSettingsSubtitle => '无需验证码登录';
@@ -1883,9 +1865,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get aiBudgetExceeded => '本月 AI Pora 额度已用完，将于下月 1 日恢复';
-
-  @override
   String get insightsEntrySubtitle => '您最常买什么、多久买一次';
 
   @override
@@ -1941,4 +1920,213 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get legalRights => '版权';
+
+  @override
+  String errorLine(String title, String hint) {
+    return '$title。$hint';
+  }
+
+  @override
+  String get errorNetwork => '没有网络连接';
+
+  @override
+  String get errorNetworkHint => '请检查网络后重试';
+
+  @override
+  String get errorTimeout => '服务器响应超时';
+
+  @override
+  String get errorTimeoutHint => '请一分钟后重试';
+
+  @override
+  String get errorServer => 'Pora 暂时不可用';
+
+  @override
+  String get errorServerHint => '请过几分钟再试';
+
+  @override
+  String get errorUnknown => '出了点问题';
+
+  @override
+  String get errorUnknownHint => '请重试。如果仍然不行，请联系客服';
+
+  @override
+  String get errorSession => '需要重新登录';
+
+  @override
+  String get errorSessionHint => '请退出账号后重新登录';
+
+  @override
+  String get errorForbidden => '没有权限';
+
+  @override
+  String get errorForbiddenHint => '请向清单所有者申请权限';
+
+  @override
+  String get errorNotFound => '内容已不存在';
+
+  @override
+  String get errorNotFoundHint => '可能已被其他成员删除';
+
+  @override
+  String get errorConflict => '数据已发生变化';
+
+  @override
+  String get errorConflictHint => '请刷新页面后重试';
+
+  @override
+  String get errorInvalid => '填写的内容有误';
+
+  @override
+  String get errorInvalidHint => '请检查后重试';
+
+  @override
+  String get errorFile => '文件太大';
+
+  @override
+  String get errorFileHint => '请选择更小的文件';
+
+  @override
+  String get errorRate => '尝试次数过多';
+
+  @override
+  String get errorRateHint => '请稍等片刻再试';
+
+  @override
+  String get errorStorage => '无法在设备上保存';
+
+  @override
+  String get errorStorageHint => '请检查可用空间并重启应用';
+
+  @override
+  String get errorNotSaved => '内容尚未下载';
+
+  @override
+  String get errorNotSavedHint => '连接网络后即可查看';
+
+  @override
+  String get errorListLimit => '无法再创建清单';
+
+  @override
+  String get errorListLimitHint => '请删除不需要的清单或选择 Premium 方案';
+
+  @override
+  String get errorAiLimit => '今天的 AI Pora 次数已用完';
+
+  @override
+  String get errorAiLimitHint => '明天可以继续使用';
+
+  @override
+  String get errorAiBudget => '本月的 AI Pora 额度已用完';
+
+  @override
+  String get errorAiBudgetHint => '将于下月一日更新';
+
+  @override
+  String get errorAiDown => 'AI Pora 暂时没有响应';
+
+  @override
+  String get errorAiKey => 'AI 服务未接受您的密钥';
+
+  @override
+  String get errorAiKeyHint => '请在 AI 设置中检查密钥和余额';
+
+  @override
+  String get errorPremium => '此功能需要 Premium';
+
+  @override
+  String get errorPremiumHint => '选择方案即可继续';
+
+  @override
+  String get errorPlan => '您的方案不包含此功能';
+
+  @override
+  String get errorPlanHint => '更换方案即可继续';
+
+  @override
+  String get errorSeePlans => '查看方案';
+
+  @override
+  String get errorPurchase => 'Google Play 未确认此次购买';
+
+  @override
+  String get errorPurchaseHint => '请稍后恢复购买';
+
+  @override
+  String get errorPurchaseTaken => '此订阅属于其他 Pora 账号';
+
+  @override
+  String get errorPurchaseTakenHint => '请登录购买时使用的账号';
+
+  @override
+  String get errorBilling => '支付暂时不可用';
+
+  @override
+  String get errorRecipeLink => '这不像是有效链接';
+
+  @override
+  String get errorRecipeLinkHint => '请复制食谱页面的完整地址';
+
+  @override
+  String get errorRecipePage => '无法打开食谱页面';
+
+  @override
+  String get errorRecipePageHint => '请检查链接或换一个';
+
+  @override
+  String get errorRecipeEmpty => '未在此页面找到食材';
+
+  @override
+  String get errorRecipeEmptyHint => '请粘贴包含完整食谱的页面链接';
+
+  @override
+  String get errorRecipeVideo => '无法读取视频中的食谱';
+
+  @override
+  String get errorRecipeVideoHint => '请选择简介中列有食材的视频';
+
+  @override
+  String get errorCodeWrong => '验证码不正确';
+
+  @override
+  String get errorCodeWrongHint => '请检查或重新获取';
+
+  @override
+  String get errorCodeExpired => '验证码已过期';
+
+  @override
+  String get errorCodeExpiredHint => '请重新获取验证码';
+
+  @override
+  String get errorPhone => '电话号码有误';
+
+  @override
+  String get errorRecipePartly => '部分商品未能添加';
+
+  @override
+  String get errorRecipePartlyHint => '请检查清单并补充缺少的商品';
+
+  @override
+  String get chatApplyRetryHint => '请再次点击按钮完成';
+
+  @override
+  String get errorChatApply => '部分更改未生效';
+
+  @override
+  String get errorNotify => '无法发送通知';
+
+  @override
+  String get errorNotifications => '无法加载通知';
+
+  @override
+  String get errorInviteCode => '无法创建邀请';
+
+  @override
+  String get errorInviteCodeHint => '请检查邀请码，或索取新的邀请码';
+
+  @override
+  String get errorCodeSend => '无法发送验证码';
+
+  @override
+  String get errorCodeSent => '验证码已重新发送';
 }

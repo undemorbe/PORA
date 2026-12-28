@@ -24,8 +24,8 @@ class FamilyRemoteDataSourceImpl implements FamilyRemoteDataSource {
     try {
       FamiliesModels response = await apiClient.getFamilies();
       return Right(response.families);
-    } catch (e) {
-      return Left(NetworkFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 
@@ -34,8 +34,8 @@ class FamilyRemoteDataSourceImpl implements FamilyRemoteDataSource {
     try {
       final id = await apiClient.createFamily(nameOfFamilyBody: {'name': name});
       return Right(id);
-    } on Exception catch (e) {
-      return Left(NetworkFailure(e.toString()));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 

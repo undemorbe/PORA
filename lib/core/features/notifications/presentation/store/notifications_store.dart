@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:pora/core/internal/extensions/either.dart';
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/features/notifications/data/notifications_remote.dart';
 import 'package:pora/core/features/notifications/domain/entity/notification_entity.dart';
@@ -25,6 +27,10 @@ abstract class _NotificationsStoreBase with Store {
   @observable
   bool isLoading = false;
 
+  /// Почему сервер не отдал уведомления.
+  @observable
+  Failure? failure;
+
   @computed
   int get unreadCount => items.where((n) => n.unread).length;
 
@@ -45,12 +51,15 @@ abstract class _NotificationsStoreBase with Store {
   @action
   Future<void> load() async {
     isLoading = true;
-    final results = await Future.wait([
+    final (local, fetched) = await (
       service.loadHistory(),
-      remote?.fetch() ?? Future.value(const <NotificationEntity>[]),
-    ]);
-    final local = results[0];
-    final server = results[1];
+      remote?.fetch() ??
+          Future.value(Right<Failure, List<NotificationEntity>>(const [])),
+    ).wait;
+    failure = fetched.isLeft ? fetched.left : null;
+    final server = fetched.isRight
+        ? fetched.right
+        : const <NotificationEntity>[];
 
     final merged = <String, NotificationEntity>{};
     for (final n in local) {

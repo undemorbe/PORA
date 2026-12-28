@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/features/auth_and_validation/domain/usecase/accept_sign_in.dart';
@@ -14,8 +15,8 @@ abstract class _AuthStoreBase with Store {
   @observable
   bool? success;
 
-  @observable
-  String? scaffoldMessage;
+  /// Почему не вышло последнее действие.
+  Failure? failure;
 
   @observable
   bool? isLoading;
@@ -42,7 +43,7 @@ abstract class _AuthStoreBase with Store {
     } else {
       success = false;
       isLoading = false;
-      scaffoldMessage = result.left.message;
+      failure = result.left;
     }
   }
 
@@ -73,8 +74,7 @@ abstract class _AuthStoreBase with Store {
     } else {
       isLoading = false;
       success = false;
-      // null — код неверный, текст берёт UI.
-      scaffoldMessage = result.left.isConnectivity ? result.left.message : null;
+      failure = result.left;
     }
   }
 }

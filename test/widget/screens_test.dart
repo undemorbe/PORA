@@ -353,7 +353,7 @@ void main() {
           ),
         ],
         isLoading: false,
-        errorMessage: null,
+        failure: null,
         onDismiss: (_) {},
         onAdd: (_) {},
       ),
@@ -886,10 +886,11 @@ void main() {
     (Right(2), 'Семья получила уведомление'),
     (Right(0), 'Ни у кого в семье не включены уведомления'),
     (Left(const RateLimitFailure(message: '')), 'Семья уже знает'),
-    (Left(const NetworkFailure()), 'Не удалось позвать семью'),
+    (Left(const NetworkFailure()), 'Нет интернета'),
+    (Left(const UnexpectedFailure('raw')), 'Не удалось позвать семью'),
     (
       Left(const ApiFailure(code: ApiErrorCode.forbidden, message: '')),
-      'Не удалось позвать семью',
+      'Нет доступа',
     ),
   ]) {
     final outcome = result.fold<Object>((f) => f.runtimeType, (n) => n);
@@ -898,7 +899,8 @@ void main() {
       await pumpScreen(t, const ListPage(listId: 'l-1'));
       await t.tap(find.text('Позвать семью'));
       await t.pumpAndSettle();
-      expect(find.text(message), findsOne);
+      expect(find.textContaining(message), findsOne);
+      expect(find.textContaining('raw'), findsNothing);
     });
   }
 
@@ -1025,7 +1027,7 @@ class _Statistics implements StatisticsStore {
   bool get isPopularLoading => false;
 
   @override
-  String? get popularError => null;
+  Failure? get popularError => null;
 
   @override
   ObservableList<ProductEntity> get allProducts => ObservableList();

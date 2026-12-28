@@ -94,7 +94,10 @@ class _QuickSignInButtonState extends State<QuickSignInButton> {
       QuickSignInResult.lockedOut => l.quickSignInLocked,
       QuickSignInResult.unavailable => l.quickSignInUnavailable,
       QuickSignInResult.expired => l.quickSignInExpired,
-      QuickSignInResult.failed => l.signInFailed,
+      QuickSignInResult.failed => l.errorLine(
+        l.signInFailed,
+        l.errorNetworkHint,
+      ),
     };
     if (message != null) {
       PoraSnackbar.show(context, message: message, type: PoraSnackType.failure);

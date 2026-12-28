@@ -27,6 +27,7 @@ import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/press_scale.dart';
@@ -160,10 +161,10 @@ class _ShopModePageState extends State<ShopModePage> {
     _showFailure();
   }
 
-  void _showFailure() => PoraSnackbar.show(
+  void _showFailure() => PoraSnackbar.failure(
     context,
-    message: context.l10n.changeFailed,
-    type: PoraSnackType.failure,
+    widget.store.failure ?? const UnexpectedFailure('list change failed'),
+    title: context.l10n.changeFailed,
   );
 
   @override

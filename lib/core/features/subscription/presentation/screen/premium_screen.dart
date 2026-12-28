@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:pora/core/internal/widgets/pora_error.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -209,9 +211,14 @@ class _PremiumPageState extends State<PremiumPage> {
         return const [PoraLoader(size: 88)];
       }
       return [
-        Text(l.premiumPlansFailed, style: muted, textAlign: TextAlign.center),
-        const SizedBox(height: PoraSpacing.md),
-        PoraOutlineButton(label: l.retry, onPressed: _store.loadPlans),
+        PoraErrorCard(
+          FailureText(
+            l.premiumPlansFailed,
+            l.errorNetworkHint,
+            FailureRemedy.retry,
+          ),
+          onRetry: _store.loadPlans,
+        ),
       ];
     }
     return [

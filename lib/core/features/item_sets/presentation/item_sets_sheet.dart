@@ -18,6 +18,8 @@ import 'package:pora/core/internal/widgets/deletion_dialogue.dart';
 import 'package:pora/core/internal/widgets/offline_note.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_checkbox.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/section_label.dart';
 
@@ -147,11 +149,7 @@ class _ItemSetsBodyState extends State<ItemSetsBody> {
     if (!await ConnectivityGuard.checkWrite(context)) return;
     final res = await _store.delete(set.id);
     if (res.isLeft && mounted) {
-      PoraSnackbar.show(
-        context,
-        message: l.changeFailed,
-        type: PoraSnackType.failure,
-      );
+      PoraSnackbar.failure(context, res.left, title: l.changeFailed);
     }
   }
 
@@ -185,6 +183,11 @@ class _ItemSetsBodyState extends State<ItemSetsBody> {
                 padding: EdgeInsets.all(PoraSpacing.lg),
                 child: Center(child: CircularProgressIndicator.adaptive()),
               )
+            else if (_store.failure != null && _store.own.isEmpty)
+              PoraErrorCard(
+                FailureText.of(l, _store.failure!, title: l.itemSetsLoadFailed),
+                onRetry: _store.load,
+              )
             else if (_store.own.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(
@@ -192,9 +195,7 @@ class _ItemSetsBodyState extends State<ItemSetsBody> {
                   vertical: PoraSpacing.sm,
                 ),
                 child: Text(
-                  _store.failure != null
-                      ? l.itemSetsLoadFailed
-                      : l.itemSetsEmpty,
+                  l.itemSetsEmpty,
                   style: PoraText.subtitle.copyWith(color: c.textMuted),
                 ),
               ),
@@ -305,23 +306,16 @@ class _SetDetailsState extends State<_SetDetails> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (res.isLeft) {
-      PoraSnackbar.show(
-        context,
-        message: l.changeFailed,
-        type: PoraSnackType.failure,
-      );
+      PoraSnackbar.failure(context, res.left, title: l.changeFailed);
       return;
     }
     final messenger = ScaffoldMessenger.of(context);
     Navigator.of(context).maybePop();
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        PoraSnackbar.build(
-          message: l.itemSetsAdded(lines.length),
-          type: PoraSnackType.success,
-        ),
-      );
+    PoraSnackbar.showOn(
+      messenger,
+      message: l.itemSetsAdded(lines.length),
+      type: PoraSnackType.success,
+    );
   }
 
   @override
@@ -449,23 +443,24 @@ class _ItemSetEditorState extends State<ItemSetEditor> {
       final f = res.left;
       final limit =
           f is ApiFailure && f.code == ApiErrorCode.itemSetLimitReached;
-      PoraSnackbar.show(
-        context,
-        message: limit ? l.itemSetsLimit : l.changeFailed,
-        type: PoraSnackType.failure,
-      );
+      if (limit) {
+        PoraSnackbar.show(
+          context,
+          message: l.itemSetsLimit,
+          type: PoraSnackType.failure,
+        );
+      } else {
+        PoraSnackbar.failure(context, f, title: l.changeFailed);
+      }
       return;
     }
     final messenger = ScaffoldMessenger.of(context);
     Navigator.of(context).maybePop();
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        PoraSnackbar.build(
-          message: l.itemSetsSaved,
-          type: PoraSnackType.success,
-        ),
-      );
+    PoraSnackbar.showOn(
+      messenger,
+      message: l.itemSetsSaved,
+      type: PoraSnackType.success,
+    );
   }
 
   @override

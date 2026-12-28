@@ -27,8 +27,9 @@ import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
-import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
 
@@ -100,10 +101,10 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
     await context.router.maybePop();
   }
 
-  void _showFailure() => PoraSnackbar.show(
+  void _showFailure([String? title]) => PoraSnackbar.failure(
     context,
-    message: context.l10n.changeFailed,
-    type: PoraSnackType.failure,
+    store.failure ?? const UnexpectedFailure('item change failed'),
+    title: title ?? context.l10n.changeFailed,
   );
 
   void _snackIfQueued() {
@@ -135,12 +136,14 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
       itemName: it.name,
       candidates: others,
     );
-    if (!mounted || sent != true) return;
+    if (!mounted || sent == null) return;
+    if (!sent) return _showFailure(context.l10n.errorNotify);
     PoraSnackbar.show(
       context,
       message: store.lastWriteQueued
           ? context.l10n.offlineSavedQueued
           : context.l10n.notifySent,
+      type: store.lastWriteQueued ? PoraSnackType.info : PoraSnackType.success,
     );
   }
 
@@ -172,16 +175,11 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
                     const ScreenBackHeader(title: ''),
                     if (store.isLoading || store.item != null)
                       const Expanded(child: PoraLoader())
-                    else
-                      PoraMessage(
-                        clip: store.loadFailedOffline
-                            ? PoraClip.offline
-                            : PoraClip.search,
-                        title: store.loadFailedOffline
-                            ? l.noInternet
-                            : l.notFound,
-                        actionLabel: store.loadFailedOffline ? l.retry : null,
-                        onAction: _load,
+                    else if (store.failure case final failure?)
+                      PoraFailureMessage(
+                        failure,
+                        title: l.errorDuringLoading,
+                        onRetry: _load,
                       ),
                   ],
                 ),

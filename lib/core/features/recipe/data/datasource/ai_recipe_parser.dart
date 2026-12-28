@@ -7,6 +7,14 @@ import 'package:pora/core/features/recipe/data/datasource/ingredient_line_parser
 import 'package:pora/core/features/recipe/domain/entity/recipe_ingredient.dart';
 import 'package:pora/core/features/recipe/domain/recipe_units.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
+import 'package:pora/core/internal/errors/failure.dart';
+
+/// AI не ответил: лимит, тариф, сеть. Отличается от «рецепта нет».
+class RecipeAiException implements Exception {
+  const RecipeAiException(this.failure);
+
+  final Failure failure;
+}
 
 /// Normalizes raw page evidence into the recipe contract.
 class AiRecipeParser {
@@ -63,7 +71,7 @@ class AiRecipeParser {
       latencyMs: watch.elapsedMilliseconds,
       error: res.isLeft ? res.left.runtimeType.toString() : null,
     );
-    if (res.isLeft) return null;
+    if (res.isLeft) throw RecipeAiException(res.left);
 
     final raw = res.right.content.trim();
     if (raw.startsWith('NO_RECIPE') || raw.isEmpty) return null;

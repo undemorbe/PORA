@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -42,14 +43,34 @@ class _OTPConfirmationPageState extends State<OTPConfirmationPage> {
     if (!mounted) return;
     if (auth.success != true) {
       _code.clear();
-      PoraSnackbar.show(
+      PoraSnackbar.failure(
         context,
-        message: auth.scaffoldMessage ?? context.l10n.otpInvalid,
-        type: PoraSnackType.failure,
+        auth.failure ?? const UnexpectedFailure('code is not checked'),
+        title: context.l10n.signInFailed,
       );
       return;
     }
     await openAppAfterSignIn(context.router, needsProfile: auth.needsProfile);
+  }
+
+  Future<void> _resend() async {
+    final auth = widget.authStore;
+    await auth.sendOtp(destination: widget.destination);
+    if (!mounted) return;
+    final l = context.l10n;
+    if (auth.success == true) {
+      PoraSnackbar.show(
+        context,
+        message: l.errorCodeSent,
+        type: PoraSnackType.success,
+      );
+      return;
+    }
+    PoraSnackbar.failure(
+      context,
+      auth.failure ?? const UnexpectedFailure('code is not sent'),
+      title: l.errorCodeSend,
+    );
   }
 
   @override
@@ -65,12 +86,7 @@ class _OTPConfirmationPageState extends State<OTPConfirmationPage> {
           onPressed: _verify,
         ),
       ),
-      footer: Center(
-        child: ResendOtp(
-          onTap: () =>
-              widget.authStore.sendOtp(destination: widget.destination),
-        ),
-      ),
+      footer: Center(child: ResendOtp(onTap: _resend)),
       children: [
         PinputRoundedWithCustomCursor(
           controller: _code,

@@ -132,7 +132,8 @@ class _InsightsPageState extends State<InsightsPage> {
                   builder: (_) => PopularSection(
                     products: _store.popularProducts.toList(),
                     isLoading: _store.isPopularLoading,
-                    errorMessage: _store.popularError,
+                    failure: _store.popularError,
+                    onRetry: _store.loadPopularProducts,
                   ),
                 ),
                 sectionGap,

@@ -71,21 +71,21 @@ mixin _$RecipeImportStore on _RecipeImportStoreBase, Store {
     });
   }
 
-  late final _$errorMessageAtom = Atom(
-    name: '_RecipeImportStoreBase.errorMessage',
+  late final _$failureAtom = Atom(
+    name: '_RecipeImportStoreBase.failure',
     context: context,
   );
 
   @override
-  String? get errorMessage {
-    _$errorMessageAtom.reportRead();
-    return super.errorMessage;
+  Failure? get failure {
+    _$failureAtom.reportRead();
+    return super.failure;
   }
 
   @override
-  set errorMessage(String? value) {
-    _$errorMessageAtom.reportWrite(value, super.errorMessage, () {
-      super.errorMessage = value;
+  set failure(Failure? value) {
+    _$failureAtom.reportWrite(value, super.failure, () {
+      super.failure = value;
     });
   }
 
@@ -143,44 +143,8 @@ mixin _$RecipeImportStore on _RecipeImportStoreBase, Store {
   );
 
   @override
-  Future<List<String>> addSelected() {
+  Future<({int added, Failure? failure})> addSelected() {
     return _$addSelectedAsyncAction.run(() => super.addSelected());
-  }
-
-  late final _$addRecipeToExistingListAsyncAction = AsyncAction(
-    '_RecipeImportStoreBase.addRecipeToExistingList',
-    context: context,
-  );
-
-  @override
-  Future<List<String>> addRecipeToExistingList(String targetLid) {
-    return _$addRecipeToExistingListAsyncAction.run(
-      () => super.addRecipeToExistingList(targetLid),
-    );
-  }
-
-  late final _$createSharedGroupFromRecipeAsyncAction = AsyncAction(
-    '_RecipeImportStoreBase.createSharedGroupFromRecipe',
-    context: context,
-  );
-
-  @override
-  Future<String?> createSharedGroupFromRecipe() {
-    return _$createSharedGroupFromRecipeAsyncAction.run(
-      () => super.createSharedGroupFromRecipe(),
-    );
-  }
-
-  late final _$createListFromRecipeAsyncAction = AsyncAction(
-    '_RecipeImportStoreBase.createListFromRecipe',
-    context: context,
-  );
-
-  @override
-  Future<String?> createListFromRecipe() {
-    return _$createListFromRecipeAsyncAction.run(
-      () => super.createListFromRecipe(),
-    );
   }
 
   late final _$_RecipeImportStoreBaseActionController = ActionController(
@@ -230,7 +194,7 @@ mixin _$RecipeImportStore on _RecipeImportStoreBase, Store {
 url: ${url},
 recipe: ${recipe},
 isLoading: ${isLoading},
-errorMessage: ${errorMessage},
+failure: ${failure},
 rows: ${rows},
 selected: ${selected},
 selectedCount: ${selectedCount}

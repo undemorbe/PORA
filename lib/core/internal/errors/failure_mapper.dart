@@ -1,4 +1,8 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:dio/dio.dart';
+import 'package:http/http.dart' as http;
 import 'package:pora/core/internal/errors/api_error_code.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/logging/logger.dart';
@@ -15,6 +19,11 @@ class FailureMapper {
     Logger.talker.handle(error, stack);
 
     if (error is DioException) return _fromDio(error);
+    if (error is TimeoutException) return const TimeoutFailure();
+    // Страницы рецептов читаются через `http`, без Dio.
+    if (error is SocketException || error is http.ClientException) {
+      return const NetworkFailure();
+    }
     if (error is FormatException) return ServerFailure(error.message);
     return UnexpectedFailure(error.toString());
   }

@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/errors/failure_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/auth_and_validation/domain/entity/social_auth.dart';
@@ -75,17 +76,14 @@ class SocialSignInButtons extends StatelessWidget {
 }
 
 /// Текст ошибки входа через сторонний аккаунт.
-String socialFailureText(AppLocalizations l, Failure failure) =>
+FailureText socialFailureText(AppLocalizations l, Failure failure) =>
     switch (failure) {
-      RateLimitFailure() => l.tooManyAttempts,
-      NetworkFailure() || TimeoutFailure() => l.noInternet,
-      ApiFailure(code: ApiErrorCode.socialCodeInvalid) => l.socialCodeInvalid,
-      ApiFailure(code: ApiErrorCode.socialTaken) => l.socialTaken,
-      ApiFailure(code: ApiErrorCode.socialNotLinked) => l.socialNotLinked,
-      ApiFailure(code: ApiErrorCode.socialUnavailable) => l.socialUnavailable,
-      ApiFailure(code: ApiErrorCode.invalidCredentials) =>
+      ApiFailure(code: ApiErrorCode.invalidCredentials) => FailureText(
         l.passwordCurrentWrong,
+      ),
       // Длина уже проверена: остаётся совпадение с логином.
-      ApiFailure(code: ApiErrorCode.invalidInput) => l.passwordSameAsLogin,
-      _ => l.signInFailed,
+      ApiFailure(code: ApiErrorCode.invalidInput) => FailureText(
+        l.passwordSameAsLogin,
+      ),
+      _ => FailureText.of(l, failure, title: l.signInFailed),
     };

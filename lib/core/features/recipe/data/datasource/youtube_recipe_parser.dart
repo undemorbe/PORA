@@ -125,6 +125,7 @@ class YouTubeRecipeParser {
       transcript: transcript,
     );
 
+    RecipeAiException? aiError;
     if (aiParser != null) {
       final input = _buildAiText(
         title: title,
@@ -141,6 +142,8 @@ class YouTubeRecipeParser {
             sourceUrl: uri.toString(),
             languageCode: languageCode,
           );
+        } on RecipeAiException catch (e) {
+          aiError = e;
         } catch (_) {
           // Сбой провайдера не должен терять детерминированных кандидатов.
         }
@@ -179,6 +182,7 @@ class YouTubeRecipeParser {
       );
     }
 
+    if (aiError != null) throw aiError;
     return null;
   }
 

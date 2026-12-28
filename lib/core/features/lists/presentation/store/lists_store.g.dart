@@ -85,21 +85,21 @@ mixin _$ListStore on _ListStoreBase, Store {
     });
   }
 
-  late final _$errorMessageAtom = Atom(
-    name: '_ListStoreBase.errorMessage',
+  late final _$failureAtom = Atom(
+    name: '_ListStoreBase.failure',
     context: context,
   );
 
   @override
-  String? get errorMessage {
-    _$errorMessageAtom.reportRead();
-    return super.errorMessage;
+  Failure? get failure {
+    _$failureAtom.reportRead();
+    return super.failure;
   }
 
   @override
-  set errorMessage(String? value) {
-    _$errorMessageAtom.reportWrite(value, super.errorMessage, () {
-      super.errorMessage = value;
+  set failure(Failure? value) {
+    _$failureAtom.reportWrite(value, super.failure, () {
+      super.failure = value;
     });
   }
 
@@ -258,7 +258,7 @@ mixin _$ListStore on _ListStoreBase, Store {
 list: ${list},
 isLoading: ${isLoading},
 isSuccess: ${isSuccess},
-errorMessage: ${errorMessage},
+failure: ${failure},
 isSelfUpdated: ${isSelfUpdated},
 usingCache: ${usingCache},
 lastWriteQueued: ${lastWriteQueued},

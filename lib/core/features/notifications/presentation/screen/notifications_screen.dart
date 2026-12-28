@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -112,11 +113,18 @@ class _NotificationsPageState extends State<NotificationsPage> {
                   else if (store.items.isEmpty)
                     SliverFillRemaining(
                       hasScrollBody: false,
-                      child: PoraMessage(
-                        clip: PoraClip.bell,
-                        title: l.notificationsEmptyTitle,
-                        subtitle: l.notificationsEmptyBody,
-                      ),
+                      child: switch (store.failure) {
+                        final failure? => PoraFailureMessage(
+                          failure,
+                          title: l.errorNotifications,
+                          onRetry: store.load,
+                        ),
+                        null => PoraMessage(
+                          clip: PoraClip.bell,
+                          title: l.notificationsEmptyTitle,
+                          subtitle: l.notificationsEmptyBody,
+                        ),
+                      },
                     )
                   else
                     _GroupedList(store: store),

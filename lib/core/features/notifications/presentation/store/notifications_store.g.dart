@@ -53,6 +53,24 @@ mixin _$NotificationsStore on _NotificationsStoreBase, Store {
     });
   }
 
+  late final _$failureAtom = Atom(
+    name: '_NotificationsStoreBase.failure',
+    context: context,
+  );
+
+  @override
+  Failure? get failure {
+    _$failureAtom.reportRead();
+    return super.failure;
+  }
+
+  @override
+  set failure(Failure? value) {
+    _$failureAtom.reportWrite(value, super.failure, () {
+      super.failure = value;
+    });
+  }
+
   late final _$loadAsyncAction = AsyncAction(
     '_NotificationsStoreBase.load',
     context: context,
@@ -125,6 +143,7 @@ mixin _$NotificationsStore on _NotificationsStoreBase, Store {
     return '''
 items: ${items},
 isLoading: ${isLoading},
+failure: ${failure},
 unreadCount: ${unreadCount}
     ''';
   }

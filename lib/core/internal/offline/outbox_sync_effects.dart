@@ -39,14 +39,13 @@ class OutboxSyncEffects {
         }
       }
       final l = localizationsFor(localeCode());
-      appMessengerKey.currentState
-        ?..hideCurrentSnackBar()
-        ..showSnackBar(
-          PoraSnackbar.build(
-            message: l.offlineSyncDropped(outcome.dropped.length),
-            type: PoraSnackType.failure,
-          ),
-        );
+      final messenger = appMessengerKey.currentState;
+      if (messenger == null) return;
+      PoraSnackbar.showOn(
+        messenger,
+        message: l.offlineSyncDropped(outcome.dropped.length),
+        type: PoraSnackType.failure,
+      );
     } catch (e, s) {
       Logger.talker.error('OutboxSyncEffects failed', e, s);
     }
