@@ -11,6 +11,7 @@ import AuthFrame from '../ui/AuthFrame.vue';
 import LoginField from '../ui/LoginField.vue';
 import PasswordField from '../ui/PasswordField.vue';
 import SocialButtons from '../ui/SocialButtons.vue';
+import SoftFold from '../ui/SoftFold.vue';
 
 const session = useSession();
 const route = useRoute();
@@ -20,10 +21,10 @@ const login = ref('');
 const password = ref('');
 const errors = reactive({ login: '', password: '', form: '' });
 const busy = ref(false);
-const providers = ref<SocialProvider[]>([]);
+const providers = ref<SocialProvider[] | null>(null);
 void socialProviders().then((enabled) => (providers.value = enabled));
 /** Пароль восстанавливается только через бота. */
-const canRecover = computed(() => providers.value.includes('telegram'));
+const canRecover = computed(() => !!providers.value?.includes('telegram'));
 
 async function recover(): Promise<void> {
   if (busy.value) return;
@@ -72,17 +73,20 @@ async function submit(): Promise<void> {
 
 <template>
   <AuthFrame>
-    <form class="stack" novalidate @submit.prevent="submit">
+    <form class="stack folds" novalidate @submit.prevent="submit">
       <div>
         <h1>{{ t(creating ? 'passwordRegisterTitle' : 'passwordSignInTitle') }}</h1>
         <p class="muted">{{ t(creating ? 'passwordRegisterSubtitle' : 'passwordSignInSubtitle') }}</p>
       </div>
       <LoginField v-model="login" :error="errors.login" />
       <PasswordField v-model="password" :label="t('passwordLabel')" :autocomplete="creating ? 'new-password' : 'current-password'" :error="errors.password" :hint="creating ? t('passwordTooShort') : ''" />
-      <p v-if="creating" class="small muted">{{ t(canRecover ? 'passwordRecoverHint' : 'passwordNoRecovery') }}</p>
-      <p v-if="errors.form" class="danger" role="alert">{{ errors.form }}</p>
+      <SoftFold :open="creating"><p class="small muted">{{ t(canRecover ? 'passwordRecoverHint' : 'passwordNoRecovery') }}</p></SoftFold>
+      <SoftFold :open="!!errors.form"><p class="danger" role="alert">{{ errors.form }}</p></SoftFold>
       <button class="btn primary" :disabled="busy">{{ t(creating ? 'passwordRegisterButton' : 'passwordSignInButton') }}</button>
-      <button v-if="canRecover && !creating" class="btn text" type="button" data-recover :disabled="busy" @click="recover">{{ t('passwordForgot') }}</button>
+      <SoftFold :open="!creating && (!providers || canRecover)">
+        <button v-if="canRecover" class="btn text block recover" type="button" data-recover :disabled="busy" @click="recover">{{ t('passwordForgot') }}</button>
+        <span v-else class="btn block waiting" aria-hidden="true" />
+      </SoftFold>
       <button class="btn text" type="button" :disabled="busy" @click="toggle">{{ t(creating ? 'passwordToSignIn' : 'passwordToRegister') }}</button>
       <RouterLink class="btn text" :to="{ name: 'AuthRoute', query: route.query }">{{ t('back') }}</RouterLink>
       <SocialButtons :providers="providers" />
@@ -92,4 +96,7 @@ async function submit(): Promise<void> {
 
 <style scoped>
 h1 { margin-bottom: 8px; }
+.recover { animation: fade-in 0.35s ease-out; }
+.recover, .waiting { vertical-align: top; }
+.waiting { min-height: 44px; visibility: hidden; }
 </style>

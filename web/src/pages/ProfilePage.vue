@@ -87,7 +87,7 @@ async function save(): Promise<void> {
 </template>
 
 <style scoped>
-.welcome { max-width: 440px; min-height: 100dvh; display: grid; align-content: center; }
+.welcome { max-width: 440px; min-height: 100dvh; padding-top: clamp(32px, 14dvh, 140px); }
 .photo { display: grid; justify-items: center; justify-self: center; cursor: pointer; }
 .photo img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
 .photo:focus-within .btn { outline: 3px solid var(--primary); }

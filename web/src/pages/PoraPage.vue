@@ -54,13 +54,13 @@ async function add(list: string): Promise<void> {
       <h1 class="grow" data-hint="pora-soon">{{ t('predictionsSectionSoon') }}</h1>
       <RouterLink class="icon-btn" data-hint="pora-insights" to="/insights" :aria-label="t('insightsTitle')"><PhChartBar :size="26" /></RouterLink>
     </header>
-    <div v-if="statistics.loading && !statistics.popular.length" class="spinner" role="status" />
+    <div v-if="statistics.loading && !statistics.popular.length" class="soon"><div class="spinner" role="status" /></div>
     <div v-else-if="statistics.failed" class="stack center">
       <ClipArt clip="offline" />
       <p class="muted">{{ t('errorDuringLoading') }}</p>
       <button class="btn" type="button" @click="statistics.load()">{{ t('retry') }}</button>
     </div>
-    <p v-else-if="!soon.length" class="muted">{{ t('predictionsNothingSoon') }}</p>
+    <p v-else-if="!soon.length" class="soon muted">{{ t('predictionsNothingSoon') }}</p>
     <ul v-else class="stack">
       <li v-for="product in soon" :key="product.name" class="card product">
         <ProductArt :name="product.name" />
@@ -77,8 +77,7 @@ async function add(list: string): Promise<void> {
         <h2 class="grow">{{ t('aiTipOfDayLabel') }}</h2>
         <button class="icon-btn" type="button" :disabled="!tip" :aria-label="t('refresh')" @click="loadTip(true)"><PhArrowClockwise :size="22" /></button>
       </header>
-      <MarkdownText v-if="tip" :text="tip" aria-live="polite" />
-      <div v-else class="spinner" role="status" />
+      <div class="advice"><MarkdownText v-if="tip" class="appear" :text="tip" aria-live="polite" /><div v-else class="spinner" role="status" /></div>
     </section>
     <RouterLink class="rows" data-hint="pora-menu" to="/pora/menu">
       <span class="line"><PhCalendarDots :size="26" /><span class="grow">{{ t('weekMenuTitle') }}<br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}</span></span><PhCaretRight :size="18" /></span>
@@ -98,5 +97,8 @@ b { font-weight: 500; }
 .actions .btn { min-height: 44px; padding: 8px 16px; border-radius: 12px; font-size: 1rem; }
 .line > svg { flex: none; }
 .tip { gap: 4px; }
+/* Место под ответ занято заранее: разделы ниже не прыгают. */
+.soon, .advice { min-height: 96px; }
+.appear { animation: fade-in 0.35s ease-out; }
 .face { margin: -8px 0 -4px -8px; }
 </style>

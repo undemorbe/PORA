@@ -14,6 +14,7 @@ import AuthFrame from '../ui/AuthFrame.vue';
 import { errorText } from '../ui/feedback';
 import { vFocus } from '../ui/focus';
 import SocialButtons from '../ui/SocialButtons.vue';
+import SoftFold from '../ui/SoftFold.vue';
 
 const RESEND_SECONDS = 30;
 const CODE_LENGTH = 6;
@@ -28,7 +29,7 @@ const code = ref('');
 const error = ref('');
 const busy = ref(false);
 const wait = ref(0);
-const providers = ref<SocialProvider[]>([]);
+const providers = ref<SocialProvider[] | null>(null);
 void socialProviders().then((enabled) => (providers.value = enabled));
 const codeField = ref<HTMLInputElement>();
 let timer: ReturnType<typeof setInterval> | undefined;
@@ -112,23 +113,23 @@ function onCode(event: Event): void {
 
 <template>
   <AuthFrame>
-    <form v-if="!destination" class="stack" novalidate @submit.prevent="send">
+    <form v-if="!destination" class="stack folds step" novalidate @submit.prevent="send">
       <div><h1>{{ t('authTitle') }}</h1><p class="muted">{{ t('authSubtitle') }}</p></div>
       <input
         class="field ym-hide-content" :value="input" type="text" maxlength="254" inputmode="email" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" v-focus
         placeholder="+7 900 000-00-00" :aria-label="t('authSubtitle')" :aria-invalid="!!error" aria-describedby="login-error" @input="onInput"
       />
-      <p v-if="input" class="small muted">{{ t('authPhoneSendOtp', { isPhone: String(isPhone) }) }}</p>
-      <p v-if="error" id="login-error" class="danger" role="alert">{{ error }}</p>
+      <SoftFold :open="!!input"><p class="small muted">{{ t('authPhoneSendOtp', { isPhone: String(isPhone) }) }}</p></SoftFold>
+      <SoftFold :open="!!error"><p id="login-error" class="danger" role="alert">{{ error }}</p></SoftFold>
       <button class="btn primary" :disabled="busy">{{ t('authJoinButton') }}</button>
       <RouterLink class="btn text" :to="{ name: 'PasswordAuthRoute', query: route.query }">{{ t('authPasswordSignIn') }}</RouterLink>
       <SocialButtons :providers="providers" />
       <div class="small muted center terms">
         <p>{{ t('authPrivatePolicy') }}</p>
-        <p v-if="content"><RouterLink to="/terms" target="_blank">{{ content.footer.terms }}</RouterLink><RouterLink to="/privacy" target="_blank">{{ content.footer.privacy }}</RouterLink></p>
+        <p class="links"><template v-if="content"><RouterLink to="/terms" target="_blank">{{ content.footer.terms }}</RouterLink><RouterLink to="/privacy" target="_blank">{{ content.footer.privacy }}</RouterLink></template></p>
       </div>
     </form>
-    <form v-else class="stack" novalidate @submit.prevent="verify">
+    <form v-else class="stack folds step" novalidate @submit.prevent="verify">
       <div>
         <h1>{{ t('otpTitle') }}</h1>
         <p class="muted">{{ t('otpEnterCodeSentTo') }} {{ looksLikeEmail(destination) ? destination : formatPhone(destination) }}</p>
@@ -137,7 +138,7 @@ function onCode(event: Event): void {
         ref="codeField" class="field code" :value="code" inputmode="numeric" autocomplete="one-time-code" :readonly="busy"
         :aria-label="t('otpTitle')" :aria-invalid="!!error" aria-describedby="code-error" @input="onCode"
       />
-      <p v-if="error" id="code-error" class="danger" role="alert">{{ error }}</p>
+      <SoftFold :open="!!error"><p id="code-error" class="danger" role="alert">{{ error }}</p></SoftFold>
       <button class="btn primary" :disabled="busy">{{ t('otpVerifyButton') }}</button>
       <button class="btn text" type="button" :disabled="busy || wait > 0" @click="send">{{ wait > 0 ? t('sendAgainAfter', { seconds: wait }) : t('otpResend') }}</button>
       <button class="btn text" type="button" :disabled="busy" @click="destination = ''; error = ''">{{ t('back') }}</button>
@@ -148,6 +149,8 @@ function onCode(event: Event): void {
 <style scoped>
 h1 { margin-bottom: 8px; }
 .code { font-size: 2rem; font-weight: 500; text-align: center; letter-spacing: 0.35em; text-indent: 0.35em; }
+.step { animation: fade-in 0.3s ease-out; }
+.links { min-height: 35px; }
 .terms { white-space: pre-line; }
 .terms a { display: inline-block; padding: 8px; text-decoration: underline; text-underline-offset: 3px; }
 </style>

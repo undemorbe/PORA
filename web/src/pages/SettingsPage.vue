@@ -53,7 +53,7 @@ async function deleteAccount(): Promise<void> {
     <div class="rows">
       <RouterLink class="line" :to="{ name: 'PremiumRoute', query: { from: 'settings' } }">
         <PhCrown :size="24" />
-        <span class="grow">{{ t('premiumTitle') }}<template v-if="session.subscription"><br /><span class="small muted">{{ t(session.subscription.premium ? 'premiumActive' : 'premiumSettingsSubtitle') }}</span></template></span>
+        <span class="grow">{{ t('premiumTitle') }}<br /><span class="small muted">{{ session.subscription ? t(session.subscription.premium ? 'premiumActive' : 'premiumSettingsSubtitle') : '\u00a0' }}</span></span>
         <PhCaretRight :size="18" />
       </RouterLink>
       <RouterLink class="line" to="/settings/password"><PhKey :size="24" /><span class="grow">{{ t('passwordSignInTitle') }}</span><PhCaretRight :size="18" /></RouterLink>

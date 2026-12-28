@@ -81,12 +81,17 @@ onBeforeUnmount(() => {
 .app.winter { position: relative; isolation: isolate; }
 .app.winter :deep(.page) { padding-top: 56px; }
 nav { position: fixed; z-index: 20; inset: auto 0 0; display: flex; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--divider); background: var(--bg); }
+nav { animation: nav-in 0.5s var(--ease-out); }
+@keyframes nav-in { from { opacity: 0; transform: translateY(100%); } }
+@keyframes nav-in-side { from { opacity: 0; transform: translateX(-24px); } }
+nav a svg { transition: transform 0.4s var(--ease-spring); }
+nav a:active svg { transform: scale(0.86); transition-duration: 0.12s; }
 nav a { flex: 1; display: grid; justify-items: center; align-content: center; gap: 2px; height: 72px; font-size: 0.8125rem; color: var(--muted); -webkit-tap-highlight-color: transparent; }
 nav a.active { color: var(--ink); font-weight: 500; }
 @media (min-width: 900px) {
   .app:not(.bare) { display: grid; grid-template-columns: 220px minmax(0, 1fr); padding: 0; }
   .app.winter :deep(.page) { padding-top: 84px; }
-  nav { position: sticky; top: 0; align-self: start; flex-direction: column; gap: 4px; height: 100dvh; padding: 24px 16px; border: 0; border-right: 1px solid var(--divider); }
+  nav { position: sticky; top: 0; align-self: start; flex-direction: column; gap: 4px; height: 100dvh; padding: 24px 16px; border: 0; border-right: 1px solid var(--divider); animation-name: nav-in-side; }
   nav a { flex: none; grid-auto-flow: column; justify-content: start; align-items: center; gap: 14px; height: 52px; padding: 0 14px; border-radius: 14px; font-size: 1rem; }
   nav a.active { background: var(--surface); }
 }

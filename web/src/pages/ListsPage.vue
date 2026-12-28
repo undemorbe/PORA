@@ -111,13 +111,13 @@ async function leave(group: Group): Promise<void> {
 li { position: relative; min-width: 0; animation: rise 0.5s var(--ease-out) backwards; animation-delay: calc(var(--i) * 45ms); }
 .link { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; text-align: left; border-radius: 24px; }
 .tile { display: grid; place-items: center; aspect-ratio: 1; padding: 14%; border-radius: 24px; background: color-mix(in srgb, var(--tile) var(--tint-share), #000); }
-.tile { transition: transform 0.35s var(--ease-out); }
+.tile { transition: transform 0.45s var(--ease-spring); }
 .tile img { width: 62%; transition: transform 0.45s var(--ease-spring), filter 0.3s, opacity 0.3s; }
 @media (hover: hover) {
   .link:hover .tile img { transform: translateY(-6%) rotate(-4deg); }
   .link:hover .tile img:nth-child(even) { transform: translateY(-6%) rotate(5deg); }
 }
-.link:active .tile { transform: scale(0.97); }
+.link:active .tile { transform: scale(0.96); transition-duration: 0.12s; }
 .tile.many { grid-template-columns: 1fr 1fr; gap: 12%; }
 .tile.many img { width: 100%; }
 .tile.empty { background: var(--surface); }

@@ -53,6 +53,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Полоса прокрутки не сдвигает страницу, когда появляется. У картины на входе ей места не оставляем. */
+html { scrollbar-gutter: stable; }
+html:has(.split) { scrollbar-gutter: auto; }
 html { font-family: Rubik, system-ui, sans-serif; font-size: 16px; line-height: 1.35; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
@@ -81,13 +84,13 @@ button:disabled { cursor: default; opacity: 0.55; }
 .wrap { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Кнопки */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 10px 24px; border-radius: 16px; font-size: 1.0625rem; font-weight: 500; text-align: center; background: var(--surface); transition: background-color 0.15s, opacity 0.15s, transform 0.3s var(--ease-out); }
-.btn:not(:disabled):active, .icon-btn:not(:disabled):active { transform: scale(0.96); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 10px 24px; border-radius: 16px; font-size: 1.0625rem; font-weight: 500; text-align: center; background: var(--surface); transition: background-color 0.15s, opacity 0.15s, transform 0.45s var(--ease-spring); }
+.btn:not(:disabled):active, .icon-btn:not(:disabled):active { transform: scale(0.95); transition-duration: 0.12s; }
 .btn.primary { background: var(--primary); color: var(--on-primary); }
 .btn.shop { background: var(--shop); color: #fff; min-height: 48px; }
 .btn.text { background: none; min-height: 44px; color: var(--primary-dark); }
 .btn.block { width: 100%; }
-.icon-btn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; transition: background-color 0.15s, transform 0.3s var(--ease-out); }
+.icon-btn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; transition: background-color 0.15s, transform 0.45s var(--ease-spring); }
 .icon-btn.filled { background: var(--primary); color: var(--on-primary); }
 .icon-btn.soft { background: var(--surface); }
 @media (hover: hover) {
@@ -104,8 +107,11 @@ button:disabled { cursor: default; opacity: 0.55; }
 .field::placeholder { color: var(--subtle); opacity: 1; }
 .field:focus { border-color: var(--primary); }
 .field[aria-invalid='true'] { border-color: var(--danger); }
-.label { display: grid; gap: 8px; font-weight: 500; }
+.label { --fold-gap: 8px; display: grid; gap: 8px; font-weight: 500; }
 .label .field { font-weight: 400; }
+
+/* Столбец для SoftFold: в grid отрицательный отступ обрезается до нуля, и место раздвигалось бы рывком. */
+.folds { display: flex; flex-direction: column; }
 
 /* Карточка со строками */
 .rows { border-radius: 18px; background: var(--surface); overflow: hidden; }
@@ -129,7 +135,7 @@ button:disabled { cursor: default; opacity: 0.55; }
 /* Каркас */
 .page { width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 20px 32px; animation: rise 0.45s var(--ease-out); }
 .page.narrow { max-width: 600px; }
-.spinner { width: 32px; height: 32px; margin: 32px auto; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+.spinner { width: 32px; height: 32px; margin: 32px auto; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite, fade-in 0.3s ease-out 0.2s backwards; }
 @keyframes spin { to { transform: rotate(1turn); } }
 
 /* Мягкие появления */
