@@ -6,6 +6,10 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
+import 'package:pora/core/features/friends/presentation/store/friends_store.dart';
+import 'package:pora/core/features/friends/presentation/widgets/friends_button.dart';
+import 'package:pora/core/features/notifications/domain/entity/notification_entity.dart';
+import 'package:pora/core/internal/notifications/notification_service.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
@@ -54,6 +58,11 @@ class _GroupsPageState extends State<GroupsPage> {
   final GroupsStore store = GetIt.I<GroupsStore>();
   StreamSubscription<WsDataModel>? _sub;
   StreamSubscription<String>? _boughtSub;
+
+  //! Счётчик друзей
+  final _friends = GetIt.I<FriendsStore>();
+  StreamSubscription<NotificationEntity>? _pushSub;
+  late final AppLifecycleListener _lifecycle;
   final _debouncer = Debouncer();
 
   //! Цели подсказок
@@ -67,6 +76,12 @@ class _GroupsPageState extends State<GroupsPage> {
     // Первый load уже запущен DI (`GroupsStore()..load()`) — повторный
     // вызов склеивается с ним и в сеть не идёт.
     store.load().then((_) => _showHints());
+    _friends.load();
+    // Заявку и приглашение приносит пуш; в фоне он прошёл мимо приложения.
+    _pushSub = NotificationService.instance.notifications$.listen(
+      (_) => _friends.load(),
+    );
+    _lifecycle = AppLifecycleListener(onResume: _friends.load);
     _sub = AppWebsocket.instance.events.listen(_onWsEvent);
     // Отметка из виджета или уведомления: по личным спискам WS молчит.
     _boughtSub = PendingBoughtQueue.instance.applied.listen((_) {
@@ -79,6 +94,8 @@ class _GroupsPageState extends State<GroupsPage> {
   void dispose() {
     _sub?.cancel();
     _boughtSub?.cancel();
+    _pushSub?.cancel();
+    _lifecycle.dispose();
     _debouncer.cancel();
     super.dispose();
   }
@@ -210,7 +227,7 @@ class _GroupsPageState extends State<GroupsPage> {
           bottom: false,
           child: AdaptiveContainer(
             child: RefreshIndicator.adaptive(
-              onRefresh: store.load,
+              onRefresh: () => (store.load(), _friends.load()).wait,
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
@@ -226,6 +243,10 @@ class _GroupsPageState extends State<GroupsPage> {
                         children: [
                           Expanded(
                             child: Text(l.homeTitle, style: PoraText.display),
+                          ),
+                          FriendsButton(
+                            onTap: () =>
+                                context.router.push(const FriendsRoute()),
                           ),
                           NotifBell(
                             key: _bellKey,

@@ -379,6 +379,14 @@ class InjectionContainer {
     _getIt.registerFactory<MarkItemBoughtUseCase>(
       () => MarkItemBoughtUseCase(repository: _getIt<ItemsRepository>()),
     );
+    //! Friends
+    _getIt.registerLazySingleton<FriendsRemote>(
+      () => FriendsRemoteImpl(apiClient: _getIt<ApiClient>()),
+    );
+    _getIt.registerLazySingleton<FriendsStore>(
+      () => FriendsStore(remote: _getIt<FriendsRemote>()),
+    );
+
     //! Recipe
     _getIt.registerFactory<ParseRecipeFromUrlUseCase>(
       () => ParseRecipeFromUrlUseCase(repository: _getIt<RecipeRepository>()),

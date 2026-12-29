@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/auth_and_validation/presentation/widgets/auth_layout.dart';
+import 'package:get_it/get_it.dart';
+import 'package:pora/core/features/friends/presentation/store/friends_store.dart';
+import 'package:pora/core/features/friends/presentation/widgets/invite_friends.dart';
 import 'package:pora/core/features/invitation/presentation/store/invitations_store.dart';
 import 'package:pora/core/features/invitation/presentation/widgets/invite_qr.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
@@ -33,6 +36,7 @@ class _InvitePageState extends State<InvitePage> {
   void initState() {
     super.initState();
     _load();
+    GetIt.I<FriendsStore>().load();
   }
 
   Future<void> _load() => _store.generateLinkCode(familyId: widget.familyId);
@@ -64,6 +68,7 @@ class _InvitePageState extends State<InvitePage> {
                 : () => _store.shareLinkCode(linkCodeOrLinkUrl: link),
           ),
           children: [
+            InviteFriendsSection(familyId: widget.familyId),
             if (code != null && link != null) ...[
               InviteQr(data: link),
               const SizedBox(height: PoraSpacing.xl),

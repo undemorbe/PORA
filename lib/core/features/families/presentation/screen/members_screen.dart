@@ -3,11 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/families/domain/entity/member.dart';
 import 'package:pora/core/internal/extensions/color_parser.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
+import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/widgets/pora_avatar.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
+import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 import 'package:pora/core/internal/widgets/screen_back_header.dart';
 
 /// Экран со списком участников. `ownerId` подсвечивает владельца.
@@ -80,41 +82,49 @@ class _MemberRow extends StatelessWidget {
     final fullName = member.surname == null
         ? member.name
         : '${member.name} ${member.surname}';
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: PoraSpacing.lg,
-        vertical: PoraSpacing.md,
+    return InkWell(
+      onTap: () => context.router.push(
+        FriendActivityRoute(userId: member.id, name: fullName.trim()),
       ),
-      child: Row(
-        children: [
-          PoraAvatar(
-            initial: member.name.isEmpty ? '?' : member.name[0],
-            color: memberColor(member, index),
-            imageUrl: member.imageUrl,
-            size: 44,
-          ),
-          const SizedBox(width: PoraSpacing.md),
-          Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  fullName,
-                  style: PoraText.itemTitle.copyWith(color: c.ink),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  isOwner ? l.owner : l.member,
-                  style: PoraText.small.copyWith(
-                    color: isOwner ? context.colors.primaryDark : c.textSubtle,
-                    fontWeight: isOwner ? FontWeight.w600 : FontWeight.w500,
-                  ),
-                ),
-              ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: PoraSpacing.lg,
+          vertical: PoraSpacing.md,
+        ),
+        child: Row(
+          children: [
+            PoraAvatar(
+              initial: member.name.isEmpty ? '?' : member.name[0],
+              color: memberColor(member, index),
+              imageUrl: member.imageUrl,
+              size: 44,
             ),
-          ),
-        ],
+            const SizedBox(width: PoraSpacing.md),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    fullName,
+                    style: PoraText.itemTitle.copyWith(color: c.ink),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    isOwner ? l.owner : l.member,
+                    style: PoraText.small.copyWith(
+                      color: isOwner
+                          ? context.colors.primaryDark
+                          : c.textSubtle,
+                      fontWeight: isOwner ? FontWeight.w600 : FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const PoraChevron(),
+          ],
+        ),
       ),
     );
   }

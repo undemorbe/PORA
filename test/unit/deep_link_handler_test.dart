@@ -69,6 +69,12 @@ void main() {
     },
   );
 
+  test('a push about friends opens the friends screen', () async {
+    router.shellOpen = true;
+    await handler.handle({'type': 'friend-request', 'screen': 'friends'});
+    expect(router.opened.single.routeName, FriendsRoute.name);
+  });
+
   test('quick actions tell the list what to start with', () async {
     router.shellOpen = true;
     for (final entry in ['add', 'shop', 'unknown', null]) {

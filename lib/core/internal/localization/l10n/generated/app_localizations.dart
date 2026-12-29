@@ -3958,6 +3958,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Code sent again'**
   String get errorCodeSent;
+
+  /// No description provided for @friendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friendsTitle;
+
+  /// No description provided for @friendsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your friends'**
+  String get friendsLoadFailed;
+
+  /// No description provided for @friendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first friend'**
+  String get friendsEmptyTitle;
+
+  /// No description provided for @friendsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can invite friends to lists without links or codes and see how often they shop.'**
+  String get friendsEmptyHint;
+
+  /// No description provided for @friendsIncomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend requests'**
+  String get friendsIncomingTitle;
+
+  /// No description provided for @friendsInvitationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List invitations'**
+  String get friendsInvitationsTitle;
+
+  /// No description provided for @friendsInvitedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited by {name}'**
+  String friendsInvitedBy(String name);
+
+  /// No description provided for @friendsAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get friendsAccept;
+
+  /// No description provided for @friendsDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get friendsDecline;
+
+  /// No description provided for @friendsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Past week: {added} added, {bought} bought'**
+  String friendsWeek(int added, int bought);
+
+  /// No description provided for @friendsWeekNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the past week'**
+  String get friendsWeekNone;
+
+  /// No description provided for @friendsSuggestionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People from your lists'**
+  String get friendsSuggestionsTitle;
+
+  /// No description provided for @friendsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get friendsAdd;
+
+  /// No description provided for @friendsAddAsFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Add as friend'**
+  String get friendsAddAsFriend;
+
+  /// No description provided for @friendsWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a reply'**
+  String get friendsWaitingTitle;
+
+  /// No description provided for @friendsCancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get friendsCancelRequest;
+
+  /// No description provided for @friendsMyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your code'**
+  String get friendsMyCode;
+
+  /// No description provided for @friendsMyCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it to a friend. They enter it once, and you won’t need codes again.'**
+  String get friendsMyCodeHint;
+
+  /// No description provided for @friendsShareCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Share code'**
+  String get friendsShareCode;
+
+  /// No description provided for @friendsShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me as a friend in Pora: open Friends and enter {code}'**
+  String friendsShareText(String code);
+
+  /// No description provided for @friendsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add by code'**
+  String get friendsAddTitle;
+
+  /// No description provided for @friendsCodePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend’s code'**
+  String get friendsCodePlaceholder;
+
+  /// No description provided for @friendsCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has this code'**
+  String get friendsCodeWrong;
+
+  /// No description provided for @friendsRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get friendsRequestSent;
+
+  /// No description provided for @friendsNowFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re friends now'**
+  String get friendsNowFriends;
+
+  /// No description provided for @friendsRequestExists.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve already sent a request or are friends'**
+  String get friendsRequestExists;
+
+  /// No description provided for @friendsOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own code'**
+  String get friendsOwnCode;
+
+  /// No description provided for @friendsOwnCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your friend’s code'**
+  String get friendsOwnCodeHint;
+
+  /// No description provided for @friendsShareActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Show friends my activity'**
+  String get friendsShareActivity;
+
+  /// No description provided for @friendsShareActivityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends see how much you added and bought. Item names are visible only to people in your shared lists, who always see activity there.'**
+  String get friendsShareActivityHint;
+
+  /// No description provided for @friendsNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name'**
+  String get friendsNoName;
+
+  /// No description provided for @friendsInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite to a list'**
+  String get friendsInvite;
+
+  /// No description provided for @friendsInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get friendsInviteTitle;
+
+  /// No description provided for @friendsInviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get friendsInviteSent;
+
+  /// No description provided for @friendsInviteExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Already invited or on the list'**
+  String get friendsInviteExists;
+
+  /// No description provided for @friendsAlreadyInList.
+  ///
+  /// In en, this message translates to:
+  /// **'On the list'**
+  String get friendsAlreadyInList;
+
+  /// No description provided for @friendsNoSharedLists.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared lists yet'**
+  String get friendsNoSharedLists;
+
+  /// No description provided for @friendsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get friendsRemove;
+
+  /// No description provided for @friendsRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this friend? Shared lists stay.'**
+  String get friendsRemoveTitle;
+
+  /// No description provided for @friendActivitySharedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only lists you share are counted'**
+  String get friendActivitySharedOnly;
+
+  /// No description provided for @friendActivityRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest in shared lists'**
+  String get friendActivityRecent;
+
+  /// No description provided for @friendActivityRecentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in shared lists yet'**
+  String get friendActivityRecentEmpty;
+
+  /// No description provided for @friendActivityAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added, {list}'**
+  String friendActivityAdded(String list);
+
+  /// No description provided for @friendActivityBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought, {list}'**
+  String friendActivityBought(String list);
+
+  /// No description provided for @friendActivityFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the activity'**
+  String get friendActivityFailed;
+
+  /// No description provided for @friendActivityClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity is hidden'**
+  String get friendActivityClosed;
+
+  /// No description provided for @friendActivityClosedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only friends and people in shared lists can see it'**
+  String get friendActivityClosedHint;
 }
 
 class _AppLocalizationsDelegate

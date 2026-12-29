@@ -6,7 +6,7 @@
 ///   PREMIUM_REQUIRED / LIST_LIMIT_REACHED / AI_LIMIT_REACHED /
 ///   AI_BUDGET_EXCEEDED / PLAN_UPGRADE_REQUIRED / AI_UNAVAILABLE /
 ///   PURCHASE_INVALID / PURCHASE_TAKEN / BILLING_UNAVAILABLE /
-///   TOO_MANY_REQUESTS / QUERY_TIMEOUT
+///   TOO_MANY_REQUESTS / QUERY_TIMEOUT / FRIEND_SELF
 ///
 /// Приходит в теле ответа `{"code": "…", "message": "…"}`.
 enum ApiErrorCode {
@@ -40,6 +40,7 @@ enum ApiErrorCode {
   billingUnavailable('BILLING_UNAVAILABLE'),
   tooManyRequests('TOO_MANY_REQUESTS'),
   queryTimeout('QUERY_TIMEOUT'),
+  friendSelf('FRIEND_SELF'),
   unknown('UNKNOWN');
 
   const ApiErrorCode(this.wire);

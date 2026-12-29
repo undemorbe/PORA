@@ -202,6 +202,52 @@ abstract class ApiClient {
   @POST('/lists/{lid}/shopping-trip')
   Future<dynamic> startShoppingTrip({@Path('lid') required String listId});
 
+  //! Friends
+  @GET('/friends')
+  Future<dynamic> getFriends();
+
+  @PUT('/friends/settings')
+  Future<void> updateFriendSettings({
+    @Body() required Map<String, dynamic> body,
+  });
+
+  /// `{"code"}` или `{"user-id"}`. Ответ: `{"status", "user"}`.
+  @POST('/friends/requests')
+  Future<dynamic> requestFriend({@Body() required Map<String, dynamic> body});
+
+  /// [answer] — `accept` или `decline`.
+  @POST('/friends/requests/{id}/{answer}')
+  Future<void> answerFriendRequest({
+    @Path('id') required String id,
+    @Path('answer') required String answer,
+  });
+
+  @DELETE('/friends/requests/{id}')
+  Future<void> cancelFriendRequest({@Path('id') required String id});
+
+  /// [answer] — `accept` или `decline`.
+  @POST('/friends/invitations/{id}/{answer}')
+  Future<void> answerListInvitation({
+    @Path('id') required String id,
+    @Path('answer') required String answer,
+  });
+
+  @POST('/friends/{id}/invitations')
+  Future<void> inviteFriend({
+    @Path('id') required String userId,
+    @Body() required Map<String, dynamic> body,
+  });
+
+  @DELETE('/friends/{id}')
+  Future<void> removeFriend({@Path('id') required String userId});
+
+  @GET('/friends/{id}/activity')
+  Future<dynamic> getFriendActivity({
+    @Path('id') required String userId,
+    @Query('days') required int days,
+    @Query('tz-offset') required int tzOffset,
+  });
+
   //! Item sets
   /// Ответ: `{"sets": [...]}`.
   @GET('/item-sets')

@@ -42,6 +42,7 @@ import 'package:pora/core/features/week_menu/presentation/screen/week_menu_scree
 import 'package:pora/core/features/week_menu/presentation/store/week_menu_store.dart';
 import 'package:pora/core/features/insights/domain/entity/popular_product.dart';
 import 'package:pora/core/features/families/data/models/member_model.dart';
+import 'package:pora/core/features/friends/presentation/store/friends_store.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/screen/groups_screen.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
@@ -85,6 +86,7 @@ import 'package:pora/core/features/invitation/domain/usecase/get_invite_code.dar
 import 'package:pora/core/features/invitation/presentation/screen/household_screen.dart';
 
 import '../helpers/fake_ai.dart';
+import '../helpers/fake_friends.dart';
 import '../helpers/fake_local_db.dart';
 import '../helpers/fake_password_auth.dart';
 import '../helpers/fake_social_auth.dart';
@@ -231,6 +233,7 @@ void main() {
           group('l-4', 'Аптека', []),
         ]),
       )
+      ..registerSingleton(FriendsStore(remote: FakeFriends()))
       ..registerSingleton<ConnectivityStore>(ConnectivityStore())
       ..registerSingleton<OutboxReplayer>(OutboxReplayer(outbox: Outbox()))
       ..registerSingleton<NotificationsStore>(NotificationsStore())

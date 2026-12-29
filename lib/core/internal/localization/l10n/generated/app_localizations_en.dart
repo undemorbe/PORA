@@ -2231,4 +2231,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorCodeSent => 'Code sent again';
+
+  @override
+  String get friendsTitle => 'Friends';
+
+  @override
+  String get friendsLoadFailed => 'Couldn’t load your friends';
+
+  @override
+  String get friendsEmptyTitle => 'Add your first friend';
+
+  @override
+  String get friendsEmptyHint =>
+      'You can invite friends to lists without links or codes and see how often they shop.';
+
+  @override
+  String get friendsIncomingTitle => 'Friend requests';
+
+  @override
+  String get friendsInvitationsTitle => 'List invitations';
+
+  @override
+  String friendsInvitedBy(String name) {
+    return 'Invited by $name';
+  }
+
+  @override
+  String get friendsAccept => 'Accept';
+
+  @override
+  String get friendsDecline => 'Decline';
+
+  @override
+  String friendsWeek(int added, int bought) {
+    return 'Past week: $added added, $bought bought';
+  }
+
+  @override
+  String get friendsWeekNone => 'Nothing in the past week';
+
+  @override
+  String get friendsSuggestionsTitle => 'People from your lists';
+
+  @override
+  String get friendsAdd => 'Add';
+
+  @override
+  String get friendsAddAsFriend => 'Add as friend';
+
+  @override
+  String get friendsWaitingTitle => 'Waiting for a reply';
+
+  @override
+  String get friendsCancelRequest => 'Withdraw';
+
+  @override
+  String get friendsMyCode => 'Your code';
+
+  @override
+  String get friendsMyCodeHint =>
+      'Send it to a friend. They enter it once, and you won’t need codes again.';
+
+  @override
+  String get friendsShareCode => 'Share code';
+
+  @override
+  String friendsShareText(String code) {
+    return 'Add me as a friend in Pora: open Friends and enter $code';
+  }
+
+  @override
+  String get friendsAddTitle => 'Add by code';
+
+  @override
+  String get friendsCodePlaceholder => 'Friend’s code';
+
+  @override
+  String get friendsCodeWrong => 'No one has this code';
+
+  @override
+  String get friendsRequestSent => 'Request sent';
+
+  @override
+  String get friendsNowFriends => 'You’re friends now';
+
+  @override
+  String get friendsRequestExists =>
+      'You’ve already sent a request or are friends';
+
+  @override
+  String get friendsOwnCode => 'This is your own code';
+
+  @override
+  String get friendsOwnCodeHint => 'Enter your friend’s code';
+
+  @override
+  String get friendsShareActivity => 'Show friends my activity';
+
+  @override
+  String get friendsShareActivityHint =>
+      'Friends see how much you added and bought. Item names are visible only to people in your shared lists, who always see activity there.';
+
+  @override
+  String get friendsNoName => 'No name';
+
+  @override
+  String get friendsInvite => 'Invite to a list';
+
+  @override
+  String get friendsInviteTitle => 'Invite friends';
+
+  @override
+  String get friendsInviteSent => 'Invitation sent';
+
+  @override
+  String get friendsInviteExists => 'Already invited or on the list';
+
+  @override
+  String get friendsAlreadyInList => 'On the list';
+
+  @override
+  String get friendsNoSharedLists => 'No shared lists yet';
+
+  @override
+  String get friendsRemove => 'Remove friend';
+
+  @override
+  String get friendsRemoveTitle => 'Remove this friend? Shared lists stay.';
+
+  @override
+  String get friendActivitySharedOnly => 'Only lists you share are counted';
+
+  @override
+  String get friendActivityRecent => 'Latest in shared lists';
+
+  @override
+  String get friendActivityRecentEmpty => 'Nothing in shared lists yet';
+
+  @override
+  String friendActivityAdded(String list) {
+    return 'Added, $list';
+  }
+
+  @override
+  String friendActivityBought(String list) {
+    return 'Bought, $list';
+  }
+
+  @override
+  String get friendActivityFailed => 'Couldn’t load the activity';
+
+  @override
+  String get friendActivityClosed => 'Activity is hidden';
+
+  @override
+  String get friendActivityClosedHint =>
+      'Only friends and people in shared lists can see it';
 }

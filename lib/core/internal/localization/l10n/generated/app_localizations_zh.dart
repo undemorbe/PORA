@@ -2129,4 +2129,156 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errorCodeSent => '验证码已重新发送';
+
+  @override
+  String get friendsTitle => '好友';
+
+  @override
+  String get friendsLoadFailed => '无法加载好友';
+
+  @override
+  String get friendsEmptyTitle => '添加第一位好友';
+
+  @override
+  String get friendsEmptyHint => '无需链接或代码即可邀请好友加入清单，还能看到他们多久采购一次。';
+
+  @override
+  String get friendsIncomingTitle => '好友申请';
+
+  @override
+  String get friendsInvitationsTitle => '清单邀请';
+
+  @override
+  String friendsInvitedBy(String name) {
+    return '$name 邀请你';
+  }
+
+  @override
+  String get friendsAccept => '接受';
+
+  @override
+  String get friendsDecline => '拒绝';
+
+  @override
+  String friendsWeek(int added, int bought) {
+    return '近 7 天添加 $added 件，购买 $bought 件';
+  }
+
+  @override
+  String get friendsWeekNone => '近 7 天没有动态';
+
+  @override
+  String get friendsSuggestionsTitle => '清单中的成员';
+
+  @override
+  String get friendsAdd => '添加';
+
+  @override
+  String get friendsAddAsFriend => '加为好友';
+
+  @override
+  String get friendsWaitingTitle => '等待回复';
+
+  @override
+  String get friendsCancelRequest => '撤回';
+
+  @override
+  String get friendsMyCode => '你的好友码';
+
+  @override
+  String get friendsMyCodeHint => '发送给好友，只需输入一次，之后不再需要代码。';
+
+  @override
+  String get friendsShareCode => '分享好友码';
+
+  @override
+  String friendsShareText(String code) {
+    return '在 Pora 中加我为好友：打开“好友”，输入 $code';
+  }
+
+  @override
+  String get friendsAddTitle => '通过好友码添加';
+
+  @override
+  String get friendsCodePlaceholder => '好友码';
+
+  @override
+  String get friendsCodeWrong => '没有这个好友码';
+
+  @override
+  String get friendsRequestSent => '申请已发送';
+
+  @override
+  String get friendsNowFriends => '你们已成为好友';
+
+  @override
+  String get friendsRequestExists => '已发送过申请或已是好友';
+
+  @override
+  String get friendsOwnCode => '这是你自己的好友码';
+
+  @override
+  String get friendsOwnCodeHint => '请输入好友的代码';
+
+  @override
+  String get friendsShareActivity => '向好友显示我的动态';
+
+  @override
+  String get friendsShareActivityHint =>
+      '好友能看到你添加和购买的数量。商品名称仅共享清单成员可见，他们始终能看到该清单中的动态。';
+
+  @override
+  String get friendsNoName => '未命名';
+
+  @override
+  String get friendsInvite => '邀请加入清单';
+
+  @override
+  String get friendsInviteTitle => '邀请好友';
+
+  @override
+  String get friendsInviteSent => '邀请已发送';
+
+  @override
+  String get friendsInviteExists => '已邀请或已在清单中';
+
+  @override
+  String get friendsAlreadyInList => '已在清单中';
+
+  @override
+  String get friendsNoSharedLists => '还没有共享清单';
+
+  @override
+  String get friendsRemove => '删除好友';
+
+  @override
+  String get friendsRemoveTitle => '删除好友？共享清单会保留。';
+
+  @override
+  String get friendActivitySharedOnly => '仅统计你们的共享清单';
+
+  @override
+  String get friendActivityRecent => '共享清单最新动态';
+
+  @override
+  String get friendActivityRecentEmpty => '共享清单中暂无动态';
+
+  @override
+  String friendActivityAdded(String list) {
+    return '已添加，$list';
+  }
+
+  @override
+  String friendActivityBought(String list) {
+    return '已购买，$list';
+  }
+
+  @override
+  String get friendActivityFailed => '无法加载动态';
+
+  @override
+  String get friendActivityClosed => '动态不可见';
+
+  @override
+  String get friendActivityClosedHint => '仅好友和共享清单成员可见';
 }

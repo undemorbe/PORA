@@ -163,6 +163,10 @@ class FailureText {
         l.errorTimeoutHint,
         retry,
       ),
+      ApiErrorCode.friendSelf => FailureText(
+        l.friendsOwnCode,
+        l.friendsOwnCodeHint,
+      ),
       ApiErrorCode.internalError || ApiErrorCode.unknown => null,
     };
   }

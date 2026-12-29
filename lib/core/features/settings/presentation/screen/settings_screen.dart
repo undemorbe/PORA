@@ -171,6 +171,12 @@ class _SettingsPageState extends State<SettingsPage> {
                 const SizedBox(height: PoraSpacing.lg),
                 PoraRowsCard(
                   children: [
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.usersThree,
+                      label: l.friendsTitle,
+                      trailing: const PoraChevron(),
+                      onTap: () => context.router.push(const FriendsRoute()),
+                    ),
                     Observer(
                       builder: (_) {
                         final status = GetIt.I<SubscriptionStore>().status;

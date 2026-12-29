@@ -2265,4 +2265,162 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorCodeSent => 'Code renvoyé';
+
+  @override
+  String get friendsTitle => 'Amis';
+
+  @override
+  String get friendsLoadFailed => 'Impossible de charger vos amis';
+
+  @override
+  String get friendsEmptyTitle => 'Ajoutez votre premier ami';
+
+  @override
+  String get friendsEmptyHint =>
+      'Invitez vos amis dans vos listes sans lien ni code et voyez à quelle fréquence ils font les courses.';
+
+  @override
+  String get friendsIncomingTitle => 'Demandes d’ami';
+
+  @override
+  String get friendsInvitationsTitle => 'Invitations à des listes';
+
+  @override
+  String friendsInvitedBy(String name) {
+    return 'Invitation de $name';
+  }
+
+  @override
+  String get friendsAccept => 'Accepter';
+
+  @override
+  String get friendsDecline => 'Refuser';
+
+  @override
+  String friendsWeek(int added, int bought) {
+    return '7 derniers jours : $added ajoutés, $bought achetés';
+  }
+
+  @override
+  String get friendsWeekNone => 'Rien ces 7 derniers jours';
+
+  @override
+  String get friendsSuggestionsTitle => 'Dans vos listes';
+
+  @override
+  String get friendsAdd => 'Ajouter';
+
+  @override
+  String get friendsAddAsFriend => 'Ajouter en ami';
+
+  @override
+  String get friendsWaitingTitle => 'En attente de réponse';
+
+  @override
+  String get friendsCancelRequest => 'Retirer';
+
+  @override
+  String get friendsMyCode => 'Votre code';
+
+  @override
+  String get friendsMyCodeHint =>
+      'Envoyez-le à un ami. Il le saisit une fois, ensuite plus besoin de code.';
+
+  @override
+  String get friendsShareCode => 'Partager le code';
+
+  @override
+  String friendsShareText(String code) {
+    return 'Ajoutez-moi en ami sur Pora : « Amis », code $code';
+  }
+
+  @override
+  String get friendsAddTitle => 'Ajouter avec un code';
+
+  @override
+  String get friendsCodePlaceholder => 'Code de votre ami';
+
+  @override
+  String get friendsCodeWrong => 'Ce code n’existe pas';
+
+  @override
+  String get friendsRequestSent => 'Demande envoyée';
+
+  @override
+  String get friendsNowFriends => 'Vous êtes maintenant amis';
+
+  @override
+  String get friendsRequestExists =>
+      'Demande déjà envoyée ou vous êtes déjà amis';
+
+  @override
+  String get friendsOwnCode => 'C’est votre propre code';
+
+  @override
+  String get friendsOwnCodeHint => 'Saisissez le code de votre ami';
+
+  @override
+  String get friendsShareActivity => 'Montrer mon activité à mes amis';
+
+  @override
+  String get friendsShareActivityHint =>
+      'Vos amis voient combien d’articles vous ajoutez et achetez. Les noms ne sont visibles que des membres de vos listes partagées, qui y voient toujours l’activité.';
+
+  @override
+  String get friendsNoName => 'Sans nom';
+
+  @override
+  String get friendsInvite => 'Inviter dans une liste';
+
+  @override
+  String get friendsInviteTitle => 'Inviter des amis';
+
+  @override
+  String get friendsInviteSent => 'Invitation envoyée';
+
+  @override
+  String get friendsInviteExists => 'Déjà invité ou membre de la liste';
+
+  @override
+  String get friendsAlreadyInList => 'Dans la liste';
+
+  @override
+  String get friendsNoSharedLists => 'Aucune liste partagée pour l’instant';
+
+  @override
+  String get friendsRemove => 'Retirer des amis';
+
+  @override
+  String get friendsRemoveTitle =>
+      'Retirer cet ami ? Les listes partagées restent.';
+
+  @override
+  String get friendActivitySharedOnly =>
+      'Seules vos listes partagées sont comptées';
+
+  @override
+  String get friendActivityRecent => 'Récemment dans vos listes partagées';
+
+  @override
+  String get friendActivityRecentEmpty => 'Rien dans vos listes partagées';
+
+  @override
+  String friendActivityAdded(String list) {
+    return 'Ajouté, $list';
+  }
+
+  @override
+  String friendActivityBought(String list) {
+    return 'Acheté, $list';
+  }
+
+  @override
+  String get friendActivityFailed => 'Impossible de charger l’activité';
+
+  @override
+  String get friendActivityClosed => 'Activité masquée';
+
+  @override
+  String get friendActivityClosedHint =>
+      'Seuls les amis et les membres des listes partagées la voient';
 }

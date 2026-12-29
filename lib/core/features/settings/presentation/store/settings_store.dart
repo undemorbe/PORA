@@ -132,6 +132,7 @@ abstract class _SettingsStoreBase with Store {
     // Чистим весь offline-cache — новый юзер не должен видеть чужие снапшоты.
     await HiveJsonCache.clear();
     if (GetIt.I.isRegistered<ItemSetsStore>()) GetIt.I<ItemSetsStore>().reset();
+    if (GetIt.I.isRegistered<FriendsStore>()) GetIt.I<FriendsStore>().reset();
     // Советы составлены по спискам и аллергенам ушедшего юзера.
     if (GetIt.I.isRegistered<TipQueue>()) GetIt.I<TipQueue>().clear();
     await UsageTracker.instance.clear();

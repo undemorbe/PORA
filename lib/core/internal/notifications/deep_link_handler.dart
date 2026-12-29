@@ -33,6 +33,7 @@ import 'package:url_launcher/url_launcher.dart';
 ///   - `insights` → InsightsRoute
 ///   - `recipe` → RecipeImportRoute
 ///   - `help` → HelpRoute
+///   - `friends` → FriendsRoute
 ///   - `list` / `list:<id>` → ListRoute(listId)
 ///   - `pora://<screen>` → соответствующий экран
 ///   - `https://...` / `http://...` → внешний браузер
@@ -160,6 +161,9 @@ class DeepLinkHandler {
         return;
       case 'help':
         await router.push(const HelpRoute());
+        return;
+      case 'friends':
+        await router.push(const FriendsRoute());
         return;
       case 'list':
         // Контракт backend: ключ `list-id` (hyphen).

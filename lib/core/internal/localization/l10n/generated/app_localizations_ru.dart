@@ -2250,4 +2250,159 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get errorCodeSent => 'Код отправлен ещё раз';
+
+  @override
+  String get friendsTitle => 'Друзья';
+
+  @override
+  String get friendsLoadFailed => 'Не удалось загрузить друзей';
+
+  @override
+  String get friendsEmptyTitle => 'Добавьте первого друга';
+
+  @override
+  String get friendsEmptyHint =>
+      'Друга можно звать в списки без ссылок и кодов и видеть, как часто он покупает.';
+
+  @override
+  String get friendsIncomingTitle => 'Хотят добавить вас';
+
+  @override
+  String get friendsInvitationsTitle => 'Приглашения в списки';
+
+  @override
+  String friendsInvitedBy(String name) {
+    return 'Приглашает $name';
+  }
+
+  @override
+  String get friendsAccept => 'Принять';
+
+  @override
+  String get friendsDecline => 'Отклонить';
+
+  @override
+  String friendsWeek(int added, int bought) {
+    return 'За неделю добавлено $added, куплено $bought';
+  }
+
+  @override
+  String get friendsWeekNone => 'За неделю ничего нового';
+
+  @override
+  String get friendsSuggestionsTitle => 'Вы вместе в списках';
+
+  @override
+  String get friendsAdd => 'Добавить';
+
+  @override
+  String get friendsAddAsFriend => 'Добавить в друзья';
+
+  @override
+  String get friendsWaitingTitle => 'Ждём ответа';
+
+  @override
+  String get friendsCancelRequest => 'Отозвать';
+
+  @override
+  String get friendsMyCode => 'Ваш код';
+
+  @override
+  String get friendsMyCodeHint =>
+      'Отправьте его другу: по коду вас добавят один раз, дальше он не нужен.';
+
+  @override
+  String get friendsShareCode => 'Отправить код';
+
+  @override
+  String friendsShareText(String code) {
+    return 'Добавьте меня в друзья в Pora: «Друзья», код $code';
+  }
+
+  @override
+  String get friendsAddTitle => 'Добавить по коду';
+
+  @override
+  String get friendsCodePlaceholder => 'Код друга';
+
+  @override
+  String get friendsCodeWrong => 'Такого кода нет';
+
+  @override
+  String get friendsRequestSent => 'Заявка отправлена';
+
+  @override
+  String get friendsNowFriends => 'Теперь вы друзья';
+
+  @override
+  String get friendsRequestExists => 'Вы уже отправили заявку или дружите';
+
+  @override
+  String get friendsOwnCode => 'Это ваш код';
+
+  @override
+  String get friendsOwnCodeHint => 'Введите код друга';
+
+  @override
+  String get friendsShareActivity => 'Показывать друзьям мою активность';
+
+  @override
+  String get friendsShareActivityHint =>
+      'Друзья видят, сколько вы добавили и купили. Названия товаров видны только участникам общих списков, им активность видна всегда.';
+
+  @override
+  String get friendsNoName => 'Без имени';
+
+  @override
+  String get friendsInvite => 'Позвать в список';
+
+  @override
+  String get friendsInviteTitle => 'Позвать друзей';
+
+  @override
+  String get friendsInviteSent => 'Приглашение отправлено';
+
+  @override
+  String get friendsInviteExists => 'Человек уже приглашён или в списке';
+
+  @override
+  String get friendsAlreadyInList => 'Уже в списке';
+
+  @override
+  String get friendsNoSharedLists => 'Общих списков пока нет';
+
+  @override
+  String get friendsRemove => 'Удалить из друзей';
+
+  @override
+  String get friendsRemoveTitle => 'Удалить из друзей? Общие списки останутся.';
+
+  @override
+  String get friendActivitySharedOnly => 'Здесь только ваши общие списки';
+
+  @override
+  String get friendActivityRecent => 'Последнее в общих списках';
+
+  @override
+  String get friendActivityRecentEmpty => 'В общих списках пока тихо';
+
+  @override
+  String friendActivityAdded(String list) {
+    return 'Добавлено, $list';
+  }
+
+  @override
+  String friendActivityBought(String list) {
+    return 'Куплено, $list';
+  }
+
+  @override
+  String get friendActivityFailed => 'Не удалось загрузить активность';
+
+  @override
+  String get friendActivityClosed => 'Активность скрыта';
+
+  @override
+  String get friendActivityClosedHint =>
+      'Её видят друзья и участники общих списков';
 }

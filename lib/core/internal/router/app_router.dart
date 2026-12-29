@@ -52,6 +52,16 @@ class AppRouter extends RootStackRouter {
       guards: [_authGuard],
     ),
     AutoRoute(
+      page: FriendsRoute.page,
+      path: "/${FriendsRoute.name}",
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: FriendActivityRoute.page,
+      path: "/${FriendActivityRoute.name}",
+      guards: [_authGuard],
+    ),
+    AutoRoute(
       page: InvitationConnectRoute.page,
       path: "/api/families/join/:link_code",
     ),
