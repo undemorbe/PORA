@@ -77,7 +77,7 @@ const content: SiteContent = {
         list: [
           'Profil : téléphone ou e-mail, et vos prénom, nom et photo si vous les ajoutez.',
           'Connexion avec Telegram, Google ou Apple : votre identifiant dans ce service, ainsi que votre nom et votre e-mail si le service les transmet. Nous ne recevons jamais son mot de passe.',
-          'Contenu : listes, produits, rappels et membres des listes partagées.',
+          'Contenu : listes, produits, rappels, membres des listes partagées, amis, demandes et invitations.',
           'Données techniques : adresse IP, heures de connexion, plateforme, version de l’application et identifiant de l’appareil pour les notifications.',
           'Statistiques : écrans ouverts, nombre de produits ajoutés et achetés.',
           'Visites sans connexion : pages ouvertes et site ou lien publicitaire d’où vous venez. Ni votre adresse ni votre nom n’y sont associés.',
@@ -101,7 +101,7 @@ const content: SiteContent = {
       ] },
       {
         title: 'Avec qui nous partageons les données',
-        body: ['Nous ne vendons pas de données et n’affichons pas de publicité. Les membres d’une liste partagée voient votre nom, votre photo et ce que vous ajoutez. Des prestataires assurent une partie du travail :', 'Ils peuvent traiter des données hors de votre pays. Nous ne leur donnons que ce que leur tâche exige. Nous ne communiquons des données aux autorités que si la loi l’impose.'],
+        body: ['Nous ne vendons pas de données et n’affichons pas de publicité. Les membres d’une liste partagée voient votre nom, votre photo, ce que vous y ajoutez et achetez, et quand. Vos amis voient votre nom, votre photo et le nombre d’articles ajoutés et achetés dans toutes vos listes, sans leurs noms ; vous pouvez le désactiver dans « Amis ». Des prestataires assurent une partie du travail :', 'Ils peuvent traiter des données hors de votre pays. Nous ne leur donnons que ce que leur tâche exige. Nous ne communiquons des données aux autorités que si la loi l’impose.'],
         list: [
           'Google Firebase : notifications, rapports de plantage et statistiques de l’application mobile.',
           'Google Play : paiement de l’abonnement.',

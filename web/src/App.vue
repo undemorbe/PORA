@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { isNotice, onSocketMessage } from './api/socket';
 import { isWinter } from './domain/season';
 import { t } from './i18n';
+import { useFriends } from './stores/friends';
 import { useGroups } from './stores/groups';
 import { useNotices } from './stores/notices';
 import { usePrefs } from './stores/prefs';
@@ -22,6 +23,7 @@ usePrefs();
 const session = useSession();
 const usage = useUsage();
 const groups = useGroups();
+const friends = useFriends();
 const notices = useNotices();
 const route = useRoute();
 const router = useRouter();
@@ -29,7 +31,7 @@ const router = useRouter();
 const tabs = [
   { to: '/', label: 'navList', icon: PhSquaresFour, match: /^\/($|lists|join)/ },
   { to: '/pora', label: 'navPora', icon: PhClock, match: /^\/(pora|insights)/ },
-  { to: '/settings', label: 'navProfile', icon: PhUser, match: /^\/(settings|premium)/ },
+  { to: '/settings', label: 'navProfile', icon: PhUser, match: /^\/(settings|premium|friends)/ },
 ] as const;
 
 if (session.signedIn) session.start();
@@ -45,8 +47,10 @@ const onStorage = (e: StorageEvent) => {
   if (e.key === 'pora-refresh' && (e.newValue === null) === session.signedIn) location.reload();
 };
 const offSocket = onSocketMessage((message) => {
-  if (isNotice(message)) showToast([notices.add(message).title, message.body].filter(Boolean).join('\n'));
-  else if (route.name === 'GroupsRoute') void groups.load();
+  if (isNotice(message)) {
+    showToast([notices.add(message).title, message.body].filter(Boolean).join('\n'));
+    if (message.data?.screen === 'friends') void friends.load();
+  } else if (route.name === 'GroupsRoute') void groups.load();
 });
 onMounted(() => {
   document.addEventListener('visibilitychange', onVisibility);

@@ -35,6 +35,7 @@ const known: [number, string, string, 'retry' | 'plans' | undefined][] = [
   [401, 'OTP_INCORRECT', 'Код не подошёл', undefined],
   [401, 'UNAUTHORIZED', 'Нужно войти заново', undefined],
   [403, 'FORBIDDEN', 'Нет доступа', undefined],
+  [400, 'FRIEND_SELF', 'Это ваш код', undefined],
   [404, 'NOT_FOUND', 'Этого больше нет', undefined],
   [409, 'CONFLICT', 'Данные уже изменились', 'retry'],
   [402, 'PREMIUM_REQUIRED', 'Это доступно с подпиской Premium', 'plans'],

@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { personName } from '../domain/shopping';
 import { t } from '../i18n';
 import { useGroups } from '../stores/groups';
 import ErrorBlock from '../ui/ErrorBlock.vue';
 import { loadFailure, missing } from '../ui/failure';
 import InviteSheet from '../ui/InviteSheet.vue';
 import PageHeader from '../ui/PageHeader.vue';
-import PersonAvatar from '../ui/PersonAvatar.vue';
+import PersonRow from '../ui/PersonRow.vue';
 
 const props = defineProps<{ id: string }>();
 const groups = useGroups();
@@ -22,9 +21,8 @@ void groups.load();
     <PageHeader :up="{ name: 'ListRoute', params: { id } }" :title="t('membersScreenTitle')" />
     <template v-if="group">
       <ul class="rows">
-        <li v-for="person in group.members" :key="person.id" class="line">
-          <PersonAvatar :person="person" />
-          <span class="grow">{{ personName(person) }}<br /><span class="small muted">{{ t(person.id === group.ownerId ? 'owner' : 'member') }}</span></span>
+        <li v-for="person in group.members" :key="person.id">
+          <PersonRow :user="person" :note="t(person.id === group.ownerId ? 'owner' : 'member')" :to="{ name: 'FriendActivityRoute', params: { id: person.id } }" />
         </li>
       </ul>
       <button v-if="group.familyId" class="btn primary" type="button" @click="inviting = true">{{ t('settingsInvitePill') }}</button>

@@ -1,7 +1,7 @@
 /** Методы API бэкенда Pora. */
 import { signUpAttribution, type Attribution } from '../domain/attribution';
 import { api, type Tokens } from './client';
-import type { BriefItem, Family, Item, ListInfo, NewItem, PasswordLogin, Person, Plan, PopularProduct, SocialProof, SocialProvider, SocialPurpose, SocialStart, Subscription } from './types';
+import type { BriefItem, Family, FriendActivity, FriendsOverview, Item, ListInfo, NewItem, PasswordLogin, Person, Plan, PopularProduct, SocialProof, SocialProvider, SocialPurpose, SocialStart, Subscription } from './types';
 
 const id = encodeURIComponent;
 
@@ -86,6 +86,23 @@ export const pora = {
     api(`/items/${id(item)}/bought`, { method: 'PATCH', body: { checked } }),
   notify: (item: string, to: string[], message: string) =>
     api(`/items/${id(item)}/notify`, { method: 'POST', body: { to, message } }),
+
+  friends: () => api<FriendsOverview>('/friends'),
+  /** Код друга или человек из общего списка. Встречная заявка сразу даёт дружбу. */
+  addFriend: (body: { code: string } | { 'user-id': string }) =>
+    api<{ status: 'pending' | 'accepted' }>('/friends/requests', { method: 'POST', body }),
+  answerFriendRequest: (request: string, accept: boolean) =>
+    api(`/friends/requests/${id(request)}/${accept ? 'accept' : 'decline'}`, { method: 'POST' }),
+  cancelFriendRequest: (request: string) => api(`/friends/requests/${id(request)}`, { method: 'DELETE' }),
+  answerInvitation: (invitation: string, accept: boolean) =>
+    api(`/friends/invitations/${id(invitation)}/${accept ? 'accept' : 'decline'}`, { method: 'POST' }),
+  inviteFriend: (user: string, family: string) =>
+    api(`/friends/${id(user)}/invitations`, { method: 'POST', body: { 'family-id': family } }),
+  removeFriend: (user: string) => api(`/friends/${id(user)}`, { method: 'DELETE' }),
+  shareActivity: (share: boolean) => api('/friends/settings', { method: 'PUT', body: { 'share-activity': share } }),
+  /** Дни считаются по часам смотрящего. */
+  friendActivity: (user: string, days: number) =>
+    api<FriendActivity>(`/friends/${id(user)}/activity?days=${days}&tz-offset=${-new Date().getTimezoneOffset()}`),
 
   products: () => api<{ items: Item[] | null }>('/user/statistics/products'),
   popular: () => api<{ items: PopularProduct[] | null }>('/user/statistics/popular-products'),

@@ -41,6 +41,7 @@ const byCode: Record<string, Rule> = {
   UNAUTHORIZED: session,
   ACCESS_TOKEN_EXPIRED: session,
   REFRESH_TOKEN_EXPIRED: session,
+  FRIEND_SELF: ['friendsOwnCode', 'friendsOwnCodeHint'],
   NOT_FOUND: gone,
   FORBIDDEN: ['errorForbidden', 'errorForbiddenHint', undefined, 'search'],
   CONFLICT: ['errorConflict', 'errorConflictHint', 'retry'],
@@ -121,6 +122,17 @@ export function recipeFailure(kind: RecipeError, cause?: unknown): Failure {
 export const badInvite = (): Failure => say(invite);
 export const inviteFailure = (error: unknown): Failure =>
   error instanceof ApiError && [400, 404].includes(error.status) ? badInvite() : failureText(error);
+
+/** Кода друга нет или он написан неверно. */
+export const badFriendCode = (): Failure => say(['friendsCodeWrong', 'errorInviteCodeHint']);
+export const friendCodeFailure = (error: unknown): Failure =>
+  error instanceof ApiError && (error.code === 'NOT_FOUND' || error.code === 'INVALID_INPUT') ? badFriendCode() : friendFailure(error, 'friendsRequestExists');
+/** 409 у каждого действия с друзьями значит своё: общее «данные изменились» ничего не объясняет. */
+export const friendFailure = (error: unknown, conflict: MessageKey = 'errorConflict'): Failure =>
+  error instanceof ApiError && error.status === 409 ? say([conflict]) : failureText(error, 'changeFailed');
+/** Активность видят только друзья и участники общих списков. */
+export const activityFailure = (error: unknown): Failure =>
+  error instanceof ApiError && error.status === 403 ? say(['friendActivityClosed', 'friendActivityClosedHint', undefined, 'bag']) : loadFailure(error, 'friendActivityFailed');
 
 /** Подсказка, когда запроса не было: поле пустое или заполнено не до конца. */
 export const note = (key: MessageKey): Failure => ({ title: t(key) });

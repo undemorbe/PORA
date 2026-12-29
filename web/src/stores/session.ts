@@ -8,6 +8,7 @@ import { startSocket, stopSocket } from '../api/socket';
 import type { PasswordLogin, Person, PremiumFeature, SocialProof, Subscription } from '../api/types';
 import { resetIcons } from '../domain/productIcons';
 import { clearAccountData } from '../domain/storage';
+import { useFriends } from './friends';
 import { useGroups } from './groups';
 import { useNotices } from './notices';
 import { useStatistics } from './statistics';
@@ -72,6 +73,7 @@ export const useSession = defineStore('session', () => {
     resetIcons();
     useUsage().reset();
     useGroups().$reset();
+    useFriends().$reset();
     useNotices().$reset();
     useStatistics().$reset();
     me.value = null;

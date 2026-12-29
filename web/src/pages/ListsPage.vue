@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhBell, PhPlus, PhUser } from '@phosphor-icons/vue';
+import { PhBell, PhPlus, PhUser, PhUsers } from '@phosphor-icons/vue';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { ItemPreview } from '../api/types';
@@ -7,6 +7,7 @@ import party from '../assets/art/party.webp';
 import { matchProduct } from '../domain/core';
 import { isWinter } from '../domain/season';
 import { t, type MessageKey } from '../i18n';
+import { useFriends } from '../stores/friends';
 import { canDelete, canLeave, useGroups, type Group } from '../stores/groups';
 import { useNotices } from '../stores/notices';
 import { useSession } from '../stores/session';
@@ -21,6 +22,7 @@ import ProductArt from '../ui/ProductArt.vue';
 
 const winter = isWinter();
 const store = useGroups();
+const friends = useFriends();
 const session = useSession();
 const notices = useNotices();
 const router = useRouter();
@@ -28,6 +30,8 @@ const creating = ref(false);
 const inviting = ref<Group | null>(null);
 const error = computed(() => (store.failed && !store.loaded ? loadFailure(store.problem, 'loadFailed') : null));
 void store.load();
+// Нужен только для отметки на кнопке: сбой здесь ничему не мешает.
+void friends.load();
 
 const left = (group: Group): ItemPreview[] => group.items.filter((i) => !i.checked);
 
@@ -65,6 +69,9 @@ async function leave(group: Group): Promise<void> {
   <div class="page">
     <header class="row head">
       <h1 class="grow">{{ t('homeTitle') }}</h1>
+      <RouterLink class="icon-btn bell" to="/friends" :aria-label="friends.waiting ? `${t('friendsTitle')}: ${friends.waiting}` : t('friendsTitle')">
+        <PhUsers :size="26" /><span v-if="friends.waiting" class="dot" />
+      </RouterLink>
       <RouterLink class="icon-btn bell" data-hint="home-bell" to="/notifications" :aria-label="t('notificationsTitle')">
         <PhBell :size="26" /><span v-if="notices.unread" class="dot" />
       </RouterLink>
@@ -101,7 +108,7 @@ async function leave(group: Group): Promise<void> {
 </template>
 
 <style scoped>
-.head { margin-bottom: 20px; }
+.head { gap: 4px; margin-bottom: 20px; }
 .code { display: flex; width: fit-content; margin: 24px auto 0; }
 /* На широком экране праздник уже в боковом меню. */
 .party { width: min(56vw, 240px); height: auto; margin: 28px auto 0; }

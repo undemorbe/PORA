@@ -77,7 +77,7 @@ const content: SiteContent = {
         list: [
           'Profil: Telefonnummer oder E-Mail sowie Vorname, Nachname und Foto, wenn du sie angibst.',
           'Anmeldung mit Telegram, Google oder Apple: deine Konto-ID bei diesem Dienst sowie Name und E-Mail, falls der Dienst sie übermittelt. Dein Passwort dafür erhalten wir nicht.',
-          'Inhalte: Listen, Produkte, Erinnerungen und Mitglieder gemeinsamer Listen.',
+          'Inhalte: Listen, Produkte, Erinnerungen, Mitglieder gemeinsamer Listen, Freunde, Anfragen und Einladungen.',
           'Technische Daten: IP-Adresse, Anmeldezeiten, Plattform, App-Version und eine Gerätekennung für Benachrichtigungen.',
           'Statistik: welche Ansichten du geöffnet und wie viele Produkte du hinzugefügt und gekauft hast.',
           'Besuche ohne Anmeldung: geöffnete Seiten und die Website oder der Werbelink, über den du gekommen bist. Adresse und Name werden dabei nicht gespeichert.',
@@ -101,7 +101,7 @@ const content: SiteContent = {
       ] },
       {
         title: 'An wen wir Daten weitergeben',
-        body: ['Wir verkaufen keine Daten und zeigen keine Werbung. Mitglieder einer gemeinsamen Liste sehen deinen Namen, dein Foto und was du hinzufügst. Einen Teil der Arbeit übernehmen Dienstleister:', 'Sie können Daten außerhalb deines Landes verarbeiten. Wir geben ihnen nur, was sie für ihre Aufgabe brauchen. Behörden erhalten Daten nur, wenn das Gesetz es verlangt.'],
+        body: ['Wir verkaufen keine Daten und zeigen keine Werbung. Mitglieder einer gemeinsamen Liste sehen deinen Namen, dein Foto, was du darin hinzufügst und kaufst und wann. Freunde sehen deinen Namen, dein Foto und wie viele Artikel du in allen Listen hinzugefügt und gekauft hast, ohne Artikelnamen; das kannst du unter „Freunde“ ausschalten. Einen Teil der Arbeit übernehmen Dienstleister:', 'Sie können Daten außerhalb deines Landes verarbeiten. Wir geben ihnen nur, was sie für ihre Aufgabe brauchen. Behörden erhalten Daten nur, wenn das Gesetz es verlangt.'],
         list: [
           'Google Firebase: Benachrichtigungen, Absturzberichte und Statistik der mobilen App.',
           'Google Play: Bezahlung des Abos.',
