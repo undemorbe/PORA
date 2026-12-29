@@ -116,6 +116,12 @@ describe('Яндекс.Метрика и согласие на cookie', () => {
     resetCookieConsentForTest();
   });
 
+  it('не грузит Метрику, пока на вопрос о cookie не ответили', () => {
+    expect(initMetrika()).toBe(false);
+    expect(document.querySelector('script[src*="mc.yandex.ru"]')).toBeNull();
+    expect((window as unknown as { ym?: unknown }).ym).toBeUndefined();
+  });
+
   it('не грузит Метрику при отказе («Только необходимые»)', () => {
     setCookieConsent('necessary');
     expect(initMetrika()).toBe(false);
@@ -123,17 +129,20 @@ describe('Яндекс.Метрика и согласие на cookie', () => {
   });
 
   it('ничего не грузит без ID счётчика', () => {
+    setCookieConsent('accepted');
     expect(initMetrika('')).toBe(false);
     expect(document.querySelector('script[src*="mc.yandex.ru"]')).toBeNull();
   });
 
   it('не грузится для поисковых роботов', () => {
+    setCookieConsent('accepted');
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (compatible; YandexBot/3.0)');
     expect(initMetrika('12345678')).toBe(false);
     expect(document.querySelector('script[src*="mc.yandex.ru"]')).toBeNull();
   });
 
-  it('подключает tag.js с ID 115977721 сразу при заходе и отправляет hit/reachGoal', () => {
+  it('после согласия подключает tag.js с ID 115977721 и отправляет hit/reachGoal', () => {
+    setCookieConsent('accepted');
     expect(initMetrika()).toBe(true);
     const script = document.querySelector('script[src="https://mc.yandex.ru/metrika/tag.js?id=115977721"]') as HTMLScriptElement | null;
     expect(script).not.toBeNull();
@@ -185,6 +194,7 @@ describe('Яндекс.Метрика и согласие на cookie', () => {
     await page.find('.cookie-btn:not(.primary)').trigger('click');
     expect(cookieConsent.value).toBe('necessary');
     expect(page.find('.cookie-banner').exists()).toBe(false);
+    expect(document.querySelector('script[src*="mc.yandex.ru"]')).toBeNull();
 
     clearCookieConsent();
     await vi.waitFor(() => expect(page.find('.cookie-banner').exists()).toBe(true));
