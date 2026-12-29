@@ -34,6 +34,10 @@ Widget _button(void Function(BuildContext) onPressed) => Builder(
 );
 
 void main() {
+  // Не внутри теста: уведомление о смене шрифтов приходит позже загрузки и
+  // оставляло бы запланированный кадр после конца теста.
+  setUpAll(loadPoraFonts);
+
   testWidgets('блок ошибки: причина, совет и повтор', (t) async {
     var retries = 0;
     await t.pumpWidget(
@@ -162,7 +166,6 @@ void main() {
     ('large', false, 2.0),
   ]) {
     testWidgets('ошибки умещаются на маленьком экране: $mode', (t) async {
-      await loadPoraFonts();
       await pumpScreen(
         t,
         Scaffold(
@@ -206,7 +209,6 @@ void main() {
     });
 
     testWidgets('экран не загрузился: $mode', (t) async {
-      await loadPoraFonts();
       await pumpScreen(
         t,
         Scaffold(
