@@ -55,11 +55,7 @@ class PendingSocialAuthPrefs implements PendingSocialAuthRepository {
     } else {
       payload['secret'] = pending.secret;
     }
-    await _db.set(
-      key: _key,
-      value: payload,
-      boxName: LocalDBNames.settings,
-    );
+    await _db.set(key: _key, value: payload, boxName: LocalDBNames.settings);
   }
 
   @override
