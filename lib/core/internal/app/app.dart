@@ -28,8 +28,9 @@ import 'package:talker_flutter/talker_flutter.dart';
 /// Цвета панелей не задаём: прозрачность обеспечивает `enableEdgeToEdge()`
 /// в `MainActivity`, а `setStatusBarColor`/`setNavigationBarColor` устарели в Android 15.
 SystemUiOverlayStyle statusBarStyle(Brightness theme) {
-  final iconBrightness =
-      theme == Brightness.dark ? Brightness.light : Brightness.dark;
+  final iconBrightness = theme == Brightness.dark
+      ? Brightness.light
+      : Brightness.dark;
   return SystemUiOverlayStyle(
     statusBarIconBrightness: iconBrightness,
     statusBarBrightness: theme,

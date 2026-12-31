@@ -69,7 +69,8 @@ class DioClient {
             printResponseMessage: true,
             hiddenHeaders: const {'Authorization'},
             requestFilter: (options) => !_isSensitive(options),
-            responseFilter: (response) => !_isSensitive(response.requestOptions),
+            responseFilter: (response) =>
+                !_isSensitive(response.requestOptions),
             errorFilter: (error) => !_isSensitive(error.requestOptions),
           ),
           talker: Logger.talker,
