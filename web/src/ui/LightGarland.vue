@@ -35,9 +35,8 @@ span { position: absolute; width: 24px; margin: -3px 0 0 -12px; transform-origin
 /* Со страницы вокруг стили картинок не наследуем. */
 .garland img { position: static; display: block; width: 100%; height: auto; transform-origin: 50% 8%; animation: glow 3.4s ease-in-out infinite alternate; }
 @keyframes glow {
-  from { filter: brightness(0.62); transform: rotate(-7deg); }
-  55% { filter: brightness(1); }
-  to { filter: brightness(1.22); transform: rotate(7deg); }
+  from { opacity: 0.6; transform: rotate(-7deg); }
+  to { opacity: 1; transform: rotate(7deg); }
 }
 /* На телефоне хватает двух волн: остальное уходит за край. */
 @media (max-width: 699px) { .garland { right: -104%; } }

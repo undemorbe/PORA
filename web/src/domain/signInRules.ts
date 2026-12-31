@@ -1,7 +1,7 @@
 /** Проверка логина и пароля до отправки и понятные ошибки сервера. */
 import { ApiError } from '../api/client';
 import { t, type MessageKey } from '../i18n';
-import { errorText } from '../ui/feedback';
+import { failureText, note, type Failure } from '../ui/failure';
 import { checkLogin, checkPassword, type PasswordIssue } from './core';
 
 const issues: Record<PasswordIssue, MessageKey> = {
@@ -19,11 +19,6 @@ export function newPasswordError(password: string, login: string): string {
   return issue ? t(issues[issue]) : '';
 }
 
-export function signInError(error: unknown, wrong: MessageKey, fallback: MessageKey): string {
-  if (error instanceof ApiError) {
-    if (error.status === 429) return t('tooManyAttempts');
-    if (error.code === 'LOGIN_TAKEN') return t('passwordLoginTaken');
-    if (error.code === 'INVALID_CREDENTIALS') return t(wrong);
-  }
-  return errorText(error, fallback);
-}
+/** `wrong` — что именно не подошло: логин с паролем или текущий пароль. */
+export const signInError = (error: unknown, wrong: MessageKey, title: MessageKey): Failure =>
+  error instanceof ApiError && error.code === 'INVALID_CREDENTIALS' ? note(wrong) : failureText(error, title);

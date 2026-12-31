@@ -6,6 +6,7 @@ import type {
   AdminAiSettings,
   AdminAiUsage,
   AdminAudit,
+  AdminBroadcasts,
   AdminChallenge,
   AdminEventSeries,
   AdminFeatures,
@@ -26,6 +27,10 @@ import type {
   AdminUserDetail,
   AdminUsersPage,
   AiRouteRequest,
+  AudiencePreview,
+  BroadcastAudience,
+  BroadcastItem,
+  BroadcastRequest,
   Expense,
   FinanceSettings,
   PlanRequest,
@@ -108,6 +113,12 @@ export const adminApi = {
     apiFetch<AdminAiSettings>(`/api/admin/ai/models/${encodeURIComponent(alias)}`, { method: 'PUT', body: route }),
   audit: () => apiFetch<AdminAudit>('/api/admin/audit'),
 
-  push: (title: string, body: string) =>
-    apiFetch<void>('/api/admin/push', { method: 'POST', body: { title, body } }),
+  push: (title: string, body: string, extra?: Omit<BroadcastRequest, 'title' | 'body'>) =>
+    apiFetch<BroadcastItem | void>('/api/admin/push', {
+      method: 'POST',
+      body: extra ? { title, body, ...extra } : { title, body },
+    }),
+  broadcasts: () => apiFetch<AdminBroadcasts>('/api/admin/broadcasts'),
+  broadcastAudience: (audience: BroadcastAudience) =>
+    apiFetch<AudiencePreview>('/api/admin/broadcasts/audience', { method: 'POST', body: audience }),
 };

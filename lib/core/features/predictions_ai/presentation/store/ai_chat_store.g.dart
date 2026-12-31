@@ -96,21 +96,21 @@ mixin _$AiChatStore on _AiChatStoreBase, Store {
     });
   }
 
-  late final _$errorMessageAtom = Atom(
-    name: '_AiChatStoreBase.errorMessage',
+  late final _$failureAtom = Atom(
+    name: '_AiChatStoreBase.failure',
     context: context,
   );
 
   @override
-  String? get errorMessage {
-    _$errorMessageAtom.reportRead();
-    return super.errorMessage;
+  Failure? get failure {
+    _$failureAtom.reportRead();
+    return super.failure;
   }
 
   @override
-  set errorMessage(String? value) {
-    _$errorMessageAtom.reportWrite(value, super.errorMessage, () {
-      super.errorMessage = value;
+  set failure(Failure? value) {
+    _$failureAtom.reportWrite(value, super.failure, () {
+      super.failure = value;
     });
   }
 
@@ -210,7 +210,7 @@ proposals: ${proposals},
 isApplying: ${isApplying},
 history: ${history},
 isBusy: ${isBusy},
-errorMessage: ${errorMessage},
+failure: ${failure},
 isEmpty: ${isEmpty},
 canRetry: ${canRetry}
     ''';

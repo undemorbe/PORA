@@ -69,6 +69,12 @@ void main() {
     },
   );
 
+  test('a push about friends opens the friends screen', () async {
+    router.shellOpen = true;
+    await handler.handle({'type': 'friend-request', 'screen': 'friends'});
+    expect(router.opened.single.routeName, FriendsRoute.name);
+  });
+
   test('quick actions tell the list what to start with', () async {
     router.shellOpen = true;
     for (final entry in ['add', 'shop', 'unknown', null]) {
@@ -115,5 +121,19 @@ void main() {
     final route = router.opened.single;
     expect(route.routeName, MainShellRoute.name);
     expect(route.initialChildren?.single.routeName, PredictionsRoute.name);
+  });
+
+  test('broadcast deeplinks route to premium, week_menu, and list', () async {
+    router.shellOpen = true;
+    await handler.handleDeeplink('premium');
+    await handler.handleDeeplink('pora://week_menu');
+    await handler.handleDeeplink('list:abc-123');
+
+    expect(router.opened.map((r) => r.routeName).toList(), [
+      PremiumRoute.name,
+      WeekMenuRoute.name,
+      ListRoute.name,
+    ]);
+    expect((router.opened.last.args! as ListRouteArgs).listId, 'abc-123');
   });
 }

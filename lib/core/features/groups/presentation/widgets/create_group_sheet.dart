@@ -1,5 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
@@ -44,7 +46,7 @@ class _CreateGroupSheetState extends State<_CreateGroupSheet> {
   final _controller = TextEditingController();
   bool _shared = true;
   bool _busy = false;
-  bool _failed = false;
+  Failure? _failure;
 
   @override
   void dispose() {
@@ -57,7 +59,7 @@ class _CreateGroupSheetState extends State<_CreateGroupSheet> {
     if (name.isEmpty || _busy) return;
     setState(() {
       _busy = true;
-      _failed = false;
+      _failure = null;
     });
     // Лимит проверяем здесь, а не перед шторкой: вход по коду бесплатный.
     if (!await ensureCanCreateList(context)) {
@@ -71,7 +73,8 @@ class _CreateGroupSheetState extends State<_CreateGroupSheet> {
     } else {
       setState(() {
         _busy = false;
-        _failed = true;
+        _failure =
+            widget.store.failure ?? const UnexpectedFailure('no list id');
       });
     }
   }
@@ -102,7 +105,15 @@ class _CreateGroupSheetState extends State<_CreateGroupSheet> {
               decoration: InputDecoration(
                 hintText: l.listNamePlaceholder,
                 counterText: '',
-                errorText: _failed ? l.changeFailed : null,
+                errorText: switch (_failure) {
+                  null => null,
+                  final f => FailureText.of(
+                    l,
+                    f,
+                    title: l.changeFailed,
+                  ).line(l),
+                },
+                errorMaxLines: 4,
               ),
             ),
             SwitchListTile(

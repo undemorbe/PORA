@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -33,7 +34,11 @@ class _AuthPageState extends State<AuthPage> {
     final l = context.l10n;
     final destination = _destination.text;
     if (!_auth.isValid(text: destination)) {
-      _showError(l.authErrorInvalidEmail);
+      PoraSnackbar.show(
+        context,
+        message: l.authErrorInvalidEmail,
+        type: PoraSnackType.failure,
+      );
       return;
     }
     await _auth.sendOtp(destination: destination);
@@ -43,12 +48,14 @@ class _AuthPageState extends State<AuthPage> {
         OTPConfirmationRoute(authStore: _auth, destination: destination),
       );
     } else {
-      _showError(_auth.scaffoldMessage ?? l.commonError);
+      PoraSnackbar.failure(
+        context,
+        _auth.failure ?? const UnexpectedFailure('code is not sent'),
+        title: l.errorCodeSend,
+        onRetry: _submit,
+      );
     }
   }
-
-  void _showError(String message) =>
-      PoraSnackbar.show(context, message: message, type: PoraSnackType.failure);
 
   @override
   Widget build(BuildContext context) {

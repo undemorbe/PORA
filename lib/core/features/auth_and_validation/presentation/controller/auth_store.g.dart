@@ -27,24 +27,6 @@ mixin _$AuthStore on _AuthStoreBase, Store {
     });
   }
 
-  late final _$scaffoldMessageAtom = Atom(
-    name: '_AuthStoreBase.scaffoldMessage',
-    context: context,
-  );
-
-  @override
-  String? get scaffoldMessage {
-    _$scaffoldMessageAtom.reportRead();
-    return super.scaffoldMessage;
-  }
-
-  @override
-  set scaffoldMessage(String? value) {
-    _$scaffoldMessageAtom.reportWrite(value, super.scaffoldMessage, () {
-      super.scaffoldMessage = value;
-    });
-  }
-
   late final _$isLoadingAtom = Atom(
     name: '_AuthStoreBase.isLoading',
     context: context,
@@ -126,7 +108,6 @@ mixin _$AuthStore on _AuthStoreBase, Store {
   String toString() {
     return '''
 success: ${success},
-scaffoldMessage: ${scaffoldMessage},
 isLoading: ${isLoading},
 status: ${status}
     ''';

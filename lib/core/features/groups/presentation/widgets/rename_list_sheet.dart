@@ -1,5 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
@@ -42,7 +44,7 @@ class _RenameListSheetState extends State<_RenameListSheet> {
     ),
   );
   bool _busy = false;
-  bool _failed = false;
+  Failure? _failure;
 
   @override
   void dispose() {
@@ -56,7 +58,7 @@ class _RenameListSheetState extends State<_RenameListSheet> {
     if (name == widget.name) return Navigator.of(context).pop(false);
     setState(() {
       _busy = true;
-      _failed = false;
+      _failure = null;
     });
     final failure = await GetIt.I<GroupsStore>().renameList(
       widget.listId,
@@ -66,7 +68,7 @@ class _RenameListSheetState extends State<_RenameListSheet> {
     if (failure == null) return Navigator.of(context).pop(true);
     setState(() {
       _busy = false;
-      _failed = true;
+      _failure = failure;
     });
   }
 
@@ -96,8 +98,15 @@ class _RenameListSheetState extends State<_RenameListSheet> {
               decoration: InputDecoration(
                 hintText: l.listNamePlaceholder,
                 counterText: '',
-                errorText: _failed ? l.changeFailed : null,
-                errorMaxLines: 2,
+                errorText: switch (_failure) {
+                  null => null,
+                  final f => FailureText.of(
+                    l,
+                    f,
+                    title: l.changeFailed,
+                  ).line(l),
+                },
+                errorMaxLines: 4,
               ),
             ),
             const SizedBox(height: PoraSpacing.lg),

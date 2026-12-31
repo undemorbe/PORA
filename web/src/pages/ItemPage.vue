@@ -2,7 +2,6 @@
 import { PhMinus, PhPlus } from '@phosphor-icons/vue';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { ApiError } from '../api/client';
 import { pora } from '../api/pora';
 import type { Item } from '../api/types';
 import { defaults, matchProduct } from '../domain/core';
@@ -13,7 +12,8 @@ import { usePrefs } from '../stores/prefs';
 import { useSession } from '../stores/session';
 import { useUsage } from '../stores/usage';
 import ChipSelect from '../ui/ChipSelect.vue';
-import ClipArt from '../ui/ClipArt.vue';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { loadFailure, type Failure } from '../ui/failure';
 import { ask, showError } from '../ui/feedback';
 import NotifySheet from '../ui/NotifySheet.vue';
 import PageHeader from '../ui/PageHeader.vue';
@@ -27,7 +27,7 @@ const prefs = usePrefs();
 const usage = useUsage();
 const saved = ref<Item | null>(null);
 const draft = ref<Item | null>(null);
-const error = ref<unknown>(null);
+const error = ref<Failure | null>(null);
 const busy = ref(false);
 const notifying = ref(false);
 const up = { name: 'ListRoute', params: { id: props.list } };
@@ -49,7 +49,7 @@ async function load(): Promise<void> {
     saved.value = item;
     draft.value = { ...item };
   } catch (e) {
-    error.value = e;
+    error.value = loadFailure(e);
   }
 }
 void load();
@@ -105,11 +105,7 @@ async function remove(): Promise<void> {
 <template>
   <div class="page narrow">
     <PageHeader :up="up" />
-    <div v-if="error" class="stack center">
-      <ClipArt clip="error" />
-      <p class="muted">{{ error instanceof ApiError && [400, 403, 404].includes(error.status) ? t('notFound') : t('errorDuringLoading') }}</p>
-      <button class="btn" type="button" @click="load">{{ t('retry') }}</button>
-    </div>
+    <ErrorBlock v-if="error" page :failure="error" :retry="load" />
     <div v-else-if="!draft" class="spinner" role="status" />
     <form v-else class="stack item" @submit.prevent="changed ? save() : toggle()">
       <div class="art" :style="{ '--tile': kind.tint }"><ProductArt :key="kind.art" :art="kind.art" /></div>

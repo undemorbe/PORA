@@ -13,6 +13,7 @@
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		184A92D9892F1BCE8B1002A4 /* PoraPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C474D4ACC132307249F3BD /* PoraPalette.swift */; };
 		1B43485F6F701B91E5D94752 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 067C7799E02EB1189E7228FD /* Foundation.framework */; };
+		2B7308270B38F928710B9194 /* GlassTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4275BB689C16CCD525C68ED4 /* GlassTabBar.swift */; };
 		2DF625F10783ACC1726F861E /* ShoppingTripAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90DB4F0BF466F5958923F4C /* ShoppingTripAttributes.swift */; };
 		3043F566BD66B84B1FFCF29D /* PoraActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAB22C54DE7F33867894C057 /* PoraActivityAttributes.swift */; };
 		30DE6538105F14C239CEB958 /* ProductFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C89685D87DDBFF7AFBA694 /* ProductFace.swift */; };
@@ -104,6 +105,7 @@
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		3F72974FCAA3E5D177A4282E /* ProductArt.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = ProductArt.xcassets; path = PoraLiveActivityWidget/ProductArt.xcassets; sourceTree = "<group>"; };
 		40C686B15525B0F3BF99F692 /* LiveActivityManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LiveActivityManager.swift; path = Runner/LiveActivity/LiveActivityManager.swift; sourceTree = "<group>"; };
+		4275BB689C16CCD525C68ED4 /* GlassTabBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GlassTabBar.swift; sourceTree = "<group>"; };
 		538C9CA6B11F135CF21FDF59 /* TakeItemIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TakeItemIntent.swift; path = Runner/LiveActivity/TakeItemIntent.swift; sourceTree = "<group>"; };
 		68BF922978EDA76E6F9BBD3D /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -256,6 +258,7 @@
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				BB76FB38811A5015812EBD35 /* LiveActivity */,
 				3A63DBDC89460729F95296B4 /* InterfaceSounds.swift */,
+				4275BB689C16CCD525C68ED4 /* GlassTabBar.swift */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -526,6 +529,7 @@
 				38E0E75D22B82B03D91A58BA /* InterfaceSounds.swift in Sources */,
 				0C5F768F1204DF5D003D8641 /* ProductFace.swift in Sources */,
 				C4154C1EF44F39AC3ED041AD /* ActivityFinale.swift in Sources */,
+				2B7308270B38F928710B9194 /* GlassTabBar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

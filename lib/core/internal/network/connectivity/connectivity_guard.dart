@@ -25,7 +25,11 @@ class ConnectivityGuard {
     await store.recheck();
     if (store.online) return true;
     if (context.mounted) {
-      PoraSnackbar.show(context, message: context.l10n.offlineWriteBlocked);
+      PoraSnackbar.show(
+        context,
+        message: context.l10n.offlineWriteBlocked,
+        type: PoraSnackType.failure,
+      );
     }
     return false;
   }

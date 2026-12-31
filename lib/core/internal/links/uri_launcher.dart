@@ -5,9 +5,14 @@ abstract class IUriLauncher {
 }
 
 class UriLauncherImpl implements IUriLauncher {
+  static const _allowedSchemes = {'https', 'http', 'mailto'};
+
   @override
   Future<void> launchUri({required String uri}) async {
-    final url = Uri.parse(uri);
+    final url = Uri.tryParse(uri.trim());
+    if (url == null || !_allowedSchemes.contains(url.scheme.toLowerCase())) {
+      throw ArgumentError('Unsupported URI scheme: ${url?.scheme}');
+    }
     if (!await launchUrl(url)) {
       throw Exception('Could not launch $url');
     }

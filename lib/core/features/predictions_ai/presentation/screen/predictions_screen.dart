@@ -14,6 +14,7 @@ import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
 import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
 import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
 import 'package:pora/core/internal/network/connectivity/connectivity_guard.dart';
+import 'package:pora/core/internal/widgets/under_bar_inset.dart';
 import 'package:pora/core/internal/widgets/pora_buttons.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/features/predictions_ai/presentation/widgets/ai_tip_of_day_card.dart';
@@ -126,11 +127,11 @@ class _PredictionsPageState extends State<PredictionsPage> {
             onRefresh: () => _store.loadAll(force: true),
             child: Observer(
               builder: (_) => ListView(
-                padding: const EdgeInsets.fromLTRB(
+                padding: EdgeInsets.fromLTRB(
                   PoraSpacing.lg,
                   PoraSpacing.sm,
                   PoraSpacing.lg,
-                  PoraSpacing.xxl,
+                  PoraSpacing.xxl + underBarInset(context),
                 ),
                 children: [
                   Text(
@@ -142,7 +143,8 @@ class _PredictionsPageState extends State<PredictionsPage> {
                   SoonProducts(
                     products: _soonProducts,
                     isLoading: _store.isPopularLoading,
-                    errorMessage: _store.popularError,
+                    failure: _store.popularError,
+                    onRetry: _store.loadPopularProducts,
                     onDismiss: _dismiss,
                     onAdd: _addToList,
                   ),
@@ -198,9 +200,21 @@ class _PredictionsPageState extends State<PredictionsPage> {
       remindEveryDays: null,
     );
     if (!mounted) return;
-    res.fold((f) => PoraSnackbar.show(context, message: f.message), (_) {
-      PoraSnackbar.show(context, message: context.l10n.predictionsAdded);
-      _dismiss(product.name);
-    });
+    res.fold(
+      (f) => PoraSnackbar.failure(
+        context,
+        f,
+        title: context.l10n.quickAddFailed,
+        onRetry: () => _addToList(product),
+      ),
+      (_) {
+        PoraSnackbar.show(
+          context,
+          message: context.l10n.predictionsAdded,
+          type: PoraSnackType.success,
+        );
+        _dismiss(product.name);
+      },
+    );
   }
 }

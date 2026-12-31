@@ -1,0 +1,4 @@
+- Pora Premium: highlighted Plus as the most popular plan with a 6-day free trial for new subscribers
+- Richer notifications with formatting and direct links into the app
+- Strengthened account security and local data protection
+- Bug fixes and stability improvements

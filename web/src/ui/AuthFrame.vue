@@ -28,7 +28,8 @@ const winter = isWinter();
 </template>
 
 <style scoped>
-.login { width: min(100%, 440px); min-height: 100dvh; margin: 0 auto; padding: 32px 20px; align-content: center; gap: 40px; }
+/* Прижато к верху, а не по центру: иначе каждая новая строка сдвигает всю форму. */
+.login { width: min(100%, 440px); min-height: 100dvh; margin: 0 auto; padding: clamp(32px, 14dvh, 140px) 20px 32px; gap: 40px; }
 .brand { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 700; }
 .picture { display: none; }
 @media (min-width: 900px) {

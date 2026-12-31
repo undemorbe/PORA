@@ -57,9 +57,10 @@ export function initMetrika(
     webvisor,
     clickmap: true,
     ecommerce: 'dataLayer',
+    referrer: document.referrer,
+    url: location.href,
     accurateTrackBounce: true,
     trackLinks: true,
-    defer: true,
   });
 
   const tagUrl = `${TAG_BASE}?id=${id}`;
@@ -74,12 +75,12 @@ export function initMetrika(
 }
 
 export function trackMetrikaHit(url: string, options?: { title?: string; referer?: string }): void {
-  if (counterId === null || typeof window === 'undefined' || !window.ym) return;
+  if (counterId === null || !hasAnalyticsConsent() || typeof window === 'undefined' || !window.ym) return;
   window.ym(counterId, 'hit', url, options ?? { title: document.title });
 }
 
 export function reachMetrikaGoal(goal: string, params?: Record<string, string | number | boolean>): void {
-  if (counterId === null || typeof window === 'undefined' || !window.ym) return;
+  if (counterId === null || !hasAnalyticsConsent() || typeof window === 'undefined' || !window.ym) return;
   window.ym(counterId, 'reachGoal', goal, params);
 }
 

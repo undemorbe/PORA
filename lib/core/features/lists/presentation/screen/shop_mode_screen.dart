@@ -18,6 +18,7 @@ import 'package:pora/core/features/lists/presentation/widgets/product_tile.dart'
 import 'package:pora/core/features/onboarding/domain/hint_tour.dart';
 import 'package:pora/core/features/onboarding/presentation/hint_tour_runner.dart';
 import 'package:pora/core/features/onboarding/presentation/widgets/coach_marks.dart';
+import 'package:pora/core/internal/app/app.dart';
 import 'package:pora/core/internal/device/keep_screen_on.dart';
 import 'package:pora/core/internal/extensions/l10n_extension.dart';
 import 'package:pora/core/internal/feedback/app_feedback.dart';
@@ -26,6 +27,7 @@ import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/theme/themes_colors/light_colors/app_colors.dart';
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
 import 'package:pora/core/internal/widgets/press_scale.dart';
@@ -159,17 +161,17 @@ class _ShopModePageState extends State<ShopModePage> {
     _showFailure();
   }
 
-  void _showFailure() => PoraSnackbar.show(
+  void _showFailure() => PoraSnackbar.failure(
     context,
-    message: context.l10n.changeFailed,
-    type: PoraSnackType.failure,
+    widget.store.failure ?? const UnexpectedFailure('list change failed'),
+    title: context.l10n.changeFailed,
   );
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: statusBarStyle(Brightness.dark),
       child: Scaffold(
         backgroundColor: PoraShopColors.bg,
         body: SafeArea(

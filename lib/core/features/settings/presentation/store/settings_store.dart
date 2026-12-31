@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
@@ -102,10 +103,14 @@ abstract class _SettingsStoreBase with Store {
   /// Аналитику удалённого аккаунта не досылаем — только чистим очередь.
   @action
   Future<bool> deleteAccount() async {
+    failure = null;
     isDeletingAccount = true;
     try {
       final res = await GetIt.I<DeleteAccountUseCase>().call();
-      if (res.isLeft) return false;
+      if (res.isLeft) {
+        failure = res.left;
+        return false;
+      }
       await GetIt.I<QuickSignIn>().forget();
       await _clearSession();
       return true;
@@ -127,6 +132,7 @@ abstract class _SettingsStoreBase with Store {
     // Чистим весь offline-cache — новый юзер не должен видеть чужие снапшоты.
     await HiveJsonCache.clear();
     if (GetIt.I.isRegistered<ItemSetsStore>()) GetIt.I<ItemSetsStore>().reset();
+    if (GetIt.I.isRegistered<FriendsStore>()) GetIt.I<FriendsStore>().reset();
     // Советы составлены по спискам и аллергенам ушедшего юзера.
     if (GetIt.I.isRegistered<TipQueue>()) GetIt.I<TipQueue>().clear();
     await UsageTracker.instance.clear();
@@ -137,6 +143,9 @@ abstract class _SettingsStoreBase with Store {
     await PendingBoughtQueue.instance.clear();
     await ShoppingTripService.instance.end();
   }
+
+  /// Почему не вышло последнее действие.
+  Failure? failure;
 
   @observable
   bool isSendingSupport = false;
@@ -150,6 +159,7 @@ abstract class _SettingsStoreBase with Store {
   }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return false;
+    failure = null;
     isSendingSupport = true;
     try {
       final res = await GetIt.I<SendSupportMsgUseCase>().call(
@@ -158,6 +168,7 @@ abstract class _SettingsStoreBase with Store {
       if (res.isRight) {
         unawaited(AnalyticsService.instance.logSupportMessageSent());
       }
+      if (res.isLeft) failure = res.left;
       return res.isRight;
     } finally {
       isSendingSupport = false;

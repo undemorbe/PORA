@@ -226,7 +226,7 @@ final tierDetails = PlanDetailsListModel.fromJson({
 }).plans;
 
 /// Три тарифа и старый, снятый с продажи.
-List<ProductDetails> tierProducts() =>
+List<ProductDetails> tierProducts({String? plusTrial}) =>
     GooglePlayProductDetails.fromProductDetails(
       ProductDetailsWrapper(
         description: '',
@@ -239,6 +239,11 @@ List<ProductDetails> tierProducts() =>
           _offer('monthly', [_phase('P1M', 299000000)]),
           _offer('solo', [_phase('P1M', 199000000)]),
           _offer('plus', [_phase('P1M', 399000000)]),
+          if (plusTrial != null)
+            _offer('plus', [
+              _phase(plusTrial, 0, mode: RecurrenceMode.finiteRecurring),
+              _phase('P1M', 399000000),
+            ], offer: 'plus-trial'),
         ],
       ),
     );

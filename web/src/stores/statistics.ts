@@ -1,6 +1,6 @@
 /** Статистика покупок с сервера. */
 import { defineStore } from 'pinia';
-import { computed, ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
 import { pora } from '../api/pora';
 import type { BriefItem, Item, PopularProduct } from '../api/types';
 
@@ -26,7 +26,9 @@ export const useStatistics = defineStore('statistics', () => {
   const logins = ref<string[]>([]);
   const brief = ref<BriefItem[]>([]);
   const loading = ref(false);
-  const failed = ref(false);
+  /** Почему не загрузилось. */
+  const problem = shallowRef<unknown>(null);
+  const failed = computed(() => problem.value !== null);
   const due = computed(() => dueSoon(popular.value));
   let request = 0;
 
@@ -39,7 +41,7 @@ export const useStatistics = defineStore('statistics', () => {
     if (top.status === 'fulfilled') popular.value = (top.value.items ?? []).sort((a, b) => b.quantity - a.quantity);
     if (times.status === 'fulfilled') logins.value = times.value['login-times'] ?? [];
     if (wishes.status === 'fulfilled') brief.value = wishes.value['brief-items'] ?? [];
-    failed.value = top.status === 'rejected' && !popular.value.length;
+    problem.value = top.status === 'rejected' && !popular.value.length ? top.reason : null;
     loading.value = false;
   }
 
@@ -50,8 +52,8 @@ export const useStatistics = defineStore('statistics', () => {
     logins.value = [];
     brief.value = [];
     loading.value = false;
-    failed.value = false;
+    problem.value = null;
   }
 
-  return { products, popular, logins, brief, loading, failed, due, load, $reset };
+  return { products, popular, logins, brief, loading, failed, problem, due, load, $reset };
 });

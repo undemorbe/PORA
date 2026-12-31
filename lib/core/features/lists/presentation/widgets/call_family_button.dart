@@ -28,14 +28,20 @@ class _CallFamilyButtonState extends State<CallFamilyButton> {
     if (!mounted) return;
     setState(() => _busy = false);
     final l = context.l10n;
-    final (message, type) = result.fold<(String, PoraSnackType)>(
-      (failure) => failure is RateLimitFailure
-          ? (l.callFamilyRecent, PoraSnackType.info)
-          : (l.callFamilyFailed, PoraSnackType.failure),
-      (notified) => notified > 0
-          ? (l.callFamilySent, PoraSnackType.success)
-          : (l.callFamilyNobody, PoraSnackType.info),
-    );
+    if (result.isLeft && result.left is! RateLimitFailure) {
+      PoraSnackbar.failure(
+        context,
+        result.left,
+        title: l.callFamilyFailed,
+        onRetry: _call,
+      );
+      return;
+    }
+    final (message, type) = switch (result) {
+      _ when result.isLeft => (l.callFamilyRecent, PoraSnackType.info),
+      _ when result.right > 0 => (l.callFamilySent, PoraSnackType.success),
+      _ => (l.callFamilyNobody, PoraSnackType.info),
+    };
     PoraSnackbar.show(context, message: message, type: type);
   }
 

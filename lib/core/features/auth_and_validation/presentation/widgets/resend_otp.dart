@@ -53,8 +53,14 @@ class _ResendOtpState extends State<ResendOtp> {
     super.dispose();
   }
 
+  // Высота одна и та же: отсчёт сменяется ссылкой без сдвига соседей.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 48),
+    child: Center(heightFactor: 1, child: _content(context)),
+  );
+
+  Widget _content(BuildContext context) {
     if (_isTapped) {
       return Text(
         context.l10n.sendAgainAfter(_secondsRemain),

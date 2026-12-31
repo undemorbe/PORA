@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -112,11 +113,18 @@ class _NotificationsPageState extends State<NotificationsPage> {
                   else if (store.items.isEmpty)
                     SliverFillRemaining(
                       hasScrollBody: false,
-                      child: PoraMessage(
-                        clip: PoraClip.bell,
-                        title: l.notificationsEmptyTitle,
-                        subtitle: l.notificationsEmptyBody,
-                      ),
+                      child: switch (store.failure) {
+                        final failure? => PoraFailureMessage(
+                          failure,
+                          title: l.errorNotifications,
+                          onRetry: store.load,
+                        ),
+                        null => PoraMessage(
+                          clip: PoraClip.bell,
+                          title: l.notificationsEmptyTitle,
+                          subtitle: l.notificationsEmptyBody,
+                        ),
+                      },
                     )
                   else
                     _GroupedList(store: store),
@@ -134,9 +142,14 @@ class _GroupedList extends StatelessWidget {
   const _GroupedList({required this.store});
   final NotificationsStore store;
 
-  /// Тап: помечаем прочитанным и роутим по payload (screen/list-id/item-id).
+  /// Тап: помечаем прочитанным и роутим по deeplink или payload (screen/list-id/item-id).
   Future<void> _open(NotificationEntity n) async {
     if (n.unread) await store.markRead(n.id);
+    final link = n.effectiveDeeplink;
+    if (link != null && link.isNotEmpty) {
+      await DeepLinkHandler.instance.handleDeeplink(link);
+      return;
+    }
     if (n.data.isNotEmpty) {
       await DeepLinkHandler.instance.handle(Map<String, dynamic>.from(n.data));
     }
@@ -236,6 +249,8 @@ class _SlidableRow extends StatelessWidget {
           body: notif.body ?? '',
           time: DateFormat.Hm().format(notif.receivedAt),
           unread: notif.unread,
+          deeplink: notif.effectiveDeeplink,
+          actionLabel: notif.actionLabel,
         ),
       ),
     );

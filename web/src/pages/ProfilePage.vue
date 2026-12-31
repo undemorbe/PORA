@@ -7,7 +7,8 @@ import { shrinkPhoto } from '../domain/photo';
 import { t } from '../i18n';
 import { nextPath } from '../router';
 import { useSession } from '../stores/session';
-import { errorText } from '../ui/feedback';
+import ErrorBlock from '../ui/ErrorBlock.vue';
+import { failureText, note, type Failure } from '../ui/failure';
 import PageHeader from '../ui/PageHeader.vue';
 import PersonAvatar from '../ui/PersonAvatar.vue';
 import { vFocus } from '../ui/focus';
@@ -19,7 +20,7 @@ const router = useRouter();
 const name = ref(props.editing ? (session.me?.name ?? '') : '');
 const photo = ref<Blob | null>(null);
 const preview = ref('');
-const error = ref('');
+const error = ref<Failure | null>(null);
 const busy = ref(false);
 if (props.editing && !session.me) void session.loadMe().then(() => (name.value ||= session.me?.name ?? ''), () => undefined);
 onBeforeUnmount(() => URL.revokeObjectURL(preview.value));
@@ -33,9 +34,9 @@ async function pick(event: Event): Promise<void> {
     photo.value = await shrinkPhoto(file);
     URL.revokeObjectURL(preview.value);
     preview.value = URL.createObjectURL(photo.value);
-    error.value = '';
+    error.value = null;
   } catch {
-    error.value = t('commonError');
+    error.value = { title: t('photoFailed'), hint: t('photoFailedHint') };
   }
 }
 
@@ -49,18 +50,18 @@ async function finish(): Promise<void> {
 
 async function save(): Promise<void> {
   if (!name.value.trim()) {
-    error.value = t('userCreateProfileNameRequired');
+    error.value = note('userCreateProfileNameRequired');
     return;
   }
   busy.value = true;
-  error.value = '';
+  error.value = null;
   try {
     if (name.value.trim() !== session.me?.name) await pora.updateMe({ name: name.value.trim() });
     if (photo.value) await pora.saveImage(photo.value);
     if (props.editing) await session.loadMe().catch(() => undefined);
     await finish();
   } catch (e) {
-    error.value = errorText(e, 'changeFailed');
+    error.value = failureText(e, 'changeFailed');
   } finally {
     busy.value = false;
   }
@@ -70,7 +71,7 @@ async function save(): Promise<void> {
 <template>
   <div class="page narrow" :class="{ welcome: !editing }">
     <PageHeader v-if="editing" up="/settings" :title="t('navProfile')" />
-    <form class="stack" @submit.prevent="save">
+    <form class="stack folds" @submit.prevent="save">
       <div v-if="!editing"><h1>{{ t('userCreateProfileTitle') }}</h1><p class="muted">{{ t('userCreateProfileSubtitle') }}</p></div>
       <label class="photo">
         <img v-if="preview" :src="preview" alt="" />
@@ -79,7 +80,7 @@ async function save(): Promise<void> {
         <input class="sr-only" type="file" accept="image/*" @change="pick" />
       </label>
       <input v-model="name" class="field" maxlength="60" autocomplete="name" :placeholder="t('userCreateProfileNameHint')" :aria-label="t('userCreateProfileNameHint')" v-focus="!editing" />
-      <p v-if="error" class="danger" role="alert">{{ error }}</p>
+      <ErrorBlock :failure="error" />
       <button class="btn primary" :disabled="busy || !ready">{{ editing ? t('save') : t('userCreateProfileNext') }}</button>
       <button v-if="!editing" class="btn text" type="button" :disabled="busy" @click="finish">{{ t('userCreateProfileSkip') }}</button>
     </form>
@@ -87,7 +88,7 @@ async function save(): Promise<void> {
 </template>
 
 <style scoped>
-.welcome { max-width: 440px; min-height: 100dvh; display: grid; align-content: center; }
+.welcome { max-width: 440px; min-height: 100dvh; padding-top: clamp(32px, 14dvh, 140px); }
 .photo { display: grid; justify-items: center; justify-self: center; cursor: pointer; }
 .photo img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
 .photo:focus-within .btn { outline: 3px solid var(--primary); }

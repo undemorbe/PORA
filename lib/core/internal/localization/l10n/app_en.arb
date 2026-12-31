@@ -31,10 +31,6 @@
     "@userCreateProfileNameRequired": {
         "description": "userCreateProfileNameRequired"
     },
-    "commonError": "Error",
-    "@commonError": {
-        "description": "commonError"
-    },
     "authEmailSubtitle": "Enter your email and we'll send a code.",
     "@authEmailSubtitle": {
         "description": "Subtitle of the email code screen in the app"
@@ -266,7 +262,7 @@
     "@familiesNoUrgent": {
         "description": "familiesNoUrgent"
     },
-    "errorDuringLoading": "Error while loading",
+    "errorDuringLoading": "Couldn’t load the data",
     "@errorDuringLoading": {
         "description": "errorDuringLoading"
     },
@@ -487,10 +483,6 @@
     "splashLoadingSlow": "Almost there…",
     "@splashLoadingSlow": {
         "description": "splashLoadingSlow"
-    },
-    "noInternet": "No internet connection",
-    "@noInternet": {
-        "description": "noInternet"
     },
     "@groupDeletionTitle": {
         "description": "groupDeletionTitle"
@@ -894,7 +886,7 @@
     "@supportSent": {
         "description": "supportSent"
     },
-    "supportFailed": "Couldn't send. Check your connection and try again",
+    "supportFailed": "Couldn’t send the message",
     "@supportFailed": {
         "description": "supportFailed"
     },
@@ -1190,7 +1182,7 @@
     "deleteAccountConfirmTitle": "Really delete your account?",
     "deleteAccountConfirmBody": "After 7 days the account and its data can’t be restored.",
     "deleteAccountScheduled": "Your account will be deleted in 7 days. Sign in again to cancel",
-    "deleteAccountFailed": "Couldn't delete the account. Check your connection and try again.",
+    "deleteAccountFailed": "Couldn’t delete the account",
     "@deleteAccountFailed": {
         "description": "deleteAccountFailed"
     },
@@ -1202,7 +1194,7 @@
     "@chatReportSent": {
         "description": "chatReportSent"
     },
-    "chatReportFailed": "Couldn't send the report. Try again later.",
+    "chatReportFailed": "Couldn’t send the report",
     "@chatReportFailed": {
         "description": "chatReportFailed"
     },
@@ -1218,11 +1210,11 @@
     "@groupDeleteOwnerOnly": {
         "description": "groupDeleteOwnerOnly"
     },
-    "groupDeleteFailed": "Couldn't delete the list. Try again.",
+    "groupDeleteFailed": "Couldn’t delete the list",
     "@groupDeleteFailed": {
         "description": "groupDeleteFailed"
     },
-    "groupLeaveFailed": "Couldn't leave the list. Try again.",
+    "groupLeaveFailed": "Couldn’t leave the list",
     "@groupLeaveFailed": {
         "description": "groupLeaveFailed"
     },
@@ -1326,8 +1318,8 @@
     "sharedList": "Shared list",
     "sharedListHint": "You can invite other people",
     "quickAddHint": "Milk 2 l, bread",
-    "quickAddFailed": "Couldn't add it. Try again",
-    "changeFailed": "Couldn't save. Try again",
+    "quickAddFailed": "Couldn’t add it",
+    "changeFailed": "Couldn’t save",
     "more": "More",
     "editItem": "Edit: {name}",
     "@editItem": {
@@ -1425,9 +1417,8 @@
     "setTripItems": "Water 2 l, Sandwiches, Fruit, Wet wipes, Snacks",
     "joinListTitle": "Invite code",
     "joinListHint": "The person inviting you finds it in the list menu under “Invite”.",
-    "joinListFailed": "That code didn't work. Check it and try again.",
+    "joinListFailed": "That invitation code didn’t work",
     "loadFailed": "Couldn't load your lists",
-    "otpInvalid": "That code didn't work. Check it and try again",
     "itemRemind": "Remind me",
     "notifyAboutItem": "Remind others",
     "homeWidgetEmpty": "No lists yet",
@@ -1521,8 +1512,6 @@
     "premiumHowAccountSub": "Sign in on a new device and Premium turns on by itself",
     "premiumHowPersonal": "Premium for you or your family",
     "premiumHowPersonalSub": "The family plan also covers the members of your family. Shared lists stay free for everyone on any plan",
-    "aiLimitReached": "You’ve reached today’s AI Pora limit. Come back tomorrow",
-    "aiPremiumRequired": "AI Pora is available with Premium",
     "periodDays": "{count, plural, =1{day} other{{count} days}}",
     "@periodDays": {
         "placeholders": {
@@ -1555,7 +1544,7 @@
     "weekMenuPeople": "Servings",
     "weekMenuGenerate": "Create menu",
     "weekMenuContinue": "Continue",
-    "weekMenuFailed": "The menu is not complete. Try to continue.",
+    "weekMenuFailed": "The menu isn’t complete",
     "weekMenuPortion": "Portion {size}",
     "@weekMenuPortion": {
         "placeholders": {
@@ -1759,8 +1748,7 @@
     "passwordWrong": "Wrong login or password",
     "passwordCurrentWrong": "The current password is wrong",
     "passwordLoginTaken": "This login is already taken",
-    "tooManyAttempts": "Too many attempts. Try again later",
-    "signInFailed": "Couldn't sign in. Check your connection and try again",
+    "signInFailed": "Couldn’t sign in",
     "passwordSettingsSubtitle": "Lets you sign in without a code",
     "passwordSaved": "Password saved",
     "quickSignInTitle": "Quick sign-in",
@@ -1813,7 +1801,6 @@
             }
         }
     },
-    "aiBudgetExceeded": "You’ve used up this month’s AI Pora allowance. It renews on the first day of next month",
     "insightsEntrySubtitle": "What you buy most and how often",
     "searchAddItem": "Add “{name}”",
     "@searchAddItem": {
@@ -1855,6 +1842,129 @@
         }
     },
     "premiumNoticeOtherGoogle": "This subscription belongs to another Google account. You can change the plan only from that account",
+    "premiumPopular": "Most popular",
     "legalTerms": "Terms of use",
-    "legalRights": "Copyright"
+    "legalRights": "Copyright",
+    "errorLine": "{title}. {hint}",
+    "@errorLine": {"placeholders": {"title": {"type": "String"}, "hint": {"type": "String"}}},
+    "errorNetwork": "No internet connection",
+    "errorNetworkHint": "Check your connection and try again",
+    "errorTimeout": "The server is taking too long",
+    "errorTimeoutHint": "Try again in a minute",
+    "errorServer": "Pora is temporarily unavailable",
+    "errorServerHint": "Try again in a couple of minutes",
+    "errorUnknown": "Something went wrong",
+    "errorUnknownHint": "Try again. If it doesn’t help, contact support",
+    "errorSession": "You need to sign in again",
+    "errorSessionHint": "Sign out and sign back in",
+    "errorForbidden": "You don’t have access",
+    "errorForbiddenHint": "Ask the list owner for access",
+    "errorNotFound": "This no longer exists",
+    "errorNotFoundHint": "Someone in the list may have deleted it",
+    "errorConflict": "This has already changed",
+    "errorConflictHint": "Refresh the screen and try again",
+    "errorInvalid": "Something is filled in incorrectly",
+    "errorInvalidHint": "Check the details and try again",
+    "errorFile": "The file is too large",
+    "errorFileHint": "Choose a smaller file",
+    "errorRate": "Too many attempts",
+    "errorRateHint": "Wait a little and try again",
+    "errorStorage": "Couldn’t save on this device",
+    "errorStorageHint": "Check the free space and restart the app",
+    "errorNotSaved": "This hasn’t been downloaded yet",
+    "errorNotSavedHint": "Connect to the internet to see it",
+    "errorListLimit": "You can’t create more lists",
+    "errorListLimitHint": "Delete a list you don’t need or choose a Premium plan",
+    "errorAiLimit": "You’ve reached today’s AI Pora limit",
+    "errorAiLimitHint": "You can continue tomorrow",
+    "errorAiBudget": "You’ve used up this month’s AI Pora allowance",
+    "errorAiBudgetHint": "It renews on the first of the month",
+    "errorAiDown": "AI Pora isn’t responding right now",
+    "errorAiKey": "The AI service rejected your key",
+    "errorAiKeyHint": "Check the key and balance in AI settings",
+    "errorPremium": "This is available with Premium",
+    "errorPremiumHint": "Choose a plan to continue",
+    "errorPlan": "This isn’t included in your plan",
+    "errorPlanHint": "Change your plan to continue",
+    "errorSeePlans": "See plans",
+    "errorPurchase": "Google Play didn’t confirm the purchase",
+    "errorPurchaseHint": "Wait a little and restore purchases",
+    "errorPurchaseTaken": "This subscription belongs to another Pora account",
+    "errorPurchaseTakenHint": "Sign in to the account you bought it with",
+    "errorBilling": "Payments are temporarily unavailable",
+    "errorRecipeLink": "This doesn’t look like a link",
+    "errorRecipeLinkHint": "Copy the full address of the recipe page",
+    "errorRecipePage": "The recipe page didn’t open",
+    "errorRecipePageHint": "Check the link or paste another one",
+    "errorRecipeEmpty": "No ingredients found on this page",
+    "errorRecipeEmptyHint": "Paste a link to a page with the full recipe",
+    "errorRecipeVideo": "Couldn’t read the recipe from this video",
+    "errorRecipeVideoHint": "Choose a video with ingredients in its description",
+    "errorCodeWrong": "That code didn’t work",
+    "errorCodeWrongHint": "Check it or request a new one",
+    "errorCodeExpired": "The code has expired",
+    "errorCodeExpiredHint": "Request a new code",
+    "errorPhone": "The phone number is incorrect",
+    "errorRecipePartly": "Some products weren’t added",
+    "errorRecipePartlyHint": "Check the list and add the missing ones",
+    "chatApplyRetryHint": "Tap the button again to finish",
+    "errorChatApply": "Some changes weren’t applied",
+    "errorNotify": "Couldn't send the notification",
+    "errorNotifications": "Couldn't load notifications",
+    "errorInviteCode": "Couldn't create the invitation",
+    "errorInviteCodeHint": "Check the code or ask for a new one",
+    "errorCodeSend": "Couldn't send the code",
+    "errorCodeSent": "Code sent again",
+    "friendsTitle": "Friends",
+    "friendsLoadFailed": "Couldn’t load your friends",
+    "friendsEmptyTitle": "Add your first friend",
+    "friendsEmptyHint": "You can invite friends to lists without links or codes and see how often they shop.",
+    "friendsIncomingTitle": "Friend requests",
+    "friendsInvitationsTitle": "List invitations",
+    "friendsInvitedBy": "Invited by {name}",
+    "@friendsInvitedBy": {"placeholders": {"name": {"type": "String"}}},
+    "friendsAccept": "Accept",
+    "friendsDecline": "Decline",
+    "friendsWeek": "Past week: {added} added, {bought} bought",
+    "@friendsWeek": {"placeholders": {"added": {"type": "int"}, "bought": {"type": "int"}}},
+    "friendsWeekNone": "Nothing in the past week",
+    "friendsSuggestionsTitle": "People from your lists",
+    "friendsAdd": "Add",
+    "friendsAddAsFriend": "Add as friend",
+    "friendsWaitingTitle": "Waiting for a reply",
+    "friendsCancelRequest": "Withdraw",
+    "friendsMyCode": "Your code",
+    "friendsMyCodeHint": "Send it to a friend. They enter it once, and you won’t need codes again.",
+    "friendsShareCode": "Share code",
+    "friendsShareText": "Add me as a friend in Pora: open Friends and enter {code}",
+    "@friendsShareText": {"placeholders": {"code": {"type": "String"}}},
+    "friendsAddTitle": "Add by code",
+    "friendsCodePlaceholder": "Friend’s code",
+    "friendsCodeWrong": "No one has this code",
+    "friendsRequestSent": "Request sent",
+    "friendsNowFriends": "You’re friends now",
+    "friendsRequestExists": "You’ve already sent a request or are friends",
+    "friendsOwnCode": "This is your own code",
+    "friendsOwnCodeHint": "Enter your friend’s code",
+    "friendsShareActivity": "Show friends my activity",
+    "friendsShareActivityHint": "Friends see how much you added and bought. Item names are visible only to people in your shared lists, who always see activity there.",
+    "friendsNoName": "No name",
+    "friendsInvite": "Invite to a list",
+    "friendsInviteTitle": "Invite friends",
+    "friendsInviteSent": "Invitation sent",
+    "friendsInviteExists": "Already invited or on the list",
+    "friendsAlreadyInList": "On the list",
+    "friendsNoSharedLists": "No shared lists yet",
+    "friendsRemove": "Remove friend",
+    "friendsRemoveTitle": "Remove this friend? Shared lists stay.",
+    "friendActivitySharedOnly": "Only lists you share are counted",
+    "friendActivityRecent": "Latest in shared lists",
+    "friendActivityRecentEmpty": "Nothing in shared lists yet",
+    "friendActivityAdded": "Added, {list}",
+    "@friendActivityAdded": {"placeholders": {"list": {"type": "String"}}},
+    "friendActivityBought": "Bought, {list}",
+    "@friendActivityBought": {"placeholders": {"list": {"type": "String"}}},
+    "friendActivityFailed": "Couldn’t load the activity",
+    "friendActivityClosed": "Activity is hidden",
+    "friendActivityClosedHint": "Only friends and people in shared lists can see it"
 }

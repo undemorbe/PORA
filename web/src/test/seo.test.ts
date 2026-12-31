@@ -1,7 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { initMetrika, reachMetrikaGoal, resetMetrikaForTest, trackMetrikaHit } from '../analytics/metrika';
+import { clearTokens } from '../api/client';
 import { captureAttribution, signUpAttribution } from '../domain/attribution';
 import { clearCookieConsent, cookieConsent, resetCookieConsentForTest, setCookieConsent } from '../domain/consent';
+import { router } from '../router';
 import CookieBanner from '../ui/CookieBanner.vue';
 import { syncRouteSeo } from '../ui/seo';
 import { open } from './helpers';
@@ -114,8 +116,13 @@ describe('Яндекс.Метрика и согласие на cookie', () => {
     resetCookieConsentForTest();
   });
 
-  it('не грузит Метрику без согласия пользователя', () => {
+  it('не грузит Метрику, пока на вопрос о cookie не ответили', () => {
     expect(initMetrika()).toBe(false);
+    expect(document.querySelector('script[src*="mc.yandex.ru"]')).toBeNull();
+    expect((window as unknown as { ym?: unknown }).ym).toBeUndefined();
+  });
+
+  it('не грузит Метрику при отказе («Только необходимые»)', () => {
     setCookieConsent('necessary');
     expect(initMetrika()).toBe(false);
     expect(document.querySelector('script[src*="mc.yandex.ru"]')).toBeNull();
@@ -150,9 +157,10 @@ describe('Яндекс.Метрика и согласие на cookie', () => {
         webvisor: true,
         clickmap: true,
         ecommerce: 'dataLayer',
+        referrer: document.referrer,
+        url: location.href,
         accurateTrackBounce: true,
         trackLinks: true,
-        defer: true,
       },
     ]);
 
@@ -161,9 +169,25 @@ describe('Яндекс.Метрика и согласие на cookie', () => {
 
     expect(calls[1]).toEqual([115977721, 'hit', '/about', { title: 'Pora', referer: `${ORIGIN}/` }]);
     expect(calls[2]).toEqual([115977721, 'reachGoal', 'session_start', { screen: 'GroupsRoute' }]);
+
+    // После отказа новые события не отправляются.
+    setCookieConsent('necessary');
+    trackMetrikaHit('/support');
+    reachMetrikaGoal('ai_chat_opened');
+    expect(calls).toHaveLength(3);
   });
 
-  it('CookieBanner скрывается при выборе и запускает Метрику при нажатии «Принять»', async () => {
+  it('редирект гостя с / на /about сохраняет параметры проверки _ym_status-check', async () => {
+    clearTokens();
+    await router.push('/?_ym_status-check=115977721&utm_source=yandex');
+    expect(router.currentRoute.value.path).toBe('/about');
+    expect(router.currentRoute.value.query).toEqual({
+      '_ym_status-check': '115977721',
+      utm_source: 'yandex',
+    });
+  });
+
+  it('CookieBanner скрывается при выборе и открывается заново после сброса', async () => {
     const page = await open(CookieBanner, '/about');
     await vi.waitFor(() => expect(page.find('.cookie-banner').exists()).toBe(true));
 
@@ -184,10 +208,12 @@ describe('Яндекс.Метрика и согласие на cookie', () => {
 });
 
 describe('CSP в nginx.conf для Яндекс.Метрики', () => {
-  it('разрешает mc.yandex.ru без unsafe-inline', () => {
+  it('разрешает mc.yandex.ru и yastatic.net без unsafe-inline в script-src', () => {
     const conf = readFileSync('nginx.conf', 'utf8');
-    expect(conf).toContain('https://mc.yandex.ru');
-    expect(conf).not.toContain('unsafe-inline');
+    const scriptSrc = conf.match(/script-src[^;]+/)?.[0] ?? '';
+    expect(scriptSrc).toContain('https://mc.yandex.ru');
+    expect(scriptSrc).toContain('https://yastatic.net');
+    expect(scriptSrc).not.toContain('unsafe-inline');
     expect(conf).toContain('strict-origin-when-cross-origin');
   });
 });

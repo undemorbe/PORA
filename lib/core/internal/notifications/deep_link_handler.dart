@@ -6,34 +6,37 @@ import 'package:pora/core/internal/notifications/shopping_trip_service.dart';
 import 'package:pora/core/internal/router/app_router.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/router/guard/auth_state.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-/// Роутит push-payload (`RemoteMessage.data`) в auto_route.
+/// Роутит push-payload (`RemoteMessage.data`) и deeplink-строки в auto_route
+/// или внешний браузер.
 ///
 /// Payload contract (backend кладёт в data):
 ///   ```
 ///   {
 ///     "type": "urgent",           // тип события (только для UI-эмодзи/цвета)
 ///     "screen": "notifications",  // куда роутить
+///     "deeplink": "week_menu",    // опциональный deeplink или https:// URL
 ///     "family-id": "...",         // опционально
 ///     "list-id": "...",           // требуется для screen=list
 ///     "entry": "add" | "shop",    // только из быстрых действий, см. ListEntry
 ///     "item-id": "..."            // опционально, будущее (ItemDetail)
 ///   }
 ///   ```
-/// Reminder и обычные notifications имеют одинаковый `data` — отличаются
-/// только `title`/`body`, поэтому обрабатываются одним кодом.
-///
-/// Supported `screen` values:
+/// Supported `screen` / `deeplink` values:
 ///   - `notifications` → NotificationsRoute
 ///   - `predictions` / `pora` → PredictionsRoute (tab)
-///   - `order` → OrderRoute (tab)
 ///   - `settings` / `profile` → SettingsRoute (tab)
-///   - `families` → FamiliesRoute (tab)
-///   - `list` → ListRoute(listId=data['list-id'])
-///
-/// Cold-start: пока пользователь не залогинен или не открыт главный экран
-/// (splash заменил бы наш route), payload лежит в [_pending] и раскрывается
-/// через [flushPending].
+///   - `families` → GroupsRoute (tab)
+///   - `premium` → PremiumRoute
+///   - `week_menu` → WeekMenuRoute
+///   - `insights` → InsightsRoute
+///   - `recipe` → RecipeImportRoute
+///   - `help` → HelpRoute
+///   - `friends` → FriendsRoute
+///   - `list` / `list:<id>` → ListRoute(listId)
+///   - `pora://<screen>` → соответствующий экран
+///   - `https://...` / `http://...` → внешний браузер
 class DeepLinkHandler {
   DeepLinkHandler._();
   static final DeepLinkHandler instance = DeepLinkHandler._();
@@ -53,9 +56,48 @@ class DeepLinkHandler {
     });
   }
 
+  /// Открывает deeplink-строку (`premium`, `list:<id>`, `pora://...`, `https://...`).
+  Future<void> handleDeeplink(String raw) async {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return;
+
+    final lower = trimmed.toLowerCase();
+    if (lower.startsWith('https://') || lower.startsWith('http://')) {
+      final uri = Uri.tryParse(trimmed);
+      if (uri != null) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
+      return;
+    }
+
+    var target = trimmed;
+    if (lower.startsWith('pora://')) {
+      target = trimmed
+          .substring('pora://'.length)
+          .replaceAll(RegExp(r'^/+|/+$'), '');
+    }
+
+    if (target.toLowerCase().startsWith('list:')) {
+      final listId = target.substring('list:'.length).trim();
+      await handle({'screen': 'list', 'list-id': listId});
+      return;
+    }
+
+    await handle({'screen': target.toLowerCase()});
+  }
+
   /// Основная точка. Вызывается из NotificationService.
   Future<void> handle(Map<String, dynamic> data) async {
     if (data.isEmpty) return;
+
+    final rawDeeplink = data['deeplink']?.toString().trim();
+    if (rawDeeplink != null &&
+        rawDeeplink.isNotEmpty &&
+        (rawDeeplink.toLowerCase().startsWith('https://') ||
+            rawDeeplink.toLowerCase().startsWith('http://'))) {
+      await handleDeeplink(rawDeeplink);
+      return;
+    }
 
     final auth = _tryGet<AuthState>();
     final router = _tryGet<AppRouter>();
@@ -99,6 +141,29 @@ class DeepLinkHandler {
         return;
       case 'families':
         await _openTab(router, const GroupsRoute());
+        return;
+      case 'premium':
+        await router.push(PremiumRoute());
+        return;
+      case 'week_menu':
+        await router.push(const WeekMenuRoute());
+        return;
+      case 'insights':
+        await router.push(const InsightsRoute());
+        return;
+      case 'recipe':
+        final listId = (data['list-id'] ?? data['listId'])?.toString();
+        if (listId != null && listId.isNotEmpty) {
+          await router.push(RecipeImportRoute(lid: listId));
+        } else {
+          await _openTab(router, const GroupsRoute());
+        }
+        return;
+      case 'help':
+        await router.push(const HelpRoute());
+        return;
+      case 'friends':
+        await router.push(const FriendsRoute());
         return;
       case 'list':
         // Контракт backend: ключ `list-id` (hyphen).

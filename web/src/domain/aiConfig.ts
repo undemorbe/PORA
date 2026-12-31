@@ -39,6 +39,9 @@ export const aiConfig = {
   },
 };
 
+/** Ключ неверный, без денег или без доступа к выбранной модели. */
+const REFUSED = [401, 402, 403, 404];
+
 async function openRouter(key: string, body: object): Promise<Completion> {
   let res: Response;
   try {
@@ -50,6 +53,6 @@ async function openRouter(key: string, body: object): Promise<Completion> {
   } catch {
     throw new ApiError(0, 'NETWORK', 'network');
   }
-  if (!res.ok) throw new ApiError(res.status, 'AI_UNAVAILABLE', res.statusText);
+  if (!res.ok) throw new ApiError(res.status, REFUSED.includes(res.status) ? 'AI_KEY' : res.status === 429 ? 'TOO_MANY_REQUESTS' : 'AI_UNAVAILABLE', res.statusText);
   return res.json();
 }

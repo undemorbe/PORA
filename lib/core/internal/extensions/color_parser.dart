@@ -14,6 +14,10 @@ Color memberColor(MemberEntity? member, int index) {
   return _parseHex(member.colorCode) ?? _fallback[index % _fallback.length];
 }
 
+/// Цвет аватара того, у кого нет цвета из общего списка: всегда один и тот же.
+Color personColor(String userId) =>
+    _fallback[userId.codeUnits.fold(0, (a, b) => a + b) % _fallback.length];
+
 Color? _parseHex(String raw) {
   var s = raw.replaceAll('#', '').trim();
   if (s.length == 6) s = 'FF$s';

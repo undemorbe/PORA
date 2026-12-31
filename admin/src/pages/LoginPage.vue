@@ -80,7 +80,7 @@ async function submit() {
 
       <label v-if="!challenge" class="field">
         <span>Почта</span>
-        <input v-model="email" class="input" type="email" autocomplete="email" required :disabled="codeSent" />
+        <input v-model="email" class="input" type="email" maxlength="254" autocomplete="email" required :disabled="codeSent" />
       </label>
 
       <template v-if="challenge?.secret && challenge['setup-url']">
@@ -94,6 +94,7 @@ async function submit() {
         <input
           v-model="code"
           class="input"
+          maxlength="32"
           autocomplete="one-time-code"
           :inputmode="challenge && !challenge.secret ? 'text' : 'numeric'"
           required

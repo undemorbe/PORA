@@ -36,9 +36,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Et si vous nous disiez votre prénom ?';
 
   @override
-  String get commonError => 'Erreur';
-
-  @override
   String get authEmailSubtitle =>
       'Saisissez votre e-mail, nous enverrons un code.';
 
@@ -233,7 +230,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get familiesNoUrgent => 'Rien d’urgent';
 
   @override
-  String get errorDuringLoading => 'Erreur lors du chargement';
+  String get errorDuringLoading => 'Impossible de charger les données';
 
   @override
   String get familiesCreate => 'Créer';
@@ -395,9 +392,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get splashLoadingSlow => 'Presque terminé…';
-
-  @override
-  String get noInternet => 'Pas de connexion Internet';
 
   @override
   String get groupDeletionTitle =>
@@ -738,8 +732,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supportSent => 'Message envoyé — nous vous répondrons bientôt';
 
   @override
-  String get supportFailed =>
-      'Échec de l\'envoi. Vérifiez votre connexion et réessayez';
+  String get supportFailed => 'Impossible d’envoyer le message';
 
   @override
   String get feedbackKindProblem => 'Problème';
@@ -964,8 +957,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre compte sera supprimé dans 7 jours. Reconnectez-vous pour annuler';
 
   @override
-  String get deleteAccountFailed =>
-      'Impossible de supprimer le compte. Vérifiez votre connexion et réessayez.';
+  String get deleteAccountFailed => 'Impossible de supprimer le compte';
 
   @override
   String get chatReportAi => 'Signaler';
@@ -974,8 +966,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatReportSent => 'Merci, nous allons examiner cette réponse.';
 
   @override
-  String get chatReportFailed =>
-      'Impossible d’envoyer le signalement. Réessayez plus tard.';
+  String get chatReportFailed => 'Impossible d’envoyer le signalement';
 
   @override
   String get aiDisclaimer =>
@@ -989,11 +980,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Seul le propriétaire peut supprimer cette liste';
 
   @override
-  String get groupDeleteFailed =>
-      'Impossible de supprimer la liste. Réessayez.';
+  String get groupDeleteFailed => 'Impossible de supprimer la liste';
 
   @override
-  String get groupLeaveFailed => 'Impossible de quitter la liste. Réessayez.';
+  String get groupLeaveFailed => 'Impossible de quitter la liste';
 
   @override
   String get listNoProductsTitle => 'Aucun produit pour l’instant';
@@ -1091,10 +1081,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickAddHint => 'Lait 2 l, pain';
 
   @override
-  String get quickAddFailed => 'Ajout impossible. Réessayez';
+  String get quickAddFailed => 'Ajout impossible';
 
   @override
-  String get changeFailed => 'Enregistrement impossible. Réessayez';
+  String get changeFailed => 'Enregistrement impossible';
 
   @override
   String get more => 'Plus';
@@ -1262,14 +1252,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La personne qui vous invite le trouve dans le menu de la liste, « Inviter ».';
 
   @override
-  String get joinListFailed =>
-      'Ce code ne fonctionne pas. Vérifiez-le et réessayez.';
+  String get joinListFailed => 'Ce code d’invitation n’est pas valide';
 
   @override
   String get loadFailed => 'Impossible de charger vos listes';
-
-  @override
-  String get otpInvalid => 'Ce code est incorrect. Vérifiez-le et réessayez';
 
   @override
   String get itemRemind => 'Me le rappeler';
@@ -1422,13 +1408,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le forfait familial couvre aussi les membres de votre famille. Les listes partagées restent gratuites avec tous les forfaits';
 
   @override
-  String get aiLimitReached =>
-      'Limite quotidienne d’AI Pora atteinte. Revenez demain';
-
-  @override
-  String get aiPremiumRequired => 'AI Pora est disponible avec Premium';
-
-  @override
   String periodDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1486,7 +1465,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get weekMenuContinue => 'Continuer';
 
   @override
-  String get weekMenuFailed => 'Le menu est incomplet. Essayez de continuer.';
+  String get weekMenuFailed => 'Le menu n’est pas complet';
 
   @override
   String weekMenuPortion(String size) {
@@ -1922,11 +1901,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get passwordLoginTaken => 'Cet identifiant est déjà pris';
 
   @override
-  String get tooManyAttempts => 'Trop de tentatives. Réessayez plus tard';
-
-  @override
-  String get signInFailed =>
-      'Connexion impossible. Vérifiez votre réseau et réessayez';
+  String get signInFailed => 'Connexion impossible';
 
   @override
   String get passwordSettingsSubtitle => 'Pour se connecter sans code';
@@ -2007,10 +1982,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get aiBudgetExceeded =>
-      'Le quota AI Pora de ce mois est épuisé. Il sera renouvelé le premier jour du mois prochain';
-
-  @override
   String get insightsEntrySubtitle =>
       'Ce que vous achetez le plus et à quelle fréquence';
 
@@ -2064,8 +2035,392 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet abonnement est lié à un autre compte Google. Le forfait ne peut être changé que depuis ce compte';
 
   @override
+  String get premiumPopular => 'Le plus populaire';
+
+  @override
   String get legalTerms => 'Conditions d’utilisation';
 
   @override
   String get legalRights => 'Droits d’auteur';
+
+  @override
+  String errorLine(String title, String hint) {
+    return '$title. $hint';
+  }
+
+  @override
+  String get errorNetwork => 'Pas de connexion internet';
+
+  @override
+  String get errorNetworkHint => 'Vérifiez votre connexion et réessayez';
+
+  @override
+  String get errorTimeout => 'Le serveur met trop de temps à répondre';
+
+  @override
+  String get errorTimeoutHint => 'Réessayez dans une minute';
+
+  @override
+  String get errorServer => 'Pora est momentanément indisponible';
+
+  @override
+  String get errorServerHint => 'Réessayez dans quelques minutes';
+
+  @override
+  String get errorUnknown => 'Un problème est survenu';
+
+  @override
+  String get errorUnknownHint =>
+      'Réessayez. Si cela ne suffit pas, écrivez à l’assistance';
+
+  @override
+  String get errorSession => 'Vous devez vous reconnecter';
+
+  @override
+  String get errorSessionHint => 'Déconnectez-vous puis reconnectez-vous';
+
+  @override
+  String get errorForbidden => 'Accès refusé';
+
+  @override
+  String get errorForbiddenHint =>
+      'Demandez l’accès au propriétaire de la liste';
+
+  @override
+  String get errorNotFound => 'Cet élément n’existe plus';
+
+  @override
+  String get errorNotFoundHint => 'Un membre l’a peut-être supprimé';
+
+  @override
+  String get errorConflict => 'Les données ont déjà changé';
+
+  @override
+  String get errorConflictHint => 'Actualisez l’écran et réessayez';
+
+  @override
+  String get errorInvalid => 'Une information est incorrecte';
+
+  @override
+  String get errorInvalidHint => 'Vérifiez les informations et réessayez';
+
+  @override
+  String get errorFile => 'Le fichier est trop volumineux';
+
+  @override
+  String get errorFileHint => 'Choisissez un fichier plus petit';
+
+  @override
+  String get errorRate => 'Trop de tentatives';
+
+  @override
+  String get errorRateHint => 'Patientez un peu et réessayez';
+
+  @override
+  String get errorStorage => 'Enregistrement impossible sur l’appareil';
+
+  @override
+  String get errorStorageHint =>
+      'Vérifiez l’espace libre et relancez l’application';
+
+  @override
+  String get errorNotSaved => 'Ces données ne sont pas encore téléchargées';
+
+  @override
+  String get errorNotSavedHint => 'Connectez-vous à internet pour les voir';
+
+  @override
+  String get errorListLimit => 'Vous ne pouvez plus créer de listes';
+
+  @override
+  String get errorListLimitHint =>
+      'Supprimez une liste ou choisissez une offre Premium';
+
+  @override
+  String get errorAiLimit => 'La limite d’AI Pora du jour est atteinte';
+
+  @override
+  String get errorAiLimitHint => 'Vous pourrez continuer demain';
+
+  @override
+  String get errorAiBudget => 'La limite d’AI Pora du mois est atteinte';
+
+  @override
+  String get errorAiBudgetHint => 'Elle sera renouvelée le premier du mois';
+
+  @override
+  String get errorAiDown => 'AI Pora ne répond pas pour le moment';
+
+  @override
+  String get errorAiKey => 'Le service d’IA a refusé votre clé';
+
+  @override
+  String get errorAiKeyHint =>
+      'Vérifiez la clé et le solde dans les réglages IA';
+
+  @override
+  String get errorPremium => 'Disponible avec Premium';
+
+  @override
+  String get errorPremiumHint => 'Choisissez une offre pour continuer';
+
+  @override
+  String get errorPlan => 'Non inclus dans votre offre';
+
+  @override
+  String get errorPlanHint => 'Changez d’offre pour continuer';
+
+  @override
+  String get errorSeePlans => 'Voir les offres';
+
+  @override
+  String get errorPurchase => 'Google Play n’a pas confirmé l’achat';
+
+  @override
+  String get errorPurchaseHint => 'Patientez un peu et restaurez les achats';
+
+  @override
+  String get errorPurchaseTaken =>
+      'Cet abonnement est lié à un autre compte Pora';
+
+  @override
+  String get errorPurchaseTakenHint =>
+      'Connectez-vous au compte utilisé pour l’achat';
+
+  @override
+  String get errorBilling => 'Le paiement est momentanément indisponible';
+
+  @override
+  String get errorRecipeLink => 'Ce lien ne semble pas valide';
+
+  @override
+  String get errorRecipeLinkHint =>
+      'Copiez l’adresse complète de la page de la recette';
+
+  @override
+  String get errorRecipePage => 'La page de la recette ne s’ouvre pas';
+
+  @override
+  String get errorRecipePageHint => 'Vérifiez le lien ou collez-en un autre';
+
+  @override
+  String get errorRecipeEmpty => 'Aucun ingrédient trouvé sur cette page';
+
+  @override
+  String get errorRecipeEmptyHint =>
+      'Collez le lien d’une page avec la recette complète';
+
+  @override
+  String get errorRecipeVideo => 'Impossible de lire la recette de cette vidéo';
+
+  @override
+  String get errorRecipeVideoHint =>
+      'Choisissez une vidéo avec les ingrédients en description';
+
+  @override
+  String get errorCodeWrong => 'Ce code n’est pas valide';
+
+  @override
+  String get errorCodeWrongHint => 'Vérifiez-le ou demandez-en un nouveau';
+
+  @override
+  String get errorCodeExpired => 'Ce code a expiré';
+
+  @override
+  String get errorCodeExpiredHint => 'Demandez un nouveau code';
+
+  @override
+  String get errorPhone => 'Le numéro de téléphone est incorrect';
+
+  @override
+  String get errorRecipePartly => 'Certains produits n’ont pas été ajoutés';
+
+  @override
+  String get errorRecipePartlyHint =>
+      'Vérifiez la liste et ajoutez ceux qui manquent';
+
+  @override
+  String get chatApplyRetryHint =>
+      'Appuyez à nouveau sur le bouton pour terminer';
+
+  @override
+  String get errorChatApply =>
+      'Certaines modifications n’ont pas été appliquées';
+
+  @override
+  String get errorNotify => 'Impossible d\'envoyer la notification';
+
+  @override
+  String get errorNotifications => 'Impossible de charger les notifications';
+
+  @override
+  String get errorInviteCode => 'Impossible de créer l\'invitation';
+
+  @override
+  String get errorInviteCodeHint =>
+      'Vérifiez le code ou demandez-en un nouveau';
+
+  @override
+  String get errorCodeSend => 'Impossible d\'envoyer le code';
+
+  @override
+  String get errorCodeSent => 'Code renvoyé';
+
+  @override
+  String get friendsTitle => 'Amis';
+
+  @override
+  String get friendsLoadFailed => 'Impossible de charger vos amis';
+
+  @override
+  String get friendsEmptyTitle => 'Ajoutez votre premier ami';
+
+  @override
+  String get friendsEmptyHint =>
+      'Invitez vos amis dans vos listes sans lien ni code et voyez à quelle fréquence ils font les courses.';
+
+  @override
+  String get friendsIncomingTitle => 'Demandes d’ami';
+
+  @override
+  String get friendsInvitationsTitle => 'Invitations à des listes';
+
+  @override
+  String friendsInvitedBy(String name) {
+    return 'Invitation de $name';
+  }
+
+  @override
+  String get friendsAccept => 'Accepter';
+
+  @override
+  String get friendsDecline => 'Refuser';
+
+  @override
+  String friendsWeek(int added, int bought) {
+    return '7 derniers jours : $added ajoutés, $bought achetés';
+  }
+
+  @override
+  String get friendsWeekNone => 'Rien ces 7 derniers jours';
+
+  @override
+  String get friendsSuggestionsTitle => 'Dans vos listes';
+
+  @override
+  String get friendsAdd => 'Ajouter';
+
+  @override
+  String get friendsAddAsFriend => 'Ajouter en ami';
+
+  @override
+  String get friendsWaitingTitle => 'En attente de réponse';
+
+  @override
+  String get friendsCancelRequest => 'Retirer';
+
+  @override
+  String get friendsMyCode => 'Votre code';
+
+  @override
+  String get friendsMyCodeHint =>
+      'Envoyez-le à un ami. Il le saisit une fois, ensuite plus besoin de code.';
+
+  @override
+  String get friendsShareCode => 'Partager le code';
+
+  @override
+  String friendsShareText(String code) {
+    return 'Ajoutez-moi en ami sur Pora : « Amis », code $code';
+  }
+
+  @override
+  String get friendsAddTitle => 'Ajouter avec un code';
+
+  @override
+  String get friendsCodePlaceholder => 'Code de votre ami';
+
+  @override
+  String get friendsCodeWrong => 'Ce code n’existe pas';
+
+  @override
+  String get friendsRequestSent => 'Demande envoyée';
+
+  @override
+  String get friendsNowFriends => 'Vous êtes maintenant amis';
+
+  @override
+  String get friendsRequestExists =>
+      'Demande déjà envoyée ou vous êtes déjà amis';
+
+  @override
+  String get friendsOwnCode => 'C’est votre propre code';
+
+  @override
+  String get friendsOwnCodeHint => 'Saisissez le code de votre ami';
+
+  @override
+  String get friendsShareActivity => 'Montrer mon activité à mes amis';
+
+  @override
+  String get friendsShareActivityHint =>
+      'Vos amis voient combien d’articles vous ajoutez et achetez. Les noms ne sont visibles que des membres de vos listes partagées, qui y voient toujours l’activité.';
+
+  @override
+  String get friendsNoName => 'Sans nom';
+
+  @override
+  String get friendsInvite => 'Inviter dans une liste';
+
+  @override
+  String get friendsInviteTitle => 'Inviter des amis';
+
+  @override
+  String get friendsInviteSent => 'Invitation envoyée';
+
+  @override
+  String get friendsInviteExists => 'Déjà invité ou membre de la liste';
+
+  @override
+  String get friendsAlreadyInList => 'Dans la liste';
+
+  @override
+  String get friendsNoSharedLists => 'Aucune liste partagée pour l’instant';
+
+  @override
+  String get friendsRemove => 'Retirer des amis';
+
+  @override
+  String get friendsRemoveTitle =>
+      'Retirer cet ami ? Les listes partagées restent.';
+
+  @override
+  String get friendActivitySharedOnly =>
+      'Seules vos listes partagées sont comptées';
+
+  @override
+  String get friendActivityRecent => 'Récemment dans vos listes partagées';
+
+  @override
+  String get friendActivityRecentEmpty => 'Rien dans vos listes partagées';
+
+  @override
+  String friendActivityAdded(String list) {
+    return 'Ajouté, $list';
+  }
+
+  @override
+  String friendActivityBought(String list) {
+    return 'Acheté, $list';
+  }
+
+  @override
+  String get friendActivityFailed => 'Impossible de charger l’activité';
+
+  @override
+  String get friendActivityClosed => 'Activité masquée';
+
+  @override
+  String get friendActivityClosedHint =>
+      'Seuls les amis et les membres des listes partagées la voient';
 }

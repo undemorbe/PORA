@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:pora/core/internal/widgets/pora_error.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -60,15 +62,14 @@ class _PasswordSettingsPageState extends State<PasswordSettingsPage> {
     if (!mounted) return;
     final l = context.l10n;
     if (failure != null) {
-      PoraSnackbar.show(
+      PoraSnackbar.failureText(
         context,
-        message: passwordFailureText(
+        passwordFailureText(
           l,
           failure,
           rejected: l.passwordCurrentWrong,
           fallback: l.changeFailed,
         ),
-        type: PoraSnackType.failure,
       );
       return;
     }
@@ -105,13 +106,10 @@ class _PasswordSettingsPageState extends State<PasswordSettingsPage> {
 
   Widget _body(BuildContext context) {
     final l = context.l10n;
-    if (_store.loadFailure != null) {
-      return Column(
-        children: [
-          Text(l.commonError, style: PoraText.body),
-          const SizedBox(height: PoraSpacing.lg),
-          PoraOutlineButton(label: l.retry, onPressed: _load),
-        ],
+    if (_store.loadFailure case final failure?) {
+      return PoraErrorCard(
+        FailureText.of(l, failure, title: l.errorDuringLoading),
+        onRetry: _load,
       );
     }
     if (_store.login == null) {

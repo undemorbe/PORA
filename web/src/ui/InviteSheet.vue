@@ -3,14 +3,22 @@ import qrcode from 'qrcode-generator';
 import { computed, ref } from 'vue';
 import { pora } from '../api/pora';
 import { t } from '../i18n';
+import { useFriends } from '../stores/friends';
+import { useGroups } from '../stores/groups';
 import AppSheet from './AppSheet.vue';
 import ProductArt from './ProductArt.vue';
-import { errorText, showToast } from './feedback';
+import ErrorBlock from './ErrorBlock.vue';
+import { failureText, type Failure } from './failure';
+import { friendName } from './friendActions';
+import InviteButton from './InviteButton.vue';
+import PersonRow from './PersonRow.vue';
+import { copyText, shareOrCopy } from './share';
 
 const props = defineProps<{ family: string }>();
 defineEmits<{ close: [] }>();
+const friends = useFriends();
 const link = ref<{ 'link-code': string; 'link-url': string } | null>(null);
-const error = ref('');
+const error = ref<Failure | null>(null);
 
 /** Продукты по углам: заходят только на пустое поле вокруг кода. */
 const CORNERS = ['banana', 'milk', 'bread', 'tomato'];
@@ -41,38 +49,33 @@ const qr = computed(() => {
 });
 
 async function load(): Promise<void> {
-  error.value = '';
+  error.value = null;
   try {
     link.value = await pora.inviteLink(props.family);
   } catch (e) {
-    error.value = errorText(e);
+    error.value = failureText(e, 'errorInviteCode');
   }
 }
 
-async function copy(text: string): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast(t('householdCopyCode'));
-  } catch {
-    showToast(text);
-  }
-}
-
-async function share(): Promise<void> {
-  const url = link.value!['link-url'];
-  if (!navigator.share) return copy(url);
-  await navigator.share({ url }).catch((e: Error) => (e.name === 'AbortError' ? undefined : copy(url)));
-}
+const share = (url: string) => shareOrCopy({ url }, url);
 void load();
+// Без друзей остаются ссылка и код: их хватает, чтобы пригласить.
+void friends.load();
+// Кто уже в списке, видно из списков; по прямой ссылке их ещё нет.
+const groups = useGroups();
+if (!groups.loaded) void groups.load();
 </script>
 
 <template>
   <AppSheet :title="t('householdInviteTitle')" @close="$emit('close')">
+    <section v-if="friends.overview?.friends.length" class="stack friends">
+      <h3>{{ t('friendsInviteTitle') }}</h3>
+      <ul class="rows">
+        <li v-for="f in friends.overview.friends" :key="f.user.id"><PersonRow :user="f.user"><InviteButton :friend="f" :family="family" :label="friendName(f.user)" /></PersonRow></li>
+      </ul>
+    </section>
     <p class="muted">{{ t('householdInviteDescription') }}</p>
-    <div v-if="error" class="stack">
-      <p class="danger" role="alert">{{ error }}</p>
-      <button class="btn" type="button" @click="load">{{ t('retry') }}</button>
-    </div>
+    <ErrorBlock v-if="error" :failure="error" :retry="load" />
     <div v-else-if="!link || !qr" class="spinner" role="status" />
     <template v-else>
       <div class="frame">
@@ -90,14 +93,15 @@ void load();
       </div>
       <div class="card row">
         <span class="grow"><span class="small muted">{{ t('householdInviteCodeLabel') }}</span><br /><b class="code">{{ link['link-code'] }}</b></span>
-        <button class="btn text" type="button" @click="copy(link['link-code'])">{{ t('householdCopyPill') }}</button>
+        <button class="btn text" type="button" @click="copyText(link['link-code'])">{{ t('householdCopyPill') }}</button>
       </div>
-      <button class="btn primary" type="button" @click="share">{{ t('householdShareLink') }}</button>
+      <button class="btn primary" type="button" @click="share(link['link-url'])">{{ t('householdShareLink') }}</button>
     </template>
   </AppSheet>
 </template>
 
 <style scoped>
+.friends { gap: 8px; }
 .frame { position: relative; display: grid; place-items: center; width: 264px; aspect-ratio: 1; margin: 12px auto; border-radius: 24px; background: var(--primary-tint); }
 /* Белая подложка и тёмные точки в обеих темах — иначе камера код не считает. */
 .plate { position: relative; display: grid; place-items: center; width: 228px; aspect-ratio: 1; border-radius: 24px; background: #fff; }

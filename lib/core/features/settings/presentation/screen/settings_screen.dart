@@ -1,3 +1,6 @@
+import 'package:pora/core/internal/widgets/pora_snackbar.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kReleaseMode;
@@ -20,9 +23,11 @@ import 'package:pora/core/internal/feedback/app_feedback.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/under_bar_inset.dart';
 import 'package:pora/core/internal/widgets/pora_rows_card.dart';
 import 'package:pora/core/internal/widgets/pora_setting_row.dart';
 import 'package:talker_flutter/talker_flutter.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
 /// Профиль и все настройки на одном экране.
@@ -77,10 +82,17 @@ class _SettingsPageState extends State<SettingsPage> {
     final messenger = ScaffoldMessenger.of(context);
     final l = context.l10n;
     final ok = await settingsStore.deleteAccount();
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(ok ? l.deleteAccountScheduled : l.deleteAccountFailed),
-      ),
+    PoraSnackbar.showOn(
+      messenger,
+      message: ok
+          ? l.deleteAccountScheduled
+          : FailureText.of(
+              l,
+              settingsStore.failure ??
+                  const UnexpectedFailure('account is not deleted'),
+              title: l.deleteAccountFailed,
+            ).line(l),
+      type: ok ? PoraSnackType.success : PoraSnackType.failure,
     );
   }
 
@@ -126,11 +138,11 @@ class _SettingsPageState extends State<SettingsPage> {
           child: RefreshIndicator.adaptive(
             onRefresh: settingsStore.getUserMe,
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 PoraSpacing.lg,
                 PoraSpacing.sm,
                 PoraSpacing.lg,
-                PoraSpacing.xxl,
+                PoraSpacing.xxl + underBarInset(context),
               ),
               children: [
                 Text(l.navProfile, style: PoraText.display),
@@ -159,20 +171,28 @@ class _SettingsPageState extends State<SettingsPage> {
                 const SizedBox(height: PoraSpacing.lg),
                 PoraRowsCard(
                   children: [
+                    PoraSettingRow(
+                      icon: PhosphorIconsRegular.usersThree,
+                      label: l.friendsTitle,
+                      trailing: const PoraChevron(),
+                      onTap: () => context.router.push(const FriendsRoute()),
+                    ),
                     Observer(
                       builder: (_) {
                         final status = GetIt.I<SubscriptionStore>().status;
-                        return PoraSettingRow(
-                          icon: PhosphorIconsRegular.crown,
-                          label: l.premiumTitle,
-                          subtitle: status == null
-                              ? null
-                              : status.premium
-                              ? l.premiumActive
-                              : l.premiumSettingsSubtitle,
-                          trailing: const PoraChevron(),
-                          onTap: () => context.router.push(
-                            PremiumRoute(source: 'settings'),
+                        return SoftSize(
+                          child: PoraSettingRow(
+                            icon: PhosphorIconsRegular.crown,
+                            label: l.premiumTitle,
+                            subtitle: status == null
+                                ? null
+                                : status.premium
+                                ? l.premiumActive
+                                : l.premiumSettingsSubtitle,
+                            trailing: const PoraChevron(),
+                            onTap: () => context.router.push(
+                              PremiumRoute(source: 'settings'),
+                            ),
                           ),
                         );
                       },
@@ -244,8 +264,15 @@ class _SettingsPageState extends State<SettingsPage> {
                       label: l.supportMessage,
                       onTap: () => showSupportMessageSheet(
                         context,
-                        onSend: (kind, text) => settingsStore
-                            .sendSupportMessage(text: text, kind: kind),
+                        onSend: (kind, text) async {
+                          final sent = await settingsStore.sendSupportMessage(
+                            text: text,
+                            kind: kind,
+                          );
+                          if (sent) return null;
+                          return settingsStore.failure ??
+                              const UnexpectedFailure('message is not sent');
+                        },
                       ),
                     ),
                     PoraSettingRow(

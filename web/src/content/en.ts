@@ -77,7 +77,7 @@ const content: SiteContent = {
         list: [
           'Profile: phone number or email, and your first name, last name and photo if you add them.',
           'Sign-in with Telegram, Google or Apple: your account ID in that service, plus your name and email if the service shares them. We never receive your password for it.',
-          'Content: lists, items, reminders and members of shared lists.',
+          'Content: lists, items, reminders, members of shared lists, friends, requests and invitations.',
           'Technical data: IP address, sign-in times, platform, app version and a device identifier for notifications.',
           'Statistics: which screens you opened and how many items you added and bought.',
           'Visits without signing in: the pages opened and the site or ad link you came from. Your address and name are not recorded with them.',
@@ -101,7 +101,7 @@ const content: SiteContent = {
       ] },
       {
         title: 'Who we share data with',
-        body: ['We don’t sell data or show ads. Members of a shared list see your name, your photo and what you add. Some work is done by our providers:', 'They may process data outside your country. We give them only what their task requires. We disclose data to authorities only when the law requires it.'],
+        body: ['We don’t sell data or show ads. Members of a shared list see your name, your photo, what you add and buy in it, and when. Friends see your name, your photo and how many items you added and bought in all your lists, without item names; you can turn this off in Friends. Some work is done by our providers:', 'They may process data outside your country. We give them only what their task requires. We disclose data to authorities only when the law requires it.'],
         list: [
           'Google Firebase: notifications, crash reports and statistics in the mobile app.',
           'Google Play: subscription payments.',

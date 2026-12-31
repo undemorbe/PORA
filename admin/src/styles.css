@@ -148,6 +148,21 @@ tbody tr.clickable:hover { background: var(--surface-2); }
 /* Push-превью */
 .push-preview { background: var(--surface-2); border-radius: 14px; padding: 12px 14px; max-width: 360px; }
 .push-preview strong { display: block; }
+.md-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.md-preview { font-size: 14px; line-height: 1.55; }
+.md-preview p { margin: 0 0 10px; }
+.md-preview h1, .md-preview h2, .md-preview h3 { margin: 12px 0 6px; font-size: 16px; }
+.md-preview ul { margin: 0 0 10px; padding-left: 18px; }
+.md-preview code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-family: var(--mono); font-size: 12px; }
+.email-preview { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface); box-shadow: 0 8px 24px rgb(0 0 0 / 0.06); }
+.email-preview-head { padding: 18px 22px; background: linear-gradient(135deg, #ad472e 0%, #d96b4e 100%); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.email-preview-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; }
+.email-preview-dot { width: 10px; height: 10px; border-radius: 999px; background: #ffce85; display: inline-block; }
+.email-preview-pill { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: rgb(255 255 255 / 0.18); color: #fff7f4; }
+.email-preview-body { padding: 22px; display: grid; gap: 12px; }
+.email-preview-cta { display: inline-block; justify-self: start; background: #ad472e; color: #fff; padding: 10px 20px; border-radius: 10px; font-weight: 600; font-size: 13px; box-shadow: 0 4px 12px rgb(173 71 46 / 0.25); }
+.email-preview-foot { padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); display: grid; gap: 4px; }
+.audience-box { background: var(--surface-2); border-radius: 12px; padding: 14px; display: grid; gap: 12px; }
 
 /* Вход: QR и резервные коды */
 .qr { width: 200px; justify-self: center; background: #fff; border-radius: 8px; }

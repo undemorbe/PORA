@@ -37,13 +37,19 @@ void main() {
   });
 
   test('status bar icons contrast with the theme', () {
-    expect(
-      statusBarStyle(Brightness.light).statusBarIconBrightness,
-      Brightness.dark,
-    );
-    expect(
-      statusBarStyle(Brightness.dark).statusBarIconBrightness,
-      Brightness.light,
-    );
+    final light = statusBarStyle(Brightness.light);
+    final dark = statusBarStyle(Brightness.dark);
+
+    expect(light.statusBarIconBrightness, Brightness.dark);
+    expect(light.systemNavigationBarIconBrightness, Brightness.dark);
+    expect(light.statusBarColor, isNull);
+    expect(light.systemNavigationBarColor, isNull);
+    expect(light.systemNavigationBarContrastEnforced, isFalse);
+
+    expect(dark.statusBarIconBrightness, Brightness.light);
+    expect(dark.systemNavigationBarIconBrightness, Brightness.light);
+    expect(dark.statusBarColor, isNull);
+    expect(dark.systemNavigationBarColor, isNull);
+    expect(dark.systemNavigationBarContrastEnforced, isFalse);
   });
 }

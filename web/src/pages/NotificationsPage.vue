@@ -31,7 +31,8 @@ function dayName(day: string, at: string): string {
 
 async function open(notice: SavedNotice): Promise<void> {
   notices.markRead(notice.id);
-  if (notice.listId && notice.itemId) await router.push({ name: 'ItemDetailRoute', params: { list: notice.listId, id: notice.itemId } });
+  if (notice.screen === 'friends') await router.push({ name: 'FriendsRoute' });
+  else if (notice.listId && notice.itemId) await router.push({ name: 'ItemDetailRoute', params: { list: notice.listId, id: notice.itemId } });
   else if (notice.listId) await router.push({ name: 'ListRoute', params: { id: notice.listId } });
 }
 </script>

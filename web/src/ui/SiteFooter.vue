@@ -26,7 +26,7 @@ const year = new Date().getFullYear();
         <select :value="locale" @change="setLocale(($event.target as HTMLSelectElement).value as Locale)"><option v-for="(name, code) in locales" :key="code" :value="code">{{ name }}</option></select>
       </label>
       <p class="rights">© {{ year }} {{ OWNER }}. {{ content.footer.reserved }}</p>
-      <p class="made">{{ content.footer.madeBy }} <a :href="STUDIO_URL" target="_blank" rel="noopener">milo-studio.org</a></p>
+      <p class="made">{{ content.footer.madeBy }} <a :href="STUDIO_URL" target="_blank" rel="noopener noreferrer">milo-studio.org</a></p>
     </div>
   </footer>
 </template>

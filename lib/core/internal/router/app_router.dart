@@ -12,19 +12,15 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(
-      page: SplashRoute.page,
-      path: "/${SplashRoute.name}",
-      initial: true,
-    ),
+    _faded(page: SplashRoute.page, path: "/${SplashRoute.name}", initial: true),
     AutoRoute(page: AuthRoute.page, path: "/${AuthRoute.name}"),
     AutoRoute(
       page: OTPConfirmationRoute.page,
       path: "/${OTPConfirmationRoute.name}",
     ),
-    AutoRoute(page: PasswordAuthRoute.page, path: "/${PasswordAuthRoute.name}"),
+    _faded(page: PasswordAuthRoute.page, path: "/${PasswordAuthRoute.name}"),
     AutoRoute(page: SocialAuthRoute.page, path: "/${SocialAuthRoute.name}"),
-    AutoRoute(
+    _faded(
       page: MainShellRoute.page,
       path: "/main",
       guards: [_authGuard],
@@ -53,6 +49,16 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       page: InviteRoute.page,
       path: "/${InviteRoute.name}",
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: FriendsRoute.page,
+      path: "/${FriendsRoute.name}",
+      guards: [_authGuard],
+    ),
+    AutoRoute(
+      page: FriendActivityRoute.page,
+      path: "/${FriendActivityRoute.name}",
       guards: [_authGuard],
     ),
     AutoRoute(
@@ -115,4 +121,23 @@ class AppRouter extends RootStackRouter {
       path: "/${UserCreateProfileRoute.name}",
     ),
   ];
+
+  /// Корневые экраны сменяют друг друга, а не ложатся стопкой: вместо сдвига
+  /// вбок — проявление.
+  static CustomRoute<void> _faded({
+    required PageInfo page,
+    required String path,
+    bool initial = false,
+    List<AutoRouteGuard> guards = const [],
+    List<AutoRoute>? children,
+  }) => CustomRoute<void>(
+    page: page,
+    path: path,
+    initial: initial,
+    guards: guards,
+    children: children,
+    transitionsBuilder: TransitionsBuilders.fadeIn,
+    duration: const Duration(milliseconds: 280),
+    reverseDuration: const Duration(milliseconds: 220),
+  );
 }

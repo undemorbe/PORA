@@ -27,6 +27,8 @@ export const router = createRouter({
     { path: '/lists/:id/recipe', name: 'RecipeImportRoute', component: () => import('./pages/RecipePage.vue'), props: true },
     { path: '/lists/:list/items/:id', name: 'ItemDetailRoute', component: () => import('./pages/ItemPage.vue'), props: true },
     { path: '/join/:code?', name: 'InvitationConnectRoute', component: () => import('./pages/JoinPage.vue'), props: true },
+    { path: '/friends', name: 'FriendsRoute', component: () => import('./pages/FriendsPage.vue') },
+    { path: '/friends/:id', name: 'FriendActivityRoute', component: () => import('./pages/FriendActivityPage.vue'), props: true },
     { path: '/pora', name: 'PredictionsRoute', component: () => import('./pages/PoraPage.vue') },
     { path: '/pora/chat', name: 'ChatRoute', component: () => import('./pages/ChatPage.vue') },
     { path: '/pora/menu', name: 'WeekMenuRoute', component: () => import('./pages/WeekMenuPage.vue') },
@@ -42,16 +44,30 @@ export const router = createRouter({
   ],
 });
 
+/** Проверяет, что путь ведёт строго на страницу этого сайта (без //, \, управляющих символов). */
+export function safeInternalPath(raw: unknown): string {
+  if (typeof raw !== 'string') return '/';
+  if (/[\x00-\x1f\x7f\\]/.test(raw) || !raw.startsWith('/') || raw.startsWith('//')) return '/';
+  try {
+    const base = typeof location !== 'undefined' && location.origin && location.origin !== 'null' ? location.origin : 'https://pora.local';
+    const resolved = new URL(raw, base);
+    if (resolved.origin !== base || !resolved.pathname.startsWith('/')) return '/';
+    return `${resolved.pathname}${resolved.search}${resolved.hash}`;
+  } catch {
+    return '/';
+  }
+}
+
 /** Куда вернуться после входа: только страница этого сайта. */
 export function nextPath(route: Pick<RouteLocationNormalized, 'query'>): string {
-  const next = route.query.next;
-  return typeof next === 'string' && /^\/(?![/\\])/.test(next) ? next : '/';
+  return safeInternalPath(route.query.next);
 }
 
 router.beforeEach((to) => {
   if (!to.meta.public && !hasSession()) {
     // Гостю главная рассказывает, что такое Pora; остальное — после входа.
-    if (to.path === '/') return { name: 'LandingRoute' };
+    // Сохраняем query-параметры (UTM, _ym_status-check и т.п.) при переходе на /about.
+    if (to.path === '/') return { name: 'LandingRoute', query: to.query, hash: to.hash };
     return { name: 'AuthRoute', query: { next: to.fullPath } };
   }
   if ((to.name === 'AuthRoute' || to.name === 'PasswordAuthRoute') && hasSession()) return nextPath(to);
@@ -61,10 +77,10 @@ router.beforeEach((to) => {
 router.afterEach((to, from, failure) => {
   if (failure) return;
   syncRouteSeo(to);
-  if (to.fullPath !== from.fullPath) {
+  if (from.matched.length && to.fullPath !== from.fullPath) {
     trackMetrikaHit(to.fullPath, {
       title: document.title,
-      referer: from.matched.length ? `${location.origin}${from.fullPath}` : document.referrer,
+      referer: `${location.origin}${from.fullPath}`,
     });
   }
   if (to.name === from.name) return;

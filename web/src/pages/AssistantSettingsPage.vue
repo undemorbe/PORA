@@ -36,18 +36,18 @@ async function openConfig(): Promise<void> {
     if (await session.hasPremium()) open.value = !open.value;
     else await router.push({ name: 'PremiumRoute', query: { from: 'ai_config' } });
   } catch (e) {
-    showError(e);
+    showError(e, undefined, openConfig);
   }
 }
 function save(): void {
   if (!config.key.trim()) config.chat = config.tips = '';
   aiConfig.save(config);
-  showToast(t('aiConfigSaved'));
+  showToast(t('aiConfigSaved'), 'success');
 }
 function reset(): void {
   aiConfig.reset();
   Object.assign(config, aiConfig.read());
-  showToast(t('aiConfigResetDone'));
+  showToast(t('aiConfigResetDone'), 'success');
 }
 </script>
 
@@ -59,10 +59,10 @@ function reset(): void {
     </div>
     <form v-if="open" class="stack" @submit.prevent="save">
       <p class="muted">{{ t('aiConfigIntro') }}</p>
-      <label class="label">{{ t('aiConfigApiKeyLabel') }}<input v-model="config.key" class="field" type="password" autocomplete="off" :placeholder="t('aiConfigApiKeyHint')" /></label>
+      <label class="label">{{ t('aiConfigApiKeyLabel') }}<input v-model="config.key" class="field ym-hide-content" type="password" maxlength="256" autocomplete="off" :placeholder="t('aiConfigApiKeyHint')" /></label>
       <p v-if="!config.key.trim()" class="small muted">{{ t('aiConfigNeedKeyNote') }}</p>
-      <label class="label">{{ t('aiConfigPoraModelLabel') }}<input v-model="config.chat" class="field" :disabled="!config.key.trim()" :placeholder="t('aiConfigPoraModelHint')" /></label>
-      <label class="label">{{ t('aiConfigTipsModelLabel') }}<input v-model="config.tips" class="field" :disabled="!config.key.trim()" :placeholder="t('aiConfigTipsModelHint')" /></label>
+      <label class="label">{{ t('aiConfigPoraModelLabel') }}<input v-model="config.chat" class="field" maxlength="120" :disabled="!config.key.trim()" :placeholder="t('aiConfigPoraModelHint')" /></label>
+      <label class="label">{{ t('aiConfigTipsModelLabel') }}<input v-model="config.tips" class="field" maxlength="120" :disabled="!config.key.trim()" :placeholder="t('aiConfigTipsModelHint')" /></label>
       <details><summary>{{ t('aiConfigInfoTitle') }}</summary><p class="small muted">{{ t('aiConfigInfoBody') }}</p></details>
       <button class="btn primary">{{ t('save') }}</button>
       <button class="btn text" type="button" @click="reset">{{ t('aiConfigReset') }}</button>

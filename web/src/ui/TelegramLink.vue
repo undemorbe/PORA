@@ -6,6 +6,8 @@ import { useRouter } from 'vue-router';
 import { pora } from '../api/pora';
 import { beginSocial, socialError, socialProviders } from '../domain/socialAuth';
 import { t } from '../i18n';
+import ErrorBlock from './ErrorBlock.vue';
+import type { Failure } from './failure';
 import PasswordField from './PasswordField.vue';
 
 const props = defineProps<{ hasPassword: boolean }>();
@@ -15,7 +17,7 @@ const router = useRouter();
 const linked = ref<boolean | null>(null);
 const password = ref('');
 const passwordError = ref('');
-const error = ref('');
+const error = ref<Failure | null>(null);
 const busy = ref(false);
 
 async function load(): Promise<void> {
@@ -27,7 +29,7 @@ void load().catch(() => undefined);
 
 async function link(): Promise<void> {
   if (busy.value) return;
-  error.value = '';
+  error.value = null;
   passwordError.value = props.hasPassword && !password.value ? t('passwordRequired') : '';
   if (passwordError.value) return;
   busy.value = true;
@@ -43,7 +45,7 @@ async function link(): Promise<void> {
 </script>
 
 <template>
-  <form v-if="linked !== null" class="card stack" :class="{ linked }" novalidate data-telegram @submit.prevent="link">
+  <form v-if="linked !== null" class="card stack folds" :class="{ linked }" novalidate data-telegram @submit.prevent="link">
     <div class="row">
       <PhTelegramLogo :size="28" weight="fill" aria-hidden="true" />
       <div class="grow">
@@ -53,7 +55,7 @@ async function link(): Promise<void> {
       </div>
     </div>
     <PasswordField v-if="hasPassword" v-model="password" :label="t('passwordCurrentLabel')" autocomplete="current-password" :error="passwordError" />
-    <p v-if="error" class="danger" role="alert">{{ error }}</p>
+    <ErrorBlock :failure="error" />
     <button class="btn" :disabled="busy">{{ t(linked ? 'telegramLinkOther' : 'socialLinkButton') }}</button>
   </form>
 </template>

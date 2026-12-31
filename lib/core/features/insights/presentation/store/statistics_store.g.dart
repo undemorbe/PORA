@@ -128,13 +128,13 @@ mixin _$StatisticsStore on _StatisticsStoreBase, Store {
   );
 
   @override
-  String? get loginsError {
+  Failure? get loginsError {
     _$loginsErrorAtom.reportRead();
     return super.loginsError;
   }
 
   @override
-  set loginsError(String? value) {
+  set loginsError(Failure? value) {
     _$loginsErrorAtom.reportWrite(value, super.loginsError, () {
       super.loginsError = value;
     });
@@ -182,13 +182,13 @@ mixin _$StatisticsStore on _StatisticsStoreBase, Store {
   );
 
   @override
-  String? get productsError {
+  Failure? get productsError {
     _$productsErrorAtom.reportRead();
     return super.productsError;
   }
 
   @override
-  set productsError(String? value) {
+  set productsError(Failure? value) {
     _$productsErrorAtom.reportWrite(value, super.productsError, () {
       super.productsError = value;
     });
@@ -236,13 +236,13 @@ mixin _$StatisticsStore on _StatisticsStoreBase, Store {
   );
 
   @override
-  String? get popularError {
+  Failure? get popularError {
     _$popularErrorAtom.reportRead();
     return super.popularError;
   }
 
   @override
-  set popularError(String? value) {
+  set popularError(Failure? value) {
     _$popularErrorAtom.reportWrite(value, super.popularError, () {
       super.popularError = value;
     });

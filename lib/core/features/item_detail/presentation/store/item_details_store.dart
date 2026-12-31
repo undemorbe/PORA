@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/features/item_detail/data/datasource/local_prefs.dart';
@@ -54,8 +55,9 @@ abstract class _ItemDetailsStoreBase with Store {
   @observable
   bool isLoading = false;
 
+  /// Почему не вышла последняя загрузка или правка.
   @observable
-  String? errorMessage;
+  Failure? failure;
 
   @observable
   bool isDeleted = false;
@@ -65,23 +67,16 @@ abstract class _ItemDetailsStoreBase with Store {
   @observable
   bool lastWriteQueued = false;
 
-  /// Последняя загрузка упала из-за сети (и в кэше товара не нашлось) —
-  /// экран показывает локализованное «нет интернета» и кнопку повтора.
-  @observable
-  bool loadFailedOffline = false;
-
   @action
   Future<void> load() async {
     isLoading = true;
-    errorMessage = null;
+    failure = null;
     final res = await GetIt.I<GetItemUseCase>().call(itemId: itemId);
     isLoading = false;
     if (res.isRight) {
       item = res.right;
-      loadFailedOffline = false;
     } else {
-      errorMessage = res.left.message;
-      loadFailedOffline = res.left.isConnectivity;
+      failure = res.left;
     }
   }
 
@@ -137,7 +132,7 @@ abstract class _ItemDetailsStoreBase with Store {
       }
       return true;
     }
-    errorMessage = res.left.message;
+    failure = res.left;
     return false;
   }
 
@@ -151,7 +146,7 @@ abstract class _ItemDetailsStoreBase with Store {
       isDeleted = true;
       return true;
     }
-    errorMessage = res.left.message;
+    failure = res.left;
     return false;
   }
 
@@ -179,7 +174,7 @@ abstract class _ItemDetailsStoreBase with Store {
       return true;
     }
     item = _PatchedProduct(cur, checked: !target);
-    errorMessage = res.left.message;
+    failure = res.left;
     return false;
   }
 
@@ -198,7 +193,7 @@ abstract class _ItemDetailsStoreBase with Store {
       lastWriteQueued = res.right is QueuedSuccess;
       return true;
     }
-    errorMessage = res.left.message;
+    failure = res.left;
     return false;
   }
 }

@@ -6,6 +6,10 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/subscription/presentation/premium_gate.dart';
+import 'package:pora/core/features/friends/presentation/store/friends_store.dart';
+import 'package:pora/core/features/friends/presentation/widgets/friends_button.dart';
+import 'package:pora/core/features/notifications/domain/entity/notification_entity.dart';
+import 'package:pora/core/internal/notifications/notification_service.dart';
 import 'package:pora/core/features/groups/domain/entity/group.dart';
 import 'package:pora/core/features/groups/presentation/store/groups_store.dart';
 import 'package:pora/core/features/groups/presentation/widgets/create_group_sheet.dart';
@@ -28,13 +32,16 @@ import 'package:pora/core/internal/platform/pending_bought_queue.dart';
 import 'package:pora/core/internal/router/app_router.gr.dart';
 import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
+import 'package:pora/core/internal/widgets/under_bar_inset.dart';
 import 'package:pora/core/internal/widgets/deletion_dialogue.dart';
 import 'package:pora/core/internal/widgets/offline_note.dart';
 import 'package:pora/core/internal/widgets/pora_menu.dart';
 import 'package:pora/core/internal/widgets/pora_message.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:pora/core/internal/widgets/pora_snackbar.dart';
 import 'package:pora/core/internal/widgets/responsive.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 import 'package:pora/core/internal/widgets/winter/winter_season.dart';
 import 'package:pora/core/internal/widgets/winter/winter_frame.dart';
 
@@ -51,6 +58,11 @@ class _GroupsPageState extends State<GroupsPage> {
   final GroupsStore store = GetIt.I<GroupsStore>();
   StreamSubscription<WsDataModel>? _sub;
   StreamSubscription<String>? _boughtSub;
+
+  //! Счётчик друзей
+  final _friends = GetIt.I<FriendsStore>();
+  StreamSubscription<NotificationEntity>? _pushSub;
+  late final AppLifecycleListener _lifecycle;
   final _debouncer = Debouncer();
 
   //! Цели подсказок
@@ -64,6 +76,12 @@ class _GroupsPageState extends State<GroupsPage> {
     // Первый load уже запущен DI (`GroupsStore()..load()`) — повторный
     // вызов склеивается с ним и в сеть не идёт.
     store.load().then((_) => _showHints());
+    _friends.load();
+    // Заявку и приглашение приносит пуш; в фоне он прошёл мимо приложения.
+    _pushSub = NotificationService.instance.notifications$.listen(
+      (_) => _friends.load(),
+    );
+    _lifecycle = AppLifecycleListener(onResume: _friends.load);
     _sub = AppWebsocket.instance.events.listen(_onWsEvent);
     // Отметка из виджета или уведомления: по личным спискам WS молчит.
     _boughtSub = PendingBoughtQueue.instance.applied.listen((_) {
@@ -76,13 +94,15 @@ class _GroupsPageState extends State<GroupsPage> {
   void dispose() {
     _sub?.cancel();
     _boughtSub?.cancel();
+    _pushSub?.cancel();
+    _lifecycle.dispose();
     _debouncer.cancel();
     super.dispose();
   }
 
   /// Подсказки — один раз, когда списки уже на экране.
   void _showHints() {
-    if (!mounted || store.errorMessage != null) return;
+    if (!mounted || store.failure != null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !context.routeData.isActive) return;
       final l = context.l10n;
@@ -184,13 +204,15 @@ class _GroupsPageState extends State<GroupsPage> {
           if (failure == null) AppFeedback.instance.play(FeedbackCue.remove);
           if (failure == null || !mounted) return;
           final forbidden = failure is ApiFailure && failure.statusCode == 403;
-          PoraSnackbar.show(
-            this.context,
-            message: forbidden
-                ? forbiddenMessage ?? failedMessage
-                : failedMessage,
-            type: PoraSnackType.failure,
-          );
+          if (forbidden && forbiddenMessage != null) {
+            PoraSnackbar.show(
+              this.context,
+              message: forbiddenMessage,
+              type: PoraSnackType.failure,
+            );
+          } else {
+            PoraSnackbar.failure(this.context, failure, title: failedMessage);
+          }
         },
       ),
     );
@@ -205,7 +227,7 @@ class _GroupsPageState extends State<GroupsPage> {
           bottom: false,
           child: AdaptiveContainer(
             child: RefreshIndicator.adaptive(
-              onRefresh: store.load,
+              onRefresh: () => (store.load(), _friends.load()).wait,
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
@@ -221,6 +243,10 @@ class _GroupsPageState extends State<GroupsPage> {
                         children: [
                           Expanded(
                             child: Text(l.homeTitle, style: PoraText.display),
+                          ),
+                          FriendsButton(
+                            onTap: () =>
+                                context.router.push(const FriendsRoute()),
                           ),
                           NotifBell(
                             key: _bellKey,
@@ -246,6 +272,9 @@ class _GroupsPageState extends State<GroupsPage> {
                   ),
                   if (WinterSeason.isNow)
                     const SliverToBoxAdapter(child: _Party()),
+                  SliverToBoxAdapter(
+                    child: SizedBox(height: underBarInset(context)),
+                  ),
                 ],
               ),
             ),
@@ -261,12 +290,11 @@ class _GroupsPageState extends State<GroupsPage> {
       final Widget child;
       if (store.isLoading) {
         child = const Padding(padding: EdgeInsets.all(56), child: PoraLoader());
-      } else if (store.errorMessage != null) {
-        child = PoraMessage(
-          clip: PoraClip.failure(online: ConnectivityGuard.isOnline()),
+      } else if (store.failure case final failure?) {
+        child = PoraFailureMessage(
+          failure,
           title: l.loadFailed,
-          actionLabel: l.retry,
-          onAction: store.load,
+          onRetry: store.load,
         );
       } else {
         child = PoraMessage(
@@ -285,34 +313,37 @@ class _GroupsPageState extends State<GroupsPage> {
 
     final me = store.currentUserId;
     final groups = store.groups.toList();
-    return SliverLayoutBuilder(
-      builder: (context, box) {
-        final columns = gridColumnsFor(box.crossAxisExtent).clamp(2, 4);
-        const gap = PoraSpacing.md;
-        final side = (box.crossAxisExtent - gap * (columns - 1)) / columns;
-        // Под квадратом — две строки подписи, растут с системным шрифтом.
-        final caption = MediaQuery.textScalerOf(context).scale(42) + 14;
-        return SliverGrid.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: columns,
-            mainAxisExtent: side + caption,
-            mainAxisSpacing: PoraSpacing.lg,
-            crossAxisSpacing: gap,
-          ),
-          itemCount: groups.length + 1,
-          itemBuilder: (context, i) => switch (i) {
-            _ when i == groups.length => NewListTile(
-              key: _newListKey,
-              onTap: _create,
+    return SoftSliver(
+      key: const ValueKey('lists'),
+      sliver: SliverLayoutBuilder(
+        builder: (context, box) {
+          final columns = gridColumnsFor(box.crossAxisExtent).clamp(2, 4);
+          const gap = PoraSpacing.md;
+          final side = (box.crossAxisExtent - gap * (columns - 1)) / columns;
+          // Под квадратом — две строки подписи, растут с системным шрифтом.
+          final caption = MediaQuery.textScalerOf(context).scale(42) + 14;
+          return SliverGrid.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              mainAxisExtent: side + caption,
+              mainAxisSpacing: PoraSpacing.lg,
+              crossAxisSpacing: gap,
             ),
-            0 => KeyedSubtree(
-              key: _firstListKey,
-              child: _tile(context, groups[i], me),
-            ),
-            _ => _tile(context, groups[i], me),
-          },
-        );
-      },
+            itemCount: groups.length + 1,
+            itemBuilder: (context, i) => switch (i) {
+              _ when i == groups.length => NewListTile(
+                key: _newListKey,
+                onTap: _create,
+              ),
+              0 => KeyedSubtree(
+                key: _firstListKey,
+                child: _tile(context, groups[i], me),
+              ),
+              _ => _tile(context, groups[i], me),
+            },
+          );
+        },
+      ),
     );
   }
 

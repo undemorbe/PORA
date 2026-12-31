@@ -12,12 +12,19 @@ class UrlSocialBrowser implements SocialBrowser {
 
   static bool get _isIOS => defaultTargetPlatform == TargetPlatform.iOS;
 
+  static const _allowedSchemes = {'https', 'tg'};
+
   @override
   Future<bool> open(PendingSocialAuth pending) async {
+    final uri = Uri.tryParse(pending.url.trim());
+    if (uri == null || !_allowedSchemes.contains(uri.scheme.toLowerCase())) {
+      Logger.talker.warning('Blocked social auth URL with unsupported scheme');
+      return false;
+    }
     final inApp = _isIOS && pending.provider != SocialProvider.telegram;
     try {
       return await launchUrl(
-        Uri.parse(pending.url),
+        uri,
         mode: inApp
             ? LaunchMode.inAppBrowserView
             : LaunchMode.externalApplication,

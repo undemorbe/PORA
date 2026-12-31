@@ -99,7 +99,7 @@ export interface UsageSummary {
   heatmap: Record<string, number>;
 }
 
-export type RecipeError = 'invalidUrl' | 'http' | 'noIngredients' | 'youtube';
+export type RecipeError = 'invalidUrl' | 'http' | 'noIngredients' | 'youtube' | 'ai';
 
 let raw: Promise<RawAssistant> | undefined;
 
@@ -114,10 +114,11 @@ function assistant(): Promise<RawAssistant> {
   return raw;
 }
 
-const loadPage: Ask = async (request) => {
+const pageLoader = (onError: (e: unknown) => void): Ask => async (request) => {
   try {
     return JSON.stringify(await pora.recipePage(JSON.parse(request)));
-  } catch {
+  } catch (e) {
+    onError(e);
     return JSON.stringify({ status: 502 });
   }
 };
@@ -187,8 +188,15 @@ export async function menuPurchases(meals: string[], servings: number, products:
   return JSON.parse((await assistant()).menuPurchases(JSON.stringify({ meals, servings, products })));
 }
 
-export async function scrapeRecipe(url: string, language: string): Promise<{ recipe?: Recipe; error?: RecipeError }> {
-  return JSON.parse(await (await assistant()).scrapeRecipe(url, language, loadPage, asker('chat')));
+/** `cause` — ответ сервера, который помешал: по нему видно, что дело в связи или в лимите AI. */
+export async function scrapeRecipe(url: string, language: string): Promise<{ recipe?: Recipe; error?: RecipeError; cause?: unknown }> {
+  const causes: { page?: unknown; ai?: unknown } = {};
+  const engine = await assistant();
+  const result = JSON.parse(
+    await engine.scrapeRecipe(url, language, pageLoader((e) => (causes.page = e)), asker('chat', (e) => (causes.ai = e))),
+  ) as { recipe?: Recipe; error?: RecipeError };
+  const cause = result.error === 'ai' ? causes.ai : result.error === 'http' ? causes.page : undefined;
+  return cause ? { ...result, cause } : result;
 }
 
 export async function extractRecipe(text: string): Promise<{ text: string; recipe: Recipe | null }> {

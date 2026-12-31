@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:pora/core/internal/errors/failure_text.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -69,7 +70,7 @@ class _SocialAuthPageState extends State<SocialAuthPage> {
     unawaited(_browser.close());
     final code = back.code;
     if (code == null) {
-      _fail(context.l10n.socialCancelled);
+      PoraSnackbar.show(context, message: context.l10n.socialCancelled);
       if (!_typesCode) unawaited(context.router.maybePop());
       return;
     }
@@ -81,7 +82,7 @@ class _SocialAuthPageState extends State<SocialAuthPage> {
   void _submit() {
     if (_recovers && !_form.currentState!.validate()) return;
     if (_code.text.length < 6) {
-      _fail(context.l10n.otpValidationLength);
+      _fail(FailureText(context.l10n.otpValidationLength));
       return;
     }
     unawaited(_finish(_code.text));
@@ -109,12 +110,11 @@ class _SocialAuthPageState extends State<SocialAuthPage> {
     await openAppAfterSignIn(context.router, needsProfile: _store.needsProfile);
   }
 
-  void _fail(String message) =>
-      PoraSnackbar.show(context, message: message, type: PoraSnackType.failure);
+  void _fail(FailureText text) => PoraSnackbar.failureText(context, text);
 
   Future<void> _openAgain() async {
     if (!await _browser.open(widget.auth) && mounted) {
-      _fail(context.l10n.socialUnavailable);
+      _fail(FailureText(context.l10n.socialUnavailable));
     }
   }
 

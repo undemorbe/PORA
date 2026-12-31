@@ -1,3 +1,6 @@
+import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:pora/core/features/catalog/presentation/product_art.dart';
@@ -8,6 +11,7 @@ import 'package:pora/core/internal/theme/constant/additional_constants.dart';
 import 'package:pora/core/internal/theme/context_colors.dart';
 import 'package:pora/core/internal/theme/text/app_text_styles.dart';
 import 'package:pora/core/internal/widgets/pora_motion.dart';
+import 'package:pora/core/internal/widgets/soft_motion.dart';
 
 /// «Скоро закончится»: картинка, когда брали, кнопка «В список».
 class SoonProducts extends StatelessWidget {
@@ -15,25 +19,42 @@ class SoonProducts extends StatelessWidget {
     super.key,
     required this.products,
     required this.isLoading,
-    required this.errorMessage,
+    required this.failure,
+    this.onRetry,
     required this.onDismiss,
     required this.onAdd,
   });
 
   final List<PopularProductEntity> products;
   final bool isLoading;
-  final String? errorMessage;
+  final Failure? failure;
+  final VoidCallback? onRetry;
   final ValueChanged<String> onDismiss;
   final ValueChanged<PopularProductEntity> onAdd;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => SoftSize(
+    child: SizedBox(width: double.infinity, child: _content(context)),
+  );
+
+  Widget _content(BuildContext context) {
     if (isLoading && products.isEmpty) {
       return const PoraLoader(size: 88);
     }
+    final failure = this.failure;
+    if (products.isEmpty && failure != null) {
+      return PoraErrorCard(
+        FailureText.of(
+          context.l10n,
+          failure,
+          title: context.l10n.errorDuringLoading,
+        ),
+        onRetry: onRetry,
+      );
+    }
     if (products.isEmpty) {
       return Text(
-        errorMessage ?? context.l10n.predictionsNothingSoon,
+        context.l10n.predictionsNothingSoon,
         style: PoraText.body.copyWith(color: context.colors.textMuted),
       );
     }

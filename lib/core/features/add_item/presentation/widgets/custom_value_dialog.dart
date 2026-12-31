@@ -16,7 +16,8 @@ Future<String?> showCustomValueDialog(
       content: TextField(
         controller: controller,
         autofocus: true,
-        decoration: InputDecoration(hintText: hint),
+        maxLength: 60,
+        decoration: InputDecoration(hintText: hint, counterText: ''),
         onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
       ),
       actions: [

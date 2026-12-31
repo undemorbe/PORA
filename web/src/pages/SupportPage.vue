@@ -19,7 +19,7 @@ useTitle(() => content.value?.support.title);
 async function copy(): Promise<void> {
   try {
     await navigator.clipboard.writeText(SUPPORT_EMAIL);
-    showToast(content.value!.support.copied);
+    showToast(content.value!.support.copied, 'success');
   } catch {
     // Буфер запрещён — адрес и так виден, его можно выделить.
   }

@@ -132,6 +132,117 @@ it('рассылка уходит только после подтвержден
   expect(JSON.parse(String(fetchMock.mock.calls[0][1]!.body))).toEqual({ title: 'Привет', body: 'Текст' });
 });
 
+it('рассылка: выбор каналов email и in_app с deeplink и историей', async () => {
+  const fetchMock = mockApi({
+    'POST /api/admin/push': [
+      200,
+      {
+        id: 'b-1',
+        title: 'Обновление',
+        body: 'Попробуйте **меню**',
+        deeplink: 'week_menu',
+        channels: ['push', 'in_app', 'email'],
+        'push-sent': 10,
+        'in-app-count': 12,
+        'email-sent': 5,
+        'email-failed': 0,
+        'created-at': '2026-12-27T12:00:00Z',
+      },
+    ],
+    'GET /api/admin/broadcasts': [
+      200,
+      {
+        broadcasts: [
+          {
+            id: 'b-1',
+            title: 'Обновление',
+            body: 'Попробуйте **меню**',
+            deeplink: 'week_menu',
+            channels: ['push', 'in_app', 'email'],
+            'push-sent': 10,
+            'in-app-count': 12,
+            'email-sent': 5,
+            'email-failed': 0,
+            'created-at': '2026-12-27T12:00:00Z',
+          },
+        ],
+      },
+    ],
+  });
+  const root = await render(PushPage);
+  click(root, 'Уведомления в приложении');
+  click(root, 'Почта (email)');
+  type(root, 'input', 'Обновление');
+  type(root, 'textarea', 'Попробуйте **меню**');
+  const select = root.querySelector('select')!;
+  select.value = 'week_menu';
+  select.dispatchEvent(new Event('change'));
+
+  submit(root);
+  await vi.waitFor(() => expect(document.activeElement?.textContent).toBe('Отмена'));
+  click(root, 'Да, отправить');
+  await vi.waitFor(() => expect(root.textContent).toContain('email: 5'));
+
+  expect(JSON.parse(String(fetchMock.mock.calls[0][1]!.body))).toEqual({
+    title: 'Обновление',
+    body: 'Попробуйте **меню**',
+    channels: ['push', 'in_app', 'email'],
+    deeplink: 'week_menu',
+  });
+
+  click(root, 'Показать историю');
+  await vi.waitFor(() => expect(root.textContent).toContain('week_menu'));
+});
+
+it('рассылка: фильтрация аудитории и подсчёт охвата', async () => {
+  const fetchMock = mockApi({
+    'POST /api/admin/broadcasts/audience': [200, { total: 14, 'with-email': 9, 'with-push': 11 }],
+    'POST /api/admin/push': [
+      200,
+      {
+        id: 'b-2',
+        title: 'Вернитесь',
+        body: 'Ждём вас',
+        channels: ['push', 'email'],
+        audience: { activity: 'inactive', 'activity-days': 7, subscription: 'free' },
+        'push-sent': 11,
+        'in-app-count': 0,
+        'email-sent': 9,
+        'email-failed': 0,
+        'created-at': '2026-12-27T15:00:00Z',
+      },
+    ],
+  });
+  const root = await render(PushPage);
+  click(root, 'Почта (email)');
+  type(root, 'input', 'Вернитесь');
+  type(root, 'textarea', 'Ждём вас');
+
+  const actSelect = root.querySelector<HTMLSelectElement>('select[aria-label="Активность"]')!;
+  actSelect.value = 'inactive';
+  actSelect.dispatchEvent(new Event('change'));
+
+  const subSelect = root.querySelector<HTMLSelectElement>('select[aria-label="Подписка"]')!;
+  subSelect.value = 'free';
+  subSelect.dispatchEvent(new Event('change'));
+
+  click(root, 'Посчитать охват');
+  await vi.waitFor(() => expect(root.textContent).toContain('Подходит пользователей: 14'));
+
+  submit(root);
+  await vi.waitFor(() => expect(document.activeElement?.textContent).toBe('Отмена'));
+  click(root, 'Да, отправить');
+  await vi.waitFor(() => expect(root.textContent).toContain('email: 9'));
+
+  const sendCall = fetchMock.mock.calls.find(([url]) => String(url).includes('/api/admin/push'))!;
+  expect(JSON.parse(String(sendCall[1]!.body))).toEqual({
+    title: 'Вернитесь',
+    body: 'Ждём вас',
+    channels: ['push', 'email'],
+    audience: { activity: 'inactive', 'activity-days': 7, subscription: 'free' },
+  });
+});
+
 it('пользователи: ошибка показывает «Повторить», повтор загружает список', async () => {
   const routes: Record<string, [number, unknown]> = { 'GET /api/admin/users': [500, {}] };
   mockApi(routes);

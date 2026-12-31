@@ -1,6 +1,6 @@
 /** Все списки пользователя: личные и общие. */
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
 import { ApiError } from '../api/client';
 import { pora } from '../api/pora';
 import type { Family, ItemPreview, ListInfo, Person } from '../api/types';
@@ -39,7 +39,9 @@ export const canLeave = (group: Group, userId: string | undefined): boolean =>
 export const useGroups = defineStore('groups', () => {
   const groups = ref<Group[]>([]);
   const loaded = ref(false);
-  const failed = ref(false);
+  /** Почему не загрузилось. */
+  const problem = shallowRef<unknown>(null);
+  const failed = computed(() => problem.value !== null);
   let request = 0;
 
   async function load(): Promise<void> {
@@ -49,9 +51,9 @@ export const useGroups = defineStore('groups', () => {
       if (current !== request) return;
       groups.value = toGroups(data.families ?? [], data['personal-lists'] ?? []);
       loaded.value = true;
-      failed.value = false;
-    } catch {
-      if (current === request) failed.value = true;
+      problem.value = null;
+    } catch (e) {
+      if (current === request) problem.value = e;
     }
   }
 
@@ -103,8 +105,8 @@ export const useGroups = defineStore('groups', () => {
     request++;
     groups.value = [];
     loaded.value = false;
-    failed.value = false;
+    problem.value = null;
   }
 
-  return { groups, loaded, failed, load, create, remove, leave, join, find, $reset };
+  return { groups, loaded, failed, problem, load, create, remove, leave, join, find, $reset };
 });

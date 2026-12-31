@@ -84,7 +84,11 @@ class _AiConfigPageState extends State<AiConfigPage> {
     unawaited(AnalyticsService.instance.logAiConfigSaved(custom: _hasKey));
     if (!mounted) return;
     setState(() => _saving = false);
-    PoraSnackbar.show(context, message: context.l10n.aiConfigSaved);
+    PoraSnackbar.show(
+      context,
+      message: context.l10n.aiConfigSaved,
+      type: PoraSnackType.success,
+    );
   }
 
   Future<void> _reset() async {
@@ -96,7 +100,11 @@ class _AiConfigPageState extends State<AiConfigPage> {
     _poraCtrl.clear();
     _tipsCtrl.clear();
     setState(() => _saving = false);
-    PoraSnackbar.show(context, message: context.l10n.aiConfigResetDone);
+    PoraSnackbar.show(
+      context,
+      message: context.l10n.aiConfigResetDone,
+      type: PoraSnackType.success,
+    );
   }
 
   void _showInfo() {

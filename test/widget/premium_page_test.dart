@@ -115,9 +115,26 @@ void main() {
       findsNWidgets(2),
     );
     // Plus отмечен заранее: самый дешёвый тариф, где есть всё.
+    expect(find.text('Самый популярный'), findsOne);
     await tester.tap(find.text('Оформить подписку'));
     await tester.pump();
     expect(billing.bought.single.productDetails.rawPrice, 399);
+  });
+
+  testWidgets('highlights Plus as most popular with 6-day free trial', (
+    tester,
+  ) async {
+    billing.products = tierProducts(plusTrial: 'P6D');
+    repo.plansResult = Right(tierDetails);
+    await open(tester);
+
+    expect(find.text('Самый популярный'), findsOne);
+    expect(find.text('Пробный период: 6 дней'), findsOne);
+    expect(find.text('Попробовать бесплатно'), findsOne);
+    expect(
+      find.textContaining('Пробный период: 6 дней, затем 399 ₽ / месяц'),
+      findsOne,
+    );
   });
 
   testWidgets('Solo is offered a plan with the missing feature', (

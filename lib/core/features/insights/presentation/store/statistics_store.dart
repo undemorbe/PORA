@@ -93,7 +93,7 @@ abstract class _StatisticsStoreBase with Store {
   bool isLoginsLoading = false;
 
   @observable
-  String? loginsError;
+  Failure? loginsError;
 
   // --- all user products ---
   @observable
@@ -103,7 +103,7 @@ abstract class _StatisticsStoreBase with Store {
   bool isProductsLoading = false;
 
   @observable
-  String? productsError;
+  Failure? productsError;
 
   // --- popular products ---
   @observable
@@ -114,7 +114,7 @@ abstract class _StatisticsStoreBase with Store {
   bool isPopularLoading = false;
 
   @observable
-  String? popularError;
+  Failure? popularError;
 
   @computed
   bool get isLoading =>
@@ -250,7 +250,7 @@ abstract class _StatisticsStoreBase with Store {
         res.right.map((d) => d.toIso8601String()).toList(),
       );
     } else if (logins.isEmpty) {
-      loginsError = res.left.message;
+      loginsError = res.left;
     }
     isLoginsLoading = false;
   }
@@ -267,7 +267,7 @@ abstract class _StatisticsStoreBase with Store {
         res.right.map(_productToJson).toList(),
       );
     } else if (allProducts.isEmpty) {
-      productsError = res.left.message;
+      productsError = res.left;
     }
     isProductsLoading = false;
   }
@@ -306,7 +306,7 @@ abstract class _StatisticsStoreBase with Store {
       final failure = res.left;
       _popularEndpointGone = failure is ApiFailure && failure.statusCode == 410;
       if (popularProducts.isEmpty && !_popularEndpointGone) {
-        popularError = failure.message;
+        popularError = failure;
       }
     }
     isPopularLoading = false;

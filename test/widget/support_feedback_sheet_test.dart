@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/settings/domain/entity/feedback_kind.dart';
 import 'package:pora/core/features/settings/presentation/widgets/support_message_bottom_bar.dart';
+import 'package:pora/core/internal/errors/failure.dart';
 
 import '../helpers/pora_harness.dart';
 
@@ -9,7 +10,7 @@ void main() {
   FeedbackKind? sentKind;
   String? sentText;
 
-  Future<void> openSheet(WidgetTester tester) async {
+  Future<void> openSheet(WidgetTester tester, {Failure? failure}) async {
     sentKind = null;
     sentText = null;
     await pumpScreen(
@@ -23,7 +24,7 @@ void main() {
                 onSend: (kind, text) async {
                   sentKind = kind;
                   sentText = text;
-                  return true;
+                  return failure;
                 },
               ),
               child: const Text('open'),
@@ -59,5 +60,20 @@ void main() {
     expect(sentKind, FeedbackKind.idea);
     expect(sentText, 'dark mode');
     await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  testWidgets('ошибка видна в шторке, текст письма остаётся', (tester) async {
+    await openSheet(tester, failure: const NetworkFailure('raw text'));
+    await tester.enterText(find.byType(TextField), 'broken');
+    await tester.pump();
+    await tester.tap(find.text('Отправить').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Нет интернета').hitTestable(), findsOneWidget);
+    expect(find.textContaining('raw text'), findsNothing);
+    expect(find.text('broken'), findsOneWidget);
+    sentText = null;
+    await tester.tap(find.text('Повторить'));
+    await tester.pumpAndSettle();
+    expect(sentText, 'broken');
   });
 }

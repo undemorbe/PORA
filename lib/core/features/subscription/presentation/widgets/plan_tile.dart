@@ -29,10 +29,12 @@ class PlanTile extends StatelessWidget {
     required this.plan,
     required this.selected,
     required this.onTap,
+    this.popular = false,
   });
 
   final PremiumPlan plan;
   final bool selected;
+  final bool popular;
   final VoidCallback onTap;
 
   @override
@@ -71,18 +73,35 @@ class PlanTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      details?.name ?? price,
-                      style: PoraText.itemTitle.copyWith(color: c.ink),
+                    Wrap(
+                      spacing: PoraSpacing.sm,
+                      runSpacing: PoraSpacing.xs,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          details?.name ?? price,
+                          style: PoraText.itemTitle.copyWith(color: c.ink),
+                        ),
+                        if (popular)
+                          _PlanBadge(
+                            label: l.premiumPopular,
+                            background: c.primary,
+                            foreground: c.onPrimary,
+                          ),
+                      ],
                     ),
                     if (details != null) ...[
                       Text(price, style: PoraText.body.copyWith(color: c.ink)),
                     ],
-                    if (trial != null)
-                      Text(
-                        l.premiumTrial(periodText(l, trial)),
-                        style: PoraText.small.copyWith(color: c.primary),
+                    if (trial != null) ...[
+                      const SizedBox(height: PoraSpacing.xs),
+                      _PlanBadge(
+                        label: l.premiumTrial(periodText(l, trial)),
+                        background: c.primaryTint,
+                        foreground: c.primaryDark,
+                        icon: PhosphorIconsFill.gift,
                       ),
+                    ],
                     if (details != null)
                       for (final line in _included(l, details)) _Included(line),
                   ],
@@ -101,6 +120,49 @@ class PlanTile extends StatelessWidget {
     if (details.insights) l.insightsTitle,
     if (details.members > 1) l.premiumPlanFamily(details.members),
   ];
+}
+
+class _PlanBadge extends StatelessWidget {
+  const _PlanBadge({
+    required this.label,
+    required this.background,
+    required this.foreground,
+    this.icon,
+  });
+
+  final String label;
+  final Color background;
+  final Color foreground;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: PoraSpacing.sm,
+        vertical: PoraSpacing.xxs,
+      ),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: PoraRadii.pill,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            PhosphorIcon(icon!, size: 13, color: foreground),
+            const SizedBox(width: PoraSpacing.xs),
+          ],
+          Flexible(
+            child: Text(
+              label,
+              style: PoraText.micro.copyWith(color: foreground),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Included extends StatelessWidget {

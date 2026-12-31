@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:pora/core/features/auth_and_validation/domain/service/social_returns.dart';
+import 'package:pora/core/features/invitation/domain/invite_code.dart';
 import 'package:pora/core/internal/analytics/analytics_observer.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
@@ -20,18 +21,23 @@ import 'package:pora/core/internal/router/guard/auth_state.dart';
 import 'package:pora/core/internal/theme/themes_colors/app_themes.dart';
 import 'package:pora/core/internal/theme/store/theme_store.dart';
 import 'package:pora/core/internal/widgets/app_messenger.dart';
+import 'package:pora/core/internal/widgets/soft_scroll.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
-/// Иконки статус-бара, видимые на фоне темы.
-SystemUiOverlayStyle statusBarStyle(Brightness theme) =>
-    (theme == Brightness.dark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark)
-        .copyWith(
-          statusBarColor: Colors.transparent,
-          systemNavigationBarColor: Colors.transparent,
-          systemNavigationBarContrastEnforced: false,
-        );
+/// Иконки системных панелей, видимые на фоне темы.
+/// Цвета панелей не задаём: прозрачность обеспечивает `enableEdgeToEdge()`
+/// в `MainActivity`, а `setStatusBarColor`/`setNavigationBarColor` устарели в Android 15.
+SystemUiOverlayStyle statusBarStyle(Brightness theme) {
+  final iconBrightness = theme == Brightness.dark
+      ? Brightness.light
+      : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarIconBrightness: iconBrightness,
+    statusBarBrightness: theme,
+    systemNavigationBarIconBrightness: iconBrightness,
+    systemNavigationBarContrastEnforced: false,
+  );
+}
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key, required this.injectionContainer});
@@ -58,6 +64,7 @@ class MainApp extends StatelessWidget {
               ),
             ),
         scaffoldMessengerKey: appMessengerKey,
+        scrollBehavior: const SoftScrollBehavior(),
         //!Routing
         routerConfig: router.config(
           navigatorObservers: () => [
@@ -71,11 +78,15 @@ class MainApp extends StatelessWidget {
             Logger.talker.debug(deepLink.path);
             if (deepLink.path.contains('/api/families/join')) {
               final segments = deepLink.uri.pathSegments;
-              final code = segments.isNotEmpty ? segments.last : '';
-              return DeepLink([
-                const MainShellRoute(),
-                InvitationConnectRoute(linkCode: code),
-              ]);
+              final rawCode = segments.isNotEmpty ? segments.last : '';
+              final code = parseInviteCode(rawCode);
+              if (code != null) {
+                return DeepLink([
+                  const MainShellRoute(),
+                  InvitationConnectRoute(linkCode: code),
+                ]);
+              }
+              return deepLink.initial ? DeepLink.defaultPath : DeepLink.none;
             } else {
               // Возврат из браузера или бота подхватит экран входа.
               injectionContainer.getIt<SocialReturns>().accept(deepLink.uri);

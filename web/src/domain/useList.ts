@@ -61,7 +61,7 @@ export function useList(id: string) {
       return true;
     } catch (e) {
       mark(item.id, !checked);
-      showError(e, 'changeFailed');
+      showError(e, 'changeFailed', () => setBought(item, checked));
       return false;
     } finally {
       pending.delete(item.id);

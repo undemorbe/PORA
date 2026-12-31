@@ -79,6 +79,7 @@ class _QuickAddBarState extends State<QuickAddBar> {
               controller: _controller,
               focusNode: _focus,
               autofocus: widget.autofocus,
+              maxLength: 500,
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.done,
               // Не закрывать клавиатуру по «Готово».
@@ -86,7 +87,10 @@ class _QuickAddBarState extends State<QuickAddBar> {
               // Иначе клавиатура всплывёт снова при возврате с другого экрана.
               onTapOutside: (_) => _focus.unfocus(),
               onSubmitted: (_) => _submit(),
-              decoration: InputDecoration(hintText: context.l10n.quickAddHint),
+              decoration: InputDecoration(
+                hintText: context.l10n.quickAddHint,
+                counterText: '',
+              ),
             ),
           ),
           const SizedBox(width: PoraSpacing.sm),

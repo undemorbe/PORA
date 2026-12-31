@@ -1,3 +1,5 @@
+import 'package:pora/core/features/recipe/presentation/recipe_failure_text.dart';
+import 'package:pora/core/internal/errors/failure_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pora/core/features/recipe/domain/entity/recipe.dart';
 import 'package:pora/core/features/recipe/domain/recipe_creator.dart';
@@ -18,21 +20,30 @@ Future<bool> importRecipe(BuildContext context, RecipeEntity recipe) async {
       (!await ensureCanCreateList(context) || !context.mounted)) {
     return false;
   }
-  final ok = switch (choice.kind) {
-    RecipeTargetKind.createShared =>
-      await RecipeCreator.createShared(recipe) != null,
-    RecipeTargetKind.createPersonal =>
-      await RecipeCreator.createPersonal(recipe) != null,
-    RecipeTargetKind.existing => (await RecipeCreator.addToExisting(
+  final result = await switch (choice.kind) {
+    RecipeTargetKind.createShared => RecipeCreator.createShared(recipe),
+    RecipeTargetKind.createPersonal => RecipeCreator.createPersonal(recipe),
+    RecipeTargetKind.existing => RecipeCreator.addToExisting(
       recipe,
       choice.existingLid!,
-    )).isEmpty,
+    ),
   };
-  if (context.mounted) {
-    PoraSnackbar.show(
-      context,
-      message: ok ? context.l10n.done : context.l10n.commonError,
-    );
+  if (context.mounted) showRecipeAddResult(context, result);
+  return result.failure == null;
+}
+
+/// Чем закончилось добавление продуктов рецепта в список.
+void showRecipeAddResult(BuildContext context, RecipeAddResult result) {
+  final l = context.l10n;
+  final failure = result.failure;
+  if (failure == null) {
+    PoraSnackbar.show(context, message: l.done, type: PoraSnackType.success);
+    return;
   }
-  return ok;
+  PoraSnackbar.failureText(
+    context,
+    result.added > 0
+        ? FailureText(l.errorRecipePartly, l.errorRecipePartlyHint)
+        : recipeFailureText(l, failure, title: l.quickAddFailed),
+  );
 }

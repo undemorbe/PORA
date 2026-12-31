@@ -13,6 +13,8 @@ export interface SavedNotice {
   body: string;
   listId?: string;
   itemId?: string;
+  /** Раздел, о котором уведомление: 'friends' — заявки и приглашения. */
+  screen?: string;
   at: string;
   unread: boolean;
 }
@@ -33,6 +35,7 @@ export const useNotices = defineStore('notices', () => {
       body: notice.body,
       listId: notice.data?.['list-id'],
       itemId: notice.data?.['item-id'],
+      screen: notice.data?.screen,
       at: new Date().toISOString(),
       unread: true,
     };

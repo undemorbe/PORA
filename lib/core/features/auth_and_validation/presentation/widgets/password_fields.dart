@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/errors/failure_text.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -113,17 +114,14 @@ class _PasswordFieldState extends State<PasswordField> {
   }
 }
 
-/// Текст ошибки сервера; [rejected] — для неверного пароля, [fallback] — для
-/// остального.
-String passwordFailureText(
+/// Текст ошибки сервера; [rejected] — для неверного пароля, [fallback] — что
+/// не получилось, если причина неизвестна.
+FailureText passwordFailureText(
   AppLocalizations l,
   Failure failure, {
   required String rejected,
   required String fallback,
 }) => switch (failure) {
-  RateLimitFailure() => l.tooManyAttempts,
-  NetworkFailure() || TimeoutFailure() => l.noInternet,
-  ApiFailure(code: ApiErrorCode.loginTaken) => l.passwordLoginTaken,
-  ApiFailure(code: ApiErrorCode.invalidCredentials) => rejected,
-  _ => fallback,
+  ApiFailure(code: ApiErrorCode.invalidCredentials) => FailureText(rejected),
+  _ => FailureText.of(l, failure, title: fallback),
 };

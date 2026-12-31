@@ -1,6 +1,6 @@
-import 'package:dio/dio.dart';
 import 'package:pora/core/features/invitation/domain/entity/link_code.dart';
 import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_mapper.dart';
 import 'package:pora/core/internal/errors/success.dart';
 import 'package:pora/core/internal/extensions/either.dart';
 import 'package:pora/core/internal/network/api_client/api_client.dart';
@@ -28,8 +28,8 @@ class RemoteInvitationsImpl implements RemoteInvitations {
         familyId: familyId,
       );
       return Right(result);
-    } on DioException catch (e) {
-      return Left(NetworkFailure(e.message ?? 'Failed to get invite code'));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 
@@ -40,8 +40,8 @@ class RemoteInvitationsImpl implements RemoteInvitations {
     try {
       await apiClient.joinFamily(code: code);
       return Right(const ServerSuccess());
-    } on Exception catch (e) {
-      return Left(NetworkFailure('Failed to connect with invite code: $e'));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 }

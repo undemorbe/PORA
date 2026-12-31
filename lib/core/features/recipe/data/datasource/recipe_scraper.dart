@@ -182,6 +182,7 @@ class HttpRecipeScraper implements RecipeScraper {
       );
     }
 
+    RecipeAiException? aiError;
     // AI-разбор полностью неструктурированной страницы.
     if (aiParser != null) {
       final input = _buildAiInput(document, candidate.recipe, maxText: 10000);
@@ -199,12 +200,15 @@ class HttpRecipeScraper implements RecipeScraper {
               finalUrl,
             ).copyWith(extractor: 'ai');
           }
+        } on RecipeAiException catch (e) {
+          aiError = e;
         } catch (_) {
-          // Сбой провайдера → ниже понятная ошибка.
+          // Ответ не разобрался → ниже понятная ошибка.
         }
       }
     }
 
+    if (aiError != null) throw aiError;
     throw const RecipeScrapeException(
       'Не удалось найти ингредиенты на странице.',
       kind: RecipeScrapeErrorKind.noIngredients,

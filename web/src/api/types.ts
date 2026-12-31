@@ -108,3 +108,57 @@ export interface BriefItem {
 }
 
 export type NewItem = Omit<Item, 'id' | 'added-by'>;
+
+/** Человек из друзей или общих списков. Имя может быть пустым. */
+export type FriendUser = Pick<Person, 'id' | 'name' | 'surname' | 'image-url'>;
+
+export interface Friend {
+  user: FriendUser;
+  'week-added': number;
+  'week-bought': number;
+  /** Общие списки, куда его уже позвали, а он ещё не ответил. */
+  'invited-family-ids': string[];
+}
+
+export interface FriendRequest {
+  id: string;
+  user: FriendUser;
+}
+
+/** Приглашение в общий список от друга. */
+export interface ListInvitation {
+  id: string;
+  'family-id': string;
+  'family-name': string;
+  inviter: FriendUser;
+}
+
+export interface FriendsOverview {
+  /** Код, по которому добавляют меня. */
+  code: string;
+  'share-activity': boolean;
+  friends: Friend[];
+  incoming: FriendRequest[];
+  outgoing: FriendRequest[];
+  /** С кем есть общие списки, но нет дружбы. */
+  suggestions: FriendUser[];
+  invitations: ListInvitation[];
+}
+
+export interface FriendAction {
+  kind: 'added' | 'bought';
+  'item-name': string;
+  'list-name': string;
+  'created-at': string;
+}
+
+export interface FriendActivity {
+  user: FriendUser;
+  /** shared — посчитаны только общие списки. */
+  scope: 'all' | 'shared';
+  added: number;
+  bought: number;
+  /** Каждый день периода, и пустые тоже. */
+  days: { date: string; added: number; bought: number }[];
+  recent: FriendAction[];
+}

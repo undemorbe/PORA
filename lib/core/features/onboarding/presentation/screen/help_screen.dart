@@ -40,7 +40,11 @@ class HelpPage extends StatelessWidget {
   Future<void> _replayHints(BuildContext context) async {
     await GetIt.I<HintTourPrefs>().reset();
     if (!context.mounted) return;
-    PoraSnackbar.show(context, message: context.l10n.helpReplayHintsDone);
+    PoraSnackbar.show(
+      context,
+      message: context.l10n.helpReplayHintsDone,
+      type: PoraSnackType.success,
+    );
   }
 
   @override

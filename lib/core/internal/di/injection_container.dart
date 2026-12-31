@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:pora/core/features/predictions_ai/data/datasource/pora_ai_client.dart';
 import 'package:pora/core/features/catalog/data/product_icon_service.dart';
@@ -21,6 +22,7 @@ import 'package:pora/core/internal/extensions/either.dart';
 import 'package:pora/core/internal/offline/outbox.dart';
 import 'package:pora/core/internal/offline/outbox_kinds.dart';
 import 'package:pora/core/internal/offline/outbox_replayer.dart';
+import 'package:pora/core/features/notifications/data/notifications_remote.dart';
 import 'package:pora/core/features/settings/data/datasource/support_remote.dart';
 import 'package:pora/core/features/settings/data/service/support_service.dart';
 import 'package:pora/core/features/settings/domain/repository/support_repository.dart';
@@ -62,14 +64,18 @@ class InjectionContainer {
 
     //! AI: через сервер Pora либо со своим ключом OpenRouter (AiConfig)
     _getIt.registerLazySingleton<AiConfigPrefs>(
-      () => AiConfigPrefs(db: _getIt<ILocalDB<dynamic>>()),
+      () => AiConfigPrefs(
+        db: _getIt<ILocalDB<dynamic>>(),
+        secureStorage: const FlutterSecureStorage(),
+      ),
     );
     _getIt.registerLazySingleton<AiConfig>(
       () => AiConfig(_getIt<AiConfigPrefs>()),
     );
     _getIt.registerLazySingleton<OpenRouterApiClient>(() {
       final config = _getIt<AiConfig>();
-      final baseUrl = dotenv.maybeGet('AI_API_URL') ?? '';
+      final envUrl = dotenv.maybeGet('AI_API_URL')?.trim() ?? '';
+      final baseUrl = envUrl.isEmpty ? 'https://openrouter.ai/api/v1' : envUrl;
       final dio = Dio(
         BaseOptions(
           baseUrl: baseUrl,
@@ -77,7 +83,7 @@ class InjectionContainer {
           receiveTimeout: const Duration(seconds: 30),
           headers: {
             'Content-Type': 'application/json',
-            'HTTP-Referer': 'https://pora.app',
+            'HTTP-Referer': 'https://pora.milo-studio.org',
             'X-Title': 'PORA',
           },
         ),
@@ -285,7 +291,10 @@ class InjectionContainer {
       () => SocialAuthService(remote: SocialAuthRemote(_getIt<ApiClient>())),
     );
     _getIt.registerLazySingleton<PendingSocialAuthRepository>(
-      () => PendingSocialAuthPrefs(_getIt<ILocalDB<dynamic>>()),
+      () => PendingSocialAuthPrefs(
+        _getIt<ILocalDB<dynamic>>(),
+        secureStorage: const FlutterSecureStorage(),
+      ),
     );
     _getIt.registerLazySingleton<SocialReturns>(SocialReturns.new);
     _getIt.registerLazySingleton<SocialBrowser>(() => const UrlSocialBrowser());
@@ -370,6 +379,14 @@ class InjectionContainer {
     _getIt.registerFactory<MarkItemBoughtUseCase>(
       () => MarkItemBoughtUseCase(repository: _getIt<ItemsRepository>()),
     );
+    //! Friends
+    _getIt.registerLazySingleton<FriendsRemote>(
+      () => FriendsRemoteImpl(apiClient: _getIt<ApiClient>()),
+    );
+    _getIt.registerLazySingleton<FriendsStore>(
+      () => FriendsStore(remote: _getIt<FriendsRemote>()),
+    );
+
     //! Recipe
     _getIt.registerFactory<ParseRecipeFromUrlUseCase>(
       () => ParseRecipeFromUrlUseCase(repository: _getIt<RecipeRepository>()),
@@ -534,7 +551,9 @@ class InjectionContainer {
     //! Notifications store — singleton, чтобы bell на groups и NotificationsPage
     //! видели один и тот же live-стейт unreadCount.
     _getIt.registerLazySingleton<NotificationsStore>(
-      () => NotificationsStore()..load(),
+      () =>
+          NotificationsStore(remote: NotificationsRemote(_getIt<Dio>()))
+            ..load(),
     );
 
     //! Groups store — singleton чтобы recipe-import и другие фичи могли

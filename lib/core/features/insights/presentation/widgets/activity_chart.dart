@@ -33,24 +33,24 @@ class ActivityChart extends StatelessWidget {
     final hasData = maxValue > 0;
     final fmt = intl.DateFormat.MMMd(locale);
 
+    final legend = Wrap(
+      spacing: PoraSpacing.sm,
+      children: [
+        _legend(l.insightsKpiAdded, _addedColor, c),
+        _legend(l.insightsKpiBought, c.primary, c),
+      ],
+    );
+    // С крупным шрифтом подписи рядом с заголовком сжимают его до буквы.
+    final roomy = MediaQuery.textScalerOf(context).scale(1) < 1.3;
+
     return InsightCard(
       title: l.insightsActivityTitle,
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const _LegendSwatch(color: _addedColor),
-          SizedBox(width: 4),
-          Text(l.insightsKpiAdded, style: _legendStyle(c)),
-          SizedBox(width: PoraSpacing.sm),
-          _LegendSwatch(color: context.colors.primary),
-          const SizedBox(width: 4),
-          Text(l.insightsKpiBought, style: _legendStyle(c)),
-        ],
-      ),
-      child: SizedBox(
-        height: _chartHeight + 22,
+      trailing: roomy ? legend : null,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: _chartHeight + 22),
         child: !hasData
             ? Center(
+                heightFactor: 1,
                 child: Text(
                   l.insightsActivityEmpty,
                   style: PoraText.small.copyWith(color: c.textSubtle),
@@ -58,7 +58,12 @@ class ActivityChart extends StatelessWidget {
                 ),
               )
             : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (!roomy) ...[
+                    legend,
+                    const SizedBox(height: PoraSpacing.sm),
+                  ],
                   SizedBox(
                     height: _chartHeight,
                     child: Row(
@@ -94,6 +99,15 @@ class ActivityChart extends StatelessWidget {
       ),
     );
   }
+
+  static Widget _legend(String label, Color color, AppColors c) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      _LegendSwatch(color: color),
+      const SizedBox(width: 4),
+      Text(label, style: _legendStyle(c)),
+    ],
+  );
 
   static TextStyle _legendStyle(AppColors c) =>
       PoraText.micro.copyWith(color: c.textSubtle);

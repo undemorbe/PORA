@@ -5,7 +5,6 @@ import 'package:pora/core/features/predictions_ai/domain/lists/list_action.dart'
 import 'package:pora/core/features/predictions_ai/domain/lists/user_lists.dart';
 import 'package:pora/core/features/predictions_ai/domain/usecase/chat_with_pora.dart';
 import 'package:pora/core/features/predictions_ai/domain/prompt/ai_context.dart';
-import 'package:pora/core/internal/errors/api_error_code.dart';
 import 'package:pora/core/internal/errors/failure.dart';
 import 'package:pora/core/internal/analytics/analytics_service.dart';
 
@@ -41,10 +40,7 @@ abstract class _AiChatStoreBase with Store {
   bool isBusy = false;
 
   @observable
-  String? errorMessage;
-
-  /// Код ошибки сервера — чтобы показать понятный текст.
-  ApiErrorCode? errorCode;
+  Failure? failure;
 
   @computed
   bool get isEmpty => history.isEmpty;
@@ -53,7 +49,7 @@ abstract class _AiChatStoreBase with Store {
   @computed
   bool get canRetry =>
       !isBusy &&
-      errorMessage != null &&
+      failure != null &&
       history.isNotEmpty &&
       history.last.role == 'user';
 
@@ -98,7 +94,7 @@ abstract class _AiChatStoreBase with Store {
     required AiContext context,
   }) async {
     isBusy = true;
-    errorMessage = null;
+    failure = null;
     final watch = Stopwatch()..start();
     final lists = _lists ??= await loadLists();
     final res = await useCase(
@@ -119,10 +115,9 @@ abstract class _AiChatStoreBase with Store {
         AiMessage.assistant(answer.text.isEmpty ? 'OK' : answer.text),
       );
     } else {
-      final failure = res.isLeft ? res.left : null;
-      errorCode = failure is ApiFailure ? failure.code : null;
-      errorMessage = res.isLeft ? res.left.message : null;
-      errorMessage ??= 'Empty response';
+      failure = res.isLeft
+          ? res.left
+          : const ServerFailure('AI returned an empty response');
     }
     AnalyticsService.instance.logAiResponse(
       kind: 'chat',
@@ -155,6 +150,6 @@ abstract class _AiChatStoreBase with Store {
     history.clear();
     proposals.clear();
     isBusy = false;
-    errorMessage = null;
+    failure = null;
   }
 }

@@ -143,12 +143,6 @@ abstract class AppLocalizations {
   /// **'How about telling us your name?'**
   String get userCreateProfileNameRequired;
 
-  /// commonError
-  ///
-  /// In en, this message translates to:
-  /// **'Error'**
-  String get commonError;
-
   /// Subtitle of the email code screen in the app
   ///
   /// In en, this message translates to:
@@ -458,7 +452,7 @@ abstract class AppLocalizations {
   /// errorDuringLoading
   ///
   /// In en, this message translates to:
-  /// **'Error while loading'**
+  /// **'Couldn’t load the data'**
   String get errorDuringLoading;
 
   /// createButton
@@ -772,12 +766,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Almost there…'**
   String get splashLoadingSlow;
-
-  /// noInternet
-  ///
-  /// In en, this message translates to:
-  /// **'No internet connection'**
-  String get noInternet;
 
   /// groupDeletionTitle
   ///
@@ -1358,7 +1346,7 @@ abstract class AppLocalizations {
   /// supportFailed
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t send. Check your connection and try again'**
+  /// **'Couldn’t send the message'**
   String get supportFailed;
 
   /// Feedback kind chip: problem
@@ -1766,7 +1754,7 @@ abstract class AppLocalizations {
   /// deleteAccountFailed
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t delete the account. Check your connection and try again.'**
+  /// **'Couldn’t delete the account'**
   String get deleteAccountFailed;
 
   /// chatReportAi
@@ -1784,7 +1772,7 @@ abstract class AppLocalizations {
   /// chatReportFailed
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t send the report. Try again later.'**
+  /// **'Couldn’t send the report'**
   String get chatReportFailed;
 
   /// aiDisclaimer
@@ -1808,13 +1796,13 @@ abstract class AppLocalizations {
   /// groupDeleteFailed
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t delete the list. Try again.'**
+  /// **'Couldn’t delete the list'**
   String get groupDeleteFailed;
 
   /// groupLeaveFailed
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t leave the list. Try again.'**
+  /// **'Couldn’t leave the list'**
   String get groupLeaveFailed;
 
   /// Empty state title of a list without products
@@ -1988,13 +1976,13 @@ abstract class AppLocalizations {
   /// No description provided for @quickAddFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t add it. Try again'**
+  /// **'Couldn’t add it'**
   String get quickAddFailed;
 
   /// No description provided for @changeFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t save. Try again'**
+  /// **'Couldn’t save'**
   String get changeFailed;
 
   /// No description provided for @more.
@@ -2288,7 +2276,7 @@ abstract class AppLocalizations {
   /// No description provided for @joinListFailed.
   ///
   /// In en, this message translates to:
-  /// **'That code didn\'t work. Check it and try again.'**
+  /// **'That invitation code didn’t work'**
   String get joinListFailed;
 
   /// No description provided for @loadFailed.
@@ -2296,12 +2284,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load your lists'**
   String get loadFailed;
-
-  /// No description provided for @otpInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'That code didn\'t work. Check it and try again'**
-  String get otpInvalid;
 
   /// No description provided for @itemRemind.
   ///
@@ -2555,18 +2537,6 @@ abstract class AppLocalizations {
   /// **'The family plan also covers the members of your family. Shared lists stay free for everyone on any plan'**
   String get premiumHowPersonalSub;
 
-  /// No description provided for @aiLimitReached.
-  ///
-  /// In en, this message translates to:
-  /// **'You’ve reached today’s AI Pora limit. Come back tomorrow'**
-  String get aiLimitReached;
-
-  /// No description provided for @aiPremiumRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'AI Pora is available with Premium'**
-  String get aiPremiumRequired;
-
   /// No description provided for @periodDays.
   ///
   /// In en, this message translates to:
@@ -2636,7 +2606,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekMenuFailed.
   ///
   /// In en, this message translates to:
-  /// **'The menu is not complete. Try to continue.'**
+  /// **'The menu isn’t complete'**
   String get weekMenuFailed;
 
   /// No description provided for @weekMenuPortion.
@@ -3371,16 +3341,10 @@ abstract class AppLocalizations {
   /// **'This login is already taken'**
   String get passwordLoginTaken;
 
-  /// No description provided for @tooManyAttempts.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many attempts. Try again later'**
-  String get tooManyAttempts;
-
   /// No description provided for @signInFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t sign in. Check your connection and try again'**
+  /// **'Couldn’t sign in'**
   String get signInFailed;
 
   /// No description provided for @passwordSettingsSubtitle.
@@ -3485,12 +3449,6 @@ abstract class AppLocalizations {
   /// **'About {count} AI requests per month'**
   String premiumPlanAi(int count);
 
-  /// No description provided for @aiBudgetExceeded.
-  ///
-  /// In en, this message translates to:
-  /// **'You’ve used up this month’s AI Pora allowance. It renews on the first day of next month'**
-  String get aiBudgetExceeded;
-
   /// No description provided for @insightsEntrySubtitle.
   ///
   /// In en, this message translates to:
@@ -3569,6 +3527,12 @@ abstract class AppLocalizations {
   /// **'This subscription belongs to another Google account. You can change the plan only from that account'**
   String get premiumNoticeOtherGoogle;
 
+  /// No description provided for @premiumPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Most popular'**
+  String get premiumPopular;
+
   /// No description provided for @legalTerms.
   ///
   /// In en, this message translates to:
@@ -3580,6 +3544,702 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copyright'**
   String get legalRights;
+
+  /// No description provided for @errorLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}. {hint}'**
+  String errorLine(String title, String hint);
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get errorNetwork;
+
+  /// No description provided for @errorNetworkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again'**
+  String get errorNetworkHint;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is taking too long'**
+  String get errorTimeout;
+
+  /// No description provided for @errorTimeoutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a minute'**
+  String get errorTimeoutHint;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pora is temporarily unavailable'**
+  String get errorServer;
+
+  /// No description provided for @errorServerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a couple of minutes'**
+  String get errorServerHint;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorUnknown;
+
+  /// No description provided for @errorUnknownHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again. If it doesn’t help, contact support'**
+  String get errorUnknownHint;
+
+  /// No description provided for @errorSession.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to sign in again'**
+  String get errorSession;
+
+  /// No description provided for @errorSessionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out and sign back in'**
+  String get errorSessionHint;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You don’t have access'**
+  String get errorForbidden;
+
+  /// No description provided for @errorForbiddenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the list owner for access'**
+  String get errorForbiddenHint;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This no longer exists'**
+  String get errorNotFound;
+
+  /// No description provided for @errorNotFoundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone in the list may have deleted it'**
+  String get errorNotFoundHint;
+
+  /// No description provided for @errorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This has already changed'**
+  String get errorConflict;
+
+  /// No description provided for @errorConflictHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh the screen and try again'**
+  String get errorConflictHint;
+
+  /// No description provided for @errorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Something is filled in incorrectly'**
+  String get errorInvalid;
+
+  /// No description provided for @errorInvalidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details and try again'**
+  String get errorInvalidHint;
+
+  /// No description provided for @errorFile.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is too large'**
+  String get errorFile;
+
+  /// No description provided for @errorFileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a smaller file'**
+  String get errorFileHint;
+
+  /// No description provided for @errorRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts'**
+  String get errorRate;
+
+  /// No description provided for @errorRateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a little and try again'**
+  String get errorRateHint;
+
+  /// No description provided for @errorStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save on this device'**
+  String get errorStorage;
+
+  /// No description provided for @errorStorageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the free space and restart the app'**
+  String get errorStorageHint;
+
+  /// No description provided for @errorNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'This hasn’t been downloaded yet'**
+  String get errorNotSaved;
+
+  /// No description provided for @errorNotSavedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to see it'**
+  String get errorNotSavedHint;
+
+  /// No description provided for @errorListLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can’t create more lists'**
+  String get errorListLimit;
+
+  /// No description provided for @errorListLimitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete a list you don’t need or choose a Premium plan'**
+  String get errorListLimitHint;
+
+  /// No description provided for @errorAiLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve reached today’s AI Pora limit'**
+  String get errorAiLimit;
+
+  /// No description provided for @errorAiLimitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can continue tomorrow'**
+  String get errorAiLimitHint;
+
+  /// No description provided for @errorAiBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve used up this month’s AI Pora allowance'**
+  String get errorAiBudget;
+
+  /// No description provided for @errorAiBudgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It renews on the first of the month'**
+  String get errorAiBudgetHint;
+
+  /// No description provided for @errorAiDown.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Pora isn’t responding right now'**
+  String get errorAiDown;
+
+  /// No description provided for @errorAiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI service rejected your key'**
+  String get errorAiKey;
+
+  /// No description provided for @errorAiKeyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the key and balance in AI settings'**
+  String get errorAiKeyHint;
+
+  /// No description provided for @errorPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'This is available with Premium'**
+  String get errorPremium;
+
+  /// No description provided for @errorPremiumHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plan to continue'**
+  String get errorPremiumHint;
+
+  /// No description provided for @errorPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn’t included in your plan'**
+  String get errorPlan;
+
+  /// No description provided for @errorPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your plan to continue'**
+  String get errorPlanHint;
+
+  /// No description provided for @errorSeePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get errorSeePlans;
+
+  /// No description provided for @errorPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play didn’t confirm the purchase'**
+  String get errorPurchase;
+
+  /// No description provided for @errorPurchaseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a little and restore purchases'**
+  String get errorPurchaseHint;
+
+  /// No description provided for @errorPurchaseTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription belongs to another Pora account'**
+  String get errorPurchaseTaken;
+
+  /// No description provided for @errorPurchaseTakenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to the account you bought it with'**
+  String get errorPurchaseTakenHint;
+
+  /// No description provided for @errorBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are temporarily unavailable'**
+  String get errorBilling;
+
+  /// No description provided for @errorRecipeLink.
+  ///
+  /// In en, this message translates to:
+  /// **'This doesn’t look like a link'**
+  String get errorRecipeLink;
+
+  /// No description provided for @errorRecipeLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the full address of the recipe page'**
+  String get errorRecipeLinkHint;
+
+  /// No description provided for @errorRecipePage.
+  ///
+  /// In en, this message translates to:
+  /// **'The recipe page didn’t open'**
+  String get errorRecipePage;
+
+  /// No description provided for @errorRecipePageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the link or paste another one'**
+  String get errorRecipePageHint;
+
+  /// No description provided for @errorRecipeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients found on this page'**
+  String get errorRecipeEmpty;
+
+  /// No description provided for @errorRecipeEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a link to a page with the full recipe'**
+  String get errorRecipeEmptyHint;
+
+  /// No description provided for @errorRecipeVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read the recipe from this video'**
+  String get errorRecipeVideo;
+
+  /// No description provided for @errorRecipeVideoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video with ingredients in its description'**
+  String get errorRecipeVideoHint;
+
+  /// No description provided for @errorCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn’t work'**
+  String get errorCodeWrong;
+
+  /// No description provided for @errorCodeWrongHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it or request a new one'**
+  String get errorCodeWrongHint;
+
+  /// No description provided for @errorCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired'**
+  String get errorCodeExpired;
+
+  /// No description provided for @errorCodeExpiredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a new code'**
+  String get errorCodeExpiredHint;
+
+  /// No description provided for @errorPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone number is incorrect'**
+  String get errorPhone;
+
+  /// No description provided for @errorRecipePartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Some products weren’t added'**
+  String get errorRecipePartly;
+
+  /// No description provided for @errorRecipePartlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the list and add the missing ones'**
+  String get errorRecipePartlyHint;
+
+  /// No description provided for @chatApplyRetryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the button again to finish'**
+  String get chatApplyRetryHint;
+
+  /// No description provided for @errorChatApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Some changes weren’t applied'**
+  String get errorChatApply;
+
+  /// No description provided for @errorNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the notification'**
+  String get errorNotify;
+
+  /// No description provided for @errorNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load notifications'**
+  String get errorNotifications;
+
+  /// No description provided for @errorInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the invitation'**
+  String get errorInviteCode;
+
+  /// No description provided for @errorInviteCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the code or ask for a new one'**
+  String get errorInviteCodeHint;
+
+  /// No description provided for @errorCodeSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the code'**
+  String get errorCodeSend;
+
+  /// No description provided for @errorCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent again'**
+  String get errorCodeSent;
+
+  /// No description provided for @friendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friendsTitle;
+
+  /// No description provided for @friendsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your friends'**
+  String get friendsLoadFailed;
+
+  /// No description provided for @friendsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first friend'**
+  String get friendsEmptyTitle;
+
+  /// No description provided for @friendsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can invite friends to lists without links or codes and see how often they shop.'**
+  String get friendsEmptyHint;
+
+  /// No description provided for @friendsIncomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend requests'**
+  String get friendsIncomingTitle;
+
+  /// No description provided for @friendsInvitationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List invitations'**
+  String get friendsInvitationsTitle;
+
+  /// No description provided for @friendsInvitedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited by {name}'**
+  String friendsInvitedBy(String name);
+
+  /// No description provided for @friendsAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get friendsAccept;
+
+  /// No description provided for @friendsDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get friendsDecline;
+
+  /// No description provided for @friendsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Past week: {added} added, {bought} bought'**
+  String friendsWeek(int added, int bought);
+
+  /// No description provided for @friendsWeekNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the past week'**
+  String get friendsWeekNone;
+
+  /// No description provided for @friendsSuggestionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People from your lists'**
+  String get friendsSuggestionsTitle;
+
+  /// No description provided for @friendsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get friendsAdd;
+
+  /// No description provided for @friendsAddAsFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Add as friend'**
+  String get friendsAddAsFriend;
+
+  /// No description provided for @friendsWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a reply'**
+  String get friendsWaitingTitle;
+
+  /// No description provided for @friendsCancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get friendsCancelRequest;
+
+  /// No description provided for @friendsMyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your code'**
+  String get friendsMyCode;
+
+  /// No description provided for @friendsMyCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it to a friend. They enter it once, and you won’t need codes again.'**
+  String get friendsMyCodeHint;
+
+  /// No description provided for @friendsShareCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Share code'**
+  String get friendsShareCode;
+
+  /// No description provided for @friendsShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me as a friend in Pora: open Friends and enter {code}'**
+  String friendsShareText(String code);
+
+  /// No description provided for @friendsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add by code'**
+  String get friendsAddTitle;
+
+  /// No description provided for @friendsCodePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend’s code'**
+  String get friendsCodePlaceholder;
+
+  /// No description provided for @friendsCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has this code'**
+  String get friendsCodeWrong;
+
+  /// No description provided for @friendsRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get friendsRequestSent;
+
+  /// No description provided for @friendsNowFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re friends now'**
+  String get friendsNowFriends;
+
+  /// No description provided for @friendsRequestExists.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve already sent a request or are friends'**
+  String get friendsRequestExists;
+
+  /// No description provided for @friendsOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own code'**
+  String get friendsOwnCode;
+
+  /// No description provided for @friendsOwnCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your friend’s code'**
+  String get friendsOwnCodeHint;
+
+  /// No description provided for @friendsShareActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Show friends my activity'**
+  String get friendsShareActivity;
+
+  /// No description provided for @friendsShareActivityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends see how much you added and bought. Item names are visible only to people in your shared lists, who always see activity there.'**
+  String get friendsShareActivityHint;
+
+  /// No description provided for @friendsNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name'**
+  String get friendsNoName;
+
+  /// No description provided for @friendsInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite to a list'**
+  String get friendsInvite;
+
+  /// No description provided for @friendsInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get friendsInviteTitle;
+
+  /// No description provided for @friendsInviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent'**
+  String get friendsInviteSent;
+
+  /// No description provided for @friendsInviteExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Already invited or on the list'**
+  String get friendsInviteExists;
+
+  /// No description provided for @friendsAlreadyInList.
+  ///
+  /// In en, this message translates to:
+  /// **'On the list'**
+  String get friendsAlreadyInList;
+
+  /// No description provided for @friendsNoSharedLists.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared lists yet'**
+  String get friendsNoSharedLists;
+
+  /// No description provided for @friendsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get friendsRemove;
+
+  /// No description provided for @friendsRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this friend? Shared lists stay.'**
+  String get friendsRemoveTitle;
+
+  /// No description provided for @friendActivitySharedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only lists you share are counted'**
+  String get friendActivitySharedOnly;
+
+  /// No description provided for @friendActivityRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest in shared lists'**
+  String get friendActivityRecent;
+
+  /// No description provided for @friendActivityRecentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in shared lists yet'**
+  String get friendActivityRecentEmpty;
+
+  /// No description provided for @friendActivityAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added, {list}'**
+  String friendActivityAdded(String list);
+
+  /// No description provided for @friendActivityBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought, {list}'**
+  String friendActivityBought(String list);
+
+  /// No description provided for @friendActivityFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the activity'**
+  String get friendActivityFailed;
+
+  /// No description provided for @friendActivityClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity is hidden'**
+  String get friendActivityClosed;
+
+  /// No description provided for @friendActivityClosedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only friends and people in shared lists can see it'**
+  String get friendActivityClosedHint;
 }
 
 class _AppLocalizationsDelegate

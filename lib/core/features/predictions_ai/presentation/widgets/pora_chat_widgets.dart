@@ -151,11 +151,13 @@ class ChatInputBar extends StatelessWidget {
         controller: controller,
         minLines: 1,
         maxLines: 4,
+        maxLength: 2000,
         textInputAction: TextInputAction.send,
         onSubmitted: (_) => onSend(),
         style: PoraText.bodyLarge,
         decoration: InputDecoration(
           hintText: context.l10n.chatInputHint,
+          counterText: '',
           suffixIcon: Padding(
             padding: const EdgeInsets.only(right: 6),
             child: ChatSendBtn(busy: busy, onTap: onSend),

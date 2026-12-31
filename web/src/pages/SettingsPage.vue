@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { PhBell, PhCaretRight, PhChatCircle, PhCrown, PhGlobe, PhInfo, PhKey, PhLifebuoy, PhLock, PhMoon, PhQuestion, PhSignOut, PhTrash, PhWarning } from '@phosphor-icons/vue';
+import { PhBell, PhCaretRight, PhChatCircle, PhCrown, PhGlobe, PhInfo, PhKey, PhLifebuoy, PhLock, PhMoon, PhQuestion, PhSignOut, PhTrash, PhUsers, PhWarning } from '@phosphor-icons/vue';
 import { ref } from 'vue';
 import { personName } from '../domain/shopping';
 import { locale, locales, setLocale, t, type Locale } from '../i18n';
+import { useFriends } from '../stores/friends';
 import { useNotices } from '../stores/notices';
 import { usePrefs } from '../stores/prefs';
 import { useSession } from '../stores/session';
@@ -11,15 +12,18 @@ import PersonAvatar from '../ui/PersonAvatar.vue';
 import SupportSheet from '../ui/SupportSheet.vue';
 
 const session = useSession();
+const friends = useFriends();
 const notices = useNotices();
 const prefs = usePrefs();
 const writing = ref(false);
 const deleting = ref(false);
 const version = __APP_VERSION__;
+void friends.load();
 void session.loadMe().catch(() => undefined);
 void session.loadSubscription().catch(() => undefined);
 
-const changeLocale = (event: Event) => setLocale((event.target as HTMLSelectElement).value as Locale).catch((e) => showError(e));
+const applyLocale = (code: Locale): Promise<void> => setLocale(code).catch((e) => showError(e, undefined, () => applyLocale(code)));
+const changeLocale = (event: Event) => applyLocale((event.target as HTMLSelectElement).value as Locale);
 
 async function logout(): Promise<void> {
   if ((await ask({ title: `${t('settingsLogout')}?`, action: t('settingsLogout') })).ok) await session.logout();
@@ -31,7 +35,7 @@ async function deleteAccount(): Promise<void> {
   deleting.value = true;
   try {
     await session.deleteAccount();
-    showToast(t('deleteAccountScheduled'));
+    showToast(t('deleteAccountScheduled'), 'success');
   } catch (e) {
     showError(e, 'deleteAccountFailed');
   } finally {
@@ -51,9 +55,10 @@ async function deleteAccount(): Promise<void> {
       </span>
     </RouterLink>
     <div class="rows">
+      <RouterLink class="line" to="/friends"><PhUsers :size="24" /><span class="grow">{{ t('friendsTitle') }}</span><span v-if="friends.waiting">{{ friends.waiting }}</span><PhCaretRight :size="18" /></RouterLink>
       <RouterLink class="line" :to="{ name: 'PremiumRoute', query: { from: 'settings' } }">
         <PhCrown :size="24" />
-        <span class="grow">{{ t('premiumTitle') }}<template v-if="session.subscription"><br /><span class="small muted">{{ t(session.subscription.premium ? 'premiumActive' : 'premiumSettingsSubtitle') }}</span></template></span>
+        <span class="grow">{{ t('premiumTitle') }}<br /><span class="small muted">{{ session.subscription ? t(session.subscription.premium ? 'premiumActive' : 'premiumSettingsSubtitle') : '\u00a0' }}</span></span>
         <PhCaretRight :size="18" />
       </RouterLink>
       <RouterLink class="line" to="/settings/password"><PhKey :size="24" /><span class="grow">{{ t('passwordSignInTitle') }}</span><PhCaretRight :size="18" /></RouterLink>

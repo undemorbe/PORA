@@ -25,8 +25,12 @@ class RecipeLinkField extends StatelessWidget {
             keyboardType: TextInputType.url,
             textInputAction: TextInputAction.go,
             autocorrect: false,
+            maxLength: 2048,
             onSubmitted: (_) => onParse(),
-            decoration: const InputDecoration(hintText: 'https://…'),
+            decoration: const InputDecoration(
+              hintText: 'https://…',
+              counterText: '',
+            ),
           ),
         ),
         const SizedBox(width: PoraSpacing.sm),

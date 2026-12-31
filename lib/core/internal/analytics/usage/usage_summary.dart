@@ -32,6 +32,25 @@ class ActivityPoint {
   int get total => added + bought;
 }
 
+/// Дни, сложенные по неделям: на длинном периоде столбики по дням не читаются.
+List<ActivityPoint> weeklyPoints(List<ActivityPoint> daily) {
+  final res = <ActivityPoint>[];
+  // Бакеты по 7 дней с конца — последний бакет всегда заканчивается сегодня.
+  for (var end = daily.length; end > 0; end -= 7) {
+    final from = (end - 7).clamp(0, end);
+    final chunk = daily.sublist(from, end);
+    res.add(
+      ActivityPoint(
+        start: chunk.first.start,
+        added: chunk.fold(0, (a, p) => a + p.added),
+        bought: chunk.fold(0, (a, p) => a + p.bought),
+        active: chunk.any((p) => p.active),
+      ),
+    );
+  }
+  return res.reversed.toList();
+}
+
 /// Именованный счётчик (топ купленных / категории / экраны).
 class CountEntry {
   const CountEntry(this.name, this.count);
@@ -296,7 +315,7 @@ class UsageSummary {
       prevAdded: prevAdded,
       prevBought: prevBought,
       prevActiveDays: prevActive,
-      series: periodDays > 31 ? _weekly(daily) : daily,
+      series: periodDays > 31 ? weeklyPoints(daily) : daily,
       hours: hours,
       weekdays: weekdays,
       topBought: topBought.take(10).toList(),
@@ -305,24 +324,6 @@ class UsageSummary {
       bestStreak: streaks.$2,
       activityByDay: heat,
     );
-  }
-
-  static List<ActivityPoint> _weekly(List<ActivityPoint> daily) {
-    final res = <ActivityPoint>[];
-    // Бакеты по 7 дней с конца — последний бакет всегда заканчивается сегодня.
-    for (var end = daily.length; end > 0; end -= 7) {
-      final from = (end - 7).clamp(0, end);
-      final chunk = daily.sublist(from, end);
-      res.add(
-        ActivityPoint(
-          start: chunk.first.start,
-          added: chunk.fold(0, (a, p) => a + p.added),
-          bought: chunk.fold(0, (a, p) => a + p.bought),
-          active: chunk.any((p) => p.active),
-        ),
-      );
-    }
-    return res.reversed.toList();
   }
 
   /// (current, best). Current считается от сегодня, а если сегодня пусто —

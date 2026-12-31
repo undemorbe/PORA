@@ -1,3 +1,5 @@
+import 'package:pora/core/internal/errors/failure_text.dart';
+import 'package:pora/core/internal/widgets/pora_error.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:get_it/get_it.dart';
@@ -98,9 +100,14 @@ class _WeekMenuPageState extends State<WeekMenuPage> {
     if (mounted && !sent) setState(() => _reported = false);
   }
 
-  String _errorText(Failure failure) =>
-      aiErrorText(context, failure is ApiFailure ? failure.code : null) ??
-      context.l10n.weekMenuFailed;
+  FailureText _errorText(Failure failure) {
+    final l = context.l10n;
+    // Меню пришло не целиком: собранные дни уже на экране.
+    if (failure is ServerFailure) {
+      return FailureText(l.weekMenuFailed, l.errorTimeoutHint);
+    }
+    return aiFailureText(l, failure);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -222,15 +229,11 @@ class _WeekMenuPageState extends State<WeekMenuPage> {
           isLoading: _store.isLoading,
           onPressed: () => _generate(resume: resume),
         ),
-      if (failure != null)
-        Padding(
-          padding: const EdgeInsets.only(top: PoraSpacing.sm),
-          child: Text(
-            _errorText(failure),
-            style: PoraText.body.copyWith(color: context.colors.danger),
-            textAlign: TextAlign.center,
-          ),
-        ),
+      // Повторить — кнопкой выше: она же продолжает незаконченное меню.
+      PoraErrorSlot(
+        failure == null ? null : _errorText(failure),
+        padding: const EdgeInsets.only(top: PoraSpacing.md),
+      ),
       const SizedBox(height: PoraSpacing.lg),
     ];
   }

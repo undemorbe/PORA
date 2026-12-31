@@ -1,6 +1,6 @@
-import 'package:dio/dio.dart';
 import 'package:pora/core/features/auth_and_validation/domain/entity/tokens_entity.dart';
 import 'package:pora/core/internal/errors/failure.dart';
+import 'package:pora/core/internal/errors/failure_mapper.dart';
 import 'package:pora/core/internal/errors/success.dart';
 import 'package:pora/core/internal/extensions/either.dart';
 import 'package:pora/core/internal/extensions/string_extension.dart';
@@ -34,11 +34,9 @@ class AuthRemoteImpl implements AuthRemote {
             });
         return Right(val);
       }
-      return Left(const NetworkFailure('Invalid destination'));
-
-      //? Questionable, but stay for a time , ill refactor it later
-    } on DioException catch (e) {
-      return Left(NetworkFailure('Failed to send otp : $e'));
+      return Left(const ValidationFailure('Invalid destination'));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 
@@ -63,10 +61,8 @@ class AuthRemoteImpl implements AuthRemote {
       } else {
         return Left(const ValidationFailure('Invalid destination'));
       }
-    } on DioException catch (e) {
-      return Left(NetworkFailure('Failed to verify otp : $e'));
-    } catch (e) {
-      return Left(ServerFailure('Failed to verify otp : $e'));
+    } catch (e, s) {
+      return Left(FailureMapper.map(e, s));
     }
   }
 }

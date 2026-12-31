@@ -1,3 +1,4 @@
+import 'package:pora/core/internal/errors/failure.dart';
 import 'package:flutter/services.dart';
 import 'package:mobx/mobx.dart';
 import 'package:pora/core/internal/di/export.dart';
@@ -12,6 +13,9 @@ abstract class _InvitationsStoreBase with Store {
 
   @observable
   bool? isSuccess;
+
+  /// Почему не вышло последнее действие.
+  Failure? failure;
 
   @observable
   String? linkCode;
@@ -35,6 +39,7 @@ abstract class _InvitationsStoreBase with Store {
       isSuccess = true;
       isLoading = false;
     } else {
+      failure = result.left;
       isSuccess = false;
       isLoading = false;
     }
@@ -60,6 +65,7 @@ abstract class _InvitationsStoreBase with Store {
       this.linkCode = linkCode.right.linkCode;
       linkUrl = linkCode.right.linkUrl;
     } else {
+      failure = linkCode.left;
       isSuccess = false;
       isLoading = false;
       this.linkCode = null;
