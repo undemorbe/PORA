@@ -146,53 +146,72 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
 </script>
 
 <template>
-  <div class="page narrow stack folds">
+  <div class="page premium-page stack folds">
     <PageHeader up="/settings" :title="t('premiumTitle')" />
-    <ClipArt clip="premium" :size="184" />
-    <h2>{{ t('premiumHeadline') }}</h2>
-    <ul class="rows">
-      <li class="line"><PhChatCircle :size="26" /><span>{{ t('premiumFeatureAi') }}<br /><span class="small muted">{{ t('premiumFeatureAiSub') }}</span></span></li>
-      <li class="line"><PhListChecks :size="26" /><span>{{ t('premiumFeatureLists') }}<template v-if="status && status['lists-limit'] !== null"><br /><span class="small muted">{{ t('premiumListsUsage', { used: status['lists-used'], limit: status['lists-limit'] }) }}</span></template></span></li>
-      <li class="line"><PhCookingPot :size="26" /><span>{{ t('premiumFeatureRecipes') }}<br /><span class="small muted">{{ t('premiumFeatureRecipesSub') }}</span></span></li>
-      <li class="line"><PhCalendarDots :size="26" /><span>{{ t('premiumFeatureWeekMenu') }}<br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}<template v-if="onlyIn('week-menu')"><br />{{ onlyIn('week-menu') }}</template></span></span></li>
-      <li class="line"><PhChartBar :size="26" /><span>{{ t('insightsTitle') }}<br /><span class="small muted">{{ t('insightsEntrySubtitle') }}<template v-if="onlyIn('insights')"><br />{{ onlyIn('insights') }}</template></span></span></li>
-    </ul>
-    <ErrorBlock :failure="failure" :retry="load" />
-    <section v-if="status && (status.premium || problem)" class="card stack">
-      <div>
-        <h3>{{ problem ? t('premiumPaymentProblem') : status['plan-name'] ? t('premiumActivePlan', { plan: status['plan-name'] }) : t('premiumActive') }}</h3>
-        <p class="muted">{{ problem ? t('premiumPaymentProblemSub') : status.shared ? t('premiumShared') : until }}</p>
+
+    <section class="hero">
+      <ClipArt clip="premium" :size="156" />
+      <div class="stack hero-copy">
+        <h2>{{ t('premiumHeadline') }}</h2>
+        <section v-if="cryptoBotEnabled && !(status && (status.premium || problem))" class="card promo-card">
+          <PhSparkle :size="24" />
+          <div>
+            <strong>{{ t('premiumCryptoPromoTitle', { bonus: cryptoBotBonusDays }) }}</strong>
+            <p class="small muted">{{ t('premiumCryptoPromoBody', { bonus: cryptoBotBonusDays, total: cryptoBotDays, days: starsDays }) }}</p>
+          </div>
+        </section>
       </div>
-      <p v-if="missing">{{ t('premiumNotInPlan', { feature: featureName(missing) }) }}<template v-if="onlyIn(missing)"><br /><span class="small muted">{{ onlyIn(missing) }}</span></template></p>
-      <p v-if="status['ai-budget-left'] !== undefined">{{ t('premiumAiLeft', { percent: status['ai-budget-left'] }) }}<br /><span class="small muted">{{ t('premiumAiLeftSub') }}</span></p>
-      <a v-if="status.provider === 'google_play' && !status.shared" class="btn primary" :href="manage" target="_blank" rel="noopener noreferrer">{{ t('premiumManage') }}</a>
-      <button v-if="status.provider === 'cryptobot' && !status.shared && cryptoBotEnabled" class="btn primary" type="button" :disabled="!!openingCrypto" @click="buyCryptoBot(status['plan-name']?.toLowerCase() || 'plus')">{{ t('premiumRenewCrypto', { bonus: cryptoBotBonusDays }) }}</button>
-      <a v-if="status.provider === 'telegram_stars' && !status.shared && telegramRenewUrl" class="btn primary" :href="telegramRenewUrl" target="_blank" rel="noopener noreferrer" @click="startWaiting('stars')">{{ t('premiumRenewTelegram') }}</a>
     </section>
+
+    <ErrorBlock :failure="failure" :retry="load" />
+
+    <section v-if="status && (status.premium || problem)" class="card status-card">
+      <div class="stack">
+        <div>
+          <h3>{{ problem ? t('premiumPaymentProblem') : status['plan-name'] ? t('premiumActivePlan', { plan: status['plan-name'] }) : t('premiumActive') }}</h3>
+          <p class="muted">{{ problem ? t('premiumPaymentProblemSub') : status.shared ? t('premiumShared') : until }}</p>
+        </div>
+        <p v-if="missing">{{ t('premiumNotInPlan', { feature: featureName(missing) }) }}<template v-if="onlyIn(missing)"><br /><span class="small muted">{{ onlyIn(missing) }}</span></template></p>
+        <p v-if="status['ai-budget-left'] !== undefined">{{ t('premiumAiLeft', { percent: status['ai-budget-left'] }) }}<br /><span class="small muted">{{ t('premiumAiLeftSub') }}</span></p>
+      </div>
+      <div class="status-actions">
+        <a v-if="status.provider === 'google_play' && !status.shared" class="btn primary" :href="manage" target="_blank" rel="noopener noreferrer">{{ t('premiumManage') }}</a>
+        <button v-if="status.provider === 'cryptobot' && !status.shared && cryptoBotEnabled" class="btn primary" type="button" :disabled="!!openingCrypto" @click="buyCryptoBot(status['plan-name']?.toLowerCase() || 'plus')">{{ t('premiumRenewCrypto', { bonus: cryptoBotBonusDays }) }}</button>
+        <a v-if="status.provider === 'telegram_stars' && !status.shared && telegramRenewUrl" class="btn primary" :href="telegramRenewUrl" target="_blank" rel="noopener noreferrer" @click="startWaiting('stars')">{{ t('premiumRenewTelegram') }}</a>
+      </div>
+    </section>
+
     <template v-else>
-      <section v-if="waitingKind" class="card stack" role="status">
+      <section v-if="waitingKind" class="card waiting-card" role="status">
         <p>{{ t(waitingKind === 'cryptobot' ? 'premiumCryptoWaiting' : 'premiumStarsWaiting') }}</p>
         <button class="btn primary" type="button" :disabled="checking" @click="checkPayment">{{ t('premiumStarsCheck') }}</button>
       </section>
-      <section v-if="cryptoBotEnabled" class="card promo-card">
-        <PhSparkle :size="24" />
-        <div>
-          <strong>{{ t('premiumCryptoPromoTitle', { bonus: cryptoBotBonusDays }) }}</strong>
-          <p class="small muted">{{ t('premiumCryptoPromoBody', { bonus: cryptoBotBonusDays, total: cryptoBotDays, days: starsDays }) }}</p>
-        </div>
-      </section>
-      <ul v-if="plans.length" class="rows">
-        <li v-for="plan in plans" :key="plan.code" class="line plan">
-          <span class="grow">
-            <strong>{{ plan.name }}</strong>
-            <template v-if="canPayCrypto(plan)"><br />{{ t('premiumCryptoPrice', { price: formatEur(plan['price-cents']!), days: cryptoBotDays, bonus: cryptoBotBonusDays }) }}</template>
-            <template v-if="canPayStars(plan)"><br /><span class="small muted">{{ t('premiumStarsPrice', { stars: plan['stars-price']!, days: starsDays }) }}</span></template>
-            <template v-for="line in included(plan)" :key="line"><br /><span class="small muted">{{ line }}</span></template>
-          </span>
+
+      <ul v-if="plans.length" class="plans-grid">
+        <li
+          v-for="plan in plans"
+          :key="plan.code"
+          class="card plan-card"
+          :class="{ featured: plan.code === 'plus' }"
+        >
+          <div class="plan-body">
+            <h3 class="plan-name">{{ plan.name }}</h3>
+            <div class="plan-prices">
+              <p v-if="canPayCrypto(plan)" class="plan-price-crypto">
+                {{ t('premiumCryptoPrice', { price: formatEur(plan['price-cents']!), days: cryptoBotDays, bonus: cryptoBotBonusDays }) }}
+              </p>
+              <p v-if="canPayStars(plan)" class="small muted">
+                {{ t('premiumStarsPrice', { stars: plan['stars-price']!, days: starsDays }) }}
+              </p>
+            </div>
+            <ul class="plan-perks">
+              <li v-for="line in included(plan)" :key="line" class="small muted">{{ line }}</li>
+            </ul>
+          </div>
           <div v-if="canPayCrypto(plan) || canPayStars(plan)" class="plan-actions">
             <button
               v-if="canPayCrypto(plan)"
-              class="btn primary"
+              class="btn primary block"
               type="button"
               :disabled="openingCrypto === plan.code"
               :aria-label="`${t('premiumBuyCrypto', { bonus: cryptoBotBonusDays })}: ${plan.name}`"
@@ -200,8 +219,8 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
             >{{ t('premiumBuyCrypto', { bonus: cryptoBotBonusDays }) }}</button>
             <a
               v-if="canPayStars(plan)"
-              class="btn"
-              :class="{ primary: !canPayCrypto(plan) }"
+              class="btn block"
+              :class="{ primary: !canPayCrypto(plan), secondary: canPayCrypto(plan) }"
               :href="telegramPayUrl(plan)"
               target="_blank"
               rel="noopener noreferrer"
@@ -211,24 +230,118 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
           </div>
         </li>
       </ul>
-      <p class="card">{{ t(hasWebPay ? 'premiumStarsNote' : 'premiumInApp') }}</p>
-      <p class="small muted">{{ t('premiumFreeKept') }}</p>
+
+      <div class="notes-row">
+        <p class="card">{{ t(hasWebPay ? 'premiumStarsNote' : 'premiumInApp') }}</p>
+        <p class="small muted">{{ t('premiumFreeKept') }}</p>
+      </div>
     </template>
-    <h2>{{ t('premiumHowTitle') }}</h2>
-    <ul class="rows">
-      <li class="line"><PhUserCircle :size="26" /><span>{{ t('premiumHowAccount') }}<br /><span class="small muted">{{ t('premiumHowAccountSub') }}</span></span></li>
-      <li class="line"><PhUser :size="26" /><span>{{ t('premiumHowPersonal') }}<br /><span class="small muted">{{ t('premiumHowPersonalSub') }}</span></span></li>
-      <li class="line"><PhCalendarX :size="26" /><span>{{ t('premiumHowCancel') }}<br /><span class="small muted">{{ t('premiumHowCancelSub') }}</span></span></li>
+
+    <ul class="features-grid">
+      <li class="card feature-card"><PhChatCircle :size="26" /><span><strong>{{ t('premiumFeatureAi') }}</strong><br /><span class="small muted">{{ t('premiumFeatureAiSub') }}</span></span></li>
+      <li class="card feature-card"><PhListChecks :size="26" /><span><strong>{{ t('premiumFeatureLists') }}</strong><template v-if="status && status['lists-limit'] !== null"><br /><span class="small muted">{{ t('premiumListsUsage', { used: status['lists-used'], limit: status['lists-limit'] }) }}</span></template></span></li>
+      <li class="card feature-card"><PhCookingPot :size="26" /><span><strong>{{ t('premiumFeatureRecipes') }}</strong><br /><span class="small muted">{{ t('premiumFeatureRecipesSub') }}</span></span></li>
+      <li class="card feature-card"><PhCalendarDots :size="26" /><span><strong>{{ t('premiumFeatureWeekMenu') }}</strong><br /><span class="small muted">{{ t('premiumFeatureWeekMenuSub') }}<template v-if="onlyIn('week-menu')"><br />{{ onlyIn('week-menu') }}</template></span></span></li>
+      <li class="card feature-card"><PhChartBar :size="26" /><span><strong>{{ t('insightsTitle') }}</strong><br /><span class="small muted">{{ t('insightsEntrySubtitle') }}<template v-if="onlyIn('insights')"><br />{{ onlyIn('insights') }}</template></span></span></li>
     </ul>
-    <RouterLink class="btn text" to="/privacy">{{ t('settingsPrivacy') }}</RouterLink>
+
+    <h2>{{ t('premiumHowTitle') }}</h2>
+    <ul class="how-grid">
+      <li class="card feature-card"><PhUserCircle :size="26" /><span><strong>{{ t('premiumHowAccount') }}</strong><br /><span class="small muted">{{ t('premiumHowAccountSub') }}</span></span></li>
+      <li class="card feature-card"><PhUser :size="26" /><span><strong>{{ t('premiumHowPersonal') }}</strong><br /><span class="small muted">{{ t('premiumHowPersonalSub') }}</span></span></li>
+      <li class="card feature-card"><PhCalendarX :size="26" /><span><strong>{{ t('premiumHowCancel') }}</strong><br /><span class="small muted">{{ t('premiumHowCancelSub') }}</span></span></li>
+    </ul>
+
+    <div class="footer-link">
+      <RouterLink class="btn text" to="/privacy">{{ t('settingsPrivacy') }}</RouterLink>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.line > svg { flex: none; }
-.plan { flex-wrap: wrap; gap: 12px; }
-.plan > .grow { flex: 999 1 180px; }
-.plan-actions { display: flex; flex-direction: column; gap: 8px; flex: 1 0 auto; }
-.promo-card { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--accent, #e86b42); }
-.promo-card > svg { flex: none; color: var(--accent, #e86b42); margin-top: 2px; }
+.premium-page { max-width: 1120px; gap: 24px; }
+
+.hero { display: grid; gap: 20px; align-items: center; }
+.hero-copy { gap: 14px; }
+@media (min-width: 720px) {
+  .hero { grid-template-columns: auto 1fr; gap: 28px; }
+}
+
+.promo-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--primary-tint);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.promo-card > svg { flex: none; color: var(--primary); margin-top: 2px; }
+
+.status-card,
+.waiting-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.status-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 820px) {
+  .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px;
+  border: 1.5px solid var(--border);
+}
+.plan-card.featured {
+  border-color: var(--primary);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.plan-body { display: grid; gap: 12px; }
+.plan-name { font-size: 1.35rem; font-weight: 700; }
+.plan-prices { display: grid; gap: 4px; }
+.plan-price-crypto { font-size: 1.05rem; font-weight: 600; color: var(--primary-dark); }
+.plan-perks { display: grid; gap: 6px; padding-top: 6px; border-top: 1px solid var(--divider); }
+
+.plan-actions { display: grid; gap: 8px; }
+.plan-actions .btn.secondary { background: var(--bg); border: 1px solid var(--border); }
+
+.notes-row { display: grid; gap: 10px; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 720px) {
+  .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 820px) {
+  .how-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.feature-card > svg { flex: none; color: var(--primary); margin-top: 2px; }
+
+.footer-link { display: flex; justify-content: flex-start; }
 </style>
