@@ -77,6 +77,9 @@ export interface Plan {
   members?: number;
   /** Цена за месяц в евроцентах (для CryptoBot). */
   'price-cents'?: number;
+  /** Итоговый срок и бонусные дни при оплате CryptoBot. */
+  'cryptobot-days'?: number;
+  'cryptobot-bonus-days'?: number;
   /** Цена в Telegram Stars, если оплата через бота включена. */
   'stars-price'?: number;
 }

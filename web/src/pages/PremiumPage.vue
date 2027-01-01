@@ -5,7 +5,7 @@ import { useRoute } from 'vue-router';
 import { track } from '../api/events';
 import { pora } from '../api/pora';
 import type { Plan, PremiumFeature } from '../api/types';
-import { formatDate, t } from '../i18n';
+import { formatDate, locale, t } from '../i18n';
 import { useSession } from '../stores/session';
 import ClipArt from '../ui/ClipArt.vue';
 import ErrorBlock from '../ui/ErrorBlock.vue';
@@ -54,6 +54,35 @@ const status = computed(() => session.subscription);
 const canPayStars = (plan: Plan) => !!telegramBot.value && !!plan['stars-price'];
 const canPayCrypto = (plan: Plan) => cryptoBotEnabled.value && !!plan['price-cents'];
 const hasWebPay = computed(() => plans.value.some((p) => canPayCrypto(p) || canPayStars(p)));
+const planCryptoDays = (plan: Plan) => plan['cryptobot-days'] ?? cryptoBotDays.value;
+const planCryptoBonus = (plan: Plan) => plan['cryptobot-bonus-days'] ?? cryptoBotBonusDays.value;
+
+function daysUnit(n: number): string {
+  switch (locale.value) {
+    case 'ru': {
+      const m100 = n % 100;
+      if (m100 >= 11 && m100 <= 14) return 'дней';
+      const m10 = n % 10;
+      if (m10 === 1) return 'день';
+      if (m10 >= 2 && m10 <= 4) return 'дня';
+      return 'дней';
+    }
+    case 'de':
+      return n === 1 ? 'Tag' : 'Tage';
+    case 'fr':
+      return n === 1 ? 'jour' : 'jours';
+    case 'zh':
+      return '天';
+    default:
+      return n === 1 ? 'day' : 'days';
+  }
+}
+
+const activeRenewBonus = computed(() => {
+  const code = status.value?.['plan-name']?.toLowerCase();
+  const match = plans.value.find((p) => p.code === code);
+  return match ? planCryptoBonus(match) : cryptoBotBonusDays.value;
+});
 
 const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace('.', ',')} €`;
 const telegramPayUrl = (plan: Plan) =>
@@ -192,7 +221,7 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
       </div>
       <div class="status-actions">
         <a v-if="status.provider === 'google_play' && !status.shared" class="btn primary" :href="manage" target="_blank" rel="noopener noreferrer">{{ t('premiumManage') }}</a>
-        <button v-if="status.provider === 'cryptobot' && !status.shared && cryptoBotEnabled" class="btn primary" type="button" :disabled="!!openingCrypto" @click="buyCryptoBot(status['plan-name']?.toLowerCase() || 'plus')">{{ t('premiumRenewCrypto', { bonus: cryptoBotBonusDays }) }}</button>
+        <button v-if="status.provider === 'cryptobot' && !status.shared && cryptoBotEnabled" class="btn primary" type="button" :disabled="!!openingCrypto" @click="buyCryptoBot(status['plan-name']?.toLowerCase() || 'plus')">{{ t('premiumRenewCrypto', { bonus: activeRenewBonus, unit: daysUnit(activeRenewBonus) }) }}</button>
         <a v-if="status.provider === 'telegram_stars' && !status.shared && telegramRenewUrl" class="btn primary" :href="telegramRenewUrl" target="_blank" rel="noopener noreferrer" @click="startWaiting('stars')">{{ t('premiumRenewTelegram') }}</a>
       </div>
     </section>
@@ -215,7 +244,7 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
             <div class="plan-prices">
               <div v-if="canPayCrypto(plan)" class="plan-price-row">
                 <span class="plan-price-amount">{{ formatEur(plan['price-cents']!) }}</span>
-                <span class="plan-badge">{{ t('premiumCryptoBadge', { days: cryptoBotDays, bonus: cryptoBotBonusDays }) }}</span>
+                <span class="plan-badge">{{ t('premiumCryptoBadge', { days: planCryptoDays(plan), bonus: planCryptoBonus(plan) }) }}</span>
               </div>
               <p v-if="canPayStars(plan)" class="small muted">
                 {{ t(canPayCrypto(plan) ? 'premiumStarsPrice' : 'premiumStarsPriceOnly', { stars: plan['stars-price']!, days: starsDays }) }}
@@ -234,9 +263,9 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
               class="btn primary block"
               type="button"
               :disabled="openingCrypto === plan.code"
-              :aria-label="`${t('premiumBuyCrypto', { bonus: cryptoBotBonusDays })}: ${plan.name}`"
+              :aria-label="`${t('premiumBuyCrypto', { bonus: planCryptoBonus(plan), unit: daysUnit(planCryptoBonus(plan)) })}: ${plan.name}`"
               @click="buyCryptoBot(plan.code)"
-            >{{ t('premiumBuyCrypto', { bonus: cryptoBotBonusDays }) }}</button>
+            >{{ t('premiumBuyCrypto', { bonus: planCryptoBonus(plan), unit: daysUnit(planCryptoBonus(plan)) }) }}</button>
             <a
               v-if="canPayStars(plan)"
               class="btn block"
