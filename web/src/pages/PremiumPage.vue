@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhCalendarDots, PhCalendarX, PhChartBar, PhChatCircle, PhCookingPot, PhListChecks, PhUser, PhUserCircle } from '@phosphor-icons/vue';
+import { PhCalendarDots, PhCalendarX, PhChartBar, PhChatCircle, PhCookingPot, PhListChecks, PhSparkle, PhUser, PhUserCircle } from '@phosphor-icons/vue';
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { track } from '../api/events';
@@ -10,6 +10,7 @@ import { useSession } from '../stores/session';
 import ClipArt from '../ui/ClipArt.vue';
 import ErrorBlock from '../ui/ErrorBlock.vue';
 import { loadFailure, type Failure } from '../ui/failure';
+import { showError } from '../ui/feedback';
 import PageHeader from '../ui/PageHeader.vue';
 
 const SOURCES = ['settings', 'list_limit', 'ai_chat', 'ai_config', 'week_menu', 'insights', 'recipe_import'];
@@ -21,8 +22,14 @@ track('paywall_viewed', { source: SOURCES.includes(from) ? from : 'settings' });
 const plans = ref<Plan[]>([]);
 const telegramBot = ref('');
 const starsDays = ref(30);
+const cryptoBotEnabled = ref(false);
+const cryptoBotDays = ref(31);
+const cryptoBotBonusDays = ref(1);
 const failure = ref<Failure | null>(null);
-const waitingStars = ref(false);
+
+const waitingKind = ref<'stars' | 'cryptobot' | null>(null);
+const pendingInvoiceId = ref<number | null>(null);
+const openingCrypto = ref<string | null>(null);
 const checking = ref(false);
 
 /** Без ответа страница остаётся полезной, но человек должен знать, что показано не всё. */
@@ -33,6 +40,9 @@ async function load(): Promise<void> {
     plans.value = offers.value.plans ?? [];
     telegramBot.value = offers.value['telegram-bot'] ?? '';
     starsDays.value = offers.value['stars-days'] ?? 30;
+    cryptoBotEnabled.value = offers.value.cryptobot ?? false;
+    cryptoBotDays.value = offers.value['cryptobot-days'] ?? 31;
+    cryptoBotBonusDays.value = offers.value['cryptobot-bonus-days'] ?? 1;
   }
   const failed = [subscription, offers].find((r) => r.status === 'rejected');
   if (failed) failure.value = loadFailure(failed.reason);
@@ -42,18 +52,46 @@ void load();
 const status = computed(() => session.subscription);
 
 const canPayStars = (plan: Plan) => !!telegramBot.value && !!plan['stars-price'];
+const canPayCrypto = (plan: Plan) => cryptoBotEnabled.value && !!plan['price-cents'];
+const hasWebPay = computed(() => plans.value.some((p) => canPayCrypto(p) || canPayStars(p)));
+
+const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace('.', ',')} €`;
 const telegramPayUrl = (plan: Plan) =>
   `https://t.me/${encodeURIComponent(telegramBot.value)}?start=buy_${encodeURIComponent(plan.code)}`;
 const telegramRenewUrl = computed(() =>
   telegramBot.value ? `https://t.me/${encodeURIComponent(telegramBot.value)}?start=buy` : '',
 );
 
+async function buyCryptoBot(planCode: string): Promise<void> {
+  if (openingCrypto.value) return;
+  openingCrypto.value = planCode;
+  try {
+    const checkout = await pora.cryptoBotCheckout(planCode);
+    pendingInvoiceId.value = checkout['invoice-id'];
+    startWaiting('cryptobot');
+    window.open(checkout.url, '_blank', 'noopener,noreferrer');
+  } catch (e) {
+    showError(e, 'premiumCryptoOpenFailed', () => buyCryptoBot(planCode));
+  } finally {
+    openingCrypto.value = null;
+  }
+}
+
 async function checkPayment(): Promise<void> {
   if (checking.value) return;
   checking.value = true;
   try {
+    if (pendingInvoiceId.value) {
+      const updated = await pora.cryptoBotVerify(pendingInvoiceId.value);
+      session.subscription = updated;
+      if (updated.premium) {
+        waitingKind.value = null;
+        pendingInvoiceId.value = null;
+      }
+      return;
+    }
     await session.loadSubscription();
-    if (status.value?.premium) waitingStars.value = false;
+    if (status.value?.premium) waitingKind.value = null;
   } catch {
     // Пользователь может нажать кнопку повторно.
   } finally {
@@ -62,18 +100,18 @@ async function checkPayment(): Promise<void> {
 }
 
 function onReturnToTab(): void {
-  if (waitingStars.value && document.visibilityState === 'visible') void checkPayment();
+  if (waitingKind.value && document.visibilityState === 'visible') void checkPayment();
 }
 function onWindowFocus(): void {
-  if (waitingStars.value) void checkPayment();
+  if (waitingKind.value) void checkPayment();
 }
 
-function startWaiting(): void {
-  if (!waitingStars.value) {
-    waitingStars.value = true;
+function startWaiting(kind: 'stars' | 'cryptobot'): void {
+  if (!waitingKind.value) {
     window.addEventListener('focus', onWindowFocus);
     document.addEventListener('visibilitychange', onReturnToTab);
   }
+  waitingKind.value = kind;
 }
 
 onBeforeUnmount(() => {
@@ -128,20 +166,52 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
       <p v-if="missing">{{ t('premiumNotInPlan', { feature: featureName(missing) }) }}<template v-if="onlyIn(missing)"><br /><span class="small muted">{{ onlyIn(missing) }}</span></template></p>
       <p v-if="status['ai-budget-left'] !== undefined">{{ t('premiumAiLeft', { percent: status['ai-budget-left'] }) }}<br /><span class="small muted">{{ t('premiumAiLeftSub') }}</span></p>
       <a v-if="status.provider === 'google_play' && !status.shared" class="btn primary" :href="manage" target="_blank" rel="noopener noreferrer">{{ t('premiumManage') }}</a>
-      <a v-if="status.provider === 'telegram_stars' && !status.shared && telegramRenewUrl" class="btn primary" :href="telegramRenewUrl" target="_blank" rel="noopener noreferrer" @click="startWaiting">{{ t('premiumRenewTelegram') }}</a>
+      <button v-if="status.provider === 'cryptobot' && !status.shared && cryptoBotEnabled" class="btn primary" type="button" :disabled="!!openingCrypto" @click="buyCryptoBot(status['plan-name']?.toLowerCase() || 'plus')">{{ t('premiumRenewCrypto', { bonus: cryptoBotBonusDays }) }}</button>
+      <a v-if="status.provider === 'telegram_stars' && !status.shared && telegramRenewUrl" class="btn primary" :href="telegramRenewUrl" target="_blank" rel="noopener noreferrer" @click="startWaiting('stars')">{{ t('premiumRenewTelegram') }}</a>
     </section>
     <template v-else>
-      <section v-if="waitingStars" class="card stack" role="status">
-        <p>{{ t('premiumStarsWaiting') }}</p>
+      <section v-if="waitingKind" class="card stack" role="status">
+        <p>{{ t(waitingKind === 'cryptobot' ? 'premiumCryptoWaiting' : 'premiumStarsWaiting') }}</p>
         <button class="btn primary" type="button" :disabled="checking" @click="checkPayment">{{ t('premiumStarsCheck') }}</button>
+      </section>
+      <section v-if="cryptoBotEnabled" class="card promo-card">
+        <PhSparkle :size="24" />
+        <div>
+          <strong>{{ t('premiumCryptoPromoTitle', { bonus: cryptoBotBonusDays }) }}</strong>
+          <p class="small muted">{{ t('premiumCryptoPromoBody', { bonus: cryptoBotBonusDays, total: cryptoBotDays, days: starsDays }) }}</p>
+        </div>
       </section>
       <ul v-if="plans.length" class="rows">
         <li v-for="plan in plans" :key="plan.code" class="line plan">
-          <span class="grow">{{ plan.name }}<template v-if="canPayStars(plan)"><br />{{ t('premiumStarsPrice', { stars: plan['stars-price']!, days: starsDays }) }}</template><template v-for="line in included(plan)" :key="line"><br /><span class="small muted">{{ line }}</span></template></span>
-          <a v-if="canPayStars(plan)" class="btn primary" :href="telegramPayUrl(plan)" target="_blank" rel="noopener noreferrer" :aria-label="`${t('premiumBuyTelegram')}: ${plan.name}`" @click="startWaiting">{{ t('premiumBuyTelegram') }}</a>
+          <span class="grow">
+            <strong>{{ plan.name }}</strong>
+            <template v-if="canPayCrypto(plan)"><br />{{ t('premiumCryptoPrice', { price: formatEur(plan['price-cents']!), days: cryptoBotDays, bonus: cryptoBotBonusDays }) }}</template>
+            <template v-if="canPayStars(plan)"><br /><span class="small muted">{{ t('premiumStarsPrice', { stars: plan['stars-price']!, days: starsDays }) }}</span></template>
+            <template v-for="line in included(plan)" :key="line"><br /><span class="small muted">{{ line }}</span></template>
+          </span>
+          <div v-if="canPayCrypto(plan) || canPayStars(plan)" class="plan-actions">
+            <button
+              v-if="canPayCrypto(plan)"
+              class="btn primary"
+              type="button"
+              :disabled="openingCrypto === plan.code"
+              :aria-label="`${t('premiumBuyCrypto', { bonus: cryptoBotBonusDays })}: ${plan.name}`"
+              @click="buyCryptoBot(plan.code)"
+            >{{ t('premiumBuyCrypto', { bonus: cryptoBotBonusDays }) }}</button>
+            <a
+              v-if="canPayStars(plan)"
+              class="btn"
+              :class="{ primary: !canPayCrypto(plan) }"
+              :href="telegramPayUrl(plan)"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`${t('premiumBuyTelegram')}: ${plan.name}`"
+              @click="startWaiting('stars')"
+            >{{ t('premiumBuyTelegram') }}</a>
+          </div>
         </li>
       </ul>
-      <p class="card">{{ t(plans.some(canPayStars) ? 'premiumStarsNote' : 'premiumInApp') }}</p>
+      <p class="card">{{ t(hasWebPay ? 'premiumStarsNote' : 'premiumInApp') }}</p>
       <p class="small muted">{{ t('premiumFreeKept') }}</p>
     </template>
     <h2>{{ t('premiumHowTitle') }}</h2>
@@ -156,7 +226,9 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
 
 <style scoped>
 .line > svg { flex: none; }
-.plan { flex-wrap: wrap; }
+.plan { flex-wrap: wrap; gap: 12px; }
 .plan > .grow { flex: 999 1 180px; }
-.plan > .btn { flex: 1 0 auto; }
+.plan-actions { display: flex; flex-direction: column; gap: 8px; flex: 1 0 auto; }
+.promo-card { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--accent, #e86b42); }
+.promo-card > svg { flex: none; color: var(--accent, #e86b42); margin-top: 2px; }
 </style>

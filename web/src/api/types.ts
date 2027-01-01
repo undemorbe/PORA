@@ -75,6 +75,8 @@ export interface Plan {
   insights?: boolean;
   /** На сколько человек действует вместе с покупателем. */
   members?: number;
+  /** Цена за месяц в евроцентах (для CryptoBot). */
+  'price-cents'?: number;
   /** Цена в Telegram Stars, если оплата через бота включена. */
   'stars-price'?: number;
 }
