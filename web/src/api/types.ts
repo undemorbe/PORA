@@ -75,6 +75,8 @@ export interface Plan {
   insights?: boolean;
   /** На сколько человек действует вместе с покупателем. */
   members?: number;
+  /** Цена в Telegram Stars, если оплата через бота включена. */
+  'stars-price'?: number;
 }
 
 /** Возможности, которые входят не в каждый тариф. */

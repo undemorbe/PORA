@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhCalendarDots, PhCalendarX, PhChartBar, PhChatCircle, PhCookingPot, PhListChecks, PhUser, PhUserCircle } from '@phosphor-icons/vue';
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { track } from '../api/events';
 import { pora } from '../api/pora';
@@ -19,18 +19,68 @@ const from = String(route.query.from ?? '');
 track('paywall_viewed', { source: SOURCES.includes(from) ? from : 'settings' });
 
 const plans = ref<Plan[]>([]);
+const telegramBot = ref('');
+const starsDays = ref(30);
 const failure = ref<Failure | null>(null);
+const waitingStars = ref(false);
+const checking = ref(false);
+
 /** Без ответа страница остаётся полезной, но человек должен знать, что показано не всё. */
 async function load(): Promise<void> {
   failure.value = null;
   const [subscription, offers] = await Promise.allSettled([session.loadSubscription(), pora.plans()]);
-  if (offers.status === 'fulfilled') plans.value = offers.value.plans ?? [];
+  if (offers.status === 'fulfilled') {
+    plans.value = offers.value.plans ?? [];
+    telegramBot.value = offers.value['telegram-bot'] ?? '';
+    starsDays.value = offers.value['stars-days'] ?? 30;
+  }
   const failed = [subscription, offers].find((r) => r.status === 'rejected');
   if (failed) failure.value = loadFailure(failed.reason);
 }
 void load();
 
 const status = computed(() => session.subscription);
+
+const canPayStars = (plan: Plan) => !!telegramBot.value && !!plan['stars-price'];
+const telegramPayUrl = (plan: Plan) =>
+  `https://t.me/${encodeURIComponent(telegramBot.value)}?start=buy_${encodeURIComponent(plan.code)}`;
+const telegramRenewUrl = computed(() =>
+  telegramBot.value ? `https://t.me/${encodeURIComponent(telegramBot.value)}?start=buy` : '',
+);
+
+async function checkPayment(): Promise<void> {
+  if (checking.value) return;
+  checking.value = true;
+  try {
+    await session.loadSubscription();
+    if (status.value?.premium) waitingStars.value = false;
+  } catch {
+    // Пользователь может нажать кнопку повторно.
+  } finally {
+    checking.value = false;
+  }
+}
+
+function onReturnToTab(): void {
+  if (waitingStars.value && document.visibilityState === 'visible') void checkPayment();
+}
+function onWindowFocus(): void {
+  if (waitingStars.value) void checkPayment();
+}
+
+function startWaiting(): void {
+  if (!waitingStars.value) {
+    waitingStars.value = true;
+    window.addEventListener('focus', onWindowFocus);
+    document.addEventListener('visibilitychange', onReturnToTab);
+  }
+}
+
+onBeforeUnmount(() => {
+  window.removeEventListener('focus', onWindowFocus);
+  document.removeEventListener('visibilitychange', onReturnToTab);
+});
+
 /** Возможность, за которой пришли, если тариф её не включает. */
 const missing = computed(() => {
   const feature = ({ week_menu: 'week-menu', insights: 'insights' } as Record<string, PremiumFeature>)[from];
@@ -78,12 +128,20 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
       <p v-if="missing">{{ t('premiumNotInPlan', { feature: featureName(missing) }) }}<template v-if="onlyIn(missing)"><br /><span class="small muted">{{ onlyIn(missing) }}</span></template></p>
       <p v-if="status['ai-budget-left'] !== undefined">{{ t('premiumAiLeft', { percent: status['ai-budget-left'] }) }}<br /><span class="small muted">{{ t('premiumAiLeftSub') }}</span></p>
       <a v-if="status.provider === 'google_play' && !status.shared" class="btn primary" :href="manage" target="_blank" rel="noopener noreferrer">{{ t('premiumManage') }}</a>
+      <a v-if="status.provider === 'telegram_stars' && !status.shared && telegramRenewUrl" class="btn primary" :href="telegramRenewUrl" target="_blank" rel="noopener noreferrer" @click="startWaiting">{{ t('premiumRenewTelegram') }}</a>
     </section>
     <template v-else>
+      <section v-if="waitingStars" class="card stack" role="status">
+        <p>{{ t('premiumStarsWaiting') }}</p>
+        <button class="btn primary" type="button" :disabled="checking" @click="checkPayment">{{ t('premiumStarsCheck') }}</button>
+      </section>
       <ul v-if="plans.length" class="rows">
-        <li v-for="plan in plans" :key="plan.code" class="line"><span>{{ plan.name }}<template v-for="line in included(plan)" :key="line"><br /><span class="small muted">{{ line }}</span></template></span></li>
+        <li v-for="plan in plans" :key="plan.code" class="line plan">
+          <span class="grow">{{ plan.name }}<template v-if="canPayStars(plan)"><br />{{ t('premiumStarsPrice', { stars: plan['stars-price']!, days: starsDays }) }}</template><template v-for="line in included(plan)" :key="line"><br /><span class="small muted">{{ line }}</span></template></span>
+          <a v-if="canPayStars(plan)" class="btn primary" :href="telegramPayUrl(plan)" target="_blank" rel="noopener noreferrer" :aria-label="`${t('premiumBuyTelegram')}: ${plan.name}`" @click="startWaiting">{{ t('premiumBuyTelegram') }}</a>
+        </li>
       </ul>
-      <p class="card">{{ t('premiumInApp') }}</p>
+      <p class="card">{{ t(plans.some(canPayStars) ? 'premiumStarsNote' : 'premiumInApp') }}</p>
       <p class="small muted">{{ t('premiumFreeKept') }}</p>
     </template>
     <h2>{{ t('premiumHowTitle') }}</h2>
@@ -96,4 +154,9 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
   </div>
 </template>
 
-<style scoped>.line > svg { flex: none; }</style>
+<style scoped>
+.line > svg { flex: none; }
+.plan { flex-wrap: wrap; }
+.plan > .grow { flex: 999 1 180px; }
+.plan > .btn { flex: 1 0 auto; }
+</style>

@@ -110,7 +110,7 @@ export const pora = {
   brief: () => api<{ 'brief-items': BriefItem[] | null }>('/user/statistics/get_brief'),
 
   subscription: () => api<Subscription>('/subscription'),
-  plans: () => api<{ plans: Plan[] | null }>('/subscription/plans'),
+  plans: () => api<{ plans: Plan[] | null; 'telegram-bot'?: string; 'stars-days'?: number }>('/subscription/plans'),
   support: (title: string, message: string) => api('/help/message', { method: 'POST', body: { title, message } }),
   aiChat: (body: object) =>
     api<{ choices: { message: { content: string } }[] }>('/ai/chat/completions', { method: 'POST', body }),
