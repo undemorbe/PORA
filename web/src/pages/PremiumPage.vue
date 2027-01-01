@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhCalendarDots, PhCalendarX, PhChartBar, PhChatCircle, PhCookingPot, PhListChecks, PhSparkle, PhUser, PhUserCircle } from '@phosphor-icons/vue';
+import { PhCalendarDots, PhCalendarX, PhChartBar, PhChatCircle, PhCheck, PhCookingPot, PhListChecks, PhSparkle, PhUser, PhUserCircle } from '@phosphor-icons/vue';
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { track } from '../api/events';
@@ -130,11 +130,27 @@ function onlyIn(feature: PremiumFeature): string {
   const names = plans.value.filter((p) => p[feature] !== false).map((p) => p.name);
   return names.length && names.length < plans.value.length ? t('premiumOnlyInPlans', { plans: names.join(', ') }) : '';
 }
-const included = (plan: Plan) => [
-  t('premiumPlanAi', { count: plan['ai-requests'] }),
-  ...(['week-menu', 'insights'] as const).filter((f) => plan[f]).map(featureName),
-  ...((plan.members ?? 1) > 1 ? [t('premiumPlanFamily', { count: plan.members! })] : []),
-];
+const included = (plan: Plan) => {
+  if ((plan.members ?? 1) > 1 || plan.code === 'family') {
+    return [
+      t('premiumPerkAllPlus'),
+      t('premiumPerkFamilySeats', { count: plan.members ?? 6 }),
+      t('premiumPerkMaxAi'),
+    ];
+  }
+  if (plan['week-menu'] || plan.insights || plan.code === 'plus') {
+    return [
+      t('premiumPerkAllSolo'),
+      t('premiumPerkWeekMenu'),
+      t('premiumPerkInsights'),
+    ];
+  }
+  return [
+    t('premiumPerkUnlimited'),
+    t('premiumPerkAiRecipes'),
+    t('premiumPerkOnePerson'),
+  ];
+};
 const problem = computed(() => ['grace_period', 'on_hold'].includes(status.value?.state ?? ''));
 const until = computed(() => {
   const s = status.value;
@@ -197,15 +213,19 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
           <div class="plan-body">
             <h3 class="plan-name">{{ plan.name }}</h3>
             <div class="plan-prices">
-              <p v-if="canPayCrypto(plan)" class="plan-price-crypto">
-                {{ t('premiumCryptoPrice', { price: formatEur(plan['price-cents']!), days: cryptoBotDays, bonus: cryptoBotBonusDays }) }}
-              </p>
+              <div v-if="canPayCrypto(plan)" class="plan-price-row">
+                <span class="plan-price-amount">{{ formatEur(plan['price-cents']!) }}</span>
+                <span class="plan-badge">{{ t('premiumCryptoBadge', { days: cryptoBotDays, bonus: cryptoBotBonusDays }) }}</span>
+              </div>
               <p v-if="canPayStars(plan)" class="small muted">
-                {{ t('premiumStarsPrice', { stars: plan['stars-price']!, days: starsDays }) }}
+                {{ t(canPayCrypto(plan) ? 'premiumStarsPrice' : 'premiumStarsPriceOnly', { stars: plan['stars-price']!, days: starsDays }) }}
               </p>
             </div>
             <ul class="plan-perks">
-              <li v-for="line in included(plan)" :key="line" class="small muted">{{ line }}</li>
+              <li v-for="line in included(plan)" :key="line" class="plan-perk small">
+                <PhCheck :size="16" weight="bold" />
+                <span>{{ line }}</span>
+              </li>
             </ul>
           </div>
           <div v-if="canPayCrypto(plan) || canPayStars(plan)" class="plan-actions">
@@ -309,9 +329,22 @@ const manage = computed(() => `https://play.google.com/store/account/subscriptio
 }
 .plan-body { display: grid; gap: 12px; }
 .plan-name { font-size: 1.35rem; font-weight: 700; }
-.plan-prices { display: grid; gap: 4px; }
-.plan-price-crypto { font-size: 1.05rem; font-weight: 600; color: var(--primary-dark); }
-.plan-perks { display: grid; gap: 6px; padding-top: 6px; border-top: 1px solid var(--divider); }
+.plan-prices { display: grid; gap: 6px; }
+.plan-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.plan-price-amount { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+.plan-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--primary-tint);
+  color: var(--primary-dark);
+}
+.plan-perks { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--divider); }
+.plan-perk { display: flex; align-items: flex-start; gap: 8px; color: var(--ink); }
+.plan-perk > svg { flex: none; color: var(--primary); margin-top: 2px; }
 
 .plan-actions { display: grid; gap: 8px; }
 .plan-actions .btn.secondary { background: var(--bg); border: 1px solid var(--border); }

@@ -50,9 +50,12 @@ describe('оплата через CryptoBot и Telegram Stars на сайте', 
     });
 
     const page = await open(PremiumPage, '/premium');
-    expect(page.text()).toContain('Выгоднее через CryptoBot (+1 день бесплатно)');
-    expect(page.text()).toContain('3,99 € за 31 дн. (+1 бесплатно)');
-    expect(page.text()).toContain('300 Stars на 30 дн.');
+    expect(page.text()).toContain('CryptoBot выгоднее: +1 день бесплатно');
+    expect(page.text()).toContain('3,99 €');
+    expect(page.text()).toContain('31 дн. · +1 бесплатно');
+    expect(page.text()).toContain('или 300 Stars · 30 дн.');
+    expect(page.text()).toContain('Меню на неделю за минуту');
+    expect(page.text()).not.toContain('запросов к AI');
 
     const cryptoButtons = page.findAll('button.btn.primary');
     expect(cryptoButtons).toHaveLength(2);
@@ -86,7 +89,7 @@ describe('оплата через CryptoBot и Telegram Stars на сайте', 
     });
 
     const page = await open(PremiumPage, '/premium');
-    expect(page.text()).not.toContain('Выгоднее через CryptoBot');
+    expect(page.text()).not.toContain('CryptoBot выгоднее');
     const links = page.findAll('a.btn.primary');
     expect(links).toHaveLength(2);
     expect(links[1]!.attributes('href')).toBe('https://t.me/pora_help_bot?start=buy_plus');
